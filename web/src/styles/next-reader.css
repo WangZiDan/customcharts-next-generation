@@ -105,7 +105,7 @@
 .mobile-reading-control button { min-height:44px; padding:8px 12px; flex-shrink:0; border:1px solid var(--border); border-radius:6px; background:var(--panel); color:var(--text); font:inherit; font-size:14px; cursor:pointer; }
 .mobile-reading-control button:disabled { cursor:default; opacity:.65; }
 .compact-reading .visual-action-button { min-height:44px; }
-.compact-reading .filter-bar button { min-height:44px; }
+
 
 .compact-reading .slicer-item, .compact-reading .slicer-tile, .compact-reading .slicer-item label { min-height:44px; }
 .compact-reading .slicer-item label { display:flex; align-items:center; width:100%; }
@@ -114,3 +114,46 @@
 .compact-reading .vz-title, .compact-reading .slicer, .compact-reading .grid-wrap { font-size:14px !important; }
 
 .compact-reading .text-visual { overflow:auto; white-space:pre-wrap; overflow-wrap:anywhere; }
+
+
+/* Filter controls are siblings of the canvas, not descendants of compact-reading. */
+.filter-bar-heading { display: inline-flex; align-items: center; gap: 6px; flex-shrink: 0; }
+.filter-bar-heading > span { display: none; }
+.filter-bar-list { list-style: none; margin: 0; padding: 0; }
+.filter-chip { min-width: 0; max-width: min(360px, 100%); }
+.filter-chip-copy { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.filter-chip button, .filter-chip-fixed { flex-shrink: 0; }
+.filter-chip-fixed { display: inline-flex; align-items: center; }
+
+/* Separate control row and bounded filter list: long names cannot occupy the clear action. */
+@media (max-width: 760px) {
+  .next-reader .reader-document > .filter-bar {
+    display: grid; grid-template-columns: minmax(0, 1fr) auto;
+    gap: 4px 8px; padding: 4px 12px 8px; align-items: center;
+  }
+  .next-reader .filter-bar-heading { grid-column: 1; grid-row: 1; min-height: 44px; }
+  .next-reader .filter-bar-heading > span { display: inline; font-weight: 600; }
+  .next-reader .filter-bar-clear {
+    grid-column: 2; grid-row: 1; min-height: 44px; min-width: 44px;
+    justify-content: center; padding: 8px; border-radius: 5px; color: var(--reader-blue);
+  }
+  .next-reader .filter-bar-list {
+    grid-column: 1 / -1; width: 100%; max-height: min(28vh, 208px);
+    overflow-y: auto; overscroll-behavior: contain; scrollbar-gutter: stable;
+    padding: 2px; align-content: start;
+  }
+  .next-reader .filter-chip {
+    width: 100%; max-width: 100%; min-height: 44px; padding: 0 4px 0 8px;
+    background: var(--reader-panel); border-color: var(--reader-line);
+  }
+  .next-reader .filter-chip.fixed { opacity: 1; color: var(--reader-muted); }
+  .next-reader .filter-chip-copy {
+    flex: 1; white-space: normal; overflow-wrap: anywhere; line-height: 1.5; padding-block: 6px;
+  }
+  .next-reader .filter-chip button {
+    width: 44px; min-width: 44px; min-height: 44px; justify-content: center;
+    border-radius: 4px; color: var(--reader-blue);
+  }
+  .next-reader .filter-chip-fixed { padding: 8px; }
+  .next-reader .filter-chip button:hover, .next-reader .filter-bar-clear:hover { background: var(--reader-blue-soft); }
+}

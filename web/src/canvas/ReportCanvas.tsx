@@ -15,7 +15,7 @@ import type {
   PointerEvent as ReactPointerEvent,
 } from "react";
 import { resetTemporaryPage } from "./reset-page.ts";
-import { ListFilter, X } from "lucide-react";
+import { FilterBar } from "./FilterBar.tsx";
 import type {
   FilterDef,
   LinkEnd,
@@ -903,43 +903,7 @@ export function ReportCanvas({
 
   return (
     <HostCtx.Provider value={host}>
-      {filterBar && barItems.length > 0 && (
-        <div className="filter-bar" style={{ color: theme.text2 }}>
-          <ListFilter size={14} />
-          <span className="filter-bar-list">
-            {barItems.map((f) => (
-              <span
-                key={f.key}
-                className={cx("filter-chip", !f.clear && "fixed")}
-                title={`${f.from}：${f.text}${f.clear ? "" : "（报表作者设置的，不能去掉）"}`}
-              >
-                <span className="ellipsis">
-                  <small>{f.from} · </small>
-                  {f.text}
-                </span>
-                {f.clear && (
-                  <button
-                    type="button"
-                    aria-label={`去掉「${f.text}」`}
-                    onClick={f.clear}
-                  >
-                    <X size={12} />
-                  </button>
-                )}
-              </span>
-            ))}
-          </span>
-          {barItems.some((f) => f.clear) && (
-            <button
-              type="button"
-              className="filter-bar-clear"
-              onClick={clearAll}
-            >
-              清除全部
-            </button>
-          )}
-        </div>
-      )}
+      {filterBar && <FilterBar items={barItems} color={theme.text2} onClear={clearAll} />}
       <div
         ref={wrap}
         className={cx("canvas-wrap", !edit && "readonly", bare && "bare", compact && "compact-reading")}

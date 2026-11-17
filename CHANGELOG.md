@@ -206,3 +206,9 @@ Validation: `npm run ci` passed (266 tests, 0 failures/skips; ESLint, both TypeS
 - [语义、官方依据、测试和验收](docs/ui-radar-chart.md)。真实截图和远端门禁待父任务。
 
 - 雷达图：[真实 Chromium 1440/1366/375、样式保存重开发布、点选 3,000→996、授权范围与缺失提示](docs/screenshots/2026-11-17/next/radar/README.md)。
+
+## UI1-02 手机筛选条操作区（本地候选）
+- 分离窄屏筛选操作行和长条件列表，修复清除动作与条件重叠；44px控件、固定条件锁标识、可访问列表。保留原筛选/ACL逻辑。
+- [范围与原生验收](docs/ui-mobile-filter-bar.md)。浏览器截图和远端门禁待根任务。
+
+- 手机筛选条：[真实 Chromium 320/375/1366/1440、前后对照、长条件和深色](docs/screenshots/2026-11-17/next/mobile-filter-bar/README.md)；组合 CI 311通过，隔离数据权限和保存快照不变。

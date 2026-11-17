@@ -264,3 +264,12 @@ Actual PDF writer with a valid4×4 synthetic JPEG produced a1-page PDF1.4; local
 - decimal-string形态是模拟驱动包裹SQLite，不是外部数据库实例验证；真实浏览器截图/远端门禁待验。
 
 - 雷达图：[真实 Chromium 1440/1366/375、样式保存重开发布、点选 3,000→996、授权范围与缺失提示](docs/screenshots/2026-11-17/next/radar/README.md)。
+
+## UI1-02 手机筛选条
+- 新增实际React渲染/事件测试，覆盖固定条件无移除动作、长文本及转义、空列表和回调不自动执行。
+- 原生浏览器320/375/1366/1440、暗色、滚动和权限回归待根任务，不把SSR当作浏览器通过。
+- 完整npm run ci：308通过，0失败/跳过；ESLint、双工作区类型检查、Vite构建、真实后端SQLite/HTML启动冒烟通过。首轮测试类型导入触发无JSX的服务器TS配置错误，移除测试中不必要的TSX类型导入后重新全量通过。
+- 既有合成reset fixture已新建并通过独立SQL/权限自检，未覆盖旧数据。
+- 与已验证Radar证据1106714合并后的完整CI：311通过，0失败/跳过；ESLint、双TS、Vite构建和真实后端/SQLite/HTML启动再次通过。仅本地rebase，无远端推送。
+
+- 手机筛选条：[真实 Chromium 320/375/1366/1440、前后对照、长条件和深色](docs/screenshots/2026-11-17/next/mobile-filter-bar/README.md)；组合 CI 311通过，隔离数据权限和保存快照不变。
