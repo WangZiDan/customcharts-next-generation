@@ -23,3 +23,26 @@ screenshots/
 
 # Ignore a temporary local dependency symlink as well as real dependency directories
 /node_modules
+
+# Local stores, SQL dumps, certificates and authentication material
+.tmp/
+*.sqlite
+*.sqlite3
+*.db
+*.sqlite-wal
+*.sqlite-shm
+*.sqlite-journal
+*.sqlite3-wal
+*.sqlite3-shm
+*.sqlite3-journal
+*.db-wal
+*.db-shm
+*.db-journal
+*.bak
+*.dump
+*.sql.gz
+*.pem
+*.key
+*.p12
+*.pfx
+.npmrc.local
