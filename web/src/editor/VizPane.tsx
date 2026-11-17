@@ -1,4 +1,5 @@
 // 右侧「可视化」面板：选图表类型、把字段放进字段井、排序和前 N 项；另一个页签是格式。
+import { replaceMissingMeasure } from "./measure-recovery.ts";
 import { ButtonActionEditor } from "./ButtonActionEditor.tsx";
 import { COMPONENT_TYPES } from "./component-library.ts";
 import { useState } from "react";
@@ -23,6 +24,7 @@ import {
   type WellDef,
 } from "../../../shared/visuals.ts";
 import {
+  Button,
   CommitInput,
   Dropdown,
   MenuDivider,
@@ -70,6 +72,7 @@ function ItemChip({
   item: WellItem;
 }) {
   const model = useEditor((s) => s.model);
+  const [replacement, setReplacement] = useState("");
   const hit = item.kind === "column" ? columnOf(model, item.field) : null;
   const asDim = isDimItem(item, well);
   const label = itemLabel(model, item, well);
@@ -115,6 +118,7 @@ function ItemChip({
             className="chip-main"
             onClick={onClick}
             title={label}
+            aria-label={missing && item.kind === "measure" ? `${label}，指标绑定失效，选择替换` : undefined}
           >
             <span className="ellipsis">{label}</span>
             <ChevronDown size={12} />
@@ -123,6 +127,21 @@ function ItemChip({
       >
         {() => (
           <div className="menu chip-menu">
+            {missing && item.kind === "measure" && <div className="menu-pad">
+              <p role="status">原指标已被移除，当前绑定不参与查询。</p>
+              {well.accepts !== "dim" && model.measures.length ? <>
+                <label>替换为现有指标<select aria-label="替换为现有指标" value={replacement} onChange={e=>setReplacement(e.target.value)}>
+                  <option value="">请选择替代指标</option>
+                  {model.measures.map(m=><option key={m.id} value={m.id}>{m.name}</option>)}
+                </select></label>
+                <p>应用后保留此项的显示名、数字格式、顺序，以及引用此项的排序和前 N 配置；这些配置将作用于新指标。只修改草稿。</p>
+                <Button size="sm" disabled={!model.measures.some(m=>m.id===replacement)} onClick={()=>updateVisual(visual.id,v=>{
+                  replaceMissingMeasure(v,useEditor.getState().model,well.key,item.id,replacement);
+                })}>应用指标替换</Button>
+              </> : <p>当前没有可替换的指标。请先在模型中配置有效指标，或移除此绑定。</p>}
+              <MenuDivider />
+            </div>}
+
             <MenuTitle>在这个视觉对象里的显示名</MenuTitle>
             <div className="menu-pad">
               <CommitInput

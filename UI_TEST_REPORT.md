@@ -144,3 +144,15 @@ Exact source `4602e3f63025dace7ef1b26109c1eede44eadf1e`: full local CI **374 pas
 Local chart-search ancestor `008e8d4`, exact source `bbc8fe5`: all **374 Node tests**, lint/types/build/runtime passed. Real Chromium 156 before/after at 1440/1366/375 reproduces baseline focus/Escape defect and verifies focused entry, repeated Escape/return, nonmodal Tab, pointer use, real page selectors and reader filter application/reset. New focused Node Playwright regression **3 passed**, with shared console/page/external-request checks. Published model/doc/publishedAt unchanged; no PUT/PATCH/DELETE requests. Filter-control state verified, not independent aggregate reconciliation. [Genuine images/results and exact limits](docs/screenshots/2026-11-17/viewer-rail-focus/README.md). Hosted full integration gates pending root coordination.
 
 图表设计器组件库搜索验收已完成：[提交 cf78166](https://github.com/WangZiDan/customcharts-next-generation/commit/cf781667522d3b078588655966e94a511cca0105) 已同步 AI/dev；[托管浏览器与视觉](https://github.com/WangZiDan/customcharts-next-generation/actions/runs/44126504204)、构建、安全均通过。
+
+## 2026-11-17 — 缺失指标绑定的显式恢复
+
+- 本地源切点 `347f56ee42bdbb74d09971f7c1f33f96b53f7c99`。已有红色失效字段井和查询警告，不重复开发；补充缺失指标值项的显式替换，避免删除再添加丢掉 itemId 相关配置。
+- Build（含前后端类型检查）、ESLint 通过；最终 `test:ci` **376 通过 / 0 失败 / 0 跳过**。新增两个纯逻辑测试验证原子替换与拒绝无效候选/维度井等状态。
+- 强化后的真实隔离 SQLite/Fastify + 原生 Chromium 测试：**1440/1366/375 共 3 通过，50.110 秒**，开始于 `2026-11-17T16:41:16.410Z`。系统 Chromium 显式回退，不冒充托管浏览器门禁。
+- 打开菜单和选择替代项后完整报告 JSON 不变；显式应用后目标图表仅 measureId 改变，模型与发布 JSON 不变；撤销/重做/重新打开均验证持久化。零候选状态显示说明而不提供应用操作。浏览器 runtime/console error 为零。
+- 恢复后实际浏览器查询结果 **183830209.57**，与独立授权发布参考查询相同；不是仅凭 `¥` 占位或截图推断查询成功。
+- [6 张精选真实交互截图、JSON 结果与边界](docs/screenshots/2026-11-17/measure-recovery/README.md)。375px 沿用现有设计器抽屉和缩放画布，抽屉会覆盖部分预览；本任务不宣称重新实现手机设计器布局。
+- 未修改后端、API/schema、权限或依赖，未推送/合并 dev/main；待根线程整合 CI 与远端 UI 门禁。仅覆盖被删除的指标定义，不宣称已处理所有指标表达式内部字段失效。
+
+上一个独立任务「查看器目录与筛选键盘焦点」已通过 [GitHub 浏览器与视觉门禁](https://github.com/WangZiDan/customcharts-next-generation/actions/runs/44127722716) 及构建、安全检查；[提交 fae3bc4](https://github.com/WangZiDan/customcharts-next-generation/commit/fae3bc45613a0852992f51a1d7d207b5f2c1640e) 已同步 AI/dev。

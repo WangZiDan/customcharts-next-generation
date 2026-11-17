@@ -229,3 +229,5 @@ UI4-10组合：从独立341测试候选rebase到ce7c32b设备预览证据，保�
 
 - Dot 自身云端/内部工程代理实现并在原生 Chromium 验证；未另外委派 Work/Codex、未购买 Credits。以本地已验证图表搜索候选 008e8d4 为祖先。
 - 五行产品焦点调整，无新依赖/后端/查询变更。374 Node 通过；真实 1440/1366/375 前后行为与 3 项 Node Playwright 检查通过。保存真实焦点截图和脱敏结果，不将筛选控件状态检查夸大为聚合数值认证。[证据](screenshots/2026-11-17/viewer-rail-focus/README.md)。未自行推送。
+
+- 2026-11-17 · 图表失效指标显式替换：Dot 原生云端完成代码与三视口真实 SQLite/Chromium 测试；未另行启动 Work/Codex 或购买额度。[验收范围及原图校验值](screenshots/2026-11-17/measure-recovery/README.md)。
