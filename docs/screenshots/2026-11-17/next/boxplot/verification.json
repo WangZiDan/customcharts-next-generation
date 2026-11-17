@@ -1,0 +1,100 @@
+{
+  "candidate": "296e998c5983f71418e273f31ee37945763d797a",
+  "summaryRows": [
+    [
+      "A · 重复值与异常",
+      1,
+      1,
+      1.5,
+      2,
+      2,
+      6,
+      1
+    ],
+    [
+      "B · 跨零",
+      -10,
+      -5,
+      0,
+      5,
+      10,
+      3,
+      0
+    ],
+    [
+      "C · 全等",
+      5,
+      5,
+      5,
+      5,
+      5,
+      2,
+      0
+    ],
+    [
+      "D · 全空",
+      null,
+      null,
+      null,
+      null,
+      null,
+      0,
+      0
+    ]
+  ],
+  "nativePointerGroups": [
+    6,
+    3
+  ],
+  "constantGroupMouseKeyboard": 2,
+  "deniedAccountPublicationPages": [
+    "sales"
+  ],
+  "deniedBoxplotStatus": 404,
+  "clear": 11,
+  "viewports": [
+    1440,
+    1366,
+    375
+  ],
+  "pageErrors": [],
+  "images": [
+    {
+      "file": "published-1440.jpg",
+      "width": 1440,
+      "height": 900,
+      "sourcePngSha256": "dd39f20a95217fa27292156d28d45c6841b3967159978428bae731c5b255c571"
+    },
+    {
+      "file": "published-1366.jpg",
+      "width": 1366,
+      "height": 768,
+      "sourcePngSha256": "d23590240825605cf7c2e8eeec5a2599b839da71262ca9e85356bf7eefb20541"
+    },
+    {
+      "file": "published-375.jpg",
+      "width": 375,
+      "height": 844,
+      "sourcePngSha256": "3d30a24b1578b188c6f53bacd23de01838925eb5b630b611d909d3f6cfe4d6f4"
+    },
+    {
+      "file": "hover-A-1440.jpg",
+      "width": 1440,
+      "height": 900,
+      "sourcePngSha256": "177bb3ee3ea15a2470cef96efdaa0d3fc79491cb4c94ceea095cab1a2bb32f67"
+    },
+    {
+      "file": "linked-C-keyboard-1440.jpg",
+      "width": 1440,
+      "height": 900,
+      "sourcePngSha256": "fa2bdbe0d6fc26d447df7c71e99163bcd38622f49cfeb67554dd9ccc0730b6e6"
+    },
+    {
+      "file": "denied-1366.jpg",
+      "width": 1366,
+      "height": 768,
+      "sourcePngSha256": "3ac42553b58dd603ecb4ff2f0efc2dfc1c7b894d05b632970094ea595e8f73e9"
+    }
+  ],
+  "scope": "Synthetic fixture; actual installed Chromium canvas. Compression only. Original PNG retained separately; no browser author-flow claim."
+}

@@ -6,7 +6,7 @@ import { deepMerge } from './format.ts';
 export const CARTESIAN: VisualType[] = ['columnClustered', 'columnStacked', 'column100', 'barClustered', 'barStacked', 'bar100', 'line', 'area', 'areaStacked', 'combo'];
 export const BAR_LIKE: VisualType[] = ['columnClustered', 'columnStacked', 'column100', 'barClustered', 'barStacked', 'bar100', 'combo'];
 export const LINE_LIKE: VisualType[] = ['line', 'area', 'areaStacked', 'combo'];
-export const CHARTS: VisualType[] = [...CARTESIAN, 'pie', 'donut', 'scatter', 'bubble', 'funnel', 'treemap', 'gauge', 'heatmap', 'radar', 'waterfall', 'sankey'];
+export const CHARTS: VisualType[] = [...CARTESIAN, 'pie', 'donut', 'scatter', 'bubble', 'funnel', 'treemap', 'gauge', 'heatmap', 'radar', 'waterfall', 'sankey', 'boxplot'];
 export const isChart = (t: VisualType) => CHARTS.includes(t);
 
 const BASE = {
@@ -27,6 +27,7 @@ const BASE = {
   area: { opacity: 0.16 },
   pie: { inner: 0, outer: 72, rose: false, startAngle: 90, gap: 2, centerTotal: true },
   heatmap: { scale: 'theme', reverse: false, showScale: true, borderWidth: 1 },
+  boxplot: { borderWidth: 2, width: 40 },
   sankey: { nodeWidth: 18, nodeGap: 12, opacity: 0.5 },
   waterfall: { barWidth: 0.6 },
   radar: { shape: 'polygon', fillOpacity: 0.12, lineWidth: 2, symbolSize: 5 },
@@ -456,6 +457,12 @@ export const FORMAT_SECTIONS: FSection[] = [
       { path: 'ranking.count', label: '最多显示', ctl: num({ min: 1, max: 20, step: 1 }) },
       { path: 'ranking.fontSize', label: '数值字号', ctl: num({ min: 12, max: 32 }) },
       { path: 'ranking.accent', label: '强调色', ctl: { t: 'color' } },
+    ],
+  },
+  {
+    id: 'boxplot', label: '箱线', types: ['boxplot'], fields: [
+      {path:'boxplot.borderWidth',label:'描边宽度',ctl:num({min:1,max:5})},
+      {path:'boxplot.width',label:'最大箱宽',ctl:num({min:10,max:80})},
     ],
   },
   {

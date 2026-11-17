@@ -1,3 +1,4 @@
+import { boxSummary } from "./boxplot.ts";
 // 把一个视觉对象（图、表格、矩阵、切片器……）的字段井配置翻译成查询并取回数据。
 import type {
   Cell,
@@ -464,6 +465,32 @@ export async function queryVisual(
       if (res.truncated) ctx.warnings.add(`排名卡最多${limit}类；并列按类别升序，边界并列可能截断`);
       if (res.rows.some(row => typeof row[1] !== "number" || !Number.isFinite(row[1]))) ctx.warnings.add("排名值缺失或非有限的类别不排位，不补零");
       out.main = { fields: fieldsOf(ds, ms), rows: res.rows, truncated: res.truncated };
+      break;
+    }
+
+    case "boxplot": {
+      const groups=dimsOf("axis"),samples=dimsOf("samples"),item=visual.wells.samples?.[0];
+      if(groups.length>1 || (visual.wells.axis?.length??0)>1 || samples.length!==1 || visual.wells.samples?.length!==1 || dims.length!==groups.length+1 || measures.length || !item || item.kind!=="column" || (item.agg && item.agg!=="none") || (item.grain && item.grain!=="raw") || samples[0]!.dataType!=="number" || groups.some(g=>g.field.table!==samples[0]!.field.table))
+        throw new QueryError("箱线图需要一个原始数值字段（不汇总），最多一个同表分组");
+      const sample=samples[0]!, ds=[...groups,sample];
+      const count:RMeasure={key:"box:count",item,well:"samples",expr:{t:"agg",agg:"count",field:sample.field},label:"频数",dataType:"number"};
+      const res=await runSpec(ctx,specOf(ds,[count],filters,allDimsAsc(ds.length),2000));
+      if(res.truncated)throw new QueryError("箱线图超过2000个唯一组值，拒绝使用部分样本，请缩小范围");
+      const buckets=new Map<string,{group:Cell,pairs:{value:number,count:number}[]}>();let total=0,missing=false;
+      for(const row of res.rows){
+        const group=groups.length?row[0]??null:"全部样本",key=JSON.stringify([typeof group,group]);
+        if(!buckets.has(key))buckets.set(key,{group,pairs:[]});
+        if(buckets.size>20)throw new QueryError("箱线图最多20组，请缩小范围");
+        const raw=row[groups.length],value=typeof raw==="number"?raw:typeof raw==="string" && raw.trim()!==""?Number(raw):NaN;
+        if(!Number.isFinite(value)){missing=true;continue;}
+        const count=row[groups.length+1];
+        if(typeof count!=="number" || !Number.isSafeInteger(count) || count<1)throw new QueryError("箱线图样本频数无效");
+        total+=count;if(total>10000)throw new QueryError("箱线图超过10000个有效样本，拒绝部分统计，请缩小范围");
+        buckets.get(key)!.pairs.push({value,count});
+      }
+      if(missing)ctx.warnings.add("存在缺失/非有限样本，已排除、不补零（缺失行数未统计）");
+      const groupField:ResultField=groups.length?fieldsOf(groups,[])[0]!:{key:"box:all",itemId:"box:all",well:"axis",role:"dim",label:"分组",dataType:"string"};
+      out.main={fields:[groupField,...["下须","Q1","中位数","Q3","上须","有效样本数","异常数"].map((label,i):ResultField=>({key:"box:"+i,itemId:item.id,well:"samples",role:"measure",label,dataType:"number",format:i<5?item.format??ctx.model.tables.find(t=>t.id===sample.field.table)?.columns.find(c=>c.name===sample.field.column)?.format:{decimals:0,unit:"none"}}))],rows:[...buckets.values()].map(b=>[b.group,...boxSummary(b.pairs)]),truncated:false};
       break;
     }
 

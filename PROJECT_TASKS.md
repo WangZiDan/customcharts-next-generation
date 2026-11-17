@@ -92,3 +92,7 @@
 - [x] UI-F06：业务流程质量门禁已交付 AI/dev 438bfcf，真实验收及远端门禁已验证。
 - [x] 视觉基线门禁：8fc6de7 已通过精确 GitHub CI 并同步 dev。官方 Ubuntu/Chromium 拍摄审核两张，日常比较只读，不自动更新；生成分支合并后已清理。
 - [ ] UI5-08：草稿自动保存查询恢复的组合实测通过，待本候选精确远端晋升。
+- [x] UI5-07：基于现有白名单的个人纯样式交换，不含业务配置，待原生浏览器/远端。见 docs/ui-style-transfer.md。
+- [ ] CH-08：两阶段真实桑基图本地候选，授权单SQL/阶段类型ID/正权重/双条件边选择/缺失截断提示。待真实Chromium与远端门禁。[说明](docs/ui-sankey-chart.md)。
+
+- [ ] CH-09：真实箱线图本地候选，同表精确频数/R7/IQR与严格ACL；当前集成368自动化和原生Chromium三尺寸/联动/全等键盘/拒绝通过，待远端门禁。[截图](docs/screenshots/2026-11-17/next/boxplot/README.md)。[说明](docs/ui-boxplot-chart.md)。

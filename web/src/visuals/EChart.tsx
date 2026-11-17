@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
 // 只装用到的图表类型和组件，整个图表库不必都打进来
-import { SankeyChart, CustomChart, RadarChart, HeatmapChart, BarChart, FunnelChart, GaugeChart, LineChart, PieChart, ScatterChart, TreemapChart } from 'echarts/charts';
+import { BoxplotChart, SankeyChart, CustomChart, RadarChart, HeatmapChart, BarChart, FunnelChart, GaugeChart, LineChart, PieChart, ScatterChart, TreemapChart } from 'echarts/charts';
 import { RadarComponent, VisualMapComponent, DataZoomComponent, GridComponent, LegendComponent, TooltipComponent } from 'echarts/components';
 import * as echarts from 'echarts/core';
 import { LabelLayout } from 'echarts/features';
@@ -8,7 +8,7 @@ import { CanvasRenderer } from 'echarts/renderers';
 import type { PointSel } from './chartOption.ts';
 import { requiresSynchronousChartUpdate } from './chart-update-policy.ts';
 
-echarts.use([SankeyChart, CustomChart, RadarChart, RadarComponent, HeatmapChart, VisualMapComponent, BarChart, LineChart, PieChart, ScatterChart, FunnelChart, TreemapChart, GaugeChart, GridComponent, TooltipComponent, LegendComponent, DataZoomComponent, LabelLayout, CanvasRenderer]);
+echarts.use([BoxplotChart, SankeyChart, CustomChart, RadarChart, RadarComponent, HeatmapChart, VisualMapComponent, BarChart, LineChart, PieChart, ScatterChart, FunnelChart, TreemapChart, GaugeChart, GridComponent, TooltipComponent, LegendComponent, DataZoomComponent, LabelLayout, CanvasRenderer]);
 
 interface Props {
   option: any;

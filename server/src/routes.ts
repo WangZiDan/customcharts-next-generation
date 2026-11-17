@@ -1609,21 +1609,21 @@ export function registerRoutes(
       if (code === "connect")
         throw new HttpError(
           400,
-          u.role === "editor"
+          u.role === "editor" && visual.type !== "boxplot"
             ? dbErrorMessage(e)
             : "暂时连不上数据库，请稍后再试",
           code,
         );
       throw new HttpError(
         400,
-        u.role === "editor"
+        u.role === "editor" && visual.type !== "boxplot"
           ? `查询出错：${dbErrorMessage(e)}`
           : "查询出错，请联系报表作者",
         code,
       );
     }
     verifyResponse();
-    if (u.role === "editor") data.sql = ctx.sql;
+    if (u.role === "editor" && visual.type !== "boxplot") data.sql = ctx.sql;
     return data;
   };
   app.post("/api/reports/:id/analysis", async (req) => {

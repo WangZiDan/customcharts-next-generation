@@ -171,7 +171,7 @@ function ItemChip({
                 ))}
               </>
             )}
-            {!asDim && (
+            {(!asDim || (visual.type === "boxplot" && well.key === "samples")) && (
               <>
                 <MenuDivider />
                 <MenuTitle>数字格式（只对这个视觉对象生效）</MenuTitle>

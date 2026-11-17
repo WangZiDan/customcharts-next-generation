@@ -1,3 +1,4 @@
+import { boxplotSelections } from "./chartOption.ts";
 import { waterfallSteps } from './waterfall.ts';
 // 一个视觉对象的完整呈现：外框、标题、取数状态，以及按类型分发到图表 / 表格 / 卡片 / 切片器。
 import {
@@ -777,6 +778,12 @@ export const VisualView = memo(function VisualView({
       <div className="vz-body" ref={bodyRef}>
         {body}
       </div>
+      {visual.type === "boxplot" && data && boxplotSelections(data).length > 0 && <div role="group" aria-label="箱线图分组选择" style={{display:"flex",flexWrap:"wrap",gap:5,maxHeight:76,overflowY:"auto",flexShrink:0,paddingTop:4}}>
+        {boxplotSelections(data).map(({label,n,sel})=><button key={sel.key} type="button" disabled={host.editable} aria-label={`选择分组 ${label}，有效样本 ${n}`} aria-pressed={selected?.has(sel.key)??false}
+          onClick={event=>{event.stopPropagation();onPoint(sel,event.ctrlKey||event.metaKey);}}
+          style={{minHeight:32,padding:"4px 8px",border:`1px solid ${selected?.has(sel.key)?theme.accent:theme.border}`,borderRadius:5,background:theme.surface,color:theme.text,fontSize:12,cursor:host.editable?"default":"pointer"}}>{label} · n={n}</button>)}
+      </div>}
+      {visual.type === "boxplot" && data && <div role="status" style={{flexShrink:0,fontSize:11,color:theme.text2}}>原始样本精确频数 · R7分位数 · 1.5×IQR须线 · 异常仅计数、不绘制原始样本 · {data.main.rows.filter(r=>r[6]===0).length} 组无有效样本{data.warnings.length ? " · "+data.warnings.join("；") : ""}</div>}
       {visual.type === "sankey" && data && <div role="status" style={{flexShrink:0,fontSize:11,color:theme.text2}}>两阶段 · 仅正数权重 · 缺失类别/非正或缺失权重不绘制（不补零）{data.main.truncated ? " · 仅前100组，不是完整流量" : ""} · 已略去 {data.main.rows.filter(r => r[0] == null || r[1] == null || typeof r[2] !== "number" || !Number.isFinite(r[2]) || r[2] <= 0).length} 组</div>}
       {visual.type === "waterfall" && data && <div role="status" style={{ flexShrink: 0, fontSize: 11, color: theme.text2, paddingTop: 3 }}>
         从0累计 · 类别升序{waterfallState?.stopped ? " · 当前结果存在缺失/溢出：已停止累计，无完整总计" : ""}{data.main.truncated ? " · 仅前100类，不显示完整总计" : ""} · 缺失/溢出后停止累计，不补零

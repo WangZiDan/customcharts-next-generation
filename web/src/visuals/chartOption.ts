@@ -45,6 +45,13 @@ export function dimFilter(f: ResultField, v: Cell): FilterDef {
   return { id: `sel:${f.key}`, field: f.field!, grain: f.grain, op: v === null ? 'isNull' : 'in', values: v === null ? [] : [v] };
 }
 
+/** Visible group controls keep degenerate (equal-value) boxes selectable without inventing height. */
+export function boxplotSelections(data: VisualData): {label:string;n:number;sel:PointSel}[] {
+  const field=data.main.fields[0];
+  if(!field?.field || data.main.fields.length!==8)return [];
+  return data.main.rows.filter(row=>typeof row[6]==='number' && row[6]>0 && row.slice(1,6).every(v=>typeof v==='number' && Number.isFinite(v))).map(row=>({label:dimText(row[0]!),n:row[6] as number,sel:{key:JSON.stringify(row[0]),filters:[dimFilter(field,row[0]!)]}}));
+}
+
 interface Size {
   w: number;
   h: number;
@@ -151,6 +158,8 @@ export function buildChart(visual: Visual, fmt: VisualFormat, data: VisualData, 
       return treemap();
     case 'heatmap':
       return heatmap();
+    case 'boxplot':
+      return boxplot();
     case 'sankey':
       return sankey();
     case 'waterfall':
@@ -165,6 +174,20 @@ export function buildChart(visual: Visual, fmt: VisualFormat, data: VisualData, 
       return gauge();
     default:
       return cartesian();
+  }
+
+  function boxplot(): ChartBuild {
+    if(fields.length!==8 || !rows.length)return {option:null,series:[],hint:'请配置原始数值字段；当前没有可统计的样本'};
+    const valid=rows.filter(r=>typeof r[6]==='number' && r[6]>0 && r.slice(1,6).every(v=>typeof v==='number' && Number.isFinite(v)));
+    if(!valid.length)return {option:null,series:[],hint:'没有有效原始样本（缺失不补零）'};
+    const color=custom['分布']??colorAt(theme.colors,0);
+    const items=valid.map(row=>({value:row.slice(1,6),stats:row,sel:fields[0]!.field?{key:JSON.stringify(row[0]),filters:[dimFilter(fields[0]!,row[0]!)]}:undefined}));
+    return {series:[{name:'分布',color}],option:{...base,
+      grid:{left:16,right:20,top:20,bottom:24,outerBoundsMode:'same',outerBoundsContain:'all'},
+      xAxis:{type:'category',data:valid.map(r=>dimText(r[0]!)),axisLabel:{color:theme.text2,overflow:'truncate',width:100}},
+      yAxis:{type:'value',scale:true,axisLabel:{color:theme.text2,formatter:valueFmt(fields[1])},splitLine:{lineStyle:{color:theme.border}}},
+      tooltip:{...tooltipBase,trigger:'item',formatter:(p:any)=>tipHead(dimText(p.data.stats[0]))+p.data.stats.slice(1).map((v:number,i:number)=>tipRow(null,fields[i+1]!.label,valueFmt(fields[i+1])(v))).join('')},
+      series:[{type:'boxplot',name:'分布',boxWidth:[8,Number.isFinite(fmt.boxplot.width)?Math.max(10,Math.min(80,fmt.boxplot.width)):40],data:items,itemStyle:{color:rgba(color,.2),borderColor:color,borderWidth:Number.isFinite(fmt.boxplot.borderWidth)?Math.max(1,Math.min(5,fmt.boxplot.borderWidth)):2}}]}};
   }
 
   function sankey(): ChartBuild {

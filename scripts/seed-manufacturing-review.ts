@@ -10,11 +10,12 @@ import { seedManufacturingDb } from './seed-manufacturing-db.ts';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const [fixtureArg, ...extraArgs] = process.argv.slice(2);
-assert.ok(extraArgs.length === 0 || (extraArgs.length === 1 && fixtureArg?.startsWith('--')), 'Use --drillthrough, --heatmap, --trend, --buttons, --dialogs, --excel, --library-drag, --mobile-reader, --library-prefs, --visual-lock, --style-templates, --bubble, --pdf, --progress, --links, --report-links, --report-parameter, --groups, --page-filter, --waterfall, --ranking, --sankey, --reset-filters, --radar, --fresh-data, or one empty fixture directory; a flag may be followed by one empty output directory');
+assert.ok(extraArgs.length === 0 || (extraArgs.length === 1 && fixtureArg?.startsWith('--')), 'Use --drillthrough, --heatmap, --trend, --buttons, --dialogs, --excel, --library-drag, --mobile-reader, --library-prefs, --visual-lock, --style-templates, --bubble, --pdf, --progress, --links, --report-links, --report-parameter, --groups, --page-filter, --waterfall, --ranking, --sankey, --boxplot, --reset-filters, --radar, --fresh-data, or one empty fixture directory; a flag may be followed by one empty output directory');
 const drillthrough = fixtureArg === '--drillthrough';
 const trend = fixtureArg === '--trend';
 const pageFilter = fixtureArg === '--page-filter';
 const groups = fixtureArg === '--groups';
+const boxplot = fixtureArg === '--boxplot';
 const sankey = fixtureArg === '--sankey';
 const ranking = fixtureArg === '--ranking';
 const waterfall = fixtureArg === '--waterfall';
@@ -36,16 +37,16 @@ const excel = fixtureArg === '--excel' || libraryDrag || mobileReader || library
 const dialogs = fixtureArg === '--dialogs';
 const buttons = reportParameter || pageFilter || groups || fixtureArg === '--buttons' || dialogs || excel;
 const heatmap = fixtureArg === '--heatmap';
-assert.ok(!fixtureArg?.startsWith('--') || drillthrough || heatmap || trend || bubble || radar || waterfall || ranking || sankey || progress || buttons, 'Unknown synthetic review option');
+assert.ok(!fixtureArg?.startsWith('--') || drillthrough || heatmap || trend || bubble || radar || waterfall || ranking || sankey || boxplot || progress || buttons, 'Unknown synthetic review option');
 const outputArg = extraArgs[0];
-const explicit = outputArg ? resolve(outputArg) : !drillthrough && !heatmap && !trend && !bubble && !radar && !waterfall && !ranking && !sankey && !progress && !buttons && fixtureArg ? resolve(fixtureArg) : null;
-const fixture = explicit ?? join(root, '.tmp', sankey ? 'sankey-review' : reportParameter ? 'report-parameter-review' : pageFilter ? 'page-filter-review' : groups ? 'groups-review' : ranking ? 'ranking-review' : waterfall ? 'waterfall-review' : freshData ? 'fresh-data-review' : radar ? 'radar-review' : resetFilters ? 'reset-filters-review' : reportLinks ? 'report-link-review' : links ? 'link-review' : progress ? 'progress-review' : pdf ? 'pdf-review' : bubble ? 'bubble-review' : styleTemplates ? 'style-templates-review' : visualLock ? 'visual-lock-review' : libraryPrefs ? 'library-prefs-review' : mobileReader ? 'mobile-reader-review' : libraryDrag ? 'library-drag-review' : excel ? 'excel-review' : dialogs ? 'dialog-review' : buttons ? 'button-review' : trend ? 'trend-review' : heatmap ? 'heatmap-review' : drillthrough ? 'drillthrough-review' : 'manufacturing-review');
+const explicit = outputArg ? resolve(outputArg) : !drillthrough && !heatmap && !trend && !bubble && !radar && !waterfall && !ranking && !sankey && !boxplot && !progress && !buttons && fixtureArg ? resolve(fixtureArg) : null;
+const fixture = explicit ?? join(root, '.tmp', boxplot ? 'boxplot-review' : sankey ? 'sankey-review' : reportParameter ? 'report-parameter-review' : pageFilter ? 'page-filter-review' : groups ? 'groups-review' : ranking ? 'ranking-review' : waterfall ? 'waterfall-review' : freshData ? 'fresh-data-review' : radar ? 'radar-review' : resetFilters ? 'reset-filters-review' : reportLinks ? 'report-link-review' : links ? 'link-review' : progress ? 'progress-review' : pdf ? 'pdf-review' : bubble ? 'bubble-review' : styleTemplates ? 'style-templates-review' : visualLock ? 'visual-lock-review' : libraryPrefs ? 'library-prefs-review' : mobileReader ? 'mobile-reader-review' : libraryDrag ? 'library-drag-review' : excel ? 'excel-review' : dialogs ? 'dialog-review' : buttons ? 'button-review' : trend ? 'trend-review' : heatmap ? 'heatmap-review' : drillthrough ? 'drillthrough-review' : 'manufacturing-review');
 if (explicit) {
   assert.ok(existsSync(explicit) && lstatSync(explicit).isDirectory() && !lstatSync(explicit).isSymbolicLink(), 'Explicit fixture must be an existing real directory');
   assert.equal(readdirSync(explicit).length, 0, 'Explicit fixture must be empty');
 }
 // This opt-in run never replaces an earlier fixture or the user's original files.
-if (!explicit && (drillthrough || heatmap || trend || bubble || radar || waterfall || ranking || sankey || progress || buttons)) assert.ok(!existsSync(fixture), 'Opt-in fixture already exists; preserve it and use the printed start command.');
+if (!explicit && (drillthrough || heatmap || trend || bubble || radar || waterfall || ranking || sankey || boxplot || progress || buttons)) assert.ok(!existsSync(fixture), 'Opt-in fixture already exists; preserve it and use the printed start command.');
 const data = join(fixture, 'data'), external = join(fixture, 'external');
 const signature = 'CustomCharts synthetic manufacturing acceptance fixture v1\n';
 for (const path of [join(root,'.tmp'),fixture,data,external]) {
@@ -65,6 +66,10 @@ for (const dir of [data,external]) {
 }
 const database = join(external,'manufacturing-v2.sqlite');
 if (!existsSync(database)) seedManufacturingDb(database);
+if (boxplot) {
+ const { DatabaseSync } = await import('node:sqlite'); const db=new DatabaseSync(database);
+ try { db.exec("CREATE TABLE boxplot_cases(category TEXT,sample REAL); INSERT INTO boxplot_cases VALUES('A · 重复值与异常',1),('A · 重复值与异常',1),('A · 重复值与异常',1),('A · 重复值与异常',2),('A · 重复值与异常',2),('A · 重复值与异常',100),('B · 跨零',-10),('B · 跨零',0),('B · 跨零',10),('C · 全等',5),('C · 全等',5),('D · 全空',NULL);"); } finally {db.close();}
+}
 if (sankey) {
  const { DatabaseSync } = await import('node:sqlite'); const db=new DatabaseSync(database);
  try { db.exec("CREATE TABLE sankey_cases(source TEXT,target TEXT,weight REAL); INSERT INTO sankey_cases VALUES('A','A',10),('A','A',5),('A','B',20),('B','A',30),('B','C',0),('C','C',-4),('D','D',NULL),(NULL,'A',8);"); } finally {db.close();}
@@ -83,7 +88,7 @@ if (radar) {
 }
 
 const edition = root.endsWith('customcharts-next-generation') ? 'b' : 'a';
-const port = sankey ? 8853 : reportParameter ? 8849 : pageFilter ? 8847 : groups ? 8841 : ranking ? 8844 : waterfall ? 8842 : freshData ? 8839 : radar ? 8837 : resetFilters ? 8835 : reportLinks ? 8832 : links ? 8821 : progress ? 8820 : pdf ? 8818 : bubble ? 8817 : styleTemplates ? 8815 : visualLock ? 8813 : libraryPrefs ? 8811 : mobileReader ? 8809 : libraryDrag ? 8807 : excel ? 8806 : dialogs ? 8805 : buttons ? 8804 : trend ? 8803 : heatmap ? 8802 : drillthrough ? 8801 : edition === 'b' ? 8800 : 8799;
+const port = boxplot ? 8855 : sankey ? 8853 : reportParameter ? 8849 : pageFilter ? 8847 : groups ? 8841 : ranking ? 8844 : waterfall ? 8842 : freshData ? 8839 : radar ? 8837 : resetFilters ? 8835 : reportLinks ? 8832 : links ? 8821 : progress ? 8820 : pdf ? 8818 : bubble ? 8817 : styleTemplates ? 8815 : visualLock ? 8813 : libraryPrefs ? 8811 : mobileReader ? 8809 : libraryDrag ? 8807 : excel ? 8806 : dialogs ? 8805 : buttons ? 8804 : trend ? 8803 : heatmap ? 8802 : drillthrough ? 8801 : edition === 'b' ? 8800 : 8799;
 process.env.CC_DATA_DIR=data; process.env.CC_EXTERNAL_SQLITE_DIR=external; process.env.CC_PORT=String(port); process.env.CC_HOST='127.0.0.1';
 const env = join(fixture,'.env');
 assert.ok(!existsSync(env)||!lstatSync(env).isSymbolicLink());
@@ -102,7 +107,7 @@ store.saveDataSource(ds);
 const driver=await driverFor(ds), tables=await driver.listTables(), cols=await driver.listColumns(tables), fks=await driver.listForeignKeys();
 const labels:Record<string,string>={departments:'事业部',calendar:'日期维度',customers:'客户',products:'产品',sales_orders:'销售订单',sales_order_items:'销售明细',production_orders:'生产订单',production_lots:'生产批次',inventory:'库存快照',procurement_orders:'采购订单',procurement_items:'采购明细',finance_entries:'财务流水',sales_daily:'销售日汇总',production_daily:'生产日汇总'};
 const model:ModelDoc={tables:tables.map((t,i)=>({...t,id:t.name,label:labels[t.name]??t.name,x:(i%4)*310,y:Math.floor(i/4)*280,columns:cols[tableKey(t)]??[]})),relationships:fks.map((fk,i)=>({id:`rel_${i}`,fromTable:fk.table,fromColumn:fk.column,fromCard:'many',toTable:fk.refTable,toColumn:fk.refColumn,toCard:'one',active:true})),measures:[]};
-const agg=(table:string,column:string,fn:'sum'|'countDistinct'='sum')=>({t:'agg' as const,agg:fn,field:{table,column}});
+const agg=(table:string,column:string,fn:'sum'|'countDistinct'|'count'='sum')=>({t:'agg' as const,agg:fn,field:{table,column}});
 model.measures=[
 {id:'sales_yuan',name:'销售净额（元）',table:'sales_order_items',expr:{t:'op',op:'/',a:agg('sales_order_items','net_cents'),b:{t:'num',v:100}},format:{prefix:'¥',decimals:0}},
 {id:'completion',name:'生产完成率',table:'production_orders',expr:{t:'op',op:'/',a:agg('production_orders','completed_quantity'),b:agg('production_orders','planned_quantity')},format:{percent:true,decimals:1}},
@@ -111,7 +116,7 @@ model.measures=[
 ];
 let seq=0;
 const dim=(table:string,column:string,label?:string):WellItem=>({id:`w${++seq}`,kind:'column',field:{table,column},agg:'none',label});
-const val=(table:string,column:string,fn:'sum'|'countDistinct'='sum',label?:string):WellItem=>({...dim(table,column,label),agg:fn});
+const val=(table:string,column:string,fn:'sum'|'countDistinct'|'count'='sum',label?:string):WellItem=>({...dim(table,column,label),agg:fn});
 const measure=(id:string):WellItem=>({id:`w${++seq}`,kind:'measure',measureId:id});
 const visual=(id:string,type:VisualType,title:string,x:number,y:number,w:number,h:number,wells:Record<string,WellItem[]>,extra:Partial<Visual>={}):Visual=>({id,type,x,y,w,h,z:++seq,wells,filters:[],format:{title:{show:true,text:title,fontSize:14},background:'#ffffff',border:{show:true,color:'#e2e8f0'},padding:16},...extra});
 const heading=(id:string,title:string)=>visual(`${id}_title`,'text',title,24,16,1232,56,{}, {format:{text:{content:`${title}  |  合成数据 · 非真实经营数据`,fontSize:24,color:'#0f172a'}}});
@@ -211,6 +216,11 @@ if (groups) {
     visual('group_b','card','组合候选 B · 订单数',440,100,360,180,{values:[val('sales_orders','id','countDistinct','订单数')]}),
     visual('group_control','card','独立对照 · 订单数',856,100,360,180,{values:[val('sales_orders','id','countDistinct','订单数')]}),
   ]));
+}
+if (boxplot) {
+ const box=(id:string,title:string,group:boolean)=>visual(id,'boxplot',title,24,100,900,500,{axis:group?[dim('boxplot_cases','category','组别')]:[],samples:[{...dim('boxplot_cases','sample','原始测量值'),agg:'none',format:{decimals:2,unit:'none'}}]});
+ doc.pages.push(page('boxplot_review','箱线图 · 明确合成分布',[box('boxplot_distribution','精确R7 · 重复样本保留 · 仅统计',true),visual('boxplot_selected','card','当前组有效样本数',960,100,280,170,{values:[val('boxplot_cases','sample','count','有效样本数')]})]));
+ doc.pages.push(page('boxplot_ungrouped','无分组原始样本',[box('boxplot_all','全部11个有效样本',false)]));
 }
 if (sankey) {
  doc.pages.push(page('sankey_review','两阶段桑基图 · 明确合成数据',[
@@ -362,6 +372,7 @@ for(const [i,credential] of credentials.entries()){
    assert.deepEqual(rows,await query('groups_review','group_control'));
    assert.equal(rows[0]?.[0],i===2 ? 991 : 3000);
  }
+ if(boxplot && i<2){const rows=await query('boxplot_review','boxplot_distribution');assert.deepEqual(rows[0]?.slice(1),[1,1,1.5,2,2,6,1]);console.log(JSON.stringify({boxplot:rows,scope:i}));}
  if(sankey && i<2) { const rows=await query('sankey_review','sankey_flow'); assert.equal(rows.filter(r=>r[0]!=null && r[1]!=null && typeof r[2]==='number' && r[2]>0).reduce((s,r)=>s+Number(r[2]),0),65); console.log(JSON.stringify({sankey:rows,scope:i})); }
  if (ranking && i < 2) { assert.deepEqual((await query('ranking_review','ranking_top')).map(r=>r[1]),[100,100,0]); assert.deepEqual((await query('ranking_review','ranking_bottom')).map(r=>r[1]),[-10,-5,0]); }
  if(reportParameter && i<2){
@@ -458,6 +469,6 @@ const evidenceFile=join(fixture,'verification.json');assert.ok(!existsSync(evide
 console.log(JSON.stringify(evidence,null,2));
 for(const c of credentials)console.log(`Synthetic account: ${c.username} / ${c.password}`);
 console.log(`Start: node --env-file=${env} server/src/index.ts`);
-console.log(`Open: http://127.0.0.1:${port}/view/${reportId}?page=${sankey ? 'sankey_review' : reportParameter ? 'parameter_source' : pageFilter ? 'page_filter_review' : groups ? 'groups_review' : ranking ? 'ranking_review' : waterfall ? 'waterfall_review' : radar ? 'radar_review' : progress ? 'progress_review' : bubble ? 'bubble_review' : buttons ? 'button_source' : drillthrough ? 'jump_source' : 'sales'}`);
+console.log(`Open: http://127.0.0.1:${port}/view/${reportId}?page=${boxplot ? 'boxplot_review' : sankey ? 'sankey_review' : reportParameter ? 'parameter_source' : pageFilter ? 'page_filter_review' : groups ? 'groups_review' : ranking ? 'ranking_review' : waterfall ? 'waterfall_review' : radar ? 'radar_review' : progress ? 'progress_review' : bubble ? 'bubble_review' : buttons ? 'button_source' : drillthrough ? 'jump_source' : 'sales'}`);
 }finally{await app.close();}
 }finally{await closeAllDrivers();access.close();textile.close();store.close();}

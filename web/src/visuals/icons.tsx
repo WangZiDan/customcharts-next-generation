@@ -168,6 +168,7 @@ const ICONS: Record<VisualType, ReactNode> = {
   progressCard: (<g><rect x="3" y="14" width="18" height="6" rx="2" fill="none" stroke="currentColor"/><path d="M4 17h11M4 6h8M4 10h13" stroke="currentColor" strokeWidth="2"/></g>),
   trendKpi: (<g><path d="M3 18 8 12 13 15 21 5" fill="none" stroke="currentColor" strokeWidth="2"/><path d="M3 22h18" stroke="currentColor"/></g>),
   heatmap: (<g>{[0,1,2].flatMap(y => [0,1,2].map(x => <rect key={`${x}:${y}`} x={3+x*7} y={3+y*7} width={6} height={6} fill="currentColor" opacity={0.2+(x+y)*0.18}/>))}</g>),
+  boxplot: (<g><path d="M12 2v20M6 2h12M6 22h12M4 7h16v10H4zM4 12h16" fill="none" stroke="currentColor" strokeWidth="2"/></g>),
   sankey: (<g><path d="M3 3v18M21 3v18M4 5C12 5 12 17 20 17M4 17C12 17 12 5 20 5" fill="none" stroke="currentColor" strokeWidth="3"/></g>),
   waterfall: (<g><path d="M2 20h5v-8H2zM9 12h5V5H9zM16 5h5v5h-5z" fill="currentColor"/><path d="M1 23h22M7 12h2M14 5h2" stroke="currentColor"/></g>),
   radar: (<g><path d="M12 2 23 10 19 22 5 22 1 10Z M12 2v12M23 10l-11 4 7 8M5 22l7-8L1 10" fill="none" stroke="currentColor"/><path d="m12 5 8 6-3 8-9-1-4-7Z" fill="currentColor" opacity=".4"/></g>),
