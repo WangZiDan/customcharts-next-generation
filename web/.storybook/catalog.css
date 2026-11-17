@@ -1,0 +1,12 @@
+html, body, #storybook-root { min-height: 100%; height: auto; overflow: auto; }
+.catalog-frame { padding: 20px; color: var(--text); background: var(--bg); min-height: 100vh; }
+.catalog-notice { color: var(--text-2); border-bottom: 1px solid var(--border); padding-bottom: 12px; margin-bottom: 20px; font-size: 13px; }
+.catalog-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.catalog-panel { max-width: 960px; min-width: 0; padding: 16px; background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius); }
+.catalog-chart { position: relative; height: 340px; min-width: 0; overflow: hidden; }
+.catalog-table { position: relative; min-width: 0; height: 300px; overflow: auto; }
+.catalog-card { height: 260px; max-width: 480px; }
+.catalog-stack { display: grid; gap: 12px; }
+.catalog-layout { display: grid; grid-template-columns: minmax(200px, 280px) minmax(0, 1fr); gap: 16px; }
+.catalog-library { height: 560px; overflow: auto; }
+@media (max-width: 640px) { .catalog-frame { padding: 12px; } .catalog-layout { grid-template-columns: minmax(0, 1fr); } }

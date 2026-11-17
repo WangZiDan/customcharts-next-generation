@@ -22,7 +22,11 @@
     "verify:runtime": "node scripts/verify-runtime.mjs",
     "audit:dependencies": "npm audit --audit-level=high",
     "ci": "npm run lint && npm run build && npm run test:ci && npm run verify:runtime",
-    "test:ui": "playwright test --config scripts/ui-tests/playwright.config.mjs"
+    "test:ui": "playwright test --config scripts/ui-tests/playwright.config.mjs",
+    "storybook": "npm run storybook -w web",
+    "build:storybook": "npm run test:storybook-dependencies && npm run build:storybook -w web",
+    "typecheck:storybook": "npm run typecheck:storybook -w web",
+    "test:storybook-dependencies": "node --test scripts/storybook-dependencies.test.mjs"
   },
   "engines": {
     "node": ">=24.10"
@@ -33,5 +37,10 @@
     "eslint": "10.15.0",
     "eslint-plugin-react-hooks": "7.1.1",
     "typescript-eslint": "8.73.0"
+  },
+  "overrides": {
+    "@joshwooding/vite-plugin-react-docgen-typescript": {
+      "glob": "14.0.6"
+    }
   }
 }

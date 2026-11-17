@@ -174,3 +174,7 @@ UI4-10组合：从独立341测试候选rebase到ce7c32b设备预览证据，保�
 ## 2026-11-17 · UI-F04 阅读器键盘和对比度修复
 
 - Dot 自身及原生子代理，未另发 Work/Codex 或购买 Credits；完整 CI 356、真 Chromium 双主题三尺寸、Playwright/axe 复测、报表副本不变。见 [UI-F04](screenshots/2026-11-17/ui-a11y/README.md)；桌面其他对比度节点留待后续。
+
+## 2026-11-17 · UI-F03 真实组件目录
+
+- Dot 自身云端（原生子代理实现，Dot 重解锁与复测）；无 Work/Codex 委派或额外 Credits。独立 Storybook 原生构建、28 项真实 Chromium、353 项应用集成、生产资产逐文件 hash 比较；不发布公网组件目录。

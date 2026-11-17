@@ -22,6 +22,8 @@ jobs:
           package-manager-cache: false
       - run: npm ci
       - run: npm run build
+      - name: Typecheck and build the isolated component catalog
+        run: npm run typecheck:storybook && npm run build:storybook
       - name: Install matching Chromium and system dependencies
         run: npx --no-install playwright install --with-deps chromium
       - name: Run owned synthetic SQLite UI checks

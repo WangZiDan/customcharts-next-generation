@@ -286,3 +286,15 @@ CH-07原生门禁纠错：修复草稿排名查询参数被省略与即时查询
 
 - 全局搜索展开状态移到真实按钮，保留键盘/原生链接；阅读操作文字对比度达标；表格仅在溢出时提供具名可聚焦滚动区。
 - 真实 Chromium 浅深三尺寸检验和实际 axe 复测；测试不改动已有报表和 revision。桌面仍有 9 个对比度节点，继续单独处理。 [实拍与记录](docs/screenshots/2026-11-17/ui-a11y/README.md)。
+
+## UI-F03 · 原生 Storybook 组件中心
+
+- 16 个原生组件 stories：按钮、筛选、导航布局、弹窗、组件库、ECharts、指标卡与表格。使用独立、可复现的合成 props，不访问业务 API。
+- 开发依赖锁定 10.6.7。真实 Chromium 28 项通过，包含 1440/1366/375 浅深、键盘和交互；完整应用 353 项，生产 JS/CSS SHA-256 与上轮一致。见 [组件目录](UI_COMPONENT_CATALOG.md) 与 [截图](docs/screenshots/2026-11-17/ui-component-catalog/README.md)。
+
+## 未发布 · 2026-11-17 Storybook 开发依赖安全修复
+
+- 全量 npm audit 发现并阻止了组件中心的 4 项中等依赖链告警（2 个底层漏洞），未忽略开发依赖或强制降级 Storybook。
+- 仅对 docgen 插件的 glob 依赖限定 14.0.6，复用既有已修复 minimatch 11.0.8，移除 3 个旧嵌套依赖；应用依赖版本不变。
+- 新增并执行 2 项 ESM API 兼容性测试，每次组件中心构建自动运行。干净 npm ci、全量 audit（全部严重级别 0）、353 项应用回归、类型检查和构建通过；真实组件浏览器复测 28 项通过。
+- [修复依据、许可证来源与限制](docs/security/STORYBOOK_DEPENDENCY_REMEDIATION.md) · [真实图表运行截图](docs/screenshots/2026-11-17/storybook-security/echarts-1440.jpg) · [375px 深色截图](docs/screenshots/2026-11-17/storybook-security/library-dark-375.jpg)。组件截图使用明确标识的合成数据，不代表真实数据库兼容性验证。未发布生产。

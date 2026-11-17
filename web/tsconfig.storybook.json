@@ -1,0 +1,5 @@
+{
+  "extends": "./tsconfig.json",
+  "include": [".storybook", "src", "../shared"],
+  "compilerOptions": { "types": ["vite/client", "node"] }
+}

@@ -46,3 +46,6 @@ screenshots/
 *.p12
 *.pfx
 .npmrc.local
+
+# Local component catalog build; never deploy with the production app
+web/storybook-static/

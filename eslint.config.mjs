@@ -4,7 +4,7 @@ import reactHooks from 'eslint-plugin-react-hooks';
 // A correctness baseline, not a formatting rewrite of the released product.
 // TypeScript type checks remain a separate mandatory gate.
 export default [
-  { ignores: ['**/node_modules/**', '**/dist/**', '**/data/**', '.tmp/**', '.git/**'] },
+  { ignores: ['**/node_modules/**', '**/dist/**', '**/storybook-static/**', '**/data/**', '.tmp/**', '.git/**'] },
   {
     files: ['server/**/*.{ts,js,mjs}', 'web/**/*.{ts,tsx,js,mjs}', 'shared/**/*.ts', 'scripts/**/*.{ts,js,mjs}', 'eslint.config.mjs'],
     languageOptions: { parser: tseslint.parser, ecmaVersion: 'latest', sourceType: 'module' },
