@@ -147,3 +147,11 @@ Validation: `npm run ci` passed (266 tests, 0 failures/skips; ESLint, both TypeS
 - Browser/UI assertions and screenshots are pending parent acceptance at 1440/1366/375 px. No external database-instance retest, no remote push, no dev promotion or production release claimed. See [acceptance steps and limitations](docs/ui-stage4-buttons.md).
 
 - 交互按钮：269 自动化测试通过；Chromium 核对设计、预览、保存/重开、发布、键盘/鼠标、无参数/多选及越权阻断，三尺寸均验证 991→3,000。[证据](docs/screenshots/2026-11-17/next/buttons/README.md)。
+
+## 2026-11-17 · UI4-03 plain-text dialog local candidate
+
+- Final `npm run ci`: lint, both TypeScript workspaces, Vite build, **271 local tests passed, 0 failures/skips**, and actual backend/SQLite/HTML runtime readiness passed.
+- `button-action.test.ts`: five focused tests cover typed navigation, real SQLite/Fastify persistence/publication and page/visual/field restrictions, native-button dispatch, malformed/oversized dialog configuration and escaped plain text SSR. Existing department count stays 991 (conflicting mandatory department scope gives 0); no data-access path is added by a dialog.
+- SSR checks native dialog markup, accessible title/Close, no generated HTML/link, report light/dark colors and empty-title fallback. These are not actual focus-trap, Escape or fullscreen browser results.
+- Synthetic `--dialogs` fixture generated at a new isolated owned path, port 8805; real manufacturing queries and existing permissions passed. No external DB instances were rerun. Earlier initial type inference issue in an existing test helper was corrected; final exact CI passed after title fallback fix.
+- True Chromium 1440/1366/375 checked design persistence, preview/publish, literal text, focus, fullscreen and preservation of query context. [Screenshots](docs/screenshots/2026-11-17/next/dialog/README.md). No production deployment. [Runbook](docs/ui-stage4-dialog.md).

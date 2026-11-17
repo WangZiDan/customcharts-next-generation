@@ -3,11 +3,15 @@ const fieldRef = (value: unknown): value is FieldRef => !!value && typeof value 
 export function isButtonAction(value: unknown): value is ButtonAction {
   if (!value || typeof value !== 'object') return false;
   const a = value as ButtonAction;
-  return a.kind === 'navigate' && typeof a.pageId === 'string' && typeof a.label === 'string' && a.label.length <= 120 &&
-    Array.isArray(a.carry) && a.carry.length <= 8 && a.carry.every(m => !!m && typeof m === 'object' && fieldRef(m.source) && fieldRef(m.target)) &&
+  const appearance = typeof a.label === 'string' && a.label.length <= 120 &&
     (a.icon === undefined || a.icon === 'none' || a.icon === 'arrow') &&
     (a.background === undefined || typeof a.background === 'string') && (a.color === undefined || typeof a.color === 'string') &&
     (a.fontSize === undefined || typeof a.fontSize === 'number' && Number.isFinite(a.fontSize));
+  if (!appearance) return false;
+  if (a.kind === 'dialog') return typeof a.title === 'string' && a.title.length <= 120 &&
+    typeof a.body === 'string' && a.body.length <= 6000 && !('carry' in a) && !('pageId' in a);
+  return a.kind === 'navigate' && typeof a.pageId === 'string' &&
+    Array.isArray(a.carry) && a.carry.length <= 8 && a.carry.every(m => !!m && typeof m === 'object' && fieldRef(m.source) && fieldRef(m.target));
 }
 const same = (a: FieldRef, b: FieldRef) => a.table === b.table && a.column === b.column;
 const valid = (type: string, value: Cell) => type === 'number' ? typeof value === 'number' && Number.isFinite(value)
@@ -20,7 +24,7 @@ export type ButtonResolution = { ok: true; pageId: string; filters: FilterDef[] 
  * scoped publication and the target query still enforce server permissions. */
 export function resolveButtonAction(action: ButtonAction | undefined, model: ModelDoc, pageIds: string[], context: FilterDef[]): ButtonResolution {
   const fail = (error: string): ButtonResolution => ({ ok: false, error });
-  if (!isButtonAction(action) || !pageIds.includes(action.pageId)) return fail('请配置可访问的目标页面。');
+  if (!isButtonAction(action) || action.kind !== 'navigate' || !pageIds.includes(action.pageId)) return fail('请配置可访问的目标页面。');
   if (!Array.isArray(action.carry) || action.carry.length > 8) return fail('参数配置无效。');
   const filters: FilterDef[] = [];
   for (const [index, mapping] of action.carry.entries()) {

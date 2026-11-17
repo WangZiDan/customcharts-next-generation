@@ -259,16 +259,24 @@ export interface TopNDef {
   dir: "top" | "bottom";
 }
 
-export interface ButtonAction {
-  kind: "navigate";
-  pageId: string;
+export interface ButtonAppearance {
   label: string;
   icon?: "arrow" | "none";
   background?: string;
   color?: string;
   fontSize?: number;
+}
+export interface NavigateButtonAction extends ButtonAppearance {
+  kind: "navigate";
+  pageId: string;
   carry: { source: FieldRef; target: FieldRef }[];
 }
+export interface DialogButtonAction extends ButtonAppearance {
+  kind: "dialog";
+  title: string;
+  body: string;
+}
+export type ButtonAction = NavigateButtonAction | DialogButtonAction;
 
 export interface Visual {
   buttonAction?: ButtonAction;

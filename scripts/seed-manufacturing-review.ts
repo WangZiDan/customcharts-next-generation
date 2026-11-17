@@ -10,14 +10,15 @@ import { seedManufacturingDb } from './seed-manufacturing-db.ts';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const [fixtureArg, ...extraArgs] = process.argv.slice(2);
-assert.equal(extraArgs.length, 0, 'Use --drillthrough, --heatmap, --trend, --buttons, or one empty fixture directory');
+assert.equal(extraArgs.length, 0, 'Use --drillthrough, --heatmap, --trend, --buttons, --dialogs, or one empty fixture directory');
 const drillthrough = fixtureArg === '--drillthrough';
 const trend = fixtureArg === '--trend';
-const buttons = fixtureArg === '--buttons';
+const dialogs = fixtureArg === '--dialogs';
+const buttons = fixtureArg === '--buttons' || dialogs;
 const heatmap = fixtureArg === '--heatmap';
 assert.ok(!fixtureArg?.startsWith('--') || drillthrough || heatmap || trend || buttons, 'Unknown synthetic review option');
 const explicit = !drillthrough && !heatmap && !trend && !buttons && fixtureArg ? resolve(fixtureArg) : null;
-const fixture = explicit ?? join(root, '.tmp', buttons ? 'button-review' : trend ? 'trend-review' : heatmap ? 'heatmap-review' : drillthrough ? 'drillthrough-review' : 'manufacturing-review');
+const fixture = explicit ?? join(root, '.tmp', dialogs ? 'dialog-review' : buttons ? 'button-review' : trend ? 'trend-review' : heatmap ? 'heatmap-review' : drillthrough ? 'drillthrough-review' : 'manufacturing-review');
 if (explicit) {
   assert.ok(existsSync(explicit) && lstatSync(explicit).isDirectory() && !lstatSync(explicit).isSymbolicLink(), 'Explicit fixture must be an existing real directory');
   assert.equal(readdirSync(explicit).length, 0, 'Explicit fixture must be empty');
@@ -44,7 +45,7 @@ for (const dir of [data,external]) {
 const database = join(external,'manufacturing-v2.sqlite');
 if (!existsSync(database)) seedManufacturingDb(database);
 const edition = root.endsWith('customcharts-next-generation') ? 'b' : 'a';
-const port = buttons ? 8804 : trend ? 8803 : heatmap ? 8802 : drillthrough ? 8801 : edition === 'b' ? 8800 : 8799;
+const port = dialogs ? 8805 : buttons ? 8804 : trend ? 8803 : heatmap ? 8802 : drillthrough ? 8801 : edition === 'b' ? 8800 : 8799;
 process.env.CC_DATA_DIR=data; process.env.CC_EXTERNAL_SQLITE_DIR=external; process.env.CC_PORT=String(port); process.env.CC_HOST='127.0.0.1';
 const env = join(fixture,'.env');
 assert.ok(!existsSync(env)||!lstatSync(env).isSymbolicLink());
@@ -156,6 +157,14 @@ if (buttons) {
     visual('button_count', 'card', '订单数 · 事业部 1 为 991', 24, 100, 440, 140, { values: [val('sales_orders', 'id', 'countDistinct', '订单数')] }),
     visual('button_back', 'actionButton', '', 24, 280, 260, 64, {}, { buttonAction: { ...navigation, pageId: 'button_source', label: '返回参数选择', carry: [] } }),
   ]));
+}
+if (dialogs) {
+  for (const [pageId, id, x, y] of [['button_source', 'dialog_source', 640, 110], ['button_target', 'dialog_target', 520, 100], ['sales', 'dialog_sales', 960, 22]] as const) {
+    doc.pages.find(p => p.id === pageId)!.visuals.push(visual(id, 'actionButton', '', x, y, 240, 64, {}, { buttonAction: {
+      kind: 'dialog', label: '查看数据说明', icon: 'none', title: '合成订单统计口径',
+      body: '这是合成测试数据，不是真实客户业务。\n\n订单指标按销售订单编号去重统计，事业部参数只改变当前页面的筛选条件。\n\n关闭弹窗不会重置筛选、页面参数或选中的数据。\n\n<b>仅作为文字显示，不解析 HTML。</b>\nhttps://example.invalid 只是文字，不会打开或请求网址。'
+    } }));
+  }
 }
 const credentials=[{username:'manufacturing_admin',password:'SyntheticAdmin2026!',displayName:'合成验收管理员',role:'editor' as const},{username:'manufacturing_viewer',password:'SyntheticViewer2026!',displayName:'合成验收查看者',role:'viewer' as const},{username:'manufacturing_department',password:'SyntheticDept2026!',displayName:'事业部 1 验收查看者',role:'viewer' as const}];
 const users=credentials.map(({password,...u})=>{const old=store.getUserByName(u.username); if(old){store.updateUser(old.id,{...u,disabled:false,passwordHash:hashPassword(password)});store.deleteUserSessions(old.id);return store.getUser(old.id)!;}return store.createUser({...u,passwordHash:hashPassword(password)});});

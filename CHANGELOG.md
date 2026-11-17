@@ -99,3 +99,12 @@ Validation: `npm run ci` passed (266 tests, 0 failures/skips; ESLint, both TypeS
 - 269 local automated tests and complete CI pass. Browser screenshots, remote CI and dev promotion remain the parent gate, not claimed here. See [scope and reproducible acceptance](docs/ui-stage4-buttons.md).
 
 - 交互按钮同页组导航：[设计配置、选值、目标结果及权限的真实 Chromium 截图](docs/screenshots/2026-11-17/next/buttons/README.md)。
+
+## 2026-11-17 · UI4-03 plain-text dialog button (local candidate)
+
+- Added configurable native dialog action to existing interactive buttons, with bounded plain text, report-theme colors, responsive portal, keyboard close/focus return and fullscreen-aware event handling. Existing navigation and parameter behavior retained.
+- Empty titles preserve editing state and render “说明”; HTML-like content and URLs stay plain text. Dialog save/reopen/publish and visual permission scoping are covered by real SQLite/Fastify tests.
+- Full CI: 271 passed, zero failures/skips. Actual browser focus/fullscreen/screenshots and remote promotion remain the parent gate. [Scope and acceptance](docs/ui-stage4-dialog.md).
+- Refresh is not implemented: current server 45-second cache needs bounded report/page/user-scoped refresh design; no cache bypass or global invalidation added.
+
+- 开发说明弹窗动作：真实 Chromium 验证三视口、全屏 Escape、焦点与筛选保持。[截图](docs/screenshots/2026-11-17/next/dialog/README.md)。

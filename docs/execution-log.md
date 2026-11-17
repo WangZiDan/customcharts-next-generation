@@ -69,3 +69,7 @@
 
 - Stage 2 组件库、Stage 3 热力图与趋势指标卡实现分别使用用户已授权的 Codex 子任务；Dot 完成实际 Chromium 页面/截图、GitHub 发布门禁及 dev 推广。未使用 Work，未增加 Credits，无法核实准确消耗量。
 - UI4-01 首个同看板按钮增量由 Dot 内部原生子代理在隔离本地工作区实现，并非另开的 Codex 或 Work 委派。纯类型解析、真实 SQLite/Fastify 和 React 事件检查已执行；实际浏览器、远端 CI、合并 dev 由父任务继续，不能把本地测试当作最终交付。未新增依赖、远端分支、付费服务或生产操作。
+
+## 2026-11-17 · UI4-03 plain-text modal, refresh cache assessment
+
+Dot 内部原生子代理在新的隔离 detached 工作区继续，没有新建 Codex/Work 任务、没有新增依赖或付费服务，也没有额外 Credits。先确认原刷新只清客户端、服务端 TTL 为 45 秒，按父任务预授权改做纯文字弹窗，不冒称刷新已解决。实际修改/测试与夹具见 [记录](ui-stage4-dialog.md)。父任务保留真实 Chromium、截图、远端 CI 和 dev 推广职责。既有 UI4-01 已完成浏览器和 GitHub 三项检查，AI/dev 已验证为 7e1251b，main 未改。
