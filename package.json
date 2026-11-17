@@ -15,9 +15,19 @@
     "test": "node --disable-warning=ExperimentalWarning --test \"server/test/**/*.test.ts\"",
     "users": "node --disable-warning=ExperimentalWarning scripts/users.ts",
     "testdb": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/setup-test-dbs.ps1",
-    "seed": "node --disable-warning=ExperimentalWarning scripts/seed-datasources.ts && node --disable-warning=ExperimentalWarning scripts/seed-sample-report.ts"
+    "seed": "node --disable-warning=ExperimentalWarning scripts/seed-datasources.ts && node --disable-warning=ExperimentalWarning scripts/seed-sample-report.ts",
+    "lint": "eslint . --max-warnings=0",
+    "test:ci": "node scripts/test-ci.mjs",
+    "verify:runtime": "node scripts/verify-runtime.mjs",
+    "audit:dependencies": "npm audit --audit-level=high",
+    "ci": "npm run lint && npm run build && npm run test:ci && npm run verify:runtime"
   },
   "engines": {
     "node": ">=24.10"
+  },
+  "devDependencies": {
+    "eslint": "10.15.0",
+    "eslint-plugin-react-hooks": "7.1.1",
+    "typescript-eslint": "8.73.0"
   }
 }
