@@ -99,6 +99,13 @@ export const VISUAL_WELLS: Record<VisualType, WellDef[]> = {
     { key: "y", label: "Y 轴（类别）", accepts: "dim", max: 1 },
     values("颜色数值", 1),
   ],
+  bubble: [
+    { key: "axis", label: "明细（可选）", accepts: "dim", max: 1 },
+    { key: "x", label: "X 轴数值", accepts: "measure", max: 1 },
+    { key: "y", label: "Y 轴数值", accepts: "measure", max: 1 },
+    { key: "size", label: "气泡面积数值（必须大于零）", accepts: "measure", max: 1 },
+    legend,
+  ],
   scatter: [
     { key: "axis", label: "明细", accepts: "dim", max: 1 },
     { key: "x", label: "X 轴", accepts: "measure", max: 1 },
@@ -148,6 +155,7 @@ export const VISUAL_LABELS: Record<VisualType, string> = {
   trendKpi: "趋势指标卡",
   heatmap: "热力图",
   scatter: "散点图",
+  bubble: "气泡图",
   funnel: "漏斗图",
   treemap: "树状图",
   gauge: "仪表",

@@ -156,3 +156,11 @@ Validation: `npm run ci` passed (266 tests, 0 failures/skips; ESLint, both TypeS
 - Existing brush/card-template systems unchanged; no backend or dependencies. [Scope](docs/ui-stage5-style-templates.md).
 
 - 个人样式模板：[前后、重开及窄屏截图](docs/screenshots/2026-11-17/next/style-templates/README.md)。
+
+## 2026-11-17 · CH-03 bubble chart
+
+- Add explicit required X/Y/area bubble binding and positive-area square-root diameter semantics, dedicated size/opacity controls and invalid-row warnings.
+- Reuse existing scatter renderer/query/ACL while preserving old Scatter behavior; escaped raw-value tooltip, selections and5000 cap.
+- Real synthetic SQL reconciliation and browser fixture8817. [Scope and values](docs/ui-bubble-chart.md).
+
+- 独立气泡图：[配置、实际渲染、悬停与权限验证截图](docs/screenshots/2026-11-17/next/bubble/README.md)。

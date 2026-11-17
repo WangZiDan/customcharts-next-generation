@@ -16,6 +16,7 @@ export const COMPONENT_TYPES: VisualType[] = [
   "trendKpi",
   "heatmap",
   "scatter",
+  "bubble",
   "funnel",
   "treemap",
   "gauge",

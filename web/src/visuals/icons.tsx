@@ -166,6 +166,7 @@ const ICONS: Record<VisualType, ReactNode> = {
   ),
   trendKpi: (<g><path d="M3 18 8 12 13 15 21 5" fill="none" stroke="currentColor" strokeWidth="2"/><path d="M3 22h18" stroke="currentColor"/></g>),
   heatmap: (<g>{[0,1,2].flatMap(y => [0,1,2].map(x => <rect key={`${x}:${y}`} x={3+x*7} y={3+y*7} width={6} height={6} fill="currentColor" opacity={0.2+(x+y)*0.18}/>))}</g>),
+  bubble: (<g><circle cx="6" cy="14" r="3" fill="currentColor" opacity=".7"/><circle cx="15" cy="8" r="5" fill="currentColor" opacity=".85"/><circle cx="17" cy="18" r="2" fill="currentColor" opacity=".5"/></g>),
   scatter: (
     <>
       <circle cx="5" cy="13.5" r="1.7" {...o(1)} />

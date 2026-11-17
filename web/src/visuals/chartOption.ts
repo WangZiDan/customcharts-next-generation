@@ -1,3 +1,4 @@
+import { bubbleDiameter, bubbleRoom } from './bubble-size.ts';
 // 把查询结果 + 格式设置 变成 ECharts 的配置。所有图表类型都在这里。
 import type { Cell, FilterDef, ResultField, Visual, VisualData } from '../../../shared/types.ts';
 import type { VisualFormat } from './defaults.ts';
@@ -149,6 +150,8 @@ export function buildChart(visual: Visual, fmt: VisualFormat, data: VisualData, 
       return treemap();
     case 'heatmap':
       return heatmap();
+    case 'bubble':
+      return scatter(true);
     case 'scatter':
       return scatter();
     case 'gauge':
@@ -782,13 +785,14 @@ export function buildChart(visual: Visual, fmt: VisualFormat, data: VisualData, 
   }
 
   // ------------------------------------------------------------ 散点图
-  function scatter(): ChartBuild {
+  function scatter(bubble = false): ChartBuild {
     const di = idx('dim', 'axis');
     const li = idx('dim', 'legend');
     const xi = idx('measure', 'x')[0];
     const yi = idx('measure', 'y')[0];
     const si = idx('measure', 'size')[0];
     if (xi === undefined || yi === undefined) return { option: null, series: [], hint: 'X 轴和 Y 轴各需要一个数值字段' };
+    if (bubble && si === undefined) return { option: null, series: [], hint: '气泡图需要绑定面积数值；仅显示大于零的面积' };
     const fx = fields[xi]!;
     const fy = fields[yi]!;
     const dimsIdx = [...di, ...li];
@@ -797,10 +801,12 @@ export function buildChart(visual: Visual, fmt: VisualFormat, data: VisualData, 
     let maxX = 0;
     let maxY = 0;
     for (const r of rows) {
+      if (bubble && [r[xi], r[yi], r[si!]].some(v => typeof v !== "number" || !Number.isFinite(v))) continue;
       const x = num(r[xi]);
       const y = num(r[yi]);
       if (x === null || y === null) continue;
       const s = si === undefined ? null : num(r[si]);
+      if (bubble && (s === null || s <= 0 || !Number.isFinite(s))) continue;
       if (s !== null) maxSize = Math.max(maxSize, Math.abs(s));
       maxX = Math.max(maxX, Math.abs(x));
       maxY = Math.max(maxY, Math.abs(y));
@@ -809,13 +815,15 @@ export function buildChart(visual: Visual, fmt: VisualFormat, data: VisualData, 
       let g = groups.get(gk);
       if (!g) groups.set(gk, (g = { name: li.length ? dimText(lv) : fy.label, cell: lv, data: [] }));
       const sel: PointSel | null = dimsIdx.length ? { key: JSON.stringify(dimsIdx.map((i) => r[i] ?? null)), filters: dimsIdx.map((i) => dimFilter(fields[i]!, r[i] ?? null)) } : null;
-      g.data.push({ value: [x, y, s], name: di.length ? dimText(r[di[0]!] ?? null) : '', sel, itemStyle: { opacity: fmt.scatter.opacity * fade(sel?.key ?? null) } });
+      g.data.push({ value: [x, y, s], name: di.length ? dimText(r[di[0]!] ?? null) : '', sel, itemStyle: { opacity: (bubble ? Math.max(.1, Math.min(1, Number(fmt.bubble.opacity) || .7)) : fmt.scatter.opacity) * fade(sel?.key ?? null) } });
     }
     const list = [...groups.values()].sort((a, b) => compareCell(a.cell, b.cell));
-    if (!list.length) return { option: null, series: [], hint: '没有符合条件的数据' };
+    if (!list.length) return { option: null, series: [], hint: bubble ? '没有可绘制的气泡：X/Y 必须是有限数值，面积必须大于零' : '没有符合条件的数据' };
     const legend = legendOf(list.map((g) => g.name));
+    const room = bubble ? bubbleRoom(size.w,size.h,legend.space,fmt.bubble.maxDiameter) : null;
+    if (bubble && !room) return { option:null,series:[],hint:'空间不足以安全显示气泡，请增大图表或减少图例占用' };
     const basePx = fmt.scatter.size;
-    const sizeFn = si === undefined || !maxSize ? basePx : (v: number[]) => Math.max(4, basePx * 0.45 + Math.sqrt(Math.abs(v[2] ?? 0) / maxSize) * basePx * 2.6);
+    const sizeFn = bubble ? (v: number[]) => bubbleDiameter(v[2], maxSize, fmt.bubble.minDiameter, fmt.bubble.maxDiameter, room?.maxDiameter) : si === undefined || !maxSize ? basePx : (v: number[]) => Math.max(4, basePx * 0.45 + Math.sqrt(Math.abs(v[2] ?? 0) / maxSize) * basePx * 2.6);
     const axis = (cfg: { show: boolean; min: number | null; max: number | null; grid: boolean; unit: string; title: boolean; titleText: string }, f: ResultField, maxAbs: number, isX: boolean) => ({
       type: 'value',
       show: cfg.show,
@@ -835,7 +843,7 @@ export function buildChart(visual: Visual, fmt: VisualFormat, data: VisualData, 
     const option = {
       ...base,
       legend: legend.option,
-      grid: { left: 6 + legend.space.left, right: 14 + legend.space.right, top: 12 + legend.space.top, bottom: 6 + legend.space.bottom, outerBoundsMode: 'same', outerBoundsContain: 'all' },
+      grid: { left: 6 + legend.space.left + (room?.margin ?? 0), right: 14 + legend.space.right + (room?.margin ?? 0), top: 12 + legend.space.top + (room?.margin ?? 0), bottom: 6 + legend.space.bottom + (room?.margin ?? 0), outerBoundsMode: 'same', outerBoundsContain: 'all' },
       xAxis: axis(fmt.xAxis, fx, maxX, true),
       yAxis: axis(fmt.valAxis, fy, maxY, false),
       tooltip: {

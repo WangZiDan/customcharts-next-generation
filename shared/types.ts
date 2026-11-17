@@ -199,6 +199,7 @@ export type VisualType =
   | "trendKpi"
   | "heatmap"
   | "scatter"
+  | "bubble"
   | "funnel"
   | "treemap"
   | "gauge"

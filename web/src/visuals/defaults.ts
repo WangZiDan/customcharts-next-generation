@@ -6,7 +6,7 @@ import { deepMerge } from './format.ts';
 export const CARTESIAN: VisualType[] = ['columnClustered', 'columnStacked', 'column100', 'barClustered', 'barStacked', 'bar100', 'line', 'area', 'areaStacked', 'combo'];
 export const BAR_LIKE: VisualType[] = ['columnClustered', 'columnStacked', 'column100', 'barClustered', 'barStacked', 'bar100', 'combo'];
 export const LINE_LIKE: VisualType[] = ['line', 'area', 'areaStacked', 'combo'];
-export const CHARTS: VisualType[] = [...CARTESIAN, 'pie', 'donut', 'scatter', 'funnel', 'treemap', 'gauge', 'heatmap'];
+export const CHARTS: VisualType[] = [...CARTESIAN, 'pie', 'donut', 'scatter', 'bubble', 'funnel', 'treemap', 'gauge', 'heatmap'];
 export const isChart = (t: VisualType) => CHARTS.includes(t);
 
 const BASE = {
@@ -27,6 +27,7 @@ const BASE = {
   area: { opacity: 0.16 },
   pie: { inner: 0, outer: 72, rose: false, startAngle: 90, gap: 2, centerTotal: true },
   heatmap: { scale: 'theme', reverse: false, showScale: true, borderWidth: 1 },
+  bubble: { minDiameter: 4, maxDiameter: 80, opacity: 0.7 },
   scatter: { size: 12, opacity: 0.78 },
   funnel: { gap: 3, sort: 'descending', align: 'center' },
   treemap: { gap: 2, labels: true },
@@ -83,6 +84,7 @@ const PER_TYPE: Partial<Record<VisualType, Record<string, any>>> = {
   multiCard: { title: { show: false } },
   text: { title: { show: false }, background: { show: false }, border: { show: false } },
   gauge: { legend: { show: false } },
+  bubble: { valAxis: { title: true } },
   scatter: { valAxis: { title: true } },
 };
 
@@ -271,7 +273,7 @@ export const FORMAT_SECTIONS: FSection[] = [
     id: 'legend',
     label: '图例',
     toggle: 'legend.show',
-    types: [...CARTESIAN, 'pie', 'donut', 'scatter', 'funnel'],
+    types: [...CARTESIAN, 'pie', 'donut', 'scatter', 'bubble', 'funnel'],
     fields: [
       { path: 'legend.position', label: '位置', ctl: { t: 'seg', options: [['top', '上'], ['bottom', '下'], ['left', '左'], ['right', '右']] } },
       { path: 'legend.fontSize', label: '字号', ctl: num({ min: 8, max: 24, suffix: 'px' }) },
@@ -294,7 +296,7 @@ export const FORMAT_SECTIONS: FSection[] = [
     id: 'xAxis',
     label: 'X 轴',
     toggle: 'xAxis.show',
-    types: ['scatter'],
+    types: ['scatter', 'bubble'],
     fields: [
       { path: 'xAxis.min', label: '最小值', ctl: auto() },
       { path: 'xAxis.max', label: '最大值', ctl: auto() },
@@ -308,7 +310,7 @@ export const FORMAT_SECTIONS: FSection[] = [
     id: 'valAxis',
     label: '数值轴',
     toggle: 'valAxis.show',
-    types: [...CARTESIAN, 'scatter'],
+    types: [...CARTESIAN, 'scatter', 'bubble'],
     fields: [
       { path: 'valAxis.min', label: '最小值', ctl: auto() },
       { path: 'valAxis.max', label: '最大值', ctl: auto() },
@@ -337,7 +339,7 @@ export const FORMAT_SECTIONS: FSection[] = [
     id: 'labels',
     label: '数据标签',
     toggle: 'labels.show',
-    types: [...CARTESIAN, 'pie', 'donut', 'scatter', 'funnel', 'treemap', 'heatmap'],
+    types: [...CARTESIAN, 'pie', 'donut', 'scatter', 'bubble', 'funnel', 'treemap', 'heatmap'],
     fields: [
       {
         path: 'labels.content',
@@ -349,12 +351,12 @@ export const FORMAT_SECTIONS: FSection[] = [
         path: 'labels.position',
         label: '位置',
         ctl: { t: 'select', options: [['auto', '自动'], ['outside', '外侧'], ['inside', '内侧']] },
-        when: (_f, v) => !['treemap', 'scatter', 'heatmap'].includes(v.type),
+        when: (_f, v) => !['treemap', 'scatter', 'bubble', 'heatmap'].includes(v.type),
       },
       { path: 'labels.fontSize', label: '字号', ctl: num({ min: 8, max: 32, suffix: 'px' }) },
       { path: 'labels.color', label: '颜色', ctl: { t: 'color' } },
-      { path: 'labels.unit', label: '显示单位', ctl: { t: 'select', options: UNITS }, when: (_f, v) => v.type !== 'scatter' },
-      { path: 'labels.decimals', label: '小数位', ctl: auto({ min: 0, max: 6 }), when: (_f, v) => v.type !== 'scatter' },
+      { path: 'labels.unit', label: '显示单位', ctl: { t: 'select', options: UNITS }, when: (_f, v) => !['scatter','bubble'].includes(v.type) },
+      { path: 'labels.decimals', label: '小数位', ctl: auto({ min: 0, max: 6 }), when: (_f, v) => !['scatter','bubble'].includes(v.type) },
     ],
   },
   {
@@ -419,6 +421,13 @@ export const FORMAT_SECTIONS: FSection[] = [
     fields: [
       { path: 'scatter.size', label: '大小', ctl: num({ min: 2, max: 60, suffix: 'px' }) },
       { path: 'scatter.opacity', label: '不透明度', ctl: num({ min: 0.1, max: 1, step: 0.05 }) },
+    ],
+  },
+  {
+    id: 'bubble', label: '气泡面积', types: ['bubble'], fields: [
+      { path: 'bubble.minDiameter', label: '最小可见直径', ctl: num({ min: 2, max: 24, suffix: 'px' }) },
+      { path: 'bubble.maxDiameter', label: '最大直径', ctl: num({ min: 24, max: 120, suffix: 'px' }) },
+      { path: 'bubble.opacity', label: '不透明度', ctl: num({ min: .1, max: 1, step: .05 }) },
     ],
   },
   {

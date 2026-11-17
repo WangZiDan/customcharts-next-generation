@@ -207,3 +207,13 @@ UI5-03 native-review follow-up: actual pointer-handler regression now covers loc
 Browser apply/save/reopen/account-switch/screenshots remain a separate parent gate. Fixture8815 includes real synthetic SQLite and second design-authorized editor. [Scope](docs/ui-stage5-style-templates.md).
 
 - 个人样式模板：285 测试；真实 Chromium 验证 1440/1366/375、兼容应用、撤销重做、重开、账号隔离和删除不撤销原图。[证据](docs/screenshots/2026-11-17/next/style-templates/README.md)。
+
+## 2026-11-17 · CH-03 bubble chart
+
+`npm run ci`: **287 passed, 0 failed/skipped**, ESLint, both TS checks, Vite build and actual backend/SQLite/HTML runtime passed. New actual ECharts renderer and Fastify/SQLite tests cover positive-area sizing/bounds, invalid and all-invalid data, escaped formatted raw tooltip, null selection, unchanged legacy Scatter, independent join totals, save/reopen/publish, missing-size400,5000 cap with3 invalid-row warnings and each bound field's ACL denial.
+
+Seed8817 independently reconciles all4 unrestricted groups and the single department1 group with SQL. Actual Chromium authoring/screenshots/remote gate remains pending parent; this does not newly certify external SQL Server/MySQL/PostgreSQL. [Exact data and scope](docs/ui-bubble-chart.md).
+
+CH-03 browser-review edge correction: full `npm run ci` rerun **288 passed, 0 failed/skipped**, lint/types/build/runtime passed. New real ECharts convertToPixel test verifies configured92px/hover radius stays within chart at all fixed axis extremes;150px chart adapts diameter,60px returns explicit space hint. Actual Chromium screenshot retest remains parent gate.
+
+- 气泡图：288 自动化测试，真实 Chromium 1440/1366/375、直径保存发布、4组/受限1组、悬停与边缘像素通过。[截图](docs/screenshots/2026-11-17/next/bubble/README.md)。

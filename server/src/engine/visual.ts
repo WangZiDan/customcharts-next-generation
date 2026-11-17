@@ -454,6 +454,7 @@ export async function queryVisual(
       break;
     }
 
+    case "bubble":
     case "scatter": {
       const ds = [...dimsOf("axis"), ...dimsOf("legend")];
       const ms = [
@@ -461,11 +462,17 @@ export async function queryVisual(
         ...measuresOf("y"),
         ...measuresOf("size"),
       ];
+      if (visual.type === "bubble" && (["x","y","size"].some(key => visual.wells[key]?.length !== 1 || measuresOf(key).length !== 1) || ms.length !== 3 || measures.length !== 3 || dimsOf("axis").length > 1 || dimsOf("legend").length > 1 || ms.some(m => m.dataType !== "number") || ds.length !== dims.length || ds.length > 2))
+        throw new QueryError("气泡图需要 X、Y、面积各一个数值度量；明细与图例各最多一个类别");
       if (!ms.length) break;
       const res = await runSpec(
         ctx,
         specOf(ds, ms, filters, allDimsAsc(ds.length), LIMITS.scatter),
       );
+      if (visual.type === "bubble") {
+        const invalid = res.rows.filter(row => row.slice(ds.length, ds.length + 3).some(v => typeof v !== "number" || !Number.isFinite(v)) || Number(row[ds.length + 2]) <= 0).length;
+        if (invalid) ctx.warnings.add(`气泡图有 ${invalid} 行缺少有限数值或面积不大于零，未绘制；原始查询值保持不变`);
+      }
       out.main = {
         fields: fieldsOf(ds, ms),
         rows: res.rows,

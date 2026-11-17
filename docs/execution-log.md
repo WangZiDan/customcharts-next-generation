@@ -97,3 +97,7 @@ Dot 内部原生子代理在独立 detached 工作区检查既有代码后实现
 ## 2026-11-17 · UI5-04 personal style templates
 
 Dot 内部原生子代理在独立 detached 工作区执行。先检查既有格式刷/卡片模板，复用格式解析/合并与历史，不重复实现刷子或整组件模板。无新 Codex/Work 委派、依赖、额外 Credits 或付费服务；父任务负责真实浏览器和远端门禁。
+
+## 2026-11-17 · CH-03 bubble chart
+
+Dot 内部原生子代理先发现原 Scatter 已有可选大小字段，按父任务确认复用其链路，新增严格正面积语义与必填槽，而非重复开发完整渲染器。无新 Codex/Work 委派、依赖、付费服务或额外 Credits。真实 SQLite/ECharts 测试由本任务执行，父任务负责 Chromium/截图/远端。
