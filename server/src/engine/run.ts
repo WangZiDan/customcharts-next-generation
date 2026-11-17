@@ -188,6 +188,8 @@ export async function runSpec(ctx: RunCtx, spec: RunSpec): Promise<RunResult> {
       order,
       limit: lim,
     });
+    if (built.skipped.some(f => f.id.startsWith("nav_button_")))
+      throw new QueryError("当前图表无法应用按钮筛选，请移除该条件或检查目标字段关系", "filter");
     ctx.sql.push(built.sql);
     if (built.skipped.length)
       ctx.warnings.add("有筛选条件所在的表和这张图用到的表没有关联，已忽略");

@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import vm from 'node:vm';
+import * as buttonFilters from '../../web/src/pages/button-filter-state.ts';
 import { mobilePageReason } from '../../web/src/canvas/mobile-layout.ts';
 import { transformWithOxc } from 'vite';
 
@@ -50,6 +51,7 @@ function harness(review = false) {
         useSearchParams: () => [new URLSearchParams(review ? 'review=1' : ''), () => {}],
       };
       if (name === '../canvas/mobile-layout.ts') return { mobilePageReason };
+      if (name === './button-filter-state.ts') return buttonFilters;
       if (name === '../api.ts') return { api: { published: load, review: load } };
       if (name === '../auth.tsx') return { useAuth: () => ({ user: null }) };
       if (name === './Portal.tsx') return { usePublications: () => ({ index: menus ? { menus } : null, recordRecent: (id: string) => visits.push(id) }) };

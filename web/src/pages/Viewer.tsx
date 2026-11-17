@@ -18,6 +18,7 @@ import "../styles/precision-viewer.css";
 import "../styles/next-reader.css";
 import { usePublications } from "./Portal.tsx";
 import { ReaderRail } from "./ReaderRail.tsx";
+import { activeButtonFilters, applyButtonFilters, removeButtonFilter, type ButtonFilterState } from "./button-filter-state.ts";
 import { replaceReaderFilter, withoutPageFilters } from "./reader-state.ts";
 
 type Zoom = "fit" | "page" | number;
@@ -60,6 +61,7 @@ export function Viewer() {
   const beforeFull = useRef<{ zoom: Zoom; x: number; y: number } | null>(null);
   const restoreFrame = useRef(0);
   const [pageContext, setPageContext] = useState<Record<string, FilterDef[]>>({});
+  const [buttonFilters, setButtonFilters] = useState<Record<string,ButtonFilterState[]>>({});
   const [readerFilters, setReaderFilters] = useState<Record<string, FilterDef[]>>({});
   const [railOpen, setRailOpen] = useState(false);
   const railToggle = useRef<HTMLButtonElement>(null);
@@ -194,6 +196,7 @@ export function Viewer() {
     setStale("");
     setPageContext({});
     setReaderFilters({});
+    setButtonFilters({});
     clearDataCache();
     const run = async () => {
       // Initial load, polling and local retries share one request lifecycle.
@@ -259,6 +262,12 @@ export function Viewer() {
   );
   if (!report) return <div className="boot"><Spinner size={22} /></div>;
   const page = report.doc.pages.find((p) => p.id === pageId) ?? report.doc.pages[0];
+  const buttonConditions = review ? [] : activeButtonFilters(page,report.model,buttonFilters[page?.id ?? ""] ?? []);
+  const readerConditions = [...(readerFilters[page?.id ?? ""] ?? []).map(filter=>({filter,source:"我的页面筛选"})),...buttonConditions];
+  const removeCondition = (filterId:string) => { if(page) {
+    setReaderFilters(old=>({...old,[page.id]:(old[page.id]??[]).filter(filter=>filter.id!==filterId)}));
+    setButtonFilters(old=>({...old,[page.id]:removeButtonFilter(old[page.id]??[],filterId)}));
+  } };
   const reportName = !review && report.publicationMenu ? report.publicationMenu.name : report.name;
   const percentage = Math.round(scale * 100);
   const stepZoom = (direction: -1 | 1) => {
@@ -313,7 +322,7 @@ export function Viewer() {
       </div>
 
           <div className="viewer-page-switch">
-            <button ref={railToggle} type="button" className="reader-navigation-toggle" aria-expanded={railOpen} aria-controls="reader-navigation" onClick={() => setRailOpen(open => !open)}><PanelLeft size={15} /><span>目录与筛选{readerFilters[page?.id ?? ""]?.length ? ` · ${readerFilters[page!.id]!.length}` : ""}</span></button>
+            <button ref={railToggle} type="button" className="reader-navigation-toggle" aria-expanded={railOpen} aria-controls="reader-navigation" onClick={() => setRailOpen(open => !open)}><PanelLeft size={15} /><span>目录与筛选{readerConditions.length ? ` · ${readerConditions.length}` : ""}</span></button>
             {report.doc.pages.length > 1 ? <label className="viewer-page-select">
               <select aria-label="当前看板页面" value={page?.id ?? ""} onChange={(e) => selectPage(e.target.value)}>
                 {report.doc.pages.map((p) => <option key={p.id} value={p.id}>{p.name}</option>)}
@@ -344,10 +353,10 @@ export function Viewer() {
             <button className="reader-close" onClick={closeRail}>关闭目录与筛选</button>
             <ReaderRail report={report} pageId={page?.id ?? ""} userId={user?.id} review={review}
               selectPage={next => { selectPage(next); closeRail(); }}
-              filters={readerFilters[page?.id ?? ""] ?? []}
+              filters={readerConditions.map(item=>item.filter)} filterSources={Object.fromEntries(readerConditions.map(item=>[item.filter.id,item.source]))}
               addFilter={filter => { if (page) setReaderFilters(old => ({ ...old, [page.id]: replaceReaderFilter(old[page.id] ?? [], filter) })); }}
-              removeFilter={filterId => { if (page) setReaderFilters(old => ({ ...old, [page.id]: (old[page.id] ?? []).filter(filter => filter.id !== filterId) })); }}
-              resetFilters={() => { if (page) setReaderFilters(old => ({ ...old, [page.id]: [] })); }}
+              removeFilter={removeCondition}
+              resetFilters={() => { if (page) { setReaderFilters(old => ({ ...old, [page.id]: [] })); setButtonFilters(old=>({...old,[page.id]:[]})); } }}
               context={pageContext[page?.id ?? ""] ?? []}
               clearContext={() => { if (page) setPageContext(old => ({ ...old, [page.id]: [] })); }} />
           </div>
@@ -361,10 +370,13 @@ export function Viewer() {
         {page ? <ReportCanvas
           compactReading={smallScreen && compactReading && !review} filterBar zoom={zoom} onScale={setScale} key={page.id} mode={review ? "draft" : "published"}
           reportId={report.id} page={page} pageIds={report.doc.pages.map(p => p.id)} model={report.model} themeDef={report.doc.theme}
-          reportFilters={[...(report.doc.filters ?? []), ...(pageContext[page.id] ?? []), ...(readerFilters[page.id] ?? [])]} refreshToken={token}
+          reportFilters={[...(report.doc.filters ?? []), ...(pageContext[page.id] ?? []), ...readerConditions.map(item=>item.filter)]} refreshToken={token}
+          readerConditions={readerConditions} onRemoveReaderCondition={removeCondition}
+          onApplyPageFilter={review ? undefined : (visualId,filters)=>setButtonFilters(old=>({...old,[page.id]:applyButtonFilters(page,report.model,old[page.id]??[],visualId,filters)}))}
           onResetPageFilters={review ? undefined : () => {
             setPageContext(old => withoutPageFilters(old, page.id));
             setReaderFilters(old => withoutPageFilters(old, page.id));
+            setButtonFilters(old=>{const next={...old};delete next[page.id];return next;});
           }}
           onGotoReport={review ? undefined : target => nav(`/view/${encodeURIComponent(target)}`)}
           onGotoPage={(nextId, filters) => {

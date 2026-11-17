@@ -1,0 +1,53 @@
+import assert from 'node:assert/strict';
+import {test} from 'node:test';
+import Fastify from 'fastify';
+import cookie from '@fastify/cookie';
+import {mkdtempSync,rmSync} from 'node:fs';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
+import {SqliteStore} from '../src/store.ts';
+import {AccessStore} from '../src/access.ts';
+import {HttpError,registerRoutes} from '../src/routes.ts';
+import {sha256} from '../src/crypto.ts';
+import {seedManufacturingDb} from '../../scripts/seed-manufacturing-db.ts';
+import {openDriver} from '../src/db/drivers.ts';
+import {parseConnString} from '../src/db/connstring.ts';
+import {clearQueryCache} from '../src/engine/run.ts';
+import {resolvePageFilter} from '../../shared/page-button-filter.ts';
+import type {ModelDoc,Visual,ReportDoc,FilterDef,PageFilterButtonAction} from '../../shared/types.ts';
+test('typed same-page button save/reopen/publish, real extra narrowing, fixed/ACL protection and disconnected target fails closed',async()=>{
+ const root=mkdtempSync(join(tmpdir(),'cc-page-filter-')),old=process.env.CC_EXTERNAL_SQLITE_DIR;process.env.CC_EXTERNAL_SQLITE_DIR=root;
+ seedManufacturingDb(join(root,'fixture.sqlite'));const driver=await openDriver(parseConnString('sqlite','fixture.sqlite'));
+ const store=new SqliteStore(':memory:'),acl=new AccessStore(':memory:'),app=Fastify();
+ try {
+ const tables=await driver.listTables(),cols=await driver.listColumns(tables);
+ const model:ModelDoc={tables:tables.filter(t=>['sales_orders','products'].includes(t.name)).map(t=>({...t,id:t.name,x:0,y:0,columns:cols['main.'+t.name]!})),relationships:[],measures:[]};
+ const source={table:'sales_orders',column:'department_id'},target={table:'sales_orders',column:'customer_id'};
+ const action:PageFilterButtonAction={kind:'applyPageFilter',label:'同号客户（合成）',carry:[{source,target}]};
+ const button:Visual={id:'apply',type:'actionButton',x:20,y:20,w:200,h:64,z:1,filters:[],format:{},wells:{},buttonAction:action};
+ const card:Visual={...button,id:'count',type:'card',buttonAction:undefined,wells:{values:[{id:'count',kind:'column',field:{table:'sales_orders',column:'id'},agg:'countDistinct'}]}};
+ const disconnected:Visual={...card,id:'products',wells:{values:[{id:'pc',kind:'column',field:{table:'products',column:'id'},agg:'countDistinct'}]}};
+ const doc:ReportDoc={filters:[],theme:{mode:'light',palette:'default'},pages:[{id:'p',name:'Same page',width:900,height:600,filters:[{id:'fixed',field:{table:'sales_orders',column:'id'},op:'lte',values:[2000]}],visuals:[button,card,disconnected]}]};
+ const user=store.createUser({username:'synthetic',displayName:'Synthetic',role:'editor',passwordHash:''});store.createSession(sha256('page-filter-token'),user.id,new Date(Date.now()+300000).toISOString());
+ store.saveDataSource({id:'ds',name:'Synthetic',kind:'sqlite',database:'fixture.sqlite',secretEnc:null,mode:'fields',createdAt:'',updatedAt:''});
+ store.saveReport({id:'r',name:'Same page synthetic',datasourceId:'ds',model,doc,rev:1,updatedAt:'',createdBy:user.id,published:null,publishedRev:null,publishedAt:null,visibility:'all',viewerIds:[],allowExport:false});
+ const grant={id:'g',subject:'user' as const,subjectId:user.id,actions:['view','design','publish'] as ('view'|'design'|'publish')[],pageIds:null,visualIds:null,hiddenBlockIds:[],deniedFields:[],filters:[]};
+ const policy=(patch:object={})=>acl.savePolicy({reportId:'r',revision:acl.policy('r')?.revision??0,enabled:true,grants:[{...grant,...patch}]});policy();
+ await app.register(cookie);app.setErrorHandler((e,_q,r)=>r.status(e instanceof HttpError?e.status:500).send({error:e instanceof Error?e.message:'error'}));registerRoutes(app,{store,accessStore:acl,driverFor:async()=>driver});
+ const request=(method:'GET'|'POST'|'PUT',url:string,payload?:any)=>app.inject({method,url,payload,cookies:{cc_session:'page-filter-token'}});
+ assert.equal((await request('PUT','/api/reports/r',{model,doc})).statusCode,200);
+ assert.deepEqual((await request('GET','/api/reports/r')).json().doc.pages[0].visuals[0].buttonAction,action);
+ assert.equal((await request('POST','/api/reports/r/publish',{})).statusCode,200);store.updateUser(user.id,{role:'viewer'});
+ const snap=(await request('GET','/api/reports/r/published')).json().doc;
+ const department:FilterDef={id:'source',field:source,op:'eq',values:[1]};const resolved=resolvePageFilter(action,model,[department],'apply');assert.ok(resolved.ok);
+ const query=(id:string,extra:FilterDef[])=>request('POST','/api/query',{reportId:'r',pageId:'p',visualId:id,mode:'published',extra});
+ assert.deepEqual((await query('count',[department])).json().main.rows,[[670]]);
+ const result=await query('count',[department,...resolved.filters]);assert.equal(result.statusCode,200,result.body);
+ const control=await driver.query('SELECT COUNT(DISTINCT id) FROM sales_orders WHERE id<=2000 AND department_id=1 AND customer_id=1');assert.deepEqual(result.json().main.rows,control.rows);assert.ok(Number(control.rows[0]![0])>0&&Number(control.rows[0]![0])<670);
+ assert.deepEqual((await request('GET','/api/reports/r/published')).json().doc,snap);
+ const blocked=await query('products',resolved.filters);assert.notEqual(blocked.statusCode,200);assert.match(blocked.body,/按钮筛选/);assert.equal(blocked.json().main,undefined);
+ assert.equal((await query('products',[])).statusCode,200,'removing only the button condition restores legacy query behavior');
+ policy({actions:['view'],filters:[{id:'mandatory',field:source,op:'eq',values:[2]}]});assert.deepEqual((await query('count',[department,...resolved.filters])).json().main.rows,[[0]]);
+ for(const denied of [source,target]){policy({actions:['view'],deniedFields:[denied]});const scoped=(await request('GET','/api/reports/r/published')).json().doc;assert.ok(!scoped.pages[0].visuals.some((v:Visual)=>v.id==='apply'));assert.notEqual((await query('count',[department,...resolved.filters])).statusCode,200);}
+ } finally {await app.close();store.close();acl.close();await driver.close();clearQueryCache();if(old===undefined)delete process.env.CC_EXTERNAL_SQLITE_DIR;else process.env.CC_EXTERNAL_SQLITE_DIR=old;rmSync(root,{recursive:true,force:true});}
+});

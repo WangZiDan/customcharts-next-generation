@@ -125,7 +125,7 @@ export function scopedVisual(
       return null;
   }
   if (source.buttonAction !== undefined && (!isButtonAction(source.buttonAction) ||
-    (source.buttonAction.kind === 'navigate' && source.buttonAction.carry.some(m => deniedField(access, m.source) || deniedField(access, m.target))))) return null;
+    (['navigate','applyPageFilter'].includes(source.buttonAction.kind) && 'carry' in source.buttonAction && source.buttonAction.carry.some(m => deniedField(access, m.source) || deniedField(access, m.target))))) return null;
   const v = structuredClone(source);
   const badItems = new Set(
     Object.values(v.wells ?? {})

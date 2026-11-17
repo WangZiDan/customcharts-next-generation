@@ -64,4 +64,7 @@
 
 - [x] CH-06：瀑布图已交付，真实Chromium、326测试与GitHub三项通过；AI/dev ccc2602，main未改。
 
-- [ ] CH-07：真实TOP/BOTTOM排名卡本地候选，SQL限界/空值末尾/竞争并列排名、原生选择与手机单列；真实 Chromium 与截图通过，待远端门禁。[说明](docs/ui-ranking-card.md)。
+- [x] CH-07：真实TOP/BOTTOM排名卡本地候选，SQL限界/空值末尾/竞争并列排名、原生选择与手机单列；已交付 dev af73a81，331自动化、真实 Chromium 与 GitHub 三项通过。[说明](docs/ui-ranking-card.md)。
+
+
+- [ ] UI4-09：同页按钮单值映射、独立可移除来源条件与后端失败关闭；本地候选，真实真实 Chromium 与截图通过，待远端门禁。见 docs/ui-page-filter-button.md。

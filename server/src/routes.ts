@@ -229,7 +229,9 @@ function sanitizeFilters(input: unknown): FilterDef[] {
         throw new HttpError(400, "筛选条件格式不对");
     }
     return {
-      id: `x${i}`,
+      // A client marker only opts into stricter disconnected-filter handling.
+      // Never retain arbitrary client IDs or use this marker to grant access.
+      id: typeof f.id === "string" && f.id.startsWith("nav_button_") ? `nav_button_x${i}` : `x${i}`,
       field: { table: f.field.table, column: f.field.column },
       grain: GRAINS.has(f.grain) ? f.grain : undefined,
       op: f.op,

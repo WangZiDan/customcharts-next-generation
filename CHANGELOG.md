@@ -243,3 +243,8 @@ Validation: `npm run ci` passed (266 tests, 0 failures/skips; ESLint, both TypeS
 CH-07原生门禁纠错：修复草稿排名查询参数被省略与即时查询key遗漏；只加direction/count，不因颜色/字号重查。新增真实序列化草稿API及hook key回归，待原生复验。
 
 - 排名卡：[真实 Chromium 1440/1366/375，草稿 TOP3→BOTTOM2、保存发布、键盘与触控、NULL和并列截断](docs/screenshots/2026-11-17/next/ranking-card/README.md)；全量331项通过。
+
+## UI4-09 本页按钮筛选候选
+新增显式 typed 单值映射动作、阅读页来源条件和本页恢复；服务器仅收紧不相容查询，不改 ACL。真实 SQLite 合成 670→6；实际浏览器和 dev 门禁待验。见 docs/ui-page-filter-button.md。
+
+- 同页筛选按钮：[真实 Chromium 1440/1366/375、670→6、精确明细和只清本页](docs/screenshots/2026-11-17/next/page-filter-button/README.md)；组合 CI 336 项通过。

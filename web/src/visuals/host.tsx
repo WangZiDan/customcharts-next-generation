@@ -87,6 +87,7 @@ export interface VisualHost {
   drillOf(visualId: string): DrillState | null;
   setDrill(visualId: string, next: DrillState | null): void;
   /** 点带跳转的流程卡片时跳到另一页 */
+  applyPageFilter?(visualId:string, filters:FilterDef[]): void;
   resetPageFilters?(): void;
   gotoReport?(reportId: string): void;
   gotoPage?(pageId: string, filters?: FilterDef[]): void;

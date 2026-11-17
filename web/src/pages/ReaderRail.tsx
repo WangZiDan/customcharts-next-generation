@@ -7,11 +7,12 @@ import { readerBookmarkKey, readerFields, readerFilter, validBookmark } from './
 interface Props {
   report: PublishedReport; pageId: string; userId?: string; review: boolean;
   selectPage: (id: string) => void;
+  filterSources?: Record<string,string>;
   filters: FilterDef[]; addFilter: (filter: FilterDef) => void;
   removeFilter: (id: string) => void; resetFilters: () => void;
   context: FilterDef[]; clearContext: () => void;
 }
-export function ReaderRail({ report, pageId, userId, review, selectPage, filters, addFilter, removeFilter, resetFilters, context, clearContext }: Props) {
+export function ReaderRail({ report, pageId, userId, review, selectPage, filters, filterSources, addFilter, removeFilter, resetFilters, context, clearContext }: Props) {
   const [fieldKey, setFieldKey] = useState('');
   const [value, setValue] = useState('');
   const [error, setError] = useState('');
@@ -64,7 +65,7 @@ export function ReaderRail({ report, pageId, userId, review, selectPage, filters
         {error && <span className="reader-filter-error" role="alert">{error}</span>}
         <button className="reader-apply" type="submit" disabled={!field || !value.trim()}><Check size={13} />应用到本页</button>
       </form>
-      <ul className="reader-filter-list">{filters.map(filter => <li key={filter.id}><span>{filterText(report.model, filter)}</span><button type="button" aria-label={`移除筛选 ${filterText(report.model, filter)}`} onClick={() => removeFilter(filter.id)}><X size={13} /></button></li>)}</ul>
+      <ul className="reader-filter-list">{filters.map(filter => <li key={filter.id}><span>{filterSources?.[filter.id] && <small>{filterSources[filter.id]} · </small>}{filterText(report.model, filter)}</span><button type="button" aria-label={`移除筛选 ${filterText(report.model, filter)}`} onClick={() => removeFilter(filter.id)}><X size={13} /></button></li>)}</ul>
       {filters.length > 0 && <button type="button" className="reader-clear" onClick={resetFilters}>重置我的页面筛选</button>}
       {context.length > 0 && <div className="reader-jump"><strong>跨页分析上下文</strong>{context.map((filter, index) => <p key={index}>{filterText(report.model, filter)}</p>)}<button type="button" onClick={clearContext}>清除跳转筛选</button></div>}
       {fixed.length > 0 && <details className="reader-fixed"><summary><LockKeyhole size={12} />作者设置的条件 · {fixed.length}</summary>{fixed.map((filter, index) => <p key={index}>{filterText(report.model, filter)}</p>)}</details>}

@@ -1,3 +1,4 @@
+import { resolvePageFilter } from '../../../shared/page-button-filter.ts';
 import { externalLink } from '../../../shared/external-link.ts';
 import { buttonExportContext } from '../export/button-excel.ts';
 import { useEffect, useRef, useState } from 'react';
@@ -59,16 +60,19 @@ export function ActionButton({ visual }: { visual: Visual }) {
   const link = action?.kind === 'externalLink' ? externalLink(action.url) : null;
   const dialog = action?.kind === "dialog" ? action : undefined;
   const result = resolveButtonAction(action, host.model, host.pageIds ?? [], [...host.reportFilters, ...host.pageFilters, ...visual.filters, ...host.extraFor(visual.id)]);
-  const available = refreshReady || resetReady || reportReady || pdfReady || excelReady || !!dialog || !!link || (result.ok && !!host.gotoPage);
+  const filterResult = action?.kind === 'applyPageFilter' ? resolvePageFilter(action,host.model,[...host.reportFilters,...host.pageFilters,...visual.filters,...host.extraFor(visual.id)],visual.id) : null;
+  const filterReady = !!filterResult?.ok && host.mode==='published' && !host.editable && !!host.applyPageFilter;
+  const available = filterReady || refreshReady || resetReady || reportReady || pdfReady || excelReady || !!dialog || !!link || (result.ok && !!host.gotoPage);
   const hex = (value: string | undefined, fallback: string) => value && /^#[0-9a-f]{6}$/i.test(value) ? value : fallback;
   return <div style={{ height: '100%', padding: 6, boxSizing: 'border-box' }} data-export-state="ready">
     <button type="button" className="visual-action-button" aria-disabled={!available || exporting || refreshing} disabled={exporting || refreshing} aria-busy={exporting || !!host.refreshBusy} aria-haspopup={dialog || link ? "dialog" : undefined} aria-expanded={dialog || link ? !!open : undefined}
-      title={host.editable ? '设计时点击只选择组件；请进入预览测试跳转和参数。' : action?.kind === 'refreshPageData' ? '本页回源刷新：保留筛选，数据仍按权限查询' : action?.kind === 'resetPageFilters' ? '重置本页临时筛选并恢复切片器默认值；保留固定筛选与权限' : action?.kind === 'reportLink' ? '跳转其他已发布看板；重新检查权限，不传递参数' : action?.kind === 'exportExcel' ? (excelReady ? '导出目标明细表的当前授权数据' : excelError) : action?.kind === 'exportPdf' ? '导出授权整份 PDF，使用已保存筛选；下载前复核权限' : action?.kind === 'externalLink' ? (link ? '外部网站：' + link.hostname : '外部链接无效：仅静态 HTTPS 公共域名与简单路径') : dialog ? '打开说明弹窗' : result.ok ? '跳转到看板内页面' : result.error}
+      title={host.editable ? '设计时点击只选择组件；请进入预览测试跳转和参数。' : action?.kind === 'applyPageFilter' ? filterResult?.ok ? '点击把当前唯一值映射为本页临时筛选，不跳转页面' : filterResult?.error : action?.kind === 'refreshPageData' ? '本页回源刷新：保留筛选，数据仍按权限查询' : action?.kind === 'resetPageFilters' ? '重置本页临时筛选并恢复切片器默认值；保留固定筛选与权限' : action?.kind === 'reportLink' ? '跳转其他已发布看板；重新检查权限，不传递参数' : action?.kind === 'exportExcel' ? (excelReady ? '导出目标明细表的当前授权数据' : excelError) : action?.kind === 'exportPdf' ? '导出授权整份 PDF，使用已保存筛选；下载前复核权限' : action?.kind === 'externalLink' ? (link ? '外部网站：' + link.hostname : '外部链接无效：仅静态 HTTPS 公共域名与简单路径') : dialog ? '打开说明弹窗' : result.ok ? '跳转到看板内页面' : result.error}
       style={{ width: '100%', height: '100%', border: '1px solid transparent', borderRadius: 6, display: 'flex', gap: 8, alignItems: 'center', justifyContent: 'center', overflow: 'hidden', cursor: 'pointer',
         background: hex(action?.background, '#2563eb'), color: hex(action?.color, '#ffffff'), fontSize: Math.max(12, Math.min(40, Number(action?.fontSize) || 14)), opacity: available ? 1 : 0.65 }}
       onClick={e => {
         if (host.editable) return;
         e.stopPropagation();
+        if (action?.kind === 'applyPageFilter') { if(filterReady && filterResult?.ok) host.applyPageFilter?.(visual.id,filterResult.filters); else if(filterResult && !filterResult.ok) toast(filterResult.error); return; }
         if (action?.kind === 'refreshPageData') { if(refreshReady && !refreshing) void host.refreshPageData?.(visual.id).catch(error => { if(alive.current) toast(error instanceof Error ? error.message : '回源刷新失败', 'error'); }); return; }
         if (action?.kind === 'resetPageFilters') { if (resetReady) host.resetPageFilters?.(); return; }
         if (action?.kind === 'reportLink') { void followReport(); return; }

@@ -1,0 +1,64 @@
+import assert from 'node:assert/strict';
+import {test} from 'node:test';
+import {isButtonAction} from '../../shared/button-action.ts';
+import {resolvePageFilter,buttonFilterPrefix} from '../../shared/page-button-filter.ts';
+import {activeButtonFilters,applyButtonFilters,removeButtonFilter} from '../../web/src/pages/button-filter-state.ts';
+import {withoutPageFilters} from '../../web/src/pages/reader-state.ts';
+import {scopedVisual,type EffectiveAccess} from '../../shared/access.ts';
+import type {ButtonAction,ModelDoc,FilterDef,Page,Visual} from '../../shared/types.ts';
+const source={table:'sales',column:'department'},target={table:'sales',column:'customer'};
+const action:ButtonAction={kind:'applyPageFilter',label:'同号客户（合成）',carry:[{source,target}]};
+const model={tables:[{id:'sales',columns:[{name:'department',dataType:'number'},{name:'customer',dataType:'number'}]},{id:'other',columns:[{name:'id',dataType:'number'}]}],relationships:[],measures:[]} as unknown as ModelDoc;
+const filter=(value:FilterDef['values']=[1]):FilterDef=>({id:'source',field:source,op:'eq',values:value});
+const visual:Visual={id:'apply',type:'actionButton',x:0,y:0,w:200,h:64,z:1,wells:{},filters:[],format:{},buttonAction:action};
+const page:Page={id:'p',name:'P',width:1000,height:700,filters:[],visuals:[visual]};
+const access:EffectiveAccess={actions:['view'],pageIds:null,visualIds:null,hiddenBlockIds:[],deniedFields:[],filters:[],managed:true};
+test('page filter only resolves one explicit typed value, rejects ambiguity, absent/hidden/unrelated fields and own output',()=>{
+ const result=resolvePageFilter(action,model,[filter()],visual.id);assert.ok(result.ok);assert.deepEqual(result.filters,[{id:buttonFilterPrefix('apply')+'0',field:target,op:'eq',values:[1]}]);
+ for(const values of [[],[null],['1'],[Infinity],[1,2]])assert.equal(resolvePageFilter(action,model,[filter(values)],visual.id).ok,false);
+ assert.equal(resolvePageFilter(action,model,[filter(),filter([2])],visual.id).ok,false);
+ assert.equal(resolvePageFilter(action,model,[{...filter(),grain:'month'}],visual.id).ok,false);
+ assert.equal(resolvePageFilter(action,model,[{...filter(),id:buttonFilterPrefix('apply')+'0'}],visual.id).ok,false);
+ assert.equal(resolvePageFilter({...action,carry:[]},model,[filter()],visual.id).ok,false);
+ assert.equal(isButtonAction({...action,pageId:'other'}),false);
+ assert.equal(isButtonAction({...action,carry:[...action.carry,...action.carry]}),false);
+ assert.equal(resolvePageFilter({...action,carry:[{source,target:{table:'other',column:'id'}}]},model,[filter()],visual.id).ok,false);
+ const hidden=structuredClone(model);hidden.tables[0]!.columns[1]!.hidden=true;assert.equal(resolvePageFilter(action,hidden,[filter()],visual.id).ok,false);
+ for(const deniedFields of [[source],[target]])assert.equal(scopedVisual(visual,model,{...access,deniedFields}),null);
+});
+test('owned reader state replaces only this button and disappears when source config/model is unavailable',()=>{
+ const first=resolvePageFilter(action,model,[filter()],visual.id);assert.ok(first.ok);
+ const state=applyButtonFilters(page,model,[],visual.id,first.filters);assert.equal(state.length,1);
+ assert.equal(activeButtonFilters(page,model,state)[0]!.source,'按钮「同号客户（合成）」');
+ const before=JSON.stringify(page);
+ const second=resolvePageFilter(action,model,[filter([2]),...first.filters],visual.id);assert.ok(second.ok);
+ const next=applyButtonFilters(page,model,state,visual.id,second.filters);assert.equal(next.length,1);assert.deepEqual(next[0]!.filters[0]!.values,[2]);assert.equal(JSON.stringify(page),before);
+ assert.deepEqual(removeButtonFilter(next,second.filters[0]!.id),[]);
+ assert.deepEqual(activeButtonFilters({...page,visuals:[]},model,next),[]);
+ const removed=structuredClone(model);removed.tables[0]!.columns.pop();assert.deepEqual(activeButtonFilters(page,removed,next),[]);
+ assert.deepEqual(activeButtonFilters({...page,visuals:[{...visual,buttonAction:{...action,carry:[{source,target:source}]}}]},model,next),[]);
+ assert.deepEqual(withoutPageFilters({p:next,q:state},'p'),{q:state});
+});
+test('actual button calls only on explicit published click, never design/preview or unresolved source',async()=>{
+ const {readFileSync}=await import('node:fs'),{transformWithOxc}=await import('vite'),vm=await import('node:vm');
+ const {resolveButtonAction}=await import('../../shared/button-action.ts');
+ const transformed=await transformWithOxc(readFileSync(new URL('../../web/src/visuals/ActionButton.tsx',import.meta.url),'utf8'),'ActionButton.tsx',{jsx:{runtime:'automatic'}});
+ const code=transformed.code.replace(/import \{([\s\S]*?)\} from ["']([^"']+)["'];/g,(_a,b,n)=>`const {${b.replace(/\bas\b/g,':')}}=require(${JSON.stringify(n)});`).replace('export function ActionButton','function ActionButton')+'\nexports.ActionButton=ActionButton;';
+ const calls:unknown[]=[], messages:string[]=[];
+ const host={mode:'published',editable:false,model,reportFilters:[] as FilterDef[],pageFilters:[],extraFor:()=>[filter()],applyPageFilter:(...args:unknown[])=>calls.push(args)};
+ const exports:any={};vm.runInNewContext(code,{exports,require:(n:string)=>n==='react'?{useState:()=>[false,()=>{}],useRef:(current:unknown)=>({current}),useEffect:()=>{}}:n==='react/jsx-runtime'?{jsx:(type:unknown,props:unknown)=>({type,props}),jsxs:(type:unknown,props:unknown)=>({type,props})}:n.includes('page-button-filter')?{resolvePageFilter}:n.includes('button-action')?{isButtonAction,resolveButtonAction}:n==='./host.tsx'?{useHost:()=>host}:n==='../ui.tsx'?{toast:(text:string)=>messages.push(text)}:{}});
+ const render=()=>exports.ActionButton({visual}).props.children[0];assert.equal(calls.length,0);assert.equal(render().props['aria-disabled'],false);render().props.onClick({stopPropagation(){}});assert.equal(calls.length,1);
+ host.mode='draft';assert.equal(render().props['aria-disabled'],true);render().props.onClick({stopPropagation(){}});assert.equal(calls.length,1);
+ host.mode='published';host.editable=true;render().props.onClick({stopPropagation(){}});assert.equal(calls.length,1);
+ host.editable=false;host.extraFor=()=>[filter([1,2])];assert.equal(render().props['aria-disabled'],true);render().props.onClick({stopPropagation(){}});assert.equal(calls.length,1);assert.ok(messages.length>0);
+});
+
+test('actual canvas clear-all removes button conditions without clearing manual, fixed or another page',async()=>{
+ const {readFileSync}=await import('node:fs');const {runInNewContext}=await import('node:vm');
+ const text=readFileSync(new URL('../../web/src/canvas/ReportCanvas.tsx',import.meta.url),'utf8');
+ const code=text.slice(text.indexOf('  const clearAll = () => {'),text.indexOf('\n  };',text.indexOf('  const clearAll = () => {'))+5);
+ const removed:string[]=[];let selections:any={old:true},slicers:any={s:{values:[1]},untouched:{values:[2]}};
+ const readerConditions=['nav_button_apply_0','manual','fixed'].map(id=>({filter:{id}}));
+ runInNewContext(code+';clearAll();',{readerConditions,latestRemoveReader:{current:(id:string)=>removed.push(id)},setSelections:(x:any)=>{selections=x;},setLocalSlicers:(f:any)=>{slicers=f(slicers);},page:{visuals:[{id:'s',type:'slicer'}]}});
+ assert.deepEqual(removed,['nav_button_apply_0']);assert.equal(Object.keys(selections).length,0);assert.equal(Object.keys(slicers.s).length,0);assert.deepEqual(slicers.untouched,{values:[2]});
+});

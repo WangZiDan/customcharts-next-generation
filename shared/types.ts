@@ -290,7 +290,8 @@ export interface LinkButtonAction extends ButtonAppearance { kind: "externalLink
 export interface ReportButtonAction extends ButtonAppearance { kind: "reportLink"; reportId: string }
 export interface ResetButtonAction extends ButtonAppearance { kind: "resetPageFilters" }
 export interface RefreshButtonAction extends ButtonAppearance { kind: "refreshPageData" }
-export type ButtonAction = NavigateButtonAction | DialogButtonAction | ExcelButtonAction | PdfButtonAction | LinkButtonAction | ReportButtonAction | ResetButtonAction | RefreshButtonAction;
+export interface PageFilterButtonAction extends ButtonAppearance { kind: "applyPageFilter"; carry: {source:FieldRef;target:FieldRef}[] }
+export type ButtonAction = PageFilterButtonAction | NavigateButtonAction | DialogButtonAction | ExcelButtonAction | PdfButtonAction | LinkButtonAction | ReportButtonAction | ResetButtonAction | RefreshButtonAction;
 
 export interface Visual {
   /** Page-local designer selection group. No query, permission, or published layout semantics. */

@@ -47,4 +47,7 @@
 
 | CH-06 | P1 | 真实有序变化瀑布图 | 已交付：实际Chromium/326测试/GitHub三项通过，AI/dev ccc2602 |
 
-| CH-07 | P1 | TOP/BOTTOM语义排名卡 | 本地候选：直接字段聚合、最多20、并列截断明示；真实 Chromium 与截图通过，待远端门禁 |
+| CH-07 | P1 | TOP/BOTTOM语义排名卡 | 本地候选：直接字段聚合、最多20、并列截断明示；已交付 dev af73a81，331自动化、真实 Chromium 与 GitHub 三项通过 |
+
+
+| UI4-09 | P1 | 显式 typed 本页按钮筛选 | 本地候选，真实 SQLite 670→6；原生截图/远端待验；见 docs/ui-page-filter-button.md |

@@ -314,3 +314,10 @@ CH-07夹具复验：修正fixture排名format合并以保留标题/背景/边框
 最终纠错CI实际331通过、0失败/跳过，ESLint/双端类型/Vite/后端SQLite启动检查通过；未重启8844，候选须由父任务重新加载后复验。
 
 - 排名卡：[真实 Chromium 1440/1366/375，草稿 TOP3→BOTTOM2、保存发布、键盘与触控、NULL和并列截断](docs/screenshots/2026-11-17/next/ranking-card/README.md)；全量331项通过。
+
+## UI4-09 本页按钮筛选
+真实 Fastify/SQLite 保存重开/发布、固定与强制权限、无权字段、无关联失败关闭；合成夹具 670→6 独立 SQL 对账。React 按钮/状态测试；原生浏览器、截图、GitHub 尚待根验收，不报告为通过。见 docs/ui-page-filter-button.md。
+
+UI4-09 组合排名证据 807776b 后最终 npm run ci：336 项通过、0失败/跳过；ESLint、双端TypeScript、Vite、原生后端SQLite/静态资产启动均通过。筛选栏清除全部另有真实handler回归，手工/固定与其他页不受影响。未推送、原生浏览器待根任务。
+
+- 同页筛选按钮：[真实 Chromium 1440/1366/375、670→6、精确明细和只清本页](docs/screenshots/2026-11-17/next/page-filter-button/README.md)；组合 CI 336 项通过。

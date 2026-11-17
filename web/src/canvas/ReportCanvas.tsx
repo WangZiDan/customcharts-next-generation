@@ -112,6 +112,9 @@ interface Props {
   zoom?: number | "fit" | "page";
   onScale?: (scale: number) => void;
   /** 点带跳转的流程卡片时 */
+  readerConditions?: {filter:FilterDef;source:string}[];
+  onRemoveReaderCondition?: (id:string)=>void;
+  onApplyPageFilter?: (visualId:string, filters:FilterDef[])=>void;
   onResetPageFilters?: () => void;
   onGotoReport?: (reportId: string) => void;
   onGotoPage?: (pageId: string, filters?: FilterDef[]) => void;
@@ -229,6 +232,9 @@ export function ReportCanvas({
   onGotoPage,
   onGotoReport,
   onResetPageFilters,
+  readerConditions = [],
+  onRemoveReaderCondition,
+  onApplyPageFilter,
   canExport = false,
   bare = false,
   filterBar = false,
@@ -364,6 +370,9 @@ export function ReportCanvas({
   }, [slicerKey, selections]);
 
   const latestReportGoto = useRef(onGotoReport); latestReportGoto.current = onGotoReport;
+  const latestApplyFilter = useRef(onApplyPageFilter); latestApplyFilter.current = onApplyPageFilter;
+  const latestRemoveReader = useRef(onRemoveReaderCondition); latestRemoveReader.current = onRemoveReaderCondition;
+  const canApplyFilter = mode === "published" && !edit && !bare && !!onApplyPageFilter;
   const latestReset = useRef(onResetPageFilters); latestReset.current = onResetPageFilters;
   const canResetPage = mode === "published" && !edit && !bare && !!onResetPageFilters;
   const hasReportGoto = !!onGotoReport;
@@ -455,6 +464,7 @@ export function ReportCanvas({
           return rest;
         });
       },
+      applyPageFilter: canApplyFilter ? (id,filters)=>latestApplyFilter.current?.(id,filters) : undefined,
       resetPageFilters: canResetPage ? () => {
         resetTemporaryPage(mode, !!latestEdit.current, {
           slicers: () => setLocalSlicers({}), selections: () => setSelections({}), drills: () => setDrills({}),
@@ -495,7 +505,7 @@ export function ReportCanvas({
     };
     /** 别的视觉对象带来的筛选：切片器和点选 */
     function interactive(exceptId: string | null): ActiveFilter[] {
-      const out: ActiveFilter[] = [];
+      const out: ActiveFilter[] = readerConditions.filter(item=>filterActive(item.filter)).map(item=>({key:`reader:${item.filter.id}`,kind:"report",from:item.source,text:filterText(model,item.filter),clear:onRemoveReaderCondition ? ()=>latestRemoveReader.current?.(item.filter.id) : undefined}));
       for (const src of sources) {
         if (src.id === exceptId) continue;
         const v = latestVisuals.current.find((x) => x.id === src.id);
@@ -565,6 +575,9 @@ export function ReportCanvas({
     hasGoto,
     hasReportGoto,
     canResetPage,
+    canApplyFilter,
+    readerConditions,
+    onRemoveReaderCondition,
     exportContext, fresh, refreshBusy, refreshCooldown, refreshExpired,
   ]);
 
@@ -920,6 +933,9 @@ export function ReportCanvas({
     ? [...barSource.current.interactive(), ...barSource.current.fixed()]
     : [];
   const clearAll = () => {
+    // New button conditions are temporary, while manual/fixed reader filters retain their semantics.
+    for (const item of readerConditions)
+      if (item.filter.id.startsWith("nav_button_")) latestRemoveReader.current?.(item.filter.id);
     setSelections({});
     setLocalSlicers((cur) => {
       const next = { ...cur };

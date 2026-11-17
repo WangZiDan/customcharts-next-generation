@@ -107,6 +107,7 @@ test('Excel control ignores repeated activation while pending and does not reque
     'react/jsx-runtime': { jsx: (type: unknown, props: any) => ({ type, props }), jsxs: (type: unknown, props: any) => ({ type, props }) },
     '../export/button-excel.ts': { buttonExportContext: (h: typeof host) => { if (!h.canExport) throw new Error('denied'); return { key: 'same-context' }; } },
     '../../../shared/external-link.ts': { externalLink }, './ButtonDialog.tsx': {}, 'lucide-react': {}, '../../../shared/button-action.ts': { isButtonAction, resolveButtonAction },
+    '../../../shared/page-button-filter.ts': {},
     './host.tsx': { useHost: () => host }, '../ui.tsx': { toast: () => {} },
     '../export/excel.ts': { exportTableButton: async () => { calls++; await new Promise<void>(resolve => { release = resolve; }); } },
   });

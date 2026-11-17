@@ -8,6 +8,7 @@ export function isButtonAction(value: unknown): value is ButtonAction {
     (a.background === undefined || typeof a.background === 'string') && (a.color === undefined || typeof a.color === 'string') &&
     (a.fontSize === undefined || typeof a.fontSize === 'number' && Number.isFinite(a.fontSize));
   if (!appearance) return false;
+  if (a.kind === 'applyPageFilter') return Array.isArray(a.carry) && a.carry.length <= 1 && a.carry.every(m=>!!m && typeof m==='object' && fieldRef(m.source) && fieldRef(m.target)) && Object.keys(a).every(key=>['kind','carry','label','icon','background','color','fontSize'].includes(key));
   if (a.kind === 'refreshPageData') return Object.keys(a).every(key => ['kind','label','icon','background','color','fontSize'].includes(key));
   if (a.kind === 'resetPageFilters') return Object.keys(a).every(key => ['kind','label','icon','background','color','fontSize'].includes(key));
   if (a.kind === 'reportLink') return typeof a.reportId === 'string' && /^(?:[a-zA-Z0-9_-]{1,200})?$/.test(a.reportId) && Object.keys(a).every(key => ['kind','reportId','label','icon','background','color','fontSize'].includes(key));
