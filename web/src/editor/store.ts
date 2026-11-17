@@ -347,6 +347,7 @@ export function autoWell(
 // ------------------------------------------------------------ 视觉对象
 const DEFAULT_SIZE: Partial<Record<VisualType, [number, number]>> = {
   trendKpi: [320, 220],
+  rankingCard: [420, 440],
   progressCard: [360, 240],
   card: [220, 120],
   multiCard: [420, 120],

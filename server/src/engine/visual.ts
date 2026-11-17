@@ -454,6 +454,19 @@ export async function queryVisual(
       break;
     }
 
+    case "rankingCard": {
+      const ds = dimsOf("axis"), ms = measuresOf("values");
+      if (ds.length !== 1 || dims.length !== 1 || ms.length !== 1 || measures.length !== 1 || visual.wells.axis?.length !== 1 || visual.wells.values?.length !== 1 || ms[0]!.dataType !== "number" || ms[0]!.expr.t !== "agg")
+        throw new QueryError("排名卡需要1个类别和1个直接字段数值聚合（暂不支持计算度量）");
+      const config = visual.format?.ranking;
+      const limit = typeof config?.count === "number" && Number.isFinite(config.count) ? Math.max(1, Math.min(20, Math.floor(config.count))) : 5;
+      const res = await runSpec(ctx, specOf(ds, ms, filters, [{ measure: 0, dir: config?.direction === "asc" ? "asc" : "desc" }, { dim: 0, dir: "asc" }], limit));
+      if (res.truncated) ctx.warnings.add(`排名卡最多${limit}类；并列按类别升序，边界并列可能截断`);
+      if (res.rows.some(row => typeof row[1] !== "number" || !Number.isFinite(row[1]))) ctx.warnings.add("排名值缺失或非有限的类别不排位，不补零");
+      out.main = { fields: fieldsOf(ds, ms), rows: res.rows, truncated: res.truncated };
+      break;
+    }
+
     case "waterfall": {
       const ds = dimsOf("axis"), ms = measuresOf("values");
       if (ds.length !== 1 || dims.length !== 1 || ms.length !== 1 || measures.length !== 1 || visual.wells.axis?.length !== 1 || visual.wells.values?.length !== 1 || ms[0]!.dataType !== "number")

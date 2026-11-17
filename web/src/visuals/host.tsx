@@ -1,4 +1,4 @@
-import { queryInteractionIdentity } from "./query-identity.ts";
+import { queryInteractionIdentity, rankingQueryConfig } from "./query-identity.ts";
 // 视觉对象运行时需要的上下文（报表、主题、联动状态）和取数钩子。编辑器画布和只读查看页各自提供一份。
 import {
   createContext,
@@ -265,7 +265,7 @@ export function queryRequest(
     model: slimModel(h.model).slim,
     visual: {
       ...v,
-      format: { matrix: v.format?.matrix, slicer: v.format?.slicer },
+      format: { matrix: v.format?.matrix, slicer: v.format?.slicer, ranking: rankingQueryConfig(v) },
       slicer: undefined,
     },
     pageFilters: h.pageFilters,
@@ -327,6 +327,7 @@ export function useVisualData(
             c: visual.format?.matrix?.colSubtotals,
           }
         : undefined,
+    ranking: rankingQueryConfig(visual),
     fs: visual.type === "slicer" ? visual.format?.slicer?.style : undefined,
     cards:
       visual.type === "colorCards"

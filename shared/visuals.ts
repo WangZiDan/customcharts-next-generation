@@ -120,6 +120,7 @@ export const VISUAL_WELLS: Record<VisualType, WellDef[]> = {
     values("值", 1),
     { key: "target", label: "目标值", accepts: "measure", max: 1 },
   ],
+  rankingCard: [{ key: "axis", label: "排名类别", accepts: "dim", max: 1 }, values("排名值（直接字段聚合）", 1)],
   card: [values("字段", 1)],
   multiCard: [values("字段")],
   parentChildTable: [
@@ -156,6 +157,7 @@ export const VISUAL_LABELS: Record<VisualType, string> = {
   pie: "饼图",
   donut: "环形图",
   trendKpi: "趋势指标卡",
+  rankingCard: "排名卡",
   progressCard: "目标进度卡",
   heatmap: "热力图",
   scatter: "散点图",

@@ -236,3 +236,10 @@ Validation: `npm run ci` passed (266 tests, 0 failures/skips; ESLint, both TypeS
 新增有序类别+正负变化聚合、准确跨零矩形、完整范围总计与缺失停止说明；绑定/格式/颜色/柱宽/保存发布/类别联动。新增SQLite/SVG回归与8842合成夹具。实际浏览器与dev门禁待验，见docs/ui-waterfall-chart.md。
 
 - 瀑布图：[真实 Chromium 1440/1366/375、实际跨零、联动、总计、缺失与授权遮蔽](docs/screenshots/2026-11-17/next/waterfall/README.md)；组合CI 326 项通过。
+
+## CH-07 排名卡候选
+增加单次授权SQL的TOP/BOTTOM排名、名次徽标与格式化值、原生类别选择；NULL末尾不补零、并列竞争名次/限界提示。作者配置方向/数量/字号/颜色，简单手机单列支持。8844合成夹具和实际自动化测试；原生截图及远端待验。见docs/ui-ranking-card.md。
+
+CH-07原生门禁纠错：修复草稿排名查询参数被省略与即时查询key遗漏；只加direction/count，不因颜色/字号重查。新增真实序列化草稿API及hook key回归，待原生复验。
+
+- 排名卡：[真实 Chromium 1440/1366/375，草稿 TOP3→BOTTOM2、保存发布、键盘与触控、NULL和并列截断](docs/screenshots/2026-11-17/next/ranking-card/README.md)；全量331项通过。

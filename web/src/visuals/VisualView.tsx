@@ -34,6 +34,7 @@ import { Checkbox, Dropdown, cx, toast } from "../ui.tsx";
 import { EChart } from "./EChart.tsx";
 import { ActionButton } from "./ActionButton.tsx";
 import { PlainText } from "./PlainText.tsx";
+import { RankingCard } from "./RankingCard.tsx";
 import { ProgressCard } from "./ProgressCard.tsx";
 import { TrendKpi } from "./TrendKpi.tsx";
 import { FlowCard } from "./FlowCard.tsx";
@@ -704,6 +705,8 @@ export const VisualView = memo(function VisualView({
         onBlank={onBlank}
       />
     );
+  } else if (visual.type === "rankingCard") {
+    body = <RankingCard fmt={fmt} data={data} theme={theme} selected={selected} onPoint={host.editable ? undefined : onPoint} />;
   } else if (visual.type === "progressCard") {
     body = <ProgressCard fmt={fmt} data={data} theme={theme} />;
   } else if (visual.type === "trendKpi") {

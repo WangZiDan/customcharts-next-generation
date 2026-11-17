@@ -62,4 +62,6 @@
 
 - [x] UI5-05：持久化成组/解组与整组移动，锁定兜底/复制隔离/保存重开；已交付 dev 0d096a1，323自动化、真实Chromium及GitHub三项通过。[说明](docs/ui-visual-groups.md)。
 
-- [ ] CH-06：真实瀑布图本地候选：有序变化、真实跨零区间、缺失停止/完整总计、授权聚合与类别联动；待真实浏览器及远端门禁。[说明](docs/ui-waterfall-chart.md)。
+- [x] CH-06：瀑布图已交付，真实Chromium、326测试与GitHub三项通过；AI/dev ccc2602，main未改。
+
+- [ ] CH-07：真实TOP/BOTTOM排名卡本地候选，SQL限界/空值末尾/竞争并列排名、原生选择与手机单列；真实 Chromium 与截图通过，待远端门禁。[说明](docs/ui-ranking-card.md)。

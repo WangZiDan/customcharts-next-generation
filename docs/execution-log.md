@@ -145,3 +145,8 @@ Dot内部子任务在独立工作区编码与测试；没有Work/Codex新委派�
 Dot内部原生代理执行代码、真实Fastify/SQLite与ECharts SVG测试；未新委派Work/Codex，未购额度。隔离worktree，自原始类型检查确认无重复实现；父任务负责浏览器与GitHub门禁，未自行推送。
 
 CH-06合并复验：隔离rebase到分组证据989a0af，保留两套脚本开关与双方文档，真实生成groups/waterfall夹具并全量CI326通过。无远端操作，无新增Work/Codex或购买。原8842服务当前不运行。
+
+### CH-07 排名卡
+Dot内部原生代理在独立detached工作区执行；不新委派Work/Codex、不购买额度。真实SQLite/Fastify/React SSR与排序测试，三种外部方言仅已有生成逻辑检查；父任务负责浏览器/截图和远端门禁。
+
+CH-07原生门禁捕获草稿TOP3错误5项，Dot内部定位并修复请求白名单和查询identity，补actual host→Fastify/SQLite测试及hook依赖测试。没有重启父任务8844服务，没有将原错误视为通过。

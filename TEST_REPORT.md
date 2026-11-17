@@ -303,3 +303,14 @@ Actual PDF writer with a valid4×4 synthetic JPEG produced a1-page PDF1.4; local
 CH-06组合复验：rebase onto `989a0af` 成组真实证据基线后，`npm run ci` 实际326通过、0失败/跳过，lint/双端类型/Vite/SQLite启动全部通过。两套全新 `--groups` / `--waterfall` 夹具均独立生成并通过各自真实API断言；原瀑布夹具保留为before-groups-rebase。未推送远端；8842服务未运行，待父任务启动浏览器验收。
 
 - 瀑布图：[真实 Chromium 1440/1366/375、实际跨零、联动、总计、缺失与授权遮蔽](docs/screenshots/2026-11-17/next/waterfall/README.md)；组合CI 326 项通过。
+
+## CH-07 排名卡本地候选
+最终实际`npm run ci`330通过、0失败/跳过：ESLint、双端TypeScript、Vite、完整本地测试和SQLite后端/资产启动通过。新增4项覆盖真实Fastify/SQLite保存发布/直接聚合/强制行约束/字段拒绝、Bottom单SQL与NULL末尾、Top并列截断/20条限界；竞争排名/负值零值/空值；React SSR安全转义/原生button事件/编辑禁用；手机单列不变更原坐标绑定。三种外部方言只验证现有NULL末尾生成，不称真实服务通过。8844合成夹具成功；真实浏览器截图、GitHub及dev尚待父任务。
+
+CH-07夹具复验：修正fixture排名format合并以保留标题/背景/边框，备份旧夹具后重新生成；最终exact全量CI再次330通过、0失败/跳过。此修正未改变运行组件代码。已确认上一步瀑布AI/dev ccc2602的真实Chromium和远端三项门禁，排名本身仍待验。
+
+### CH-07 原生门禁发现与修复：草稿排名参数
+原生8844实测发现：作者TOP3实际显示5项，先前发布路径正确并不能证明草稿正确。根因是草稿queryRequest只序列化matrix/slicer、查询缓存key也遗漏ranking。现仅传递ranking.direction/count，并将同一提取函数加入hook查询身份；颜色/字号仍不进入请求或触发重查。补充实际host序列化→Fastify/SQLite草稿TOP3→BOTTOM2→TOP3和实际hook effect key断言。修复后原生页面复验仍待父任务，未将原错误记录为通过。
+最终纠错CI实际331通过、0失败/跳过，ESLint/双端类型/Vite/后端SQLite启动检查通过；未重启8844，候选须由父任务重新加载后复验。
+
+- 排名卡：[真实 Chromium 1440/1366/375，草稿 TOP3→BOTTOM2、保存发布、键盘与触控、NULL和并列截断](docs/screenshots/2026-11-17/next/ranking-card/README.md)；全量331项通过。

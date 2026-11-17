@@ -35,6 +35,7 @@ const BASE = {
   treemap: { gap: 2, labels: true },
   gauge: { min: 0, max: null as number | null, width: 16 },
   card: { fontSize: 36, color: undefined as string | undefined, align: 'left', labelShow: true, labelSize: 12 },
+  ranking: { direction: 'desc', count: 5, fontSize: 18, accent: undefined as string | undefined },
   multiCard: { columns: 0, fontSize: 22 },
   table: {
     fontSize: 12,
@@ -447,6 +448,14 @@ export const FORMAT_SECTIONS: FSection[] = [
     label: '色块',
     types: ['treemap'],
     fields: [{ path: 'treemap.gap', label: '间隙', ctl: num({ min: 0, max: 10, suffix: 'px' }) }],
+  },
+  {
+    id: 'ranking', label: '排名', types: ['rankingCard'], fields: [
+      { path: 'ranking.direction', label: '方向', ctl: { t: 'select', options: [['desc', 'TOP · 从高到低'], ['asc', 'BOTTOM · 从低到高']] } },
+      { path: 'ranking.count', label: '最多显示', ctl: num({ min: 1, max: 20, step: 1 }) },
+      { path: 'ranking.fontSize', label: '数值字号', ctl: num({ min: 12, max: 32 }) },
+      { path: 'ranking.accent', label: '强调色', ctl: { t: 'color' } },
+    ],
   },
   {
     id: 'waterfall', label: '瀑布', types: ['waterfall'], fields: [
