@@ -199,3 +199,11 @@ Actual native pointer/keyboard/screenshot and remote gates remain parent-owned, 
 UI5-03 native-review follow-up: actual pointer-handler regression now covers locked mixed-group plain click collapse, subthreshold jitter and attempted-drag retention with zero geometry requests. Full CI rerun: **282 passed, 0 failed/skipped**, lint/types/build/runtime passed; this corrects the browser-discovered selection UX gap rather than weakening the lock.
 
 - 组件位置锁定：282 自动化测试，真实 Chromium 1440/1366/375 检查位置保护、混合选择单击恢复、样式、重开、撤销重做及发布查询 991。[证据](docs/screenshots/2026-11-17/next/position-lock/README.md)。
+
+## 2026-11-17 · UI5-04 personal appearance presets
+
+`npm run ci`: **285 passed, 0 failed/skipped**, lint, both TS checks, Vite build and actual Node/SQLite/HTML runtime passed. New tests cover explicit privacy allowlist (title/content/series/field/action secrets excluded), bounds/type compatibility, target binding/content/geometry/lock preservation, undo/redo, malformed/oversized storage,20 cap, dedupe IDs/account isolation and explicit storage denial.
+
+Browser apply/save/reopen/account-switch/screenshots remain a separate parent gate. Fixture8815 includes real synthetic SQLite and second design-authorized editor. [Scope](docs/ui-stage5-style-templates.md).
+
+- 个人样式模板：285 测试；真实 Chromium 验证 1440/1366/375、兼容应用、撤销重做、重开、账号隔离和删除不撤销原图。[证据](docs/screenshots/2026-11-17/next/style-templates/README.md)。

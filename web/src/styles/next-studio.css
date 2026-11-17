@@ -147,3 +147,10 @@ html[data-workspace-theme=dark] .next-studio .topbar .btn-primary { color:#201d2
 .position-lock-toggle[aria-pressed="true"] { color:var(--accent); border-color:var(--accent); }
 .vframe.editable.position-locked { cursor:default; }
 .position-lock-badge { position:absolute; right:4px; top:4px; z-index:5; padding:3px 6px; border-radius:4px; background:#e8efff; color:#163b7a; font-size:12px; pointer-events:none; }
+
+.personal-style-templates { display:flex; flex-direction:column; gap:8px; padding:12px; border-bottom:1px solid var(--border); font-size:12px; }
+.personal-style-templates p { margin:0; color:var(--muted); }
+.personal-style-templates label { display:flex; flex-direction:column; gap:4px; }
+.personal-style-templates button { min-height:36px; border:1px solid var(--border); border-radius:5px; padding:6px 9px; color:var(--text); background:var(--panel); cursor:pointer; }
+.personal-style-templates button:disabled { opacity:.5; cursor:default; }
+@media(max-width:600px) { .personal-style-templates button, .personal-style-templates .input { min-height:44px; } }

@@ -148,3 +148,11 @@ Validation: `npm run ci` passed (266 tests, 0 failures/skips; ESLint, both TypeS
 - No published BI/ACL semantics change. [Scope and acceptance](docs/ui-stage5-position-lock.md).
 
 - 组件位置锁定：[前后与多选、发布实拍](docs/screenshots/2026-11-17/next/position-lock/README.md)。
+
+## 2026-11-17 · UI5-04 personal appearance presets
+
+- Save/apply/delete bounded account-local named appearance presets for KPI cards and selected standard charts, same-type only.
+- Explicit safe-leaf allowlist excludes business content/identifiers, field format, URLs and actions; applying preserves target configuration/geometry/lock and supports undo.
+- Existing brush/card-template systems unchanged; no backend or dependencies. [Scope](docs/ui-stage5-style-templates.md).
+
+- 个人样式模板：[前后、重开及窄屏截图](docs/screenshots/2026-11-17/next/style-templates/README.md)。

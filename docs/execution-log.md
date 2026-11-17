@@ -93,3 +93,7 @@ Dot 内部原生子代理在独立 detached 工作区实现，未新建 Codex/Wo
 ## 2026-11-17 · UI5-03 positioning lock
 
 Dot 内部原生子代理在独立 detached 工作区检查既有代码后实现缺失的位置锁定。无新 Codex/Work 委派、依赖、额外 Credits、生产或权限操作。复用编辑历史、移动 API 和现有保存发布链路；父任务负责实际鼠标/键盘浏览器截图及 GitHub/dev 门禁。
+
+## 2026-11-17 · UI5-04 personal style templates
+
+Dot 内部原生子代理在独立 detached 工作区执行。先检查既有格式刷/卡片模板，复用格式解析/合并与历史，不重复实现刷子或整组件模板。无新 Codex/Work 委派、依赖、额外 Credits 或付费服务；父任务负责真实浏览器和远端门禁。

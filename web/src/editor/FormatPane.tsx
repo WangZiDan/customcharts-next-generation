@@ -1,3 +1,4 @@
+import { StyleTemplatePanel } from "./StyleTemplatePanel.tsx";
 // 「格式」页签：选中视觉对象时调它的格式；什么都没选时调整页面和整份看板的主题。
 import { useId, useState } from "react";
 import { ChevronDown, ChevronRight, RotateCcw } from "lucide-react";
@@ -474,6 +475,7 @@ export function FormatPane() {
   const dirty = Object.keys(visual.format ?? {}).length > 0;
   return (
     <div className="pane-scroll">
+      <StyleTemplatePanel visual={visual}/>
       {visual.type === "colorCards" && <CardTemplatePanel visual={visual} />}
       {visual.type === "table" && <RowLinkEditor visual={visual} />}
       <div className="fmt-body">
