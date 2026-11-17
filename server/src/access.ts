@@ -7,7 +7,7 @@ import {
   type AccessGroup,
   type BoardPolicy,
 } from "../../shared/access.ts";
-import type { StoredReport, StoredUser } from "./store.ts";
+import { publishedDatasource, type StoredReport, type StoredUser } from "./store.ts";
 
 const id = (s: unknown) => {
   if (typeof s !== "string" || !/^[-\w]+$/.test(s) || s.length > 100)
@@ -178,7 +178,10 @@ export class AccessStore {
       throw error;
     }
   }
-  effective(user: StoredUser, r: StoredReport) {
+  effective(user: StoredUser, r: StoredReport, mode: "draft" | "published" = "draft") {
+    const published = mode === "published" ? r.published : null;
+    const datasourceId = published ? publishedDatasource(r) : r.datasourceId;
+    const model = published?.model ?? r.model;
     const a = effectiveAccess(
       user.id,
       user.role === "editor",
@@ -188,11 +191,16 @@ export class AccessStore {
         (r.visibility === "all" || r.viewerIds.includes(user.id)),
       r.allowExport,
     );
-    for (const model of [r.model, r.published?.model].filter(Boolean)) {
+    // Grants are still report-wide. Keep the conservative alias checks across
+    // revisions of the same source, but never infer aliases across sources.
+    const aliasModels = r.published && publishedDatasource(r) === r.datasourceId
+      ? [r.model, r.published.model]
+      : [model];
+    for (const aliasModel of aliasModels) {
       for (const d of [...a.deniedFields]) {
-        const table = model!.tables.find((t) => t.id === d.table);
+        const table = aliasModel.tables.find((t) => t.id === d.table);
         if (table)
-          for (const alias of model!.tables.filter(
+          for (const alias of aliasModel.tables.filter(
             (t) => t.schema === table.schema && t.name === table.name,
           )) {
             if (
@@ -204,7 +212,7 @@ export class AccessStore {
           }
       }
     }
-    if (r.datasourceId === "builtin_textile") {
+    if (datasourceId === "builtin_textile") {
       for (const d of [...a.deniedFields]) {
         const derived = ["lab_l", "lab_a", "lab_b", "lch_c", "lch_h"].includes(
           d.column,
@@ -245,7 +253,7 @@ export class AccessStore {
       for (const d of [...a.deniedFields]) {
         const refs = ["id", "parent_id"].includes(d.column)
           ? []
-          : r.model.tables
+          : model.tables
               .filter((t) => t.columns.some((c) => c.name === d.column))
               .map((t) => ({ table: t.id, column: d.column }));
         for (const cluster of keys)

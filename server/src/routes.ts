@@ -50,6 +50,7 @@ import { queryVisual, type QueryOpts } from "./engine/visual.ts";
 import { createQueryBudget, QueryBusyError } from "./engine/query-budget.ts";
 import {
   getStore,
+  publishedDatasource,
   type Store,
   type StoredDataSource,
   type StoredReport,
@@ -102,8 +103,6 @@ const COOKIE = process.env.CC_SESSION_COOKIE_NAME || "cc_session";
 if (!/^cc_session(?:_[a-z0-9]{1,24})?$/.test(COOKIE))
   throw new Error("CC_SESSION_COOKIE_NAME must be cc_session or cc_session_<lowercase suffix>");
 const KINDS: DbKind[] = ["postgres", "mssql", "mysql", "sqlite"];
-const publishedDatasource = (r: StoredReport): string =>
-  r.published?.datasourceId ?? r.datasourceId;
 
 function validateModelMeasures(model: unknown): asserts model is ModelDoc {
   if (!model || typeof model !== "object")
@@ -900,7 +899,7 @@ export function registerRoutes(
     return u;
   };
   const safePublished = (u: StoredUser, r: StoredReport) => {
-    const a = accessStore.effective(u, r);
+    const a = accessStore.effective(u, r, "published");
     return {
       access: a,
       doc: presentationDoc(scopedDoc(r.published!.doc, r.published!.model, a)),
@@ -1441,11 +1440,34 @@ export function registerRoutes(
       permissions: a.actions,
     };
   });
+  // A query can outlive logout, revocation or a changed publication. Check again
+  // immediately before returning results, rather than trusting its starting scope.
+  const queryResponseGuard = (
+    req: FastifyRequest, user: StoredUser, report: StoredReport,
+    mode: "draft" | "published", initialAccess: EffectiveAccess,
+  ) => {
+    const scope = JSON.stringify(initialAccess);
+    // Model/document writes increment rev; publish pins that rev. A same-tick
+    // republish with the same rev/source has the same query content. Avoid
+    // serializing the entire report for every visual; draft edits stay isolated.
+    const selection = (r: StoredReport) => mode === "draft"
+      ? JSON.stringify([r.rev, r.datasourceId])
+      : JSON.stringify([r.publishedRev, r.publishedAt, publishedDatasource(r)]);
+    const selected = selection(report);
+    return () => {
+      const current = requireUser(req);
+      const latest = getReport(report.id);
+      if (current.id !== user.id || current.role !== user.role ||
+          JSON.stringify(accessStore.effective(current, latest, mode)) !== scope ||
+          (mode === "published" && !latest.published) || selection(latest) !== selected)
+        throw new HttpError(409, "查询期间设计、发布版本或权限已变化，请刷新后重试", "query_context_changed");
+    };
+  };
   const queryBudget = createQueryBudget();
   const executeReportQuery = async (
     req: FastifyRequest, u: StoredUser, r: StoredReport, datasourceId: string,
     effective: EffectiveAccess, model: ModelDoc, visual: Visual, filters: FilterDef[],
-    search?: string, opts?: QueryOpts,
+    verifyResponse: () => void, search?: string, opts?: QueryOpts,
   ) => {
     const ds = datasourceId === TEXTILE_SOURCE.id ? systemSource() : store.getDataSource(datasourceId);
     if (!ds) throw new HttpError(400, "这个报表的数据源已被删除");
@@ -1458,6 +1480,7 @@ export function registerRoutes(
       warnings: new Set<string>(),
       mandatoryFilters: effective.filters,
     };
+    let data: Awaited<ReturnType<typeof queryVisual>>;
     try {
       ctx.driver =
         ds.id === TEXTILE_SOURCE.id
@@ -1470,12 +1493,12 @@ export function registerRoutes(
         (accessStore.policy(r.id)?.revision ?? 0) +
         ":" +
         (ctx.driver.cacheKey ?? "");
-      const data = await queryBudget.execute(ds.id, () => queryVisual(
+      data = await queryBudget.execute(ds.id, () => queryVisual(
         ctx, visual, filters, search, opts,
       ));
-      if (u.role === "editor") data.sql = ctx.sql;
-      return data;
     } catch (e) {
+      // Do not return a stale administrator's detailed driver error after revocation.
+      verifyResponse();
       if (e instanceof HttpError) throw e;
       if (e instanceof QueryBusyError) throw new HttpError(429, e.message, "query_busy");
       if (e instanceof QueryError) throw new HttpError(400, e.message, e.code);
@@ -1500,6 +1523,9 @@ export function registerRoutes(
         code,
       );
     }
+    verifyResponse();
+    if (u.role === "editor") data.sql = ctx.sql;
+    return data;
   };
   app.post("/api/reports/:id/analysis", async (req) => {
     const r = getReport((req.params as { id: string }).id);
@@ -1516,6 +1542,7 @@ export function registerRoutes(
       throw new HttpError(403, "不能分析无权限页面");
     validateModelMeasures(r.model);
     const model = scopedModel(r.model, effective);
+    const verifyResponse = queryResponseGuard(req, u, r, "draft", effective);
     const sourceRevision = r.rev;
     const sourcePolicy = JSON.stringify(effective);
     const plan = await planLocalAnalysis(body.prompt, model);
@@ -1534,7 +1561,7 @@ export function registerRoutes(
       throw new HttpError(403, "页面固定筛选使用了无权限字段，不能继续分析");
     // Fixed filters are mandatory: disconnected/empty predicates must fail closed.
     const analysisAccess = { ...effective, filters: [...effective.filters, ...fixed] };
-    const data = await executeReportQuery(req, u, r, r.datasourceId, analysisAccess, r.model, visual, []);
+    const data = await executeReportQuery(req, u, r, r.datasourceId, analysisAccess, r.model, visual, [], verifyResponse);
     // No raw rows, query SQL or provider request is included in the response.
     return { plan: { ...plan, visual }, report: summarizeAnalysis(data) };
   });
@@ -1545,8 +1572,9 @@ export function registerRoutes(
     let model: ModelDoc;
     let visual;
     let base: FilterDef[];
-    const effective = accessStore.effective(u, r);
-    if (b.mode === "draft") {
+    const mode = b.mode === "draft" ? "draft" : "published";
+    const effective = accessStore.effective(u, r, mode);
+    if (mode === "draft") {
       if (!effective.actions.some((a) => a === "design" || a === "publish"))
         throw new HttpError(403, "没有草稿预览权限");
       if (effective.pageIds && !effective.pageIds.includes(b.pageId))
@@ -1600,8 +1628,9 @@ export function registerRoutes(
     if ([...base, ...extra].some((f) => deniedField(effective, f.field)))
       throw new HttpError(403, "不能使用无权限字段筛选");
     return executeReportQuery(req, u, r,
-      b.mode === "draft" ? r.datasourceId : publishedDatasource(r),
+      mode === "draft" ? r.datasourceId : publishedDatasource(r),
       effective, model, visual, [...base, ...extra],
+      queryResponseGuard(req, u, r, mode, effective),
       typeof b.search === "string" ? b.search.slice(0, 200) : undefined,
       { drill, exportRows, childParent: b.childParent },
     );
