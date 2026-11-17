@@ -19,7 +19,7 @@ function Operand({ label, fields, selection, agg, onSelect, onAgg }: {
       {metricAggregations.map(([v,name])=><option key={v} value={v} disabled={fields[selection]?.type !== "number" && (v==="sum"||v==="avg")}>{name}</option>)}
     </select></label></fieldset>;
 }
-export function MetricComposer({ models, initial, onClose, onSaved }: {models: LibraryModel[]; initial: string; onClose():void; onSaved():void}) {
+export function MetricComposer({ models, initial, onClose, onSaved }: {models: LibraryModel[]; initial: string; onClose():void; onSaved(saved: { modelId: string; id: string }):void}) {
   const available = models.filter(m=>m.tables.some(t=>t.fields.length));
   const [modelId,setModelId] = useState(available.some(m=>m.id===initial)?initial:available[0]?.id??"");
   const [name,setName]=useState("");
@@ -40,7 +40,7 @@ export function MetricComposer({ models, initial, onClose, onSaved }: {models: L
     setBusy(true); setError("");
     const make=(i:number,a:MetricPart["agg"]):MetricPart=>({table:fields[i]!.table,column:fields[i]!.id,agg:a});
     const payload:MetricInput={revision:chosen.revision,name:name.trim(),left:make(first,agg),...(operator&&fields[second]?{operator,right:make(second,agg2)}:{})};
-    try { await call("POST",`/api/data-library/${encodeURIComponent(chosen.id)}/measures`,payload); onSaved(); }
+    try { const saved = await call<{ id: string; revision: number }>("POST",`/api/data-library/${encodeURIComponent(chosen.id)}/measures`,payload); onSaved({ modelId: chosen.id, id: saved.id }); }
     catch(ex){ setError(ex instanceof Error ? ex.message : "指标未保存"); }
     finally{ setBusy(false); }
   };

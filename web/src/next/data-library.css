@@ -56,3 +56,14 @@
 .metric-compose-actions{display:flex;justify-content:flex-end;gap:8px}
 .metric-compose .metric-compose-error{color:#bd382f}
 @media(max-width:440px){.metric-operand{grid-template-columns:1fr}}
+
+.next-library-saved{border:1px solid var(--dl-accent);border-radius:12px;padding:14px;margin-bottom:16px;scroll-margin-top:16px;background:var(--dl-card)}
+.next-library-saved-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.next-library-saved p{margin:0;font-size:13px;color:var(--text-2);overflow-wrap:anywhere}
+.next-library-saved>p{margin-top:10px}
+.next-library-saved-heading p{color:var(--dl-accent);font-weight:650}
+.next-library-saved .next-library-metrics{grid-template-columns:minmax(0,1fr)}
+.next-library-saved .next-library-metrics article{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center}
+.next-library-saved .next-library-metrics article>span,.next-library-saved .next-library-metrics article>a{grid-column:1/-1}
+.next-library-remaining{min-height:0;padding:14px}
+@media(max-width:740px){.next-library-saved .next-library-metrics article{grid-template-columns:minmax(0,1fr)}}

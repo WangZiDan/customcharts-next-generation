@@ -122,3 +122,12 @@ Exact candidate `cf0d5cc99f7f059b4c56476c9be2e0681bf991af` retains boxplot basel
 ## Model relationship navigation · 2026-11-17
 
 Exact source `4602e3f63025dace7ef1b26109c1eede44eadf1e`: full local CI **374 passed, 0 failed/skipped**, lint/types/build/runtime PASS. Real Chromium 156 at 1440/1366/375 verifies keyboard/pointer opening of existing RelPanel, focus return, enabled/disabled/no-match search and preserved independent table search. Mobile complete-row bounds checked after visual correction. No page errors. Entire settled report JSON (model/doc/revision/timestamp included) remains unchanged at every width. Existing once-on-entry technical-column normalization was diagnosed and checked before establishing the reference, not excluded from final comparisons. [Actual images, JSON and scope](docs/screenshots/2026-11-17/model-relationship/README.md). Hosted full UI/visual gates pending release coordination; no new SQL or external-database certification.
+
+## 2026-11-17 — 新建草稿指标的保存结果定位
+
+- 基线 `e31f34df2aac3c108e47051f525351af72b74056`；使用原 POST 返回 ID，在重新读取的授权目录中定位真实草稿指标。未修改后端、发布机制、权限、依赖或数据库结构。
+- `npm run build`（含前后端 TypeScript）与 ESLint 通过；`npm run test:ci` **374 通过 / 0 失败 / 0 跳过**。
+- 实际原生 Chromium 三尺寸 UI 最终运行：**3 通过 / 0 失败 / 0 跳过，16.679 秒**，开始于 `2026-11-17T16:13:05.780Z`。真实隔离 Fastify/SQLite，无 API mock。系统 Chromium 是显式回退，不冒充托管官方二进制运行。
+- 验证 POST201/真实 ID、草稿指标仅增加一项、revision、保留搜索与聚焦、无重复、收起后查询、刷新持久化；全量已发布 JSON 不变；查看者无新建按钮且真实 POST403，拒绝后完整草稿与发布 JSON 仍不变。两个角色浏览器运行时/console error 零；1440/1366/375 无横向溢出。
+- 视觉检查后将保存结果区改为紧凑详情，避免单卡片 auto-fill 网格的空列；最终三尺寸重新通过并截图。[8 张选录的真实交互截图、结果 JSON 及范围](docs/screenshots/2026-11-17/metric-location/README.md)。保存前后是同一候选真实交互，不冒充旧源码对照。
+- 尚未推送、合并 dev 或运行整合托管门禁。仅验证查看者写入拒绝，不扩大为全部编辑员权限或四数据库兼容认证。
