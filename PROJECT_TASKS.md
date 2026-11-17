@@ -73,3 +73,7 @@
 
 
 - [ ] UI4-10：明确受理的同源跨报告单键参数，本地候选：服务器源值证明/会话opaque上下文/目标逐请求严格过滤；真实 Chromium 及截图通过，待远端门禁。[说明](docs/ui-report-parameter.md)。
+
+- [ ] UI5-06：已保存设计的桌面/平板/大屏/手机真实视口预览，本地候选；见 docs/ui-device-preview.md。
+
+- [ ] UI5-07：基于现有白名单的个人纯样式交换，不含业务配置，待原生浏览器/远端。见 docs/ui-style-transfer.md。

@@ -1,3 +1,4 @@
+import { StyleTransfer } from './StyleTransfer.tsx';
 import { useEffect, useState } from 'react';
 import type { Visual } from '../../../shared/types.ts';
 import { useAuth } from '../auth.tsx';
@@ -32,6 +33,7 @@ function Panel({visual,userId}:{visual:Visual;userId?:string}) {
     <label>已保存样式<select className="input" aria-label="已保存个人样式" value={chosen?.id??''} onChange={e=>setSelected(e.target.value)}><option value="">选择同类型样式</option>{compatible.map(p=><option key={p.id} value={p.id}>{p.name}</option>)}</select></label>
     <div className="row"><button type="button" disabled={!chosen} onClick={()=>{if(!chosen)return;updateVisual(visual.id,v=>{const format=applyStyleTemplate(v,chosen);if(format)v.format=format;});setMessage('样式已应用，可撤销；数据、位置和锁定状态保持不变。');}}>应用样式</button>
     <button type="button" disabled={!chosen} onClick={()=>{if(!chosen)return;const next=readStyleTemplates(userId).filter(p=>p.id!==chosen.id);if(!writeStyleTemplates(userId,next)){setMessage('浏览器无法保存删除操作。');return;}setTemplates(next);setSelected('');setMessage('个人样式已删除，已应用的组件不受影响。');}}>删除样式</button></div>
+    <StyleTransfer userId={userId} chosen={chosen} onImported={(next,id)=>{setTemplates(next);setSelected(id);}}/>
     <span role="status">{message}</span>
   </section>;
 }

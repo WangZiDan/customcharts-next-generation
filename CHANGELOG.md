@@ -258,3 +258,8 @@ CH-07原生门禁纠错：修复草稿排名查询参数被省略与即时查询
 新增目标页明确受理声明、授权同源目录、真实源值证明、opaque上下文和目标服务器mandatory过滤。源固定条件不作为客户端临时条件发送；上下文模式服务器禁止导出/回源混用。普通无参跨报告跳转不变。无迁移/新服务；原生和远端尚待门禁。详见docs/ui-report-parameter.md。
 
 - 客户键跨看板：[真实 Chromium 1440/1366/375、精确20行、会话隔离、缺失和撤权拒绝](docs/screenshots/2026-11-17/next/customer-parameter/README.md)；组合 CI 345项通过。
+
+## UI5-07 个人纯样式交换候选
+新增单模板JSON导出、严格文件检查、独立预览和确认新增；不覆盖、不自动应用、不交换字段/数据/交互。保持原账号隔离和应用撤销。见 docs/ui-style-transfer.md，真实截图待验。
+
+- 个人样式交换：[实际文件、下载回读、前后外观、账号隔离和Chromium三尺寸](docs/screenshots/2026-11-17/next/style-transfer/README.md)；组合 CI 348项通过。

@@ -335,3 +335,12 @@ UI5-06 exact 最终 npm run ci：340通过，0失败/跳过；ESLint、双端Typ
 最终组合exact `npm run ci`：345通过、0失败/跳过；ESLint、前后端TypeScript、Vite、实际后端SQLite/HTML启动全部通过。设备预览即使history包含需要参数标记也只访问review，不读transfer。安全文件检查另行完成。8849未启动，等待父任务原生验收。
 
 - 客户键跨看板：[真实 Chromium 1440/1366/375、精确20行、会话隔离、缺失和撤权拒绝](docs/screenshots/2026-11-17/next/customer-parameter/README.md)；组合 CI 345项通过。
+
+## UI5-07 个人纯样式交换候选
+实际React导入检查/取消/确认/导出与严格安全schema回归，原有模板隔离/应用撤销继续执行；纯合成夹具8850和合法/拒绝JSON就绪。浏览器截图、实际下载和远端门禁尚待根任务。见 docs/ui-style-transfer.md。
+
+UI5-07 最终 npm run ci：343通过，0失败/跳过；ESLint、双端TypeScript、Vite、原生SQLite后端及静态资产启动均通过。未推送，真实浏览器和下载未伪称通过。
+
+UI5-07 合并基线639e67b（跨看板证据）后最终npm run ci：348通过，0失败/跳过，完整lint/双端类型/Vite/原生后端SQLite资产启动通过。样式schema/React实现与冻结候选一致；8850合成夹具和合法/拒绝JSON复验通过，未启动服务或推送。
+
+- 个人样式交换：[实际文件、下载回读、前后外观、账号隔离和Chromium三尺寸](docs/screenshots/2026-11-17/next/style-transfer/README.md)；组合 CI 348项通过。
