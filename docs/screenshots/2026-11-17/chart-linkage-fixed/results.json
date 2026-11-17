@@ -1,0 +1,213 @@
+{
+  "combined": {
+    "startTime": "2026-11-17T14:51:18.237Z",
+    "duration": 122911.903,
+    "expected": 13,
+    "skipped": 2,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "chartCases": [
+    {
+      "title": "rendered Sankey edge pointer filters real linked card and clears correctly",
+      "project": "chromium-1440",
+      "status": "passed",
+      "durationMs": 15272,
+      "evidence": {
+        "runtime": {
+          "node": "v24.22.1",
+          "browser": "156.0.8078.79",
+          "browserSource": "explicit system executable",
+          "synthetic": true
+        },
+        "chart-pointer-result": {
+          "synthetic": true,
+          "interaction": "real mouse hover-confirmed edge; Control+click replaces two endpoint filter context",
+          "weightSums": [
+            69,
+            20,
+            15,
+            69
+          ],
+          "edgeLabels": [
+            "A → B",
+            "A → A"
+          ],
+          "queryRows": [
+            [
+              "A",
+              "A",
+              15
+            ],
+            [
+              "A",
+              "B",
+              20
+            ],
+            [
+              "B",
+              "A",
+              30
+            ],
+            [
+              "B",
+              "C",
+              0
+            ],
+            [
+              "C",
+              "C",
+              -4
+            ],
+            [
+              "D",
+              "D",
+              null
+            ],
+            [
+              null,
+              "A",
+              8
+            ]
+          ],
+          "omittedInvalidEdges": 4,
+          "unchangedUrl": true
+        }
+      }
+    },
+    {
+      "title": "rendered Sankey edge pointer filters real linked card and clears correctly",
+      "project": "chromium-1366",
+      "status": "passed",
+      "durationMs": 15235,
+      "evidence": {
+        "runtime": {
+          "node": "v24.22.1",
+          "browser": "156.0.8078.79",
+          "browserSource": "explicit system executable",
+          "synthetic": true
+        },
+        "chart-pointer-result": {
+          "synthetic": true,
+          "interaction": "real mouse hover-confirmed edge; Control+click replaces two endpoint filter context",
+          "weightSums": [
+            69,
+            20,
+            15,
+            69
+          ],
+          "edgeLabels": [
+            "A → B",
+            "A → A"
+          ],
+          "queryRows": [
+            [
+              "A",
+              "A",
+              15
+            ],
+            [
+              "A",
+              "B",
+              20
+            ],
+            [
+              "B",
+              "A",
+              30
+            ],
+            [
+              "B",
+              "C",
+              0
+            ],
+            [
+              "C",
+              "C",
+              -4
+            ],
+            [
+              "D",
+              "D",
+              null
+            ],
+            [
+              null,
+              "A",
+              8
+            ]
+          ],
+          "omittedInvalidEdges": 4,
+          "unchangedUrl": true
+        }
+      }
+    },
+    {
+      "title": "rendered Sankey edge pointer filters real linked card and clears correctly",
+      "project": "chromium-375",
+      "status": "passed",
+      "durationMs": 14431,
+      "evidence": {
+        "runtime": {
+          "node": "v24.22.1",
+          "browser": "156.0.8078.79",
+          "browserSource": "explicit system executable",
+          "synthetic": true
+        },
+        "chart-pointer-result": {
+          "synthetic": true,
+          "interaction": "real mouse hover-confirmed edge; Control+click replaces two endpoint filter context",
+          "weightSums": [
+            69,
+            20,
+            15,
+            69
+          ],
+          "edgeLabels": [
+            "A → B",
+            "A → A"
+          ],
+          "queryRows": [
+            [
+              "A",
+              "A",
+              15
+            ],
+            [
+              "A",
+              "B",
+              20
+            ],
+            [
+              "B",
+              "A",
+              30
+            ],
+            [
+              "B",
+              "C",
+              0
+            ],
+            [
+              "C",
+              "C",
+              -4
+            ],
+            [
+              "D",
+              "D",
+              null
+            ],
+            [
+              null,
+              "A",
+              8
+            ]
+          ],
+          "omittedInvalidEdges": 4,
+          "unchangedUrl": true
+        }
+      }
+    }
+  ]
+}

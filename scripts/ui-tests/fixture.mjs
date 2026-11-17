@@ -22,7 +22,7 @@ export const test = base.extend({
     const env = Object.fromEntries(Object.entries(process.env).filter(([key]) => !/^(CC_|CUSTOMCHARTS_TEST_)/.test(key)));
     let child;
     try {
-      if (!['', '--report-parameter', '--page-filter'].includes(seedMode)) throw new Error('Unsupported owned UI fixture mode');
+      if (!['', '--report-parameter', '--page-filter', '--sankey'].includes(seedMode)) throw new Error('Unsupported owned UI fixture mode');
       await execute(['scripts/seed-manufacturing-review.ts', ...(seedMode ? [seedMode] : []), fixture], env);
       const port = await new Promise((resolve, reject) => {
         const server = createServer(); server.on('error', reject); server.listen(0, '127.0.0.1', () => {
@@ -50,7 +50,7 @@ export const test = base.extend({
   auditedPage: async ({page, app, browser}, provide, info) => {
     await info.attach('runtime', {body:JSON.stringify({node:process.version,browser:browser.version(),browserSource:process.env.CC_BROWSER_CHROMIUM ? 'explicit system executable' : 'Playwright matching binary',synthetic:true}),contentType:'application/json'});
     const errors = [], external = [];
-    page.on('pageerror', error => errors.push(String(error)));
+    page.on('pageerror', error => errors.push(error.stack || String(error)));
     page.on('console', message => { if (message.type()==='error') errors.push(message.text()); });
     await page.context().route('**/*', route => {
       if (new URL(route.request().url()).origin !== app) { external.push(route.request().url()); return route.abort(); }

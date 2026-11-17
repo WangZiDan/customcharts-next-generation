@@ -1,0 +1,56 @@
+{
+  "stats": {
+    "startTime": "2026-11-17T14:37:01.362Z",
+    "duration": 41945.062,
+    "expected": 2,
+    "skipped": 0,
+    "unexpected": 1,
+    "flaky": 0
+  },
+  "results": [
+    {
+      "title": "rendered Sankey edge pointer filters real linked card and clears correctly",
+      "project": "chromium-1440",
+      "status": "passed",
+      "errors": [],
+      "runtime": [
+        {
+          "node": "v24.22.1",
+          "browser": "156.0.8078.79",
+          "browserSource": "explicit system executable",
+          "synthetic": true
+        }
+      ]
+    },
+    {
+      "title": "rendered Sankey edge pointer filters real linked card and clears correctly",
+      "project": "chromium-1366",
+      "status": "passed",
+      "errors": [],
+      "runtime": [
+        {
+          "node": "v24.22.1",
+          "browser": "156.0.8078.79",
+          "browserSource": "explicit system executable",
+          "synthetic": true
+        }
+      ]
+    },
+    {
+      "title": "rendered Sankey edge pointer filters real linked card and clears correctly",
+      "project": "chromium-375",
+      "status": "failed",
+      "errors": [
+        "Error: browser runtime/console errors\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 4\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"[customcharts] Cannot read properties of undefined (reading 'getRawIndex')\",\u001b[39m\n\u001b[31m+   \"TypeError: Cannot read properties of undefined (reading 'getRawIndex')\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n\n   at fixture.mjs:60\n\n  58 |     });\n  59 |     await provide(page);\n> 60 |     expect(errors,'browser runtime/console errors').toEqual([]);\n     |                                                     ^\n  61 |     expect(external,'unexpected external requests').toEqual([]);\n  62 |   }\n  63 | });\n    at Object.auditedPage (/workspace/shared/customcharts-next-ui-business-e2e/scripts/ui-tests/fixture.mjs:60:53)"
+      ],
+      "runtime": [
+        {
+          "node": "v24.22.1",
+          "browser": "156.0.8078.79",
+          "browserSource": "explicit system executable",
+          "synthetic": true
+        }
+      ]
+    }
+  ]
+}

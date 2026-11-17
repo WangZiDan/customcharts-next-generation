@@ -67,3 +67,21 @@ The exact combined suite ran **10 passed, 2 intentionally skipped, 0 failed**, 7
 - These extend the earlier coverage gap for **positive authorized** typed customer navigation and button/slicer-driven linked outputs. They do not claim arbitrary chart point-click interactions, hostile-token testing, all ACL permutations or complete accessibility.
 - Lint, TypeScript/frontend build passed; Node unit/integration tests **356/356** passed. The original smoke suite also ran as part of the exact combined check.
 - [Actual machine-readable results](docs/screenshots/2026-11-17/ui-business/results.json), [1440 customer target](docs/screenshots/2026-11-17/ui-business/customer-target-1440.jpg), [375 customer target](docs/screenshots/2026-11-17/ui-business/customer-target-375.jpg), [same-page before](docs/screenshots/2026-11-17/ui-business/filter-before-1440.jpg), [after](docs/screenshots/2026-11-17/ui-business/filter-after-1440.jpg), [restored](docs/screenshots/2026-11-17/ui-business/filter-restored-1440.jpg).
+
+## Chart-pointer regression: real mobile failure, not release-ready
+
+2026-11-17: real Sankey-edge selection tests completed at1440/1366 but375 failed the runtime-error guard. All numeric assertions reached69→20→15→69, but ECharts emitted `Cannot read properties of undefined (reading 'getRawIndex')`, displayed a red error toast and malformed graph. Therefore result is **2 passed /1 failed**, not a successful responsive feature. [Failure screenshot](docs/screenshots/2026-11-17/chart-linkage-failure/mobile-runtime-error.jpg) and [results](docs/screenshots/2026-11-17/chart-linkage-failure/results.json) preserve evidence. Follow-up underlying lifecycle diagnosis/fix required; no error suppression permitted. Values are SUM(weight), not row counts.375 currently disables single-column Sankey; actual fit-width canvas was tested with a real mouse pointer.
+
+## Sankey lifecycle fix: final real responsive verification
+
+The preceding mobile failure is repaired by a bounded lifecycle change: synchronous ECharts option updates only when entering, updating or leaving Sankey. Ordinary chart families retain previous lazy scheduling. Diagnostic stack showed old edge `mouseout` reaching Sankey `getDataParams` after the model changed but before deferred graph-store rebuild. No event/error suppression or data/configuration changes were made.
+
+**Final strengthened run:** started `2026-11-17T14:45:44.310Z`, **3 passed, 0 failed/skipped, 48.0s** at1440/1366/375. Tests use actual hover-confirmed edge pointer clicks and verify SUM(weight)69→20→15→69, both endpoint filter conditions, clear, same URL, no page/console errors, and actual final-right-stage painted pixels before screenshots. [Final result](docs/screenshots/2026-11-17/chart-linkage-fixed/results.json).
+
+The same production fix also passed three repeated375 runs (41.6s); that earlier repetition preceded the stronger screenshot readiness guard and is reported separately in [repeat summary](docs/screenshots/2026-11-17/chart-linkage-fixed/repeated-mobile-summary.json), not substituted for the final run.
+
+[375 before repair: error toast](docs/screenshots/2026-11-17/chart-linkage-failure/mobile-runtime-error.jpg) → [375 real selected A→B](docs/screenshots/2026-11-17/chart-linkage-fixed/chart-edge-ab-375.jpg) → [375 cleared and fully rendered](docs/screenshots/2026-11-17/chart-linkage-fixed/chart-cleared-375.jpg). The final selected screenshots are real browser captures, inspected for complete graph rendering rather than merely successful card totals.
+
+Lint/typecheck/build passed; **355 Node tests passed**, including two update-policy tests. No dependency changes. This is not mobile touch certification:375 uses desktop Chromium pointer and fit-width layout, and Sankey single-column remains disabled. Narrow-screen readability remains a product limitation. Full combined/post-integration CI and unrelated chart regression remain parent release gates.
+
+Exact integrated run (released business-regression baseline): **13 Playwright passes, 2 intentional desktop-only skips, 0 failures**, with **358** complete Node tests. The linked JSON now represents that integrated run, not the previous focused pilot. No chart-related runtime errors found in the tested states.

@@ -182,3 +182,7 @@ UI4-10组合：从独立341测试候选rebase到ce7c32b设备预览证据，保�
 ## 2026-11-17 · 业务浏览器回归用例
 
 - Dot 云端和原生子代理编写与验证，不另发 Work/Codex 任务、不购买 Credits。真实三宽度合成数据测试，区域/对象保持；组合 CI 356、组合 UI 10通过2预期跳过。 [截图和机器记录](screenshots/2026-11-17/ui-business/README.md)。
+
+## 2026-11-17 · 桑基图真实指针联动与窄屏重绘
+
+- Dot 云端与原生子代理，未调用另行 Work/Codex 任务或购买 Credits。以真实图形复现并修复生命周期错误，组合 CI 358、组合 Chromium 13过2预期跳过；实际合成 SQLite SUM 和绘图状态测试。见 [浏览器证据](screenshots/2026-11-17/chart-linkage-fixed/README.md)。

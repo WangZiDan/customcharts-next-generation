@@ -6,6 +6,7 @@ import * as echarts from 'echarts/core';
 import { LabelLayout } from 'echarts/features';
 import { CanvasRenderer } from 'echarts/renderers';
 import type { PointSel } from './chartOption.ts';
+import { requiresSynchronousChartUpdate } from './chart-update-policy.ts';
 
 echarts.use([SankeyChart, CustomChart, RadarChart, RadarComponent, HeatmapChart, VisualMapComponent, BarChart, LineChart, PieChart, ScatterChart, FunnelChart, TreemapChart, GaugeChart, GridComponent, TooltipComponent, LegendComponent, DataZoomComponent, LabelLayout, CanvasRenderer]);
 
@@ -22,6 +23,7 @@ export function EChart({ option, dpr, onPoint, onBlank }: Props) {
   const chart = useRef<ReturnType<typeof echarts.init> | null>(null);
   const handlers = useRef({ onPoint, onBlank });
   handlers.current = { onPoint, onBlank };
+  const appliedOption = useRef<unknown>(null);
   const latestOption = useRef(option);
   latestOption.current = option;
   // 像素比按 0.25 一档取整，窗口大小微调时不必反复重建
@@ -32,6 +34,7 @@ export function EChart({ option, dpr, onPoint, onBlank }: Props) {
     const c = echarts.init(el.current, null, { renderer: 'canvas', devicePixelRatio: bucket });
     chart.current = c;
     c.setOption(latestOption.current, { notMerge: true });
+    appliedOption.current = latestOption.current;
     c.on('click', (p: any) => {
       const sel = p?.data?.sel as PointSel | null | undefined;
       const ev = p?.event?.event as MouseEvent | undefined;
@@ -50,7 +53,12 @@ export function EChart({ option, dpr, onPoint, onBlank }: Props) {
   }, [bucket]);
 
   useEffect(() => {
-    chart.current?.setOption(option, { replaceMerge: ['series', 'xAxis', 'yAxis', 'grid', 'legend', 'dataZoom', 'visualMap'], lazyUpdate: true });
+    const c = chart.current;
+    if (!c) return;
+    // lazyUpdate mutates the ECharts model before its graph stores are rebuilt.
+    // A pointer event during that gap can reference an old edge in the new model.
+    c.setOption(option, { replaceMerge: ['series', 'xAxis', 'yAxis', 'grid', 'legend', 'dataZoom', 'visualMap'], lazyUpdate: !requiresSynchronousChartUpdate(appliedOption.current, option) });
+    appliedOption.current = option;
   }, [option]);
 
   return <div ref={el} className="echart" />;

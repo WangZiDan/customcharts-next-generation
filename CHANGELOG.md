@@ -305,3 +305,10 @@ CH-07原生门禁纠错：修复草稿排名查询参数被省略与即时查询
 - Real six business cases passed in combined 10-pass / 2 intentional-skip run (78.6s): customer target20 unique authorized orders; linked count/table670→6→670; published definition unchanged. No app runtime or dependency modifications.
 - Test seeder flags can now target an explicitly empty owned temporary directory while preserving previous invocation behavior.
 - [Run report](UI_TEST_REPORT.md), [screenshots/results](docs/screenshots/2026-11-17/ui-business/), [test guide](docs/ui-business-regression.md). No remote CI/push/dev merge claimed by this local task.
+
+## 2026-11-17 — Sankey pointer lifecycle regression repair
+
+- Actual edge-pointer testing found a375px ECharts stale-edge mouseout failure (`getRawIndex`). Preserved genuine failing screenshot and result instead of suppressing the error.
+- Made entering/updating/leaving Sankey synchronous while retaining lazy updates for other charts; no query/configuration or dependency replacement.
+- Real pointer A→B/A→A/clear now yields SUM(weight)69→20→15→69 at1440/1366/375. Final3/3 browser checks passed with painted-right-stage screenshot readiness;355Node tests/lint/build passed.
+- [Before/after evidence and limitations](UI_TEST_REPORT.md), [actual captures](docs/screenshots/2026-11-17/chart-linkage-fixed/).375 single-column Sankey and touch behavior remain unsupported/unverified respectively. No main merge or production operation.

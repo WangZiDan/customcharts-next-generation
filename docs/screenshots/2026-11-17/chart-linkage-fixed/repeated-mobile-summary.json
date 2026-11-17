@@ -1,0 +1,11 @@
+{
+  "scope": "Same production fix repeated at375, before stronger screenshot right-stage wait was added; not a substitute for final all-width run",
+  "stats": {
+    "startTime": "2026-11-17T14:43:51.828Z",
+    "duration": 41634.11,
+    "expected": 3,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}
