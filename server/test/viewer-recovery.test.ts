@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import vm from 'node:vm';
+import { mobilePageReason } from '../../web/src/canvas/mobile-layout.ts';
 import { transformWithOxc } from 'vite';
 
 // Exercise the actual Viewer request effect without a browser or new test dependencies.
@@ -15,7 +16,7 @@ const compiled = transformed.code
   .replace(/import ["'][^"']+["'];/g, '')
   .replace('export function Viewer', 'function Viewer') + '\nexports.Viewer = Viewer;';
 
-const report = { id: 'r', name: 'Recovered', doc: { pages: [{ id: 'p' }] } };
+const report = { id: 'r', name: 'Recovered', doc: { pages: [{ id: 'p', visuals: [] }] } };
 const flush = async () => { await Promise.resolve(); await Promise.resolve(); };
 
 function harness(review = false) {
@@ -29,14 +30,14 @@ function harness(review = false) {
   const exports: any = {};
   const ui = { Button: 'button', Spinner: 'spinner' };
   vm.runInNewContext(compiled, {
-    exports, document,
+    exports, document, window: { matchMedia: () => ({ matches: false }) },
     setInterval: (fn: () => void) => { poll = fn; return 1; }, clearInterval: () => {},
     cancelAnimationFrame: () => {}, requestAnimationFrame: () => 1,
     require: (name: string) => {
       if (name === 'react') return {
         useState: (initial: unknown) => {
           const i = stateIndex++;
-          if (!(i in states)) states[i] = initial;
+          if (!(i in states)) states[i] = typeof initial === 'function' ? initial() : initial;
           return [states[i], (value: any) => { states[i] = typeof value === 'function' ? value(states[i]) : value; }];
         },
         useRef: (initial: unknown) => refs[refIndex++] ?? (refs[refIndex - 1] = { current: initial }),
@@ -48,6 +49,7 @@ function harness(review = false) {
         useParams: () => ({ id: 'r' }), useNavigate: () => () => {},
         useSearchParams: () => [new URLSearchParams(review ? 'review=1' : ''), () => {}],
       };
+      if (name === '../canvas/mobile-layout.ts') return { mobilePageReason };
       if (name === '../api.ts') return { api: { published: load, review: load } };
       if (name === '../auth.tsx') return { useAuth: () => ({ user: null }) };
       if (name === './Portal.tsx') return { usePublications: () => ({ index: menus ? { menus } : null, recordRecent: (id: string) => visits.push(id) }) };
@@ -70,8 +72,8 @@ function harness(review = false) {
     poll: () => poll(), retry: () => refs[0]!.current(), calls: () => calls,
   };
 }
-// Hook order: publishing, report, error, refreshing, stale.
-const REPORT = 1, ERROR = 2, REFRESHING = 3, STALE = 4;
+// Hook order: publishing, compactReading, smallScreen, report, error, refreshing, stale.
+const REPORT = 3, ERROR = 4, REFRESHING = 5, STALE = 6;
 
 for (const review of [false, true]) {
   test(`Viewer ${review ? 'review' : 'published'} recovers from initial failure through polling`, async () => {

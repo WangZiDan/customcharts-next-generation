@@ -173,3 +173,11 @@ Validation: `npm run ci` passed (266 tests, 0 failures/skips; ESLint, both TypeS
 These are local tests, not native mouse-browser evidence. True Chromium drag, zoom/edge, reload and responsive screenshots are a separate pending parent gate. Fixture/steps: [UI5-01](docs/ui-stage5-library-drag.md). No external database compatibility claims or production operations in this UI-only increment.
 
 - 组件库拖放：274 自动化测试，真实 Chromium 1440/1366 px 拖放前后、撤销重做及重开、覆盖对象不改绑定、旧字段拖放取数；375px 触屏点击替代。[截图](docs/screenshots/2026-11-17/next/library-drag/README.md)。
+
+## 2026-11-17 · MR-01 compact published mobile reader
+
+`npm run ci`: **277 passed, 0 failed/skipped**, ESLint, both TypeScript checks, Vite build and actual Node/SQLite/HTML runtime smoke passed. New layout tests cover ordering and original object identity/no document mutation, bounded frames, safe text, unsupported/connected/overlapping/invalid/empty fallbacks. Existing Viewer recovery harness includes new layout state and all recovery tests pass.
+
+Native 375px matched screenshots, actual query counts on toggle, filter/navigation preservation, desktop geometry and PNG restoration remain parent browser gates. No claim that unit tests replace those. Fixture port8809 and explicit scope: [MR-01](docs/ui-mobile-reader.md).
+
+- 手机单列阅读：277 自动化测试，Chromium 375px 同报表前后、44px 触点、切换零新查询、991/3,000、权限、复杂回退及 PNG 原稿比；桌面 1440/1366 同布局。[证据](docs/screenshots/2026-11-17/next/mobile-reader/README.md)。

@@ -91,7 +91,10 @@ export interface CanvasContext {
   at: { x: number; y: number };
 }
 
+import { mobileLayout } from "./mobile-layout.ts";
+
 interface Props {
+  compactReading?: boolean;
   mode: "draft" | "published";
   reportId: string;
   page: Page;
@@ -221,6 +224,7 @@ export function ReportCanvas({
   canExport = false,
   bare = false,
   filterBar = false,
+  compactReading = false,
 }: Props) {
   const theme = useMemo(() => themeOf(themeDef), [themeDef]);
   const wrap = useRef<HTMLDivElement>(null);
@@ -282,7 +286,8 @@ export function ReportCanvas({
             : (avail.w - pad * 2) / page.width,
         )
       : 1;
-  const scale = bare ? 1 : zoom === "fit" || zoom === "page" ? fit : zoom;
+  const compact = useMemo(() => compactReading && mode === "published" && !edit && !bare && !hires && avail.w <= 600 ? mobileLayout(page, Math.floor(avail.w) - 16) : null, [compactReading, mode, edit, bare, hires, avail.w, page]);
+  const scale = compact ? 1 : bare ? 1 : zoom === "fit" || zoom === "page" ? fit : zoom;
   useEffect(() => onScale?.(scale), [scale, onScale]);
 
   const stateOf = useCallback(
@@ -844,8 +849,8 @@ export function ReportCanvas({
 
   const background = page.background ?? theme.page;
   const pageStyle: CSSProperties = {
-    width: page.width,
-    height: page.height,
+    width: compact?.width ?? page.width,
+    height: compact?.height ?? page.height,
     transform: `scale(${scale})`,
     background,
   };
@@ -913,7 +918,7 @@ export function ReportCanvas({
       )}
       <div
         ref={wrap}
-        className={cx("canvas-wrap", !edit && "readonly", bare && "bare")}
+        className={cx("canvas-wrap", !edit && "readonly", bare && "bare", compact && "compact-reading")}
         onPointerDown={(e) => {
           if (
             e.target === e.currentTarget ||
@@ -927,7 +932,7 @@ export function ReportCanvas({
       >
         <div
           className="canvas-sizer"
-          style={{ width: page.width * scale, height: page.height * scale }}
+          style={{ width: (compact?.width ?? page.width) * scale, height: (compact?.height ?? page.height) * scale }}
         >
           <div
             ref={pageEl}
@@ -955,7 +960,7 @@ export function ReportCanvas({
             onDragLeave={(e) => e.target === e.currentTarget && setDropOn(null)}
             onDrop={(e) => (e.target === e.currentTarget || getDrag()?.kind === "component") && dropOnPage(e)}
           >
-            {ordered.map((v) => {
+            {(compact?.ordered ?? ordered).map((v) => {
               const selected = selectedSet.has(v.id);
               return (
                 <div
@@ -970,10 +975,10 @@ export function ReportCanvas({
                     pending?.target?.id === v.id && "link-target",
                   )}
                   style={{
-                    left: v.x,
-                    top: v.y,
-                    width: v.w,
-                    height: v.h,
+                    left: compact?.frames.get(v.id)?.x ?? v.x,
+                    top: compact?.frames.get(v.id)?.y ?? v.y,
+                    width: compact?.frames.get(v.id)?.w ?? v.w,
+                    height: compact?.frames.get(v.id)?.h ?? v.h,
                     zIndex: v.z,
                   }}
                   onPointerDown={(e) => pressVisual(e, v)}

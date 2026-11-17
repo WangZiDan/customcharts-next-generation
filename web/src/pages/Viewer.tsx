@@ -8,6 +8,7 @@ import {
 import type { PublishedReport, FilterDef } from "../../../shared/types.ts";
 import { api } from "../api.ts";
 import { useAuth } from "../auth.tsx";
+import { mobilePageReason } from "../canvas/mobile-layout.ts";
 import { ReportCanvas } from "../canvas/ReportCanvas.tsx";
 import { ExportMenu } from "../export/ExportMenu.tsx";
 import { Button, IconButton, Spinner, toast } from "../ui.tsx";
@@ -29,6 +30,14 @@ export function Viewer() {
   const review = params.get("review") === "1";
   const requestedPage = params.get("page");
   const [publishing, setPublishing] = useState(false);
+  const [compactReading, setCompactReading] = useState(false);
+  const [smallScreen, setSmallScreen] = useState(() => window.matchMedia("(max-width: 600px)").matches);
+  useEffect(() => {
+    const media = window.matchMedia("(max-width: 600px)");
+    const update = () => setSmallScreen(media.matches);
+    media.addEventListener("change", update);
+    return () => media.removeEventListener("change", update);
+  }, []);
   const { user } = useAuth();
   const { index, recordRecent } = usePublications();
   const [report, setReport] = useState<PublishedReport | null>(null);
@@ -260,7 +269,7 @@ export function Viewer() {
   };
 
   return (
-    <div className="viewer viewer-workspace next-reader">
+    <div className={`viewer viewer-workspace next-reader ${smallScreen && !review && compactReading && page && !mobilePageReason(page) ? "mobile-reader-active" : ""}`}>
       <div ref={stage} className={`viewer-stage ${full ? "is-fullscreen" : ""}`} data-overlay-root={full ? "" : undefined} role={full ? "dialog" : "region"} aria-modal={full || undefined} aria-label={`${reportName}看板`}>
         {stale && <div className="viewer-stale" role="status">
           <CircleAlert size={14} aria-hidden="true" />
@@ -343,10 +352,14 @@ export function Viewer() {
               clearContext={() => { if (page) setPageContext(old => ({ ...old, [page.id]: [] })); }} />
           </div>
           <div className="reader-document">
+        {smallScreen && !review && page && <div className="mobile-reading-control">
+          <button type="button" aria-pressed={compactReading && !mobilePageReason(page)} disabled={!!mobilePageReason(page)} onClick={() => setCompactReading(value => !value)}>{compactReading && !mobilePageReason(page) ? "恢复原始画布" : "手机单列阅读"}</button>
+          <span role="status">{mobilePageReason(page) ?? (compactReading ? "单列阅读 · 不改变已保存布局" : "可切换为易读的单列布局")}</span>
+        </div>}
         {review && <div className="viewer-context">正在预览已保存的设计，发布后才会更新展示页面。</div>}
         {page && !!pageContext[page.id]?.length && <div className="viewer-context"><span>正在查看上一页所选记录</span><Button size="sm" variant="ghost" onClick={() => setPageContext((p) => ({ ...p, [page.id]: [] }))}>清除跳转筛选</Button></div>}
         {page ? <ReportCanvas
-          filterBar zoom={zoom} onScale={setScale} key={page.id} mode={review ? "draft" : "published"}
+          compactReading={smallScreen && compactReading && !review} filterBar zoom={zoom} onScale={setScale} key={page.id} mode={review ? "draft" : "published"}
           reportId={report.id} page={page} pageIds={report.doc.pages.map(p => p.id)} model={report.model} themeDef={report.doc.theme}
           reportFilters={[...(report.doc.filters ?? []), ...(pageContext[page.id] ?? []), ...(readerFilters[page.id] ?? [])]} refreshToken={token}
           onGotoPage={(nextId, filters) => {

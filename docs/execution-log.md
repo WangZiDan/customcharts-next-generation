@@ -81,3 +81,7 @@ Dot 内部原生代理在独立本地 detached 工作区实现；没有新 Codex
 ## 2026-11-17 · UI5-01 library drag insertion
 
 Dot 内部原生代理在独立 detached 工作区完成单项拖放增量；未新建 Codex/Work 委派，无新增依赖、付费服务或 Credits。实际修改现有拖放/编辑历史，不是模拟点击；本地测试与合成端口 8807 夹具见 [记录](ui-stage5-library-drag.md)。父任务负责真实鼠标浏览器检查、截图与 GitHub/dev；不触及 main 或生产。
+
+## 2026-11-17 · MR-01 mobile reading
+
+Dot 内部原生子代理在独立 detached 工作区执行；无新 Codex/Work 委派、新依赖、额外 Credits 或付费服务。复用同一 ReportCanvas 与 VisualView，只派生显示布局，不更改已保存文档或数据授权。父任务负责真实375px前后、桌面与导出证据及远端门禁。

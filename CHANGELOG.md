@@ -124,3 +124,11 @@ Validation: `npm run ci` passed (266 tests, 0 failures/skips; ESLint, both TypeS
 - Acceptance/fixture: [UI5-01](docs/ui-stage5-library-drag.md). Browser screenshots and remote promotion pending parent verification.
 
 - 组件库拖入画布：[修改前后、缩放与真实字段绑定截图](docs/screenshots/2026-11-17/next/library-drag/README.md)。
+
+## 2026-11-17 · MR-01 compact mobile reading
+
+- Add explicit phone reading toggle for safely reflowable published pages, preserving original keyed components, filters and desktop configuration.
+- One-column readable cards/buttons/tables/simple charts; clear fallback for connectors, freeform and overlapping composition.
+- Desktop/designer/PDF remain fixed; PNG capture temporarily uses original geometry. [Scope and browser gates](docs/ui-mobile-reader.md).
+
+- 看板手机单列阅读：[同屏前后、筛选和回退实拍](docs/screenshots/2026-11-17/next/mobile-reader/README.md)。
