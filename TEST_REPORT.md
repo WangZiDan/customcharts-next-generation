@@ -273,3 +273,10 @@ Actual PDF writer with a valid4×4 synthetic JPEG produced a1-page PDF1.4; local
 - 与已验证Radar证据1106714合并后的完整CI：311通过，0失败/跳过；ESLint、双TS、Vite构建和真实后端/SQLite/HTML启动再次通过。仅本地rebase，无远端推送。
 
 - 手机筛选条：[真实 Chromium 320/375/1366/1440、前后对照、长条件和深色](docs/screenshots/2026-11-17/next/mobile-filter-bar/README.md)；组合 CI 311通过，隔离数据权限和保存快照不变。
+
+## UI1-03 手机单列文字
+- React真实渲染/属性验证及布局边界测试，覆盖中文、换行、大字号、超长上限、转义和原始对象不变。
+- 320/375真实浏览器、首尾滚动、主题和原始/导出几何尚待验收。
+- 全量npm run ci：314通过，0失败/跳过；ESLint、双TypeScript、Vite和真实后端/SQLite/HTML启动通过。独立合成reset fixture创建和SQL/权限自检通过。
+
+- 手机单列文字：[真实 Chromium 320/375/1366/1440 与原尺寸 PNG](docs/screenshots/2026-11-17/next/mobile-plain-text/README.md)；314项自动化通过，保存快照不变。

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { mobileLayout, mobilePageReason } from '../../web/src/canvas/mobile-layout.ts';
+import { mobileLayout, mobilePageReason, mobileTextHeight } from '../../web/src/canvas/mobile-layout.ts';
 import type { Page, Visual } from '../../shared/types.ts';
 const visual = (id: string, type: Visual['type'], x:number, y:number): Visual => ({ id,type,x,y,w:200,h:64,z:1,wells:{},filters:[],format:{} });
 const page: Page = { id:'p', name:'test', width:1280, height:900, filters:[], visuals:[visual('table','table',24,430), visual('button','actionButton',640,110), visual('card','card',24,100)] };
@@ -31,4 +31,19 @@ test('plain text heading is safe and has bounded scrollable reading space', () =
   const layout = mobileLayout({...page, visuals:[heading,...page.visuals]},343)!;
   assert.equal(layout.ordered[0],heading);
   assert.equal(layout.frames.get('heading')!.h,96);
+});
+
+
+test('compact plain text reserves bounded wrap/newline height while keeping authored geometry untouched', () => {
+  const heading = { ...visual('heading','text',0,0), format: { text: { content: '部门订单目标页 | 合成数据 · 非真实经营数据', fontSize: 24 } } };
+  const before = JSON.stringify(heading);
+  const narrow = mobileTextHeight(heading, 256), wide = mobileTextHeight(heading, 320);
+  assert.ok(narrow > 96 && narrow >= wide);
+  assert.ok(mobileTextHeight({ ...heading, format: { text: { content: '甲\n乙\n丙\n丁', fontSize: 36 } } }, 256) >= 4 * 36 * 1.4 + 24);
+  assert.equal(mobileTextHeight({ ...heading, format: { text: { content: '甲'.repeat(10000), fontSize: 120 } } }, 256), 480);
+  assert.equal(mobileTextHeight({ ...heading, format: { text: { content: '', fontSize: 120 } } }, 256) <= 480, true);
+  const result = mobileLayout({ ...page, visuals: [heading, ...page.visuals] }, 280)!;
+  assert.equal(result.frames.get('heading')!.h, narrow);
+  assert.equal(JSON.stringify(heading), before);
+  assert.equal(heading.h, 64);
 });

@@ -212,3 +212,9 @@ Validation: `npm run ci` passed (266 tests, 0 failures/skips; ESLint, both TypeS
 - [范围与原生验收](docs/ui-mobile-filter-bar.md)。浏览器截图和远端门禁待根任务。
 
 - 手机筛选条：[真实 Chromium 320/375/1366/1440、前后对照、长条件和深色](docs/screenshots/2026-11-17/next/mobile-filter-bar/README.md)；组合 CI 311通过，隔离数据权限和保存快照不变。
+
+## UI1-03 手机单列文本防裁切（本地候选）
+- 长标题按文本/字号/换行预留有界高度，溢出采用安全对齐和可滚动、不压缩的纯文本子块；原画布/保存/导出尺寸不变。
+- [实现与验收](docs/ui-mobile-plain-text.md)，真实浏览器与远端待根任务。
+
+- 手机单列文字：[真实 Chromium 320/375/1366/1440 与原尺寸 PNG](docs/screenshots/2026-11-17/next/mobile-plain-text/README.md)；314项自动化通过，保存快照不变。

@@ -32,6 +32,7 @@ import {
 import { Checkbox, Dropdown, cx, toast } from "../ui.tsx";
 import { EChart } from "./EChart.tsx";
 import { ActionButton } from "./ActionButton.tsx";
+import { PlainText } from "./PlainText.tsx";
 import { ProgressCard } from "./ProgressCard.tsx";
 import { TrendKpi } from "./TrendKpi.tsx";
 import { FlowCard } from "./FlowCard.tsx";
@@ -627,31 +628,7 @@ export const VisualView = memo(function VisualView({
       />
     );
   } else if (visual.type === "text") {
-    body = (
-      <div
-        className="text-visual"
-        style={{
-          fontSize: fmt.text.fontSize,
-          color: fmt.text.color ?? theme.text,
-          fontWeight: fmt.text.bold ? 650 : 400,
-          textAlign: fmt.text.align as CSSProperties["textAlign"],
-          justifyContent:
-            fmt.text.valign === "middle"
-              ? "center"
-              : fmt.text.valign === "bottom"
-                ? "flex-end"
-                : "flex-start",
-        }}
-      >
-        {fmt.text.content ? (
-          <div>{fmt.text.content}</div>
-        ) : host.editable ? (
-          <div style={{ color: theme.muted, fontWeight: 400 }}>
-            在右侧「格式」里输入文字
-          </div>
-        ) : null}
-      </div>
-    );
+    body = <PlainText text={fmt.text} color={theme.text} muted={theme.muted} editable={host.editable} />;
   } else if (visual.type === "parentChildTable") {
     body = error ? (
       <QueryGuide visual={visual} error={error} code={errorCode} retry={() => setRetry((n) => n + 1)} />

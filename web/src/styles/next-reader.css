@@ -113,7 +113,9 @@
 
 .compact-reading .vz-title, .compact-reading .slicer, .compact-reading .grid-wrap { font-size:14px !important; }
 
-.compact-reading .text-visual { overflow:auto; white-space:pre-wrap; overflow-wrap:anywhere; }
+/* Safe alignment keeps the first line reachable when bounded plain text overflows. */
+.compact-reading .text-visual { overflow:auto; white-space:pre-wrap; overflow-wrap:anywhere; justify-content:var(--reading-text-alignment, flex-start) !important; overscroll-behavior:contain; }
+.compact-reading .text-visual > div { flex:0 0 auto; min-width:0; }
 
 
 /* Filter controls are siblings of the canvas, not descendants of compact-reading. */
