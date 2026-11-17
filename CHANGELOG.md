@@ -51,3 +51,11 @@
 - lint/build/test:ci 253 通过；实际 2301 load、18408 query 全通过。[测量与限制](PERFORMANCE_REPORT.md)。未测试外部服务端数据库；截图由父任务另验，本地 AI 提交未发布。
 
 - P2-01 [真实运行的基准看板](docs/screenshots/2026-11-17/next/query-performance/after.jpg)与 [性能数据](PERFORMANCE_REPORT.md)。未改变产品样式或引擎。
+
+## 未发布 · P2-02 数据库兼容证据刷新
+
+- 在当前 Next 源码上重跑隔离 SQLite（11）、MySQL 8.4.10（16）及 PostgreSQL 17.11（12）检查，刷新覆盖边界与复现方法，纠正外库 gate 文档中过时的环境描述。
+- 完整 CI 253 本地测试通过；无产品/依赖/架构改动。SQL Server 仍无获准运行时，保留实库未验证，明确 3 项直接编译断言和真实实例 16 项验收步骤。
+- 当前 Chromium 截图由父任务另行验收，尚无本轮截图；未推送、未变更 dev/main 或部署。
+
+- 数据库复验：[SQLite 连接和字段目录实际截图](docs/screenshots/2026-11-17/next/database-matrix/after.jpg)。

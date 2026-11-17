@@ -92,3 +92,13 @@
 - 初始开发测量对旧取整金额常量的严格校验失败，已记录并修正 benchmark oracle；最终测量在 CI 后运行，不隐去失败或据此修改产品引擎。原始本地日志 `/tmp/customcharts-p2-{ci,build}.log` 和 benchmark JSON；摘要随源码保存。
 
 - P2-01 补充：真实 Chromium 登录、加载及刷新本次测量的合成看板场景已验证。[实际截图](docs/screenshots/2026-11-17/next/query-performance/README.md)。
+
+## P2-02 · 当前树数据库复测 · 2026-11-17
+
+- 测试基线 `a21e4f4` / tree `7329e57e55a46b7427b625315e6b97d53d277311`；文档改动不改变受测源码。Node 24.22.1 / npm 11.9.0，复用依赖。
+- `npm run ci` 退出 0：lint、双工作区类型检查、构建、253 本地测试（0 失败/跳过）、真实后端及 SQLite readiness 通过；跟踪文件策略 289 文件通过。
+- 独立 SQLite suite 11/11；全 SQL 单测 8/8，其中 3 项直接 MSSQL 编译断言、1 项含连接串解析；不是 SQL Server 实库。
+- 新临时 MySQL 8.4.10 实例严格模式 16/16；新 PostgreSQL 17.11 实例独立金标断言 12/12。数据均为合成，结束时服务停止且 fixture 清理，旧 A/B 夹具未动。详细范围、版本、命令、日志位置、SQL Server 未验证理由及父任务 UI 步骤见 [数据库报告](DATABASE_TEST_REPORT.md)。
+- 没有运行 Docker 三库 gate、SQL Server 实库、浏览器/截图、联网依赖审计或远端 Actions；不复用历史截图声称本轮通过。父任务负责当前提交真实 Chromium 与推广，仍待其实际记录。
+
+- 数据库复验补充：真实 Chromium 中 SQLite 3.53.4 连接成功，字段目录显示 sales_orders.order_date 为 DATE；[截图](docs/screenshots/2026-11-17/next/database-matrix/README.md)。仅为 SQLite 界面证据。

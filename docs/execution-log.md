@@ -51,3 +51,11 @@
 - 父任务委派现有 Pro Codex，在既有本地 AI checkout 基于 de7037d 扩展 benchmark/统计测试/性能文档；未派子代理、未使用 Work、未购买 Credits 或其他服务，具体账户用量不可见。
 - lint/build/test:ci 253 通过；修正初始开发测量暴露的取整 oracle 后，独占临时 SQLite 与真实 loopback Fastify 最终测量 2301 load / 18408 query 全成功。失败初测与最后结果均有本地原始日志，详细方法、结果、限制见 PERFORMANCE_REPORT.md。
 - 只做本地现有 AI 提交，无远端 mutation、PR、设置、分支删除或 dev/main 改动；无生产或外部 DB 服务。本任务不运行浏览器/截图，父任务按报告场景完成桌面证据及后续门禁。没有架构调优或新增依赖。
+
+## 2026-11-17 · P2-02 数据库兼容矩阵
+
+- 实际渠道：父任务委派现有 Pro Codex 执行；本任务未再委派代理、未调用 Work、未购买 Credits，具体额度变化无法核实。
+- 基线：AI `a21e4f4`，tree `7329e57e55a46b7427b625315e6b97d53d277311`，干净 checkout。父任务提供远端 AI `55ffba9345ee929dfadadb2f719d49cc7f95a6a5`，本任务未联网核验或修改远端。
+- 先检查旧 wrapper 的 A/B 硬编码路径及 socket 启动限制，再用临时 wrapper 对当前树建立新合成 fixture。SQLite 11、MySQL 16、PG 12 独立检查通过；CI 253 通过、跟踪文件策略通过。服务和夹具已清理；只复用既有官方 runtime，未安装软件或接受 EULA。
+- SQL Server 未发现可用服务运行时；仅记录真实编译测试，不把未执行项写成成功。完整命令、日志位置、wrapper 摘要和复现步骤见 DATABASE_TEST_REPORT.md。
+- 本地仅文档提交，父任务保留真实 Chromium、截图、远端 CI 与 dev 推广职责。本任务无远端/生产操作。

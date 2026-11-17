@@ -35,6 +35,6 @@ CUSTOMCHARTS_TEST_DEDICATED=1 CUSTOMCHARTS_TEST_STRICT=1 \
 
 Portable CI can run the first command block as a required job on a Docker-enabled x86-64 runner. No automatic GitHub workflow is introduced until the repository's CI owner chooses its trigger, image digest policy and licensing acceptance.
 
-## Verification performed here
+## Verification status · 2026-11-17
 
-Only syntax/type checking and fail-closed behavior without services can be checked in the provided executor. Docker/Podman and database services are unavailable. Real database initialization, authentication, generated SQL and assertions must be executed on a compatible runner before claiming compatibility.
+The three-container gate remains **unexecuted**: Docker/Podman and an eligible SQL Server runtime are unavailable, and no EULA was accepted. Separately, current Next tree `7329e57e55a46b7427b625315e6b97d53d277311` was tested using existing verified native MySQL 8.4.10 and PostgreSQL 17.11 binaries in newly owned disposable loopback instances: MySQL 16/16 extended tests (strict mode), PostgreSQL 12/12 independent assertions, SQLite 11/11 dedicated tests. This does not certify the Docker orchestration or SQL Server. See [current evidence, fixture isolation, reproducibility and SQL Server steps](../DATABASE_TEST_REPORT.md).
