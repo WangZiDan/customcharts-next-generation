@@ -156,3 +156,9 @@ Local chart-search ancestor `008e8d4`, exact source `bbc8fe5`: all **374 Node te
 - 未修改后端、API/schema、权限或依赖，未推送/合并 dev/main；待根线程整合 CI 与远端 UI 门禁。仅覆盖被删除的指标定义，不宣称已处理所有指标表达式内部字段失效。
 
 上一个独立任务「查看器目录与筛选键盘焦点」已通过 [GitHub 浏览器与视觉门禁](https://github.com/WangZiDan/customcharts-next-generation/actions/runs/44127722716) 及构建、安全检查；[提交 fae3bc4](https://github.com/WangZiDan/customcharts-next-generation/commit/fae3bc45613a0852992f51a1d7d207b5f2c1640e) 已同步 AI/dev。
+
+## 2026-11-17 · Authentication label interaction follow-up
+
+Login artwork was already hidden from accessibility APIs; reduced-motion and alert behavior existed. No invented artwork fix. A separately reproduced visible-label click gap is fixed only in auth markup with native label/input associations. Real baseline6/6 and candidate6/6 login/setup interactions at1440/1366/375 pass; 378 Node tests plus lint/types/build/runtime pass. Full login axe scans report zero violations; incomplete findings and screenshot provenance are retained in [evidence](docs/screenshots/2026-11-17/login-labels/README.md). First-run setup executes only in automatically deleted throwaway platform SQLite. UI-F07 artwork/manual screen-reader review remains open; hosted CI not yet claimed.
+
+上一项失效指标原位替换已实际同步到 AI/dev：[提交 6b98916](https://github.com/WangZiDan/customcharts-next-generation/commit/6b989165706f8a42ee192870b7773b42e292bd99)，[GitHub 浏览器与视觉门禁](https://github.com/WangZiDan/customcharts-next-generation/actions/runs/44129610536) 与构建、安全检查通过。

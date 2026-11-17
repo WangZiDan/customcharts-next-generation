@@ -1,0 +1,110 @@
+{
+  "baseline": "9800872d5781d8da51f56ad53c18b04829b661ad",
+  "localNodeTests": 378,
+  "browser": {
+    "startTime": "2026-11-17T16:48:14.919Z",
+    "duration": 19288.683,
+    "expected": 6,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "axe": [
+    {
+      "project": "chromium-1440",
+      "violationCount": 0,
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "targets": [
+            [
+              ".login-art-title"
+            ],
+            [
+              ".login-art-sub"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "project": "chromium-1366",
+      "violationCount": 0,
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "targets": [
+            [
+              ".login-art-title"
+            ],
+            [
+              ".login-art-sub"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "project": "chromium-375",
+      "violationCount": 0,
+      "incomplete": []
+    }
+  ],
+  "images": [
+    {
+      "file": "1440-before-label-click.jpg",
+      "sourcePngSha256": "b932e14a992a5f05c50aeac57161d9f44b9b5a1accbca552cc4ae82cc58d2301",
+      "dimensions": [
+        1440,
+        900
+      ],
+      "conversion": "JPEG quality88; no resize/crop/composite/generated content"
+    },
+    {
+      "file": "1440-after-label-click.jpg",
+      "sourcePngSha256": "94157c50fd16b38b31ef26d84543d1af0f42fe66cec3adedcbaa6f81b0c1eb21",
+      "dimensions": [
+        1440,
+        900
+      ],
+      "conversion": "JPEG quality88; no resize/crop/composite/generated content"
+    },
+    {
+      "file": "375-before-label-click.jpg",
+      "sourcePngSha256": "5f4c4cd7de21bc14edc329202b4892974894df313dafbafa5499453b23429338",
+      "dimensions": [
+        375,
+        900
+      ],
+      "conversion": "JPEG quality88; no resize/crop/composite/generated content"
+    },
+    {
+      "file": "375-after-label-click.jpg",
+      "sourcePngSha256": "4692f976944b693ca3c8b2a6b14f18158b1487c20f25f1fb4ce0cc84bc2a4287",
+      "dimensions": [
+        375,
+        900
+      ],
+      "conversion": "JPEG quality88; no resize/crop/composite/generated content"
+    },
+    {
+      "file": "1366-password-label-focus.jpg",
+      "sourcePngSha256": "6256020789148e98926b1c94a22eec82b199889e6cce36a7cbcc361b7d54bb7a",
+      "dimensions": [
+        1366,
+        900
+      ],
+      "conversion": "JPEG quality88; no resize/crop/composite/generated content"
+    },
+    {
+      "file": "375-setup-after.jpg",
+      "sourcePngSha256": "9e9c1b6860cb0a96fa5f6573aa5eb2160f8b4ba2844facedb7f96e1ec88854f1",
+      "dimensions": [
+        375,
+        900
+      ],
+      "conversion": "JPEG quality88; no resize/crop/composite/generated content"
+    }
+  ],
+  "scope": "Native Dot system Chromium; real isolated SQLite; not hosted CI"
+}

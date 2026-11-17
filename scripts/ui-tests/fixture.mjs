@@ -22,8 +22,8 @@ export const test = base.extend({
     const env = Object.fromEntries(Object.entries(process.env).filter(([key]) => !/^(CC_|CUSTOMCHARTS_TEST_)/.test(key)));
     let child;
     try {
-      if (!['', '--report-parameter', '--page-filter', '--sankey'].includes(seedMode)) throw new Error('Unsupported owned UI fixture mode');
-      await execute(['scripts/seed-manufacturing-review.ts', ...(seedMode ? [seedMode] : []), fixture], env);
+      if (!['', '--report-parameter', '--page-filter', '--sankey', '--first-setup'].includes(seedMode)) throw new Error('Unsupported owned UI fixture mode');
+      if (seedMode !== '--first-setup') await execute(['scripts/seed-manufacturing-review.ts', ...(seedMode ? [seedMode] : []), fixture], env);
       const port = await new Promise((resolve, reject) => {
         const server = createServer(); server.on('error', reject); server.listen(0, '127.0.0.1', () => {
           const port = server.address().port; server.close(() => resolve(port));

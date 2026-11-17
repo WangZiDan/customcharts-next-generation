@@ -1,4 +1,4 @@
-import { createContext, useCallback, useContext, useEffect, useState } from 'react';
+import { createContext, useCallback, useContext, useEffect, useId, useState } from 'react';
 import type { FormEvent, ReactNode } from 'react';
 import { CircleAlert } from 'lucide-react';
 import type { AuthState, User } from '../../shared/types.ts';
@@ -70,6 +70,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 }
 
 function LoginPage({ setup, onDone }: { setup: boolean; onDone: () => Promise<void> }) {
+  const fieldId = useId();
   const [username, setUsername] = useState('');
   const [displayName, setDisplayName] = useState('');
   const [password, setPassword] = useState('');
@@ -116,20 +117,20 @@ function LoginPage({ setup, onDone }: { setup: boolean; onDone: () => Promise<vo
         </div>
         <h1>{setup ? '创建第一个账号' : '登录'}</h1>
         <p className="muted">{setup ? '这是第一次使用。先创建一个管理员账号，之后可以在「账号」里添加其他人。' : '登录后按账号权限查看、设计或发布看板。'}</p>
-        <Field label="用户名">
-          <TextInput value={username} onChange={(e) => setUsername(e.target.value)} autoFocus autoComplete="username" aria-label="用户名" name="username" />
+        <Field label={<label htmlFor={`${fieldId}-username`}>用户名</label>}>
+          <TextInput value={username} onChange={(e) => setUsername(e.target.value)} autoFocus autoComplete="username" aria-label="用户名" name="username" id={`${fieldId}-username`} />
         </Field>
         {setup && (
-          <Field label="显示名（可不填）">
-            <TextInput value={displayName} onChange={(e) => setDisplayName(e.target.value)} aria-label="显示名（可不填）" name="displayName" />
+          <Field label={<label htmlFor={`${fieldId}-displayName`}>显示名（可不填）</label>}>
+            <TextInput value={displayName} onChange={(e) => setDisplayName(e.target.value)} aria-label="显示名（可不填）" name="displayName" id={`${fieldId}-displayName`} />
           </Field>
         )}
-        <Field label="密码" hint={setup ? '至少 8 位' : undefined}>
-          <TextInput type="password" value={password} onChange={(e) => setPassword(e.target.value)} autoComplete={setup ? 'new-password' : 'current-password'} aria-label="密码" name="password" />
+        <Field label={<label htmlFor={`${fieldId}-password`}>密码</label>} hint={setup ? '至少 8 位' : undefined}>
+          <TextInput type="password" value={password} onChange={(e) => setPassword(e.target.value)} autoComplete={setup ? 'new-password' : 'current-password'} aria-label="密码" name="password" id={`${fieldId}-password`} />
         </Field>
         {setup && (
-          <Field label="再输入一次密码">
-            <TextInput type="password" value={confirm} onChange={(e) => setConfirm(e.target.value)} autoComplete="new-password" aria-label="再输入一次密码" name="confirm" />
+          <Field label={<label htmlFor={`${fieldId}-confirm`}>再输入一次密码</label>}>
+            <TextInput type="password" value={confirm} onChange={(e) => setConfirm(e.target.value)} autoComplete="new-password" aria-label="再输入一次密码" name="confirm" id={`${fieldId}-confirm`} />
           </Field>
         )}
         {error && (
