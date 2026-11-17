@@ -1,5 +1,6 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import {
+  ArrowLeft,
   CircleAlert,
   CircleCheck,
   Database,
@@ -16,6 +17,7 @@ import type {
   DbKind,
 } from "../../../shared/types.ts";
 import "../styles/next-data-hub.css";
+import { selectedDataSource, sourceFiltersAfterSave } from "./data-source-selection.ts";
 import { api } from "../api.ts";
 import { createConnectionTester } from "../connection-test.ts";
 import { useListLoad } from "../list-load.ts";
@@ -338,6 +340,27 @@ export function DataSourcesPanel() {
   const [editing, setEditing] = useState<DataSource | "new" | null>(null);
   const [systemEditing, setSystemEditing] = useState<string | null>(null);
   const [selectedId, setSelectedId] = useState("");
+  const [mobileDetail, setMobileDetail] = useState(false);
+  const inventory = useRef<HTMLDivElement>(null);
+  const detailHeading = useRef<HTMLHeadingElement>(null);
+  const returnSource = useRef("");
+  const openDetails = (id: string) => {
+    returnSource.current = id;
+    setSelectedId(id);
+    setMobileDetail(true);
+    if (matchMedia("(max-width: 850px)").matches) requestAnimationFrame(() => {
+      detailHeading.current?.focus();
+      detailHeading.current?.scrollIntoView({ block: "start" });
+    });
+  };
+  const backToList = () => {
+    setMobileDetail(false);
+    requestAnimationFrame(() => {
+      const button = Array.from(inventory.current?.querySelectorAll<HTMLButtonElement>("[data-source-id]") ?? [])
+        .find(node => node.dataset.sourceId === returnSource.current);
+      (button ?? inventory.current?.querySelector<HTMLInputElement>('input[aria-label="搜索连接"]'))?.focus();
+    });
+  };
   const [query, setQuery] = useState("");
   const [kind, setKind] = useState("all");
   const [testing, setTesting] = useState<string | null>(null);
@@ -347,7 +370,7 @@ export function DataSourcesPanel() {
   const sources = list?.filter(d => d.category !== "system") ?? [];
   const systems = list?.filter(d => d.category === "system") ?? [];
   const visible = sources.filter(d => (kind === "all" || d.kind === kind) && `${d.name} ${dsSummary(d)}`.toLocaleLowerCase().includes(query.trim().toLocaleLowerCase()));
-  const selected = list?.find(d => d.id === selectedId) ?? visible[0] ?? systems[0];
+  const selected = selectedDataSource(list ?? [], visible, selectedId);
   const probe = selected && probes[selected.id];
   const test = async (d: DataSource) => {
     setTesting(d.id);
@@ -360,23 +383,24 @@ export function DataSourcesPanel() {
   };
   const remove = async (d: DataSource) => {
     if (!await confirmDialog({ title: `删除数据源「${d.name}」？`, body: "只删除保存的连接配置，不修改来源数据库。正在使用的数据源不能删除。", okText: "删除连接", danger: true })) return;
-    try { await api.deleteDataSource(d.id); setSelectedId(""); void load(); } catch (e: any) { toast(e.message, "error"); }
+    try { await api.deleteDataSource(d.id); setSelectedId(""); backToList(); void load(); } catch (e: any) { toast(e.message, "error"); }
   };
-  return <div className="next-data-hub">
+  return <div className={`next-data-hub ${mobileDetail ? "next-data-detail-open" : ""}`}>
     <header className="next-data-heading"><div><span className="next-data-eyebrow">DATA CONNECTIONS</span><h1>连接中心</h1><p>让数据准备与分析分工清晰。先连接，再检查结构，最后进入建模。</p></div><Button variant="primary" icon={<Plus size={15} />} onClick={() => setEditing("new")}>添加连接</Button></header>
     {loadError && <div className="banner error" role="alert"><span className="grow">{loadError}{list ? " · 显示上次加载的结果" : ""}</span><Button loading={loading} onClick={() => void load()}>重试</Button></div>}
     {!list && loading ? <Spinner /> : <div className="next-data-layout">
-      <div className="next-data-inventory">
+      <div ref={inventory} className="next-data-inventory">
         <div className="next-data-section-head"><h2>数据库连接 <small>{sources.length}</small></h2><Button size="sm" loading={loading} onClick={() => void load()}>刷新列表</Button></div>
         <div className="next-data-toolbar"><TextInput aria-label="搜索连接" placeholder="搜索名称、地址或数据库" value={query} onChange={e => setQuery(e.target.value)} /><select className="input" aria-label="数据库类型" value={kind} onChange={e => setKind(e.target.value)}><option value="all">所有引擎</option>{Object.entries(KIND_LABEL).map(([value, label]) => <option key={value} value={value}>{label}</option>)}</select></div>
-        <div className="next-data-inventory-table"><table><thead><tr><th>连接名称</th><th>引擎</th><th>本次会话检查</th></tr></thead><tbody>{visible.map(d => <tr key={d.id} className={selected?.id === d.id ? "selected" : ""}><td><button type="button" onClick={() => setSelectedId(d.id)} aria-pressed={selected?.id === d.id}>{d.name}</button><small title={dsSummary(d)}>{dsSummary(d)}</small></td><td><KindBadge kind={d.kind} /></td><td><span className={`next-probe-dot ${probes[d.id] ? probes[d.id].ok ? "ok" : "failed" : ""}`} />{probes[d.id] ? probes[d.id].ok ? "通过" : "失败" : "未检查"}</td></tr>)}</tbody></table></div>
+        <div className="next-data-inventory-table"><table><thead><tr><th>连接名称</th><th>引擎</th><th>本次会话检查</th></tr></thead><tbody>{visible.map(d => <tr key={d.id} className={selected?.id === d.id ? "selected" : ""}><td><button type="button" data-source-id={d.id} aria-controls="connection-detail" onClick={() => openDetails(d.id)} aria-pressed={selected?.id === d.id}>{d.name}</button><small title={dsSummary(d)}>{dsSummary(d)}</small></td><td><KindBadge kind={d.kind} /></td><td><span className={`next-probe-dot ${probes[d.id] ? probes[d.id].ok ? "ok" : "failed" : ""}`} />{probes[d.id] ? probes[d.id].ok ? "通过" : "失败" : "未检查"}</td></tr>)}</tbody></table></div>
         {!visible.length && <Empty icon={<Database size={22} />} title={sources.length ? "没有匹配的连接" : "从第一个真实数据源开始"}>支持 SQL Server、MySQL、PostgreSQL 与外部只读 SQLite。</Empty>}
-        <section className="next-system-inventory"><h2>内置数据集 <small>{systems.length}</small></h2><p className="muted">平台保留的数据集和默认模型配置，独立于外部连接。</p>{systems.map(d => <button type="button" key={d.id} className={selected?.id === d.id ? "selected" : ""} aria-pressed={selected?.id === d.id} onClick={() => setSelectedId(d.id)}><Database size={18} /><span><strong>{d.name}</strong><small>查看可用性 · 管理字段与默认模型</small></span><span aria-hidden="true">→</span></button>)}</section>
+        <section className="next-system-inventory"><h2>内置数据集 <small>{systems.length}</small></h2><p className="muted">平台保留的数据集和默认模型配置，独立于外部连接。</p>{systems.map(d => <button type="button" key={d.id} className={selected?.id === d.id ? "selected" : ""} data-source-id={d.id} aria-controls="connection-detail" aria-pressed={selected?.id === d.id} onClick={() => openDetails(d.id)}><Database size={18} /><span><strong>{d.name}</strong><small>查看可用性 · 管理字段与默认模型</small></span><span aria-hidden="true">→</span></button>)}</section>
         <p className="next-data-footnote">连接管理仅供管理员使用。看板授权不会授予连接管理权限；连接检查不是持续健康监控。</p>
       </div>
-      <aside className="next-data-inspector" aria-label="连接详情">
-        {!selected ? <Empty title="连接详情">添加或选择一个连接以开始。</Empty> : <>
-          <span className="next-data-eyebrow">CONNECTION INSPECTOR</span><h2>{selected.name}</h2><p className="next-data-address">{dsSummary(selected)}</p>
+      <aside id="connection-detail" className="next-data-inspector" aria-label="连接详情">
+        <div className="next-data-back"><Button icon={<ArrowLeft size={16} aria-hidden="true" />} onClick={backToList}>返回连接列表</Button></div>
+        {!selected ? <Empty title="连接详情">添加或选择一个可见连接以开始；可以调整名称或引擎筛选。</Empty> : <>
+          <span className="next-data-eyebrow">CONNECTION INSPECTOR</span><h2 ref={detailHeading} tabIndex={-1}>{selected.name}</h2><p className="next-data-address">{dsSummary(selected)}</p>
           <div className="next-data-section-head">{selected.category === "system" ? <span>平台内置数据集</span> : <KindBadge kind={selected.kind} />}<span className="next-readonly">业务数据只读</span></div>
           <div className="next-data-inspector-actions"><Button icon={<Plug size={14} />} loading={testing === selected.id} disabled={!!testing} onClick={() => test(selected)}>检查连接</Button>{selected.category === "system" ? <Button variant="primary" onClick={() => setSystemEditing(selected.id)}>配置字段</Button> : <Button icon={<Pencil size={14} />} onClick={() => setEditing(selected)}>编辑配置</Button>}</div>
           <div className={`next-probe-result ${probe ? probe.ok ? "ok" : "failed" : ""}`} role="status">{probe ? <><strong>{probe.ok ? "最近检查通过" : "最近检查失败"}</strong><p>{probe.message}</p><small>{probe.checkedAt} · 仅本次会话</small></> : <p>尚未检查。点击「检查连接」验证当前可用性。</p>}</div>
@@ -384,7 +408,7 @@ export function DataSourcesPanel() {
         </>}
       </aside>
     </div>}
-    {editing && <DataSourceDialog source={editing === "new" ? null : editing} onClose={() => setEditing(null)} onSaved={saved => { setEditing(null); setSelectedId(saved.id); setProbes(p => { const next = { ...p }; delete next[saved.id]; return next; }); void load(); }} />}
+    {editing && <DataSourceDialog source={editing === "new" ? null : editing} onClose={() => setEditing(null)} onSaved={saved => { setEditing(null); const filters = sourceFiltersAfterSave(saved, dsSummary(saved), query, kind); setQuery(filters.query); setKind(filters.kind); openDetails(saved.id); setProbes(p => { const next = { ...p }; delete next[saved.id]; return next; }); void load(); }} />}
     {systemEditing && <SystemDatasetDialog id={systemEditing} onClose={() => setSystemEditing(null)} onSaved={() => { setSystemEditing(null); void load(); toast("系统数据集配置已保存", "success"); }} />}
   </div>;
 }

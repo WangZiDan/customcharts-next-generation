@@ -1,0 +1,37 @@
+{
+  "stage": "after",
+  "status": "passed",
+  "synthetic": true,
+  "chromium": "156.0.8078.79",
+  "checks": [
+    {
+      "width": 1440,
+      "keyboardSelection": true,
+      "metadataDiscovery": true,
+      "realSQLiteProbeForSelectedId": true,
+      "hiddenFilterActionsAbsent": true,
+      "mobileReturnFocus": false
+    },
+    {
+      "width": 1366,
+      "keyboardSelection": true,
+      "metadataDiscovery": true,
+      "realSQLiteProbeForSelectedId": true,
+      "hiddenFilterActionsAbsent": true,
+      "mobileReturnFocus": false
+    },
+    {
+      "width": 375,
+      "keyboardSelection": true,
+      "metadataDiscovery": true,
+      "realSQLiteProbeForSelectedId": true,
+      "hiddenFilterActionsAbsent": true,
+      "mobileReturnFocus": true
+    },
+    "375px real UI create/test/save/edit; only excluding name query cleared; matching SQLite filter preserved; back focus restored",
+    "ordinary edit preserves matching name query and engine filter and restores row focus",
+    "viewer remains denied connection management API"
+  ],
+  "pageErrors": [],
+  "database": "real owned SQLite only; no external database compatibility claim"
+}

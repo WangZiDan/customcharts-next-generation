@@ -114,3 +114,7 @@ Build/typecheck/lint and356 existing Node tests passed. No approved Ubuntu24.04 
 ## Reviewed visual baselines
 
 An actual Ubuntu 24.04 GitHub Actions candidate captured two review regions with the lockfile-matched Playwright Chromium. The two PNGs, compatibility manifest, exact SHA/tree and package/test source hashes were verified and visually reviewed. Default CI comparison does not update snapshots and must pass on its own release commit. Local fallback assets were not accepted. [Provenance and scope](docs/ui-visual-baselines.md).
+
+## Connection workspace focused integration · 2026-11-17
+
+Exact candidate `cf0d5cc99f7f059b4c56476c9be2e0681bf991af` retains boxplot baseline `f9ee235`. Local `npm run ci`: lint/types/build, 372 tests (0 failed/0 skipped), runtime PASS. Actual Chromium 156 focused before/after at 1440/1366/375: real synthetic SQLite connection checks, metadata, keyboard selection, mobile return focus, filtered-action isolation, create/edit and selective filter preservation PASS; no page errors. Reader connection API remains 403. [Exact screenshots and scope](docs/screenshots/2026-11-17/datasource-integration/README.md). Integrated hosted full UI/visual gates remain pending; lower candidate 16-pass/2-planned-skip Playwright result is not substituted for integrated evidence. No external database or complete accessibility certification.

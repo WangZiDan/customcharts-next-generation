@@ -96,3 +96,9 @@
 - [ ] CH-08：两阶段真实桑基图本地候选，授权单SQL/阶段类型ID/正权重/双条件边选择/缺失截断提示。待真实Chromium与远端门禁。[说明](docs/ui-sankey-chart.md)。
 
 - [ ] CH-09：真实箱线图本地候选，同表精确频数/R7/IQR与严格ACL；当前集成368自动化和原生Chromium三尺寸/联动/全等键盘/拒绝通过，待远端门禁。[截图](docs/screenshots/2026-11-17/next/boxplot/README.md)。[说明](docs/ui-boxplot-chart.md)。
+
+## 数据连接工作区 · 本地集成候选
+
+- [x] 窄屏真实详情导航、返回焦点、可见连接动作与保存筛选保留；不改变桌面双栏或后端。
+- [x] 包含箱线图基线的本地候选 372 项测试、1440/1366/375 真实 Chromium + 合成 SQLite 流程与截图。见 UI_TEST_REPORT.md。
+- [ ] 远端整合 CI/UI/视觉门禁与 AI/dev 发布，待主协调流程确认；本记录不代表已经推送。

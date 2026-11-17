@@ -1,0 +1,9 @@
+{
+  "stage": "before",
+  "status": "passed",
+  "synthetic": true,
+  "chromium": "156.0.8078.79",
+  "checks": [],
+  "pageErrors": [],
+  "database": "real owned SQLite only; no external database compatibility claim"
+}
