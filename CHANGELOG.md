@@ -172,3 +172,10 @@ Validation: `npm run ci` passed (266 tests, 0 failures/skips; ESLint, both TypeS
 - Existing published PDF menu shares guard; draft menu, PNG and Excel unchanged. [Scope/acceptance](docs/ui-stage4-pdf.md).
 
 - 授权 PDF 按钮及发布菜单复用：[截图与下载验证](docs/screenshots/2026-11-17/next/pdf-button/README.md)。
+
+## CH-04 目标进度卡（本地候选）
+- 新增独立实际/目标双数值卡，真实聚合、差额与完成率、无目标不伪造进度；保留原仪表和指标卡。
+- 设计器组件库/字段槽/格式/保存发布接入，简单手机阅读支持。
+- [口径、测试与浏览器步骤](docs/ui-progress-card.md)。截图与GitHub/dev门禁待执行。
+
+- 目标进度卡：[真实绑定、筛选和手机截图](docs/screenshots/2026-11-17/next/progress-card/README.md)。

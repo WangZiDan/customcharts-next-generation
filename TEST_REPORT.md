@@ -225,3 +225,11 @@ CH-03 browser-review edge correction: full `npm run ci` rerun **288 passed, 0 fa
 Actual PDF writer with a valid4×4 synthetic JPEG produced a1-page PDF1.4; local `pdfinfo` confirmed960×720pt, no JavaScript/forms/encryption. Orchestration capture is a test double; actual browser capture/render/download screenshots remain pending parent. [Fixture8818 and scope](docs/ui-stage4-pdf.md).
 
 - 发布版 PDF：291 自动化测试；真实 Chromium 1440/1366/375 生成实际整份 6 页／仅授权 1 页；无权限和草稿无文件，Poppler 解析和渲染通过。[实拍](docs/screenshots/2026-11-17/next/pdf-button/README.md)。
+
+## CH-04 目标进度卡
+- 新增数字边界与React实际渲染测试；真实Fastify/SQLite保存、重开、发布、聚合对账、字段拒绝、筛选和强制部门权限。
+- 合成生产总计 1,011,134 / 1,135,400，部门4为492,185 / 553,503。
+- 原生浏览器截图与GitHub检查尚待父任务，未将静态渲染冒充浏览器。其他三种外部数据库真实实例本次未测。
+- 最终 npm run ci：294 测试通过、0失败/跳过，ESLint、前后端类型检查、Vite构建及真实运行冒烟通过。
+
+- 目标进度卡：294 自动化，Chromium 1440/1366/375 验证真值、权限、零目标/无匹配区分和手机单列，编辑格式已保存并发布。[截图](docs/screenshots/2026-11-17/next/progress-card/README.md)。

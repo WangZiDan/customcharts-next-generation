@@ -164,6 +164,7 @@ const ICONS: Record<VisualType, ReactNode> = {
       />
     </>
   ),
+  progressCard: (<g><rect x="3" y="14" width="18" height="6" rx="2" fill="none" stroke="currentColor"/><path d="M4 17h11M4 6h8M4 10h13" stroke="currentColor" strokeWidth="2"/></g>),
   trendKpi: (<g><path d="M3 18 8 12 13 15 21 5" fill="none" stroke="currentColor" strokeWidth="2"/><path d="M3 22h18" stroke="currentColor"/></g>),
   heatmap: (<g>{[0,1,2].flatMap(y => [0,1,2].map(x => <rect key={`${x}:${y}`} x={3+x*7} y={3+y*7} width={6} height={6} fill="currentColor" opacity={0.2+(x+y)*0.18}/>))}</g>),
   bubble: (<g><circle cx="6" cy="14" r="3" fill="currentColor" opacity=".7"/><circle cx="15" cy="8" r="5" fill="currentColor" opacity=".85"/><circle cx="17" cy="18" r="2" fill="currentColor" opacity=".5"/></g>),

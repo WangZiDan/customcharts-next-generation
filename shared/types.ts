@@ -197,6 +197,7 @@ export type VisualType =
   | "donut"
   | "actionButton"
   | "trendKpi"
+  | "progressCard"
   | "heatmap"
   | "scatter"
   | "bubble"

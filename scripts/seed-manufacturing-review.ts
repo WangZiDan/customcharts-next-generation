@@ -10,9 +10,10 @@ import { seedManufacturingDb } from './seed-manufacturing-db.ts';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const [fixtureArg, ...extraArgs] = process.argv.slice(2);
-assert.equal(extraArgs.length, 0, 'Use --drillthrough, --heatmap, --trend, --buttons, --dialogs, --excel, --library-drag, --mobile-reader, --library-prefs, --visual-lock, --style-templates, --bubble, --pdf, or one empty fixture directory');
+assert.equal(extraArgs.length, 0, 'Use --drillthrough, --heatmap, --trend, --buttons, --dialogs, --excel, --library-drag, --mobile-reader, --library-prefs, --visual-lock, --style-templates, --bubble, --pdf, --progress, or one empty fixture directory');
 const drillthrough = fixtureArg === '--drillthrough';
 const trend = fixtureArg === '--trend';
+const progress = fixtureArg === '--progress';
 const bubble = fixtureArg === '--bubble';
 const pdf = fixtureArg === '--pdf';
 const styleTemplates = fixtureArg === '--style-templates';
@@ -24,15 +25,15 @@ const excel = fixtureArg === '--excel' || libraryDrag || mobileReader || library
 const dialogs = fixtureArg === '--dialogs';
 const buttons = fixtureArg === '--buttons' || dialogs || excel;
 const heatmap = fixtureArg === '--heatmap';
-assert.ok(!fixtureArg?.startsWith('--') || drillthrough || heatmap || trend || bubble || buttons, 'Unknown synthetic review option');
-const explicit = !drillthrough && !heatmap && !trend && !bubble && !buttons && fixtureArg ? resolve(fixtureArg) : null;
-const fixture = explicit ?? join(root, '.tmp', pdf ? 'pdf-review' : bubble ? 'bubble-review' : styleTemplates ? 'style-templates-review' : visualLock ? 'visual-lock-review' : libraryPrefs ? 'library-prefs-review' : mobileReader ? 'mobile-reader-review' : libraryDrag ? 'library-drag-review' : excel ? 'excel-review' : dialogs ? 'dialog-review' : buttons ? 'button-review' : trend ? 'trend-review' : heatmap ? 'heatmap-review' : drillthrough ? 'drillthrough-review' : 'manufacturing-review');
+assert.ok(!fixtureArg?.startsWith('--') || drillthrough || heatmap || trend || bubble || progress || buttons, 'Unknown synthetic review option');
+const explicit = !drillthrough && !heatmap && !trend && !bubble && !progress && !buttons && fixtureArg ? resolve(fixtureArg) : null;
+const fixture = explicit ?? join(root, '.tmp', progress ? 'progress-review' : pdf ? 'pdf-review' : bubble ? 'bubble-review' : styleTemplates ? 'style-templates-review' : visualLock ? 'visual-lock-review' : libraryPrefs ? 'library-prefs-review' : mobileReader ? 'mobile-reader-review' : libraryDrag ? 'library-drag-review' : excel ? 'excel-review' : dialogs ? 'dialog-review' : buttons ? 'button-review' : trend ? 'trend-review' : heatmap ? 'heatmap-review' : drillthrough ? 'drillthrough-review' : 'manufacturing-review');
 if (explicit) {
   assert.ok(existsSync(explicit) && lstatSync(explicit).isDirectory() && !lstatSync(explicit).isSymbolicLink(), 'Explicit fixture must be an existing real directory');
   assert.equal(readdirSync(explicit).length, 0, 'Explicit fixture must be empty');
 }
 // This opt-in run never replaces an earlier fixture or the user's original files.
-if (drillthrough || heatmap || trend || bubble || buttons) assert.ok(!existsSync(fixture), 'Opt-in fixture already exists; preserve it and use the printed start command.');
+if (drillthrough || heatmap || trend || bubble || progress || buttons) assert.ok(!existsSync(fixture), 'Opt-in fixture already exists; preserve it and use the printed start command.');
 const data = join(fixture, 'data'), external = join(fixture, 'external');
 const signature = 'CustomCharts synthetic manufacturing acceptance fixture v1\n';
 for (const path of [join(root,'.tmp'),fixture,data,external]) {
@@ -53,7 +54,7 @@ for (const dir of [data,external]) {
 const database = join(external,'manufacturing-v2.sqlite');
 if (!existsSync(database)) seedManufacturingDb(database);
 const edition = root.endsWith('customcharts-next-generation') ? 'b' : 'a';
-const port = pdf ? 8818 : bubble ? 8817 : styleTemplates ? 8815 : visualLock ? 8813 : libraryPrefs ? 8811 : mobileReader ? 8809 : libraryDrag ? 8807 : excel ? 8806 : dialogs ? 8805 : buttons ? 8804 : trend ? 8803 : heatmap ? 8802 : drillthrough ? 8801 : edition === 'b' ? 8800 : 8799;
+const port = progress ? 8820 : pdf ? 8818 : bubble ? 8817 : styleTemplates ? 8815 : visualLock ? 8813 : libraryPrefs ? 8811 : mobileReader ? 8809 : libraryDrag ? 8807 : excel ? 8806 : dialogs ? 8805 : buttons ? 8804 : trend ? 8803 : heatmap ? 8802 : drillthrough ? 8801 : edition === 'b' ? 8800 : 8799;
 process.env.CC_DATA_DIR=data; process.env.CC_EXTERNAL_SQLITE_DIR=external; process.env.CC_PORT=String(port); process.env.CC_HOST='127.0.0.1';
 const env = join(fixture,'.env');
 assert.ok(!existsSync(env)||!lstatSync(env).isSymbolicLink());
@@ -155,6 +156,15 @@ if (drillthrough) {
         { columns: [dim('sales_orders', 'department_id', '事业部编号'), val('sales_orders', 'id', 'countDistinct', '订单数')] }),
     ]));
 }
+if (progress) {
+  const wells = { values: [val('production_orders', 'completed_quantity', 'sum', '完成数量')], target: [val('production_orders', 'planned_quantity', 'sum', '计划数量')] };
+  const zero = visual('progress_zero', 'progressCard', '零目标订单 101', 24, 420, 580, 260, wells);
+  zero.filters = [{ id: 'zero', field: { table: 'production_orders', column: 'id' }, op: 'in', values: [101] }];
+  doc.pages.push(page('progress_review', '生产目标进度 · 合成验收', [
+    visual('progress_department', 'slicer', '事业部编号（4 或 5）', 24, 90, 260, 290, { axis: [dim('production_orders', 'department_id', '事业部编号')] }),
+    visual('production_progress', 'progressCard', '完成数量 / 计划数量', 320, 90, 580, 280, wells), zero,
+  ]));
+}
 if (bubble) {
   doc.pages.push(page('bubble_review', '经营规模气泡图 · 合成验收', [
     visual('sales_bubble', 'bubble', '订单数 × 金额（分） · 气泡面积为销量', 24, 100, 1232, 600, {
@@ -209,7 +219,7 @@ access.savePolicy({reportId,revision:access.policy(reportId)?.revision??0,enable
 ...(libraryPrefs ? [{id:'grant_editor_two',subject:'user' as const,subjectId:users[3]!.id,actions:['view','design','export'] as ('view'|'design'|'export')[],pageIds:null,visualIds:null,hiddenBlockIds:[],deniedFields:[],filters:[]}] : []),
 ...(pdf ? [{id:'grant_pdf_scope',subject:'user' as const,subjectId:users[3]!.id,actions:['view','export'] as ('view'|'export')[],pageIds:['button_source'],visualIds:null,hiddenBlockIds:[],deniedFields:[],filters:[{id:'pdf_dept',field:{table:'sales_orders',column:'department_id'},op:'eq' as const,values:[1]}]}] : []),
 {id:'grant_all',subject:'group',subjectId:'g_manufacturing_all',actions:['view','export'],pageIds:null,visualIds:null,hiddenBlockIds:[],deniedFields:[],filters:[]},
-{id:'grant_dept',subject:'group',subjectId:'g_manufacturing_dept',actions:['view'],pageIds:bubble ? ['sales','bubble_review'] : buttons ? ['sales','button_source'] : ['sales'],visualIds:null,hiddenBlockIds:[],deniedFields:[],filters:[{id:'department_scope',field:{table:'sales_orders',column:'department_id'},op:'in',values:[1]}]},
+{id:'grant_dept',subject:'group',subjectId:'g_manufacturing_dept',actions:['view'],pageIds:progress ? ['sales','progress_review'] : bubble ? ['sales','bubble_review'] : buttons ? ['sales','button_source'] : ['sales'],visualIds:null,hiddenBlockIds:[],deniedFields:[],filters:[{id:'department_scope',field:{table:progress ? 'production_orders' : 'sales_orders',column:'department_id'},op:'in',values:[progress ? 4 : 1]}]},
 ]});
 for(const u of users) access.setHome(u.id,reportId);
 // Real HTTP handlers + real external SQLite driver: no mocked rows or bypassed access policy.
@@ -228,6 +238,13 @@ for(const [i,credential] of credentials.entries()){
  if (i===3 && libraryPrefs) { const design=await app.inject({method:'GET',url:`/api/reports/${reportId}`,cookies}); assert.equal(design.statusCode,200,design.body); }
  const query=async(pageId:string,visualId:string,more:object={})=>{const r=await app.inject({method:'POST',url:'/api/query',cookies,payload:{reportId,mode:'published',pageId,visualId,...more}});assert.equal(r.statusCode,200,`${visualId}: ${r.body}`);return r.json().main.rows as unknown[][];};
  if (pdf && i===3) { assert.equal(publication.json().doc.pages.length,1); assert.ok(publication.json().exportContext); assert.equal((await query('button_source','excel_source_table')).length,991); continue; }
+ if (progress) {
+   const rows = await query('progress_review', 'production_progress');
+   const control = await driver.query(`SELECT SUM(completed_quantity),SUM(planned_quantity) FROM production_orders ${i===2 ? 'WHERE department_id=4' : ''}`);
+   assert.deepEqual(rows,control.rows); console.log(JSON.stringify({scope:i,progress:rows}));
+   const zero = await query('progress_review','progress_zero'); assert.deepEqual(zero, i===2 ? [[null,null]] : [[0,0]]);
+   continue;
+ }
  if (bubble) {
    const rows = await query('bubble_review', 'sales_bubble');
    const control = await driver.query(`SELECT d.name,COUNT(DISTINCT s.id),SUM(i.net_cents),SUM(i.quantity) FROM sales_orders s JOIN sales_order_items i ON i.order_id=s.id LEFT JOIN departments d ON d.id=s.department_id ${i===2 ? 'WHERE s.department_id=1' : ''} GROUP BY d.name ORDER BY d.name IS NULL,d.name`);
@@ -270,7 +287,7 @@ for(const [i,credential] of credentials.entries()){
     assert.deepEqual(await query('jump_target','jump_departments',{extra:resolved.filters}), [[1,991]]);
     assert.equal(resolveRowDrillthrough(source.visuals[2]!, model, main.fields, row).ok, false);
   }
-  const filtered=await query('sales','sales_orders',{extra:[{id:'filter',field:{table:'sales_orders',column:'department_id'},op:'in',values:[1]}]});assert.ok(Number(filtered[0]![0])<fullCount);
+  const filtered=await query('sales','sales_orders',{extra:[{id:'filter',field:{table:progress ? 'production_orders' : 'sales_orders',column:'department_id'},op:'in',values:[progress ? 4 : 1]}]});assert.ok(Number(filtered[0]![0])<fullCount);
   const drilled=await query('sales','sales_products',{drill:1}); assert.ok(drilled.length>0);
   const trend=await query('sales','sales_trend');assert.ok(trend.length<=24,'Date-grain month grouping must not return daily strings');
   const rawSales=await driver.query('SELECT SUM(net_cents) AS total FROM sales_order_items');
@@ -282,11 +299,11 @@ for(const [i,credential] of credentials.entries()){
  }
  if(i===2){const denied=await app.inject({method:'POST',url:'/api/query',cookies,payload:{reportId,mode:'published',pageId:'finance',visualId:'finance_total'}});assert.ok([403,404].includes(denied.statusCode),denied.body);}
 }
-const evidence={synthetic:true,reportId,tables:tables.length,relationships:fks.length,pages:doc.pages.length,verifiedVisuals:results,checks:['login','published snapshot','external SQLite queries','calculated metrics','filter','drill','group row restriction','page denial'],verifiedAt:new Date().toISOString()};
+const evidence={synthetic:true,reportId,tables:tables.length,relationships:fks.length,pages:doc.pages.length,verifiedVisuals:results,checks:progress ? ['login','published snapshot','external SQLite two-measure aggregate','independent SQL reconciliation','group row restriction','zero and unavailable target'] : ['login','published snapshot','external SQLite queries','calculated metrics','filter','drill','group row restriction','page denial'],verifiedAt:new Date().toISOString()};
 const evidenceFile=join(fixture,'verification.json');assert.ok(!existsSync(evidenceFile)||!lstatSync(evidenceFile).isSymbolicLink());writeFileSync(evidenceFile,JSON.stringify(evidence,null,2));
 console.log(JSON.stringify(evidence,null,2));
 for(const c of credentials)console.log(`Synthetic account: ${c.username} / ${c.password}`);
 console.log(`Start: node --env-file=${env} server/src/index.ts`);
-console.log(`Open: http://127.0.0.1:${port}/view/${reportId}?page=${bubble ? 'bubble_review' : buttons ? 'button_source' : drillthrough ? 'jump_source' : 'sales'}`);
+console.log(`Open: http://127.0.0.1:${port}/view/${reportId}?page=${progress ? 'progress_review' : bubble ? 'bubble_review' : buttons ? 'button_source' : drillthrough ? 'jump_source' : 'sales'}`);
 }finally{await app.close();}
 }finally{await closeAllDrivers();access.close();textile.close();store.close();}

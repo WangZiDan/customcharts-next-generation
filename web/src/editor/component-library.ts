@@ -14,6 +14,7 @@ export const COMPONENT_TYPES: VisualType[] = [
   "pie",
   "donut",
   "trendKpi",
+  "progressCard",
   "heatmap",
   "scatter",
   "bubble",
@@ -35,7 +36,7 @@ export const COMPONENT_TYPES: VisualType[] = [
 export const COMPONENT_GROUPS = { all: '全部', charts: '图表', cards: '指标卡', tables: '表格', controls: '控件', content: '内容' } as const;
 export type ComponentGroup = keyof typeof COMPONENT_GROUPS;
 export function componentGroup(type: VisualType): ComponentGroup {
-  if (['card', 'multiCard', 'gauge', 'trendKpi'].includes(type)) return 'cards';
+  if (['card', 'multiCard', 'gauge', 'trendKpi', 'progressCard'].includes(type)) return 'cards';
   if (['table', 'matrix', 'parentChildTable'].includes(type)) return 'tables';
   if (['slicer', 'actionButton'].includes(type)) return 'controls';
   if (['text', 'flowCard', 'colorCards'].includes(type)) return 'content';

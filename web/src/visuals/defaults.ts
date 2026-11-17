@@ -460,9 +460,9 @@ export const FORMAT_SECTIONS: FSection[] = [
   {
     id: 'card',
     label: '数值',
-    types: ['card', 'multiCard', 'trendKpi'],
+    types: ['card', 'multiCard', 'trendKpi', 'progressCard'],
     fields: [
-      { path: 'card.fontSize', label: '数值字号', ctl: num({ min: 12, max: 160, suffix: 'px' }), when: (_f, v) => ['card', 'trendKpi'].includes(v.type) },
+      { path: 'card.fontSize', label: '数值字号', ctl: num({ min: 12, max: 160, suffix: 'px' }), when: (_f, v) => ['card', 'trendKpi', 'progressCard'].includes(v.type) },
       { path: 'multiCard.fontSize', label: '数值字号', ctl: num({ min: 12, max: 80, suffix: 'px' }), when: (_f, v) => v.type === 'multiCard' },
       { path: 'multiCard.columns', label: '每行几个', ctl: auto({ min: 1, max: 12 }), when: (_f, v) => v.type === 'multiCard' },
       { path: 'card.color', label: '数值颜色', ctl: { t: 'color' } },

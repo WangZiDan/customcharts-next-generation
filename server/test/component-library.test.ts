@@ -11,9 +11,9 @@ import { addVisual, addLibraryComponent, currentPage, useEditor, getDrag, setDra
 import type { ReportFull } from '../../shared/types.ts';
 
 test('library exposes only existing semantic renderers, with unique types and complete categories', () => {
-  const custom = ['actionButton', 'trendKpi', 'card', 'multiCard', 'table', 'matrix', 'parentChildTable', 'slicer', 'text', 'flowCard', 'colorCards'];
-  assert.equal(library.COMPONENT_TYPES.length, 29);
-  assert.equal(new Set(library.COMPONENT_TYPES).size, 29);
+  const custom = ['actionButton', 'progressCard', 'trendKpi', 'card', 'multiCard', 'table', 'matrix', 'parentChildTable', 'slicer', 'text', 'flowCard', 'colorCards'];
+  assert.equal(library.COMPONENT_TYPES.length, 30);
+  assert.equal(new Set(library.COMPONENT_TYPES).size, 30);
   for (const type of library.COMPONENT_TYPES) {
     assert.ok(isChart(type) || custom.includes(type), type);
     assert.ok(visuals.VISUAL_WELLS[type]);

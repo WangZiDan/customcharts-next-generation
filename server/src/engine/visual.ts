@@ -481,6 +481,16 @@ export async function queryVisual(
       break;
     }
 
+    case "progressCard": {
+      const actual = measuresOf("values"), target = measuresOf("target"), ms = [...actual, ...target];
+      if (["values", "target"].some(key => visual.wells[key]?.length !== 1) ||
+          actual.length !== 1 || target.length !== 1 || dims.length || measures.length !== 2 || ms.some(m => m.dataType !== "number"))
+        throw new QueryError("目标进度卡需要实际值、目标值各一个数值度量（相同业务单位）");
+      const res = await runSpec(ctx, specOf([], ms, filters, [], 1));
+      out.main = { fields: fieldsOf([], ms), rows: res.rows, truncated: false };
+      break;
+    }
+
     case "gauge":
     case "card":
     case "multiCard":

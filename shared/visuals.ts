@@ -93,6 +93,7 @@ export const VISUAL_WELLS: Record<VisualType, WellDef[]> = {
     { key: "axis", label: "类别", accepts: "dim", max: 2 },
     values("值", 1),
   ],
+  progressCard: [values("实际值（数值）", 1), { key: "target", label: "目标值（数值）", accepts: "measure", max: 1 }],
   trendKpi: [{ key: "axis", label: "时间（日期字段）", accepts: "dim", max: 1 }, values("指标", 1)],
   heatmap: [
     { key: "x", label: "X 轴（类别）", accepts: "dim", max: 1 },
@@ -153,6 +154,7 @@ export const VISUAL_LABELS: Record<VisualType, string> = {
   pie: "饼图",
   donut: "环形图",
   trendKpi: "趋势指标卡",
+  progressCard: "目标进度卡",
   heatmap: "热力图",
   scatter: "散点图",
   bubble: "气泡图",
