@@ -1,0 +1,62 @@
+import { test as base, expect } from '@playwright/test';
+import { mkdtemp, rm } from 'node:fs/promises';
+import { existsSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { spawn } from 'node:child_process';
+import { createServer } from 'node:net';
+import { get } from 'node:http';
+const root = fileURLToPath(new URL('../../', import.meta.url));
+async function execute(args, env) {
+  await new Promise((resolve, reject) => {
+    const child = spawn(process.execPath, args, { cwd: root, env, stdio: 'ignore' });
+    child.on('error', reject); child.on('exit', code => code === 0 ? resolve() : reject(new Error(`Fixture command exited ${code}`)));
+  });
+}
+export const test = base.extend({
+  app: async ({}, provide) => {
+    if (!existsSync(resolve(root, 'web/dist/index.html'))) throw new Error('Run npm run build first');
+    const fixture = await mkdtemp(join(tmpdir(), 'customcharts-ui-owned-'));
+    const env = Object.fromEntries(Object.entries(process.env).filter(([key]) => !/^(CC_|CUSTOMCHARTS_TEST_)/.test(key)));
+    let child;
+    try {
+      await execute(['scripts/seed-manufacturing-review.ts', fixture], env);
+      const port = await new Promise((resolve, reject) => {
+        const server = createServer(); server.on('error', reject); server.listen(0, '127.0.0.1', () => {
+          const port = server.address().port; server.close(() => resolve(port));
+        });
+      });
+      const url = `http://127.0.0.1:${port}`;
+      Object.assign(env, {CC_HOST:'127.0.0.1', CC_PORT:String(port), CC_DATA_DIR:join(fixture,'data'), CC_EXTERNAL_SQLITE_DIR:join(fixture,'external'), CC_LOG_LEVEL:'silent', CC_SESSION_COOKIE_NAME:'cc_session_uitest'});
+      child = spawn(process.execPath, ['server/src/index.ts'], {cwd:root, env, stdio:['ignore','ignore','pipe']});
+      let diagnostics=''; child.stderr.on('data', chunk=>{ diagnostics=(diagnostics+String(chunk)).slice(-6000); });
+      child.on('error', error=>{diagnostics=String(error);});
+      await expect.poll(async () => {
+        if (child.exitCode !== null || child.signalCode) throw new Error(`Owned synthetic backend exited ${child.exitCode}/${child.signalCode}: ${diagnostics}`);
+        return new Promise(resolve=>{ const request=get(url+'/api/health/ready', response=>{response.resume();resolve(response.statusCode);}); request.on('error',()=>resolve(0));request.setTimeout(1000,()=>{request.destroy();resolve(0);}); });
+      }, {timeout:20000}).toBe(200);
+      await provide(url);
+    } finally {
+      if (child && child.exitCode === null) {
+        child.kill('SIGTERM');
+        await new Promise(resolve => { const timer=setTimeout(() => {child.kill('SIGKILL');resolve();},5000); child.once('exit',()=>{clearTimeout(timer);resolve();}); });
+      }
+      await rm(fixture, {recursive:true,force:true});
+    }
+  },
+  auditedPage: async ({page, app, browser}, provide, info) => {
+    await info.attach('runtime', {body:JSON.stringify({node:process.version,browser:browser.version(),browserSource:process.env.CC_BROWSER_CHROMIUM ? 'explicit system executable' : 'Playwright matching binary',synthetic:true}),contentType:'application/json'});
+    const errors = [], external = [];
+    page.on('pageerror', error => errors.push(String(error)));
+    page.on('console', message => { if (message.type()==='error') errors.push(message.text()); });
+    await page.context().route('**/*', route => {
+      if (new URL(route.request().url()).origin !== app) { external.push(route.request().url()); return route.abort(); }
+      return route.continue();
+    });
+    await provide(page);
+    expect(errors,'browser runtime/console errors').toEqual([]);
+    expect(external,'unexpected external requests').toEqual([]);
+  }
+});
+export {expect};

@@ -21,12 +21,15 @@
     "test:browser": "python3 scripts/browser-regression.py",
     "verify:runtime": "node scripts/verify-runtime.mjs",
     "audit:dependencies": "npm audit --audit-level=high",
-    "ci": "npm run lint && npm run build && npm run test:ci && npm run verify:runtime"
+    "ci": "npm run lint && npm run build && npm run test:ci && npm run verify:runtime",
+    "test:ui": "playwright test --config scripts/ui-tests/playwright.config.mjs"
   },
   "engines": {
     "node": ">=24.10"
   },
   "devDependencies": {
+    "@axe-core/playwright": "4.14.0",
+    "@playwright/test": "1.65.1",
     "eslint": "10.15.0",
     "eslint-plugin-react-hooks": "7.1.1",
     "typescript-eslint": "8.73.0"

@@ -1,0 +1,297 @@
+{
+  "stats": {
+    "startTime": "2026-11-17T14:17:09.298Z",
+    "duration": 44366.817,
+    "expected": 4,
+    "skipped": 2,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "results": [
+    {
+      "title": "real synthetic dashboard login, responsive viewer and accessibility baseline",
+      "project": "chromium-1440",
+      "status": "passed",
+      "durationMs": 8266,
+      "checks": {
+        "runtime": {
+          "node": "v24.22.1",
+          "browser": "156.0.8078.79",
+          "browserSource": "explicit system executable",
+          "synthetic": true
+        },
+        "axe-login": {
+          "violations": [],
+          "incomplete": [
+            {
+              "id": "color-contrast",
+              "impact": "serious",
+              "selectors": [
+                ".login-art-title",
+                ".login-art-sub"
+              ],
+              "message": "Element's background color could not be determined because element contains an image node"
+            }
+          ]
+        },
+        "axe-viewer": {
+          "violations": [
+            {
+              "id": "aria-allowed-attr",
+              "impact": "critical",
+              "selectors": [
+                "input[aria-label=\"全局搜索已发布看板\"]"
+              ],
+              "message": null
+            },
+            {
+              "id": "color-contrast",
+              "impact": "serious",
+              "selectors": [
+                ".next-space > span:nth-child(2) > small",
+                ".next-primary-nav > a[href=\"/\"][data-discover=\"true\"] > span",
+                "h2",
+                ".next-rail-label",
+                "a[aria-current=\"page\"][data-discover=\"true\"] > span",
+                "small[role=\"status\"]",
+                ".workspace-theme-label",
+                ".home-user-role",
+                ".next-breadcrumb",
+                ".viewer-status",
+                ".reader-navigation-toggle > span"
+              ],
+              "message": "Element has insufficient color contrast of 4.02 (foreground color: #708096, background color: #ffffff, font size: 7.5pt (10px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "id": "scrollable-region-focusable",
+              "impact": "serious",
+              "selectors": [
+                ".grid-wrap"
+              ],
+              "message": "Element should have focusable content"
+            }
+          ],
+          "incomplete": [
+            {
+              "id": "aria-prohibited-attr",
+              "impact": "serious",
+              "selectors": [
+                ".viewer-toolbar"
+              ],
+              "message": null
+            },
+            {
+              "id": "color-contrast",
+              "impact": "serious",
+              "selectors": [
+                ".next-space-avatar",
+                ".next-rail-label > span",
+                ".avatar"
+              ],
+              "message": "Element content is too short to determine if it is actual text content"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "title": "real synthetic dashboard login, responsive viewer and accessibility baseline",
+      "project": "chromium-1366",
+      "status": "passed",
+      "durationMs": 8572,
+      "checks": {
+        "runtime": {
+          "node": "v24.22.1",
+          "browser": "156.0.8078.79",
+          "browserSource": "explicit system executable",
+          "synthetic": true
+        },
+        "axe-login": {
+          "violations": [],
+          "incomplete": [
+            {
+              "id": "color-contrast",
+              "impact": "serious",
+              "selectors": [
+                ".login-art-title",
+                ".login-art-sub"
+              ],
+              "message": "Element's background color could not be determined because element contains an image node"
+            }
+          ]
+        },
+        "axe-viewer": {
+          "violations": [
+            {
+              "id": "aria-allowed-attr",
+              "impact": "critical",
+              "selectors": [
+                "input[aria-label=\"全局搜索已发布看板\"]"
+              ],
+              "message": null
+            },
+            {
+              "id": "color-contrast",
+              "impact": "serious",
+              "selectors": [
+                ".next-space > span:nth-child(2) > small",
+                ".next-primary-nav > a[href=\"/\"][data-discover=\"true\"] > span",
+                "h2",
+                ".next-rail-label",
+                "a[aria-current=\"page\"][data-discover=\"true\"] > span",
+                "small[role=\"status\"]",
+                ".workspace-theme-label",
+                ".home-user-role",
+                ".next-breadcrumb",
+                ".viewer-status",
+                ".reader-navigation-toggle > span"
+              ],
+              "message": "Element has insufficient color contrast of 4.02 (foreground color: #708096, background color: #ffffff, font size: 7.5pt (10px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "id": "scrollable-region-focusable",
+              "impact": "serious",
+              "selectors": [
+                ".grid-wrap"
+              ],
+              "message": "Element should have focusable content"
+            }
+          ],
+          "incomplete": [
+            {
+              "id": "aria-prohibited-attr",
+              "impact": "serious",
+              "selectors": [
+                ".viewer-toolbar"
+              ],
+              "message": null
+            },
+            {
+              "id": "color-contrast",
+              "impact": "serious",
+              "selectors": [
+                ".next-space-avatar",
+                ".next-rail-label > span",
+                ".avatar",
+                "tr:nth-child(8) > .num:nth-child(1)",
+                "tr:nth-child(8) > td:nth-child(2)",
+                "tr:nth-child(8) > .num:nth-child(3)",
+                "tr:nth-child(8) > .num:nth-child(4)"
+              ],
+              "message": "Element content is too short to determine if it is actual text content"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "title": "real synthetic dashboard login, responsive viewer and accessibility baseline",
+      "project": "chromium-375",
+      "status": "passed",
+      "durationMs": 7745,
+      "checks": {
+        "runtime": {
+          "node": "v24.22.1",
+          "browser": "156.0.8078.79",
+          "browserSource": "explicit system executable",
+          "synthetic": true
+        },
+        "axe-login": {
+          "violations": [],
+          "incomplete": []
+        },
+        "axe-viewer": {
+          "violations": [
+            {
+              "id": "aria-allowed-attr",
+              "impact": "critical",
+              "selectors": [
+                "input[aria-label=\"全局搜索已发布看板\"]"
+              ],
+              "message": null
+            },
+            {
+              "id": "color-contrast",
+              "impact": "serious",
+              "selectors": [
+                ".reader-navigation-toggle > span"
+              ],
+              "message": "Element has insufficient color contrast of 4.46 (foreground color: #356bd6, background color: #edf3ff, font size: 8.3pt (11px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "id": "scrollable-region-focusable",
+              "impact": "serious",
+              "selectors": [
+                ".grid-wrap"
+              ],
+              "message": "Element should have focusable content"
+            }
+          ],
+          "incomplete": [
+            {
+              "id": "aria-prohibited-attr",
+              "impact": "serious",
+              "selectors": [
+                ".viewer-toolbar"
+              ],
+              "message": null
+            },
+            {
+              "id": "color-contrast",
+              "impact": "serious",
+              "selectors": [
+                "tr:nth-child(8) > .num:nth-child(1)",
+                "tr:nth-child(8) > td:nth-child(2)",
+                "tr:nth-child(8) > .num:nth-child(3)",
+                "tr:nth-child(8) > .num:nth-child(4)"
+              ],
+              "message": "Element content is too short to determine if it is actual text content"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "title": "create real bound chart and reopen persisted configuration",
+      "project": "chromium-1440",
+      "status": "passed",
+      "durationMs": 9708,
+      "checks": {
+        "runtime": {
+          "node": "v24.22.1",
+          "browser": "156.0.8078.79",
+          "browserSource": "explicit system executable",
+          "synthetic": true
+        }
+      }
+    },
+    {
+      "title": "create real bound chart and reopen persisted configuration",
+      "project": "chromium-1366",
+      "status": "skipped",
+      "durationMs": 4115,
+      "checks": {
+        "runtime": {
+          "node": "v24.22.1",
+          "browser": "156.0.8078.79",
+          "browserSource": "explicit system executable",
+          "synthetic": true
+        }
+      }
+    },
+    {
+      "title": "create real bound chart and reopen persisted configuration",
+      "project": "chromium-375",
+      "status": "skipped",
+      "durationMs": 3016,
+      "checks": {
+        "runtime": {
+          "node": "v24.22.1",
+          "browser": "156.0.8078.79",
+          "browserSource": "explicit system executable",
+          "synthetic": true
+        }
+      }
+    }
+  ]
+}

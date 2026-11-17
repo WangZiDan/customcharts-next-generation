@@ -117,19 +117,19 @@ function LoginPage({ setup, onDone }: { setup: boolean; onDone: () => Promise<vo
         <h1>{setup ? '创建第一个账号' : '登录'}</h1>
         <p className="muted">{setup ? '这是第一次使用。先创建一个管理员账号，之后可以在「账号」里添加其他人。' : '登录后按账号权限查看、设计或发布看板。'}</p>
         <Field label="用户名">
-          <TextInput value={username} onChange={(e) => setUsername(e.target.value)} autoFocus autoComplete="username" name="username" />
+          <TextInput value={username} onChange={(e) => setUsername(e.target.value)} autoFocus autoComplete="username" aria-label="用户名" name="username" />
         </Field>
         {setup && (
           <Field label="显示名（可不填）">
-            <TextInput value={displayName} onChange={(e) => setDisplayName(e.target.value)} name="displayName" />
+            <TextInput value={displayName} onChange={(e) => setDisplayName(e.target.value)} aria-label="显示名（可不填）" name="displayName" />
           </Field>
         )}
         <Field label="密码" hint={setup ? '至少 8 位' : undefined}>
-          <TextInput type="password" value={password} onChange={(e) => setPassword(e.target.value)} autoComplete={setup ? 'new-password' : 'current-password'} name="password" />
+          <TextInput type="password" value={password} onChange={(e) => setPassword(e.target.value)} autoComplete={setup ? 'new-password' : 'current-password'} aria-label="密码" name="password" />
         </Field>
         {setup && (
           <Field label="再输入一次密码">
-            <TextInput type="password" value={confirm} onChange={(e) => setConfirm(e.target.value)} autoComplete="new-password" name="confirm" />
+            <TextInput type="password" value={confirm} onChange={(e) => setConfirm(e.target.value)} autoComplete="new-password" aria-label="再输入一次密码" name="confirm" />
           </Field>
         )}
         {error && (

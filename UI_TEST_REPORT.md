@@ -1,0 +1,53 @@
+# UI quality foundation test report
+
+Date: 2026-11-17. Source baseline: dev `88876a9` (UI foundation). The initial isolated pilot ran on the previous product UI.
+Execution: Dot-native cloud implementation and native Linux terminal Chromium execution. No Work/Codex delegation or paid service was used by this task.
+
+## Implemented
+
+- Pinned development-only Playwright 1.65.1 and @axe-core/playwright 4.14.0 (resolved axe-core 4.14.1).
+- Isolated, disposable synthetic manufacturing SQLite startup and real UI login.
+- Responsive published dashboard with real data (1440/1366/375), panel open/close and focus return.
+- Desktop chart creation, UI measure binding to sales_yuan, live canvas render, autosave and reload persistence.
+- Browser page/console-error and external-request rejection.
+- Axe baseline attachment and strict naming/labels/alt checks in login/viewer.
+- Fixed actual missing accessible names on username/password and setup display-name/confirmation inputs. Shared Field has no htmlFor interface, so explicit aria-label matches each existing visible label. No visual/CSS redesign is claimed.
+- Separate GitHub UI-quality workflow; remote execution not yet verified in this local report.
+
+## Verification
+
+- npm run build: PASS (server and web TypeScript checks; actual Vite frontend build). Backend is native TypeScript, not a fabricated compiled server build.
+- npm run lint: PASS.
+- npm run test:ci: PASS, 353/353, no skips.
+- npm audit --audit-level=high: PASS, 0 vulnerabilities at check time.
+- Browser final results and evidence: see attached run JSON and screenshot index below.
+
+Initial harness failures were corrected: session cookie name failed server validation; early navigation visibility check raced async catalog loading; direct input.check hit the custom checkbox decoration. Tests now use a valid isolated cookie name, viewport-specific navigation and actual label click plus checked-state assertion. The genuine axe login-label finding was fixed in product source, not suppressed.
+
+## Accessibility is not fully passed
+
+Login scan after correction has no automatically detected violations in tested login state. The full viewer scan remains a baseline; the strict naming subset is not full WCAG compliance. Observed 375px findings:
+
+| Rule | Impact | Target / detail |
+| --- | --- | --- |
+| aria-allowed-attr | critical | Global search input has aria-expanded without suitable role |
+| color-contrast | serious | Reader navigation span 4.46:1, required 4.5:1 |
+| scrollable-region-focusable | serious | .grid-wrap needs keyboard-focusable scrolling |
+
+Rule IDs, affected selectors and incomplete/manual-review results are retained in machine-readable evidence. Full raw reports remain reproducible with the test command and are not committed. These are follow-up tasks, not silently waived. Editor/setup screen accessibility, screen-reader manual tests, chart alternatives and dark-mode coverage remain incomplete.
+
+## Bundle and environment
+
+Dependency-only build was byte-identical to baseline according to file hashes, raw and compressed counts. After four accessible auth labels, aggregate JS changed from the foundation baseline 1,748,939 to 1,749,063 bytes (+124); gzip 579,196 to 579,212 (+16). CSS stays 174,709 bytes / gzip 35,462. Test tooling is not imported into the production bundle.
+
+Sandbox process sockets blocked Chromium launch. The same isolated command ran through the permitted native Linux terminal. Official matched browser download was attempted, but CDN download failed. Therefore this run uses explicit system /usr/bin/chromium, not the official pinned Playwright browser; exact version is in result evidence. Hosted workflow installs Playwright's matching browser and still requires separate verification.
+
+## Remaining coverage
+
+Typed CustomerId jumps, same-page filter/linkage assertions, complete metrics configuration, other chart types and broad regression flows remain next cases. No external SQL Server/MySQL/PostgreSQL compatibility is claimed. Existing Python browser QA is preserved. No main merge or production deployment performed.
+
+## Final native run
+
+PASS: 4 tests; 2 intentionally skipped desktop-only authoring combinations; 0 failures; 44.4 seconds. Chromium 156.0.8078.79 (explicit system executable); Node v24.22.1. The 1440/1366/375 viewer cases all pass, and the 1440 authoring creation/binding/reopen case passes. Runtime browser version is authoritative in [results.json](docs/screenshots/2026-11-17/ui-quality/results.json).
+
+Real captured evidence: [login 1440](docs/screenshots/2026-11-17/ui-quality/login-1440.jpg), [viewer 1440](docs/screenshots/2026-11-17/ui-quality/viewer-1440.jpg), [viewer 1366](docs/screenshots/2026-11-17/ui-quality/viewer-1366.jpg), [viewer 375](docs/screenshots/2026-11-17/ui-quality/viewer-375.jpg), [bound chart](docs/screenshots/2026-11-17/ui-quality/bound-chart-1440.jpg), [reopened chart](docs/screenshots/2026-11-17/ui-quality/reopened-chart-1440.jpg). This was a semantic login-label repair; no before screenshot is claimed, and no visual redesign is implied.

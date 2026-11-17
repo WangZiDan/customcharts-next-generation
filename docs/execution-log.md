@@ -166,3 +166,7 @@ UI4-10组合：从独立341测试候选rebase到ce7c32b设备预览证据，保�
 
 - 实际执行：Dot 自身云端（包含原生子代理协助各工具研究、隔离 Pro Max、基础 CSS 和可复现浏览器初稿；Dot 本地补测、生产配对测量、Chromium与验收）。没有另发 Work 或 Codex 任务，未购买 Credits，账号用量不可核实。Pro Max 对 Codex 目标生成文件仅在隔离目录进行，不是 Codex 使用记录。
 - 完整 CI 353 通过；真实 Chromium + Fastify/SQLite 三个 CSS 视口对比，通过键盘、主题、密度与无根溢出。截图与验证见 [UI-F01](screenshots/2026-11-17/ui-foundation/README.md)。远端质量门禁单独在 GitHub 记录。
+
+## 2026-11-17 · UI-F02 真浏览器回归体系
+
+- Dot 自身云端、含原生子代理实现，未调用 Work/Codex 任务、未购买额外 Credits。真实本地 Chromium 与 Fastify/SQLite、合成夹具，4 通过 / 2 有意跳过 / 0 失败；组合构建和 353 单元/本地集成通过。见 [UI 测试报告](../UI_TEST_REPORT.md)。托管浏览器运行以 GitHub 门禁为准。

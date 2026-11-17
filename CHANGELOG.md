@@ -274,3 +274,10 @@ CH-07原生门禁纠错：修复草稿排名查询参数被省略与即时查询
 - 逐项评估 11 个工具，隔离实跑 Pro Max 生成设计参考；保留现有 CSS 与 Lucide，不引入运行时依赖。
 - 工作区引入语义密度、图标和焦点样式；Tab 可直达主区，Ctrl+K 搜索支持方向键、Home/End 和 Escape；保持原权限目录、原生链接和中文输入。移动导航触控目标、双主题及 reduced-motion 通过实际浏览器检查。
 - [真实 Chromium 前后与交互证据](docs/screenshots/2026-11-17/ui-foundation/README.md) · [设计系统](UI_DESIGN_SYSTEM.md) · [工具评估](UI_TOOLING_EVALUATION.md)
+
+## 2026-11-17 — UI quality foundation and accessible login
+
+- Added pinned dev-only Node Playwright/axe, isolated synthetic SQLite browser fixtures and separate UI-quality CI workflow; kept existing Python regression.
+- Added 1440/1366/375 viewer checks and desktop chart create/bind/save/reopen checks. Fixed missing accessible labels on auth inputs, found by the real axe scan.
+- Local: lint/typecheck/build, 353 Node tests, dependency audit passed; real Chromium: 4 passed and 2 intentional desktop-authoring skips. Full accessibility does **not** pass: remaining viewer findings are documented.
+- [Test report](UI_TEST_REPORT.md), [real screenshots and machine-readable findings](docs/screenshots/2026-11-17/ui-quality/). Remote CI not yet verified; no main merge or production deployment.
