@@ -352,6 +352,7 @@ export function ColorCards({
       ? groups.slice(page * 60, (page + 1) * 60)
       : groups.slice(0, 1);
   const jump = (b: CardBlock, rows: Cell[][]) => {
+    if (host.readOnlyPreview) return;
     if (b.action === "maintain") return;
     if (b.action === "qtx") {
       const sampleId =

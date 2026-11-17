@@ -248,3 +248,8 @@ CH-07原生门禁纠错：修复草稿排名查询参数被省略与即时查询
 新增显式 typed 单值映射动作、阅读页来源条件和本页恢复；服务器仅收紧不相容查询，不改 ACL。真实 SQLite 合成 670→6；实际浏览器和 dev 门禁待验。见 docs/ui-page-filter-button.md。
 
 - 同页筛选按钮：[真实 Chromium 1440/1366/375、670→6、精确明细和只清本页](docs/screenshots/2026-11-17/next/page-filter-button/README.md)；组合 CI 336 项通过。
+
+## UI5-06 设备预览候选
+新增固定同源真实iframe视口与只读保存草稿查看模式；原有编辑/普通预览/发布不变。五种预设、手机原版/安全单列、键盘关闭恢复焦点；动作及下载禁用。见 docs/ui-device-preview.md，原生截图待验。
+
+- 设备预览：[真实 Chromium 核验5种CSS视口、375触控与只读权限](docs/screenshots/2026-11-17/next/device-preview/README.md)；完整 CI 340项通过。

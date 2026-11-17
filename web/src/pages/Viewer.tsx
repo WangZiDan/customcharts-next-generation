@@ -24,11 +24,11 @@ import { replaceReaderFilter, withoutPageFilters } from "./reader-state.ts";
 type Zoom = "fit" | "page" | number;
 const ZOOM_STEPS = [0.25, 0.5, 0.75, 1, 1.25, 1.5, 2, 2.5, 3];
 
-export function Viewer() {
+export function Viewer({devicePreview = false}: {devicePreview?:boolean} = {}) {
   const { id } = useParams();
   const nav = useNavigate();
   const [params, setParams] = useSearchParams();
-  const review = params.get("review") === "1";
+  const review = devicePreview || params.get("review") === "1";
   const requestedPage = params.get("page");
   const [publishing, setPublishing] = useState(false);
   const [compactReading, setCompactReading] = useState(false);
@@ -257,7 +257,7 @@ export function Viewer() {
     <div className="viewer-error" role="alert">
       <CircleAlert size={26} /><h1>暂时无法打开看板</h1><p>{error}</p>
       <Button onClick={() => refreshNow.current()} loading={refreshing} aria-busy={refreshing}>{refreshing ? "正在重试…" : "重试打开看板"}</Button>
-      <Button onClick={() => nav("/")}>返回展示首页</Button>
+      {!devicePreview && <Button onClick={() => nav("/")}>返回展示首页</Button>}
     </div>
   );
   if (!report) return <div className="boot"><Spinner size={22} /></div>;
@@ -278,7 +278,7 @@ export function Viewer() {
   };
 
   return (
-    <div className={`viewer viewer-workspace next-reader ${smallScreen && !review && compactReading && page && !mobilePageReason(page) ? "mobile-reader-active" : ""}`}>
+    <div className={`viewer viewer-workspace next-reader ${smallScreen && (!review || devicePreview) && compactReading && page && !mobilePageReason(page) ? "mobile-reader-active" : ""}`}>
       <div ref={stage} className={`viewer-stage ${full ? "is-fullscreen" : ""}`} data-overlay-root={full ? "" : undefined} role={full ? "dialog" : "region"} aria-modal={full || undefined} aria-label={`${reportName}看板`}>
         {stale && <div className="viewer-stale" role="status">
           <CircleAlert size={14} aria-hidden="true" />
@@ -288,7 +288,7 @@ export function Viewer() {
         <div className="viewer-toolbar" aria-label="看板显示工具">
       <div className="viewer-header">
         <div className="viewer-heading">
-          {review && <IconButton label="返回设计工作台" onClick={() => nav("/workspace")}><ArrowLeft size={18} /></IconButton>}
+          {review && !devicePreview && <IconButton label="返回设计工作台" onClick={() => nav("/workspace")}><ArrowLeft size={18} /></IconButton>}
           <div className="viewer-heading-copy">
             <div className="viewer-title-row">
               <h1 title={reportName}>{reportName}</h1>
@@ -303,10 +303,10 @@ export function Viewer() {
             mode="published" reportId={report.id} name={report.name} model={report.model} doc={report.doc} page={page}
             renderTrigger={(onClick, busy) => <IconButton label="更多操作" onClick={onClick} disabled={busy}><MoreHorizontal size={18} /></IconButton>}
           />}
-          {review && (user?.role === "editor" || report.permissions?.includes("design")) && (
+          {review && !devicePreview && (user?.role === "editor" || report.permissions?.includes("design")) && (
             <Button icon={<Pencil size={14} />} onClick={() => nav(`/edit/${report.id}`)}>编辑设计</Button>
           )}
-          {review && report.permissions?.includes("publish") && (
+          {review && !devicePreview && report.permissions?.includes("publish") && (
             <Button variant="primary" loading={publishing} onClick={async () => {
               setPublishing(true);
               try {
@@ -351,7 +351,7 @@ export function Viewer() {
         <div className={`reader-body ${railOpen ? "reader-rail-open" : ""}`}>
           <div id="reader-navigation" className="reader-navigation" hidden={!railOpen} onKeyDown={e => { if (e.key === 'Escape') { e.stopPropagation(); closeRail(); } }}>
             <button className="reader-close" onClick={closeRail}>关闭目录与筛选</button>
-            <ReaderRail report={report} pageId={page?.id ?? ""} userId={user?.id} review={review}
+            <ReaderRail report={report} pageId={page?.id ?? ""} userId={devicePreview ? undefined : user?.id} review={review}
               selectPage={next => { selectPage(next); closeRail(); }}
               filters={readerConditions.map(item=>item.filter)} filterSources={Object.fromEntries(readerConditions.map(item=>[item.filter.id,item.source]))}
               addFilter={filter => { if (page) setReaderFilters(old => ({ ...old, [page.id]: replaceReaderFilter(old[page.id] ?? [], filter) })); }}
@@ -361,15 +361,15 @@ export function Viewer() {
               clearContext={() => { if (page) setPageContext(old => ({ ...old, [page.id]: [] })); }} />
           </div>
           <div className="reader-document">
-        {smallScreen && !review && page && <div className="mobile-reading-control">
+        {smallScreen && (!review || devicePreview) && page && <div className="mobile-reading-control">
           <button type="button" aria-pressed={compactReading && !mobilePageReason(page)} disabled={!!mobilePageReason(page)} onClick={() => setCompactReading(value => !value)}>{compactReading && !mobilePageReason(page) ? "恢复原始画布" : "手机单列阅读"}</button>
           <span role="status">{mobilePageReason(page) ?? (compactReading ? "单列阅读 · 不改变已保存布局" : "可切换为易读的单列布局")}</span>
         </div>}
-        {review && <div className="viewer-context">正在预览已保存的设计，发布后才会更新展示页面。</div>}
+        {review && <div className="viewer-context">{devicePreview ? "设备预览：仅已保存版本，不保存、发布或执行按钮动作。" : "正在预览已保存的设计，发布后才会更新展示页面。"}</div>}
         {page && !!pageContext[page.id]?.length && <div className="viewer-context"><span>正在查看上一页所选记录</span><Button size="sm" variant="ghost" onClick={() => setPageContext((p) => ({ ...p, [page.id]: [] }))}>清除跳转筛选</Button></div>}
         {page ? <ReportCanvas
-          compactReading={smallScreen && compactReading && !review} filterBar zoom={zoom} onScale={setScale} key={page.id} mode={review ? "draft" : "published"}
-          reportId={report.id} page={page} pageIds={report.doc.pages.map(p => p.id)} model={report.model} themeDef={report.doc.theme}
+          compactReading={smallScreen && compactReading && (!review || devicePreview)} filterBar zoom={zoom} onScale={setScale} key={page.id} mode={review ? "draft" : "published"}
+          readOnlyPreview={devicePreview} reportId={report.id} page={page} pageIds={report.doc.pages.map(p => p.id)} model={report.model} themeDef={report.doc.theme}
           reportFilters={[...(report.doc.filters ?? []), ...(pageContext[page.id] ?? []), ...readerConditions.map(item=>item.filter)]} refreshToken={token}
           readerConditions={readerConditions} onRemoveReaderCondition={removeCondition}
           onApplyPageFilter={review ? undefined : (visualId,filters)=>setButtonFilters(old=>({...old,[page.id]:applyButtonFilters(page,report.model,old[page.id]??[],visualId,filters)}))}
@@ -384,7 +384,7 @@ export function Viewer() {
               setPageContext((old) => ({ ...old, [nextId]: filters ?? [] }));
               selectPage(nextId);
             }
-          }} canExport={report.allowExport}
+          }} canExport={!devicePreview && report.allowExport}
         /> : <div className="viewer-error"><h2>看板还没有可显示的页面</h2><p>请联系看板设计者添加并发布页面。</p></div>}
           </div>
         </div>

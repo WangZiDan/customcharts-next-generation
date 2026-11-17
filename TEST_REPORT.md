@@ -321,3 +321,10 @@ CH-07夹具复验：修正fixture排名format合并以保留标题/背景/边框
 UI4-09 组合排名证据 807776b 后最终 npm run ci：336 项通过、0失败/跳过；ESLint、双端TypeScript、Vite、原生后端SQLite/静态资产启动均通过。筛选栏清除全部另有真实handler回归，手工/固定与其他页不受影响。未推送、原生浏览器待根任务。
 
 - 同页筛选按钮：[真实 Chromium 1440/1366/375、670→6、精确明细和只清本页](docs/screenshots/2026-11-17/next/page-filter-button/README.md)；组合 CI 336 项通过。
+
+## UI5-06 设备预览候选
+实际React iframe与按钮测试、Viewer恢复/专用模式、真实SQLite草稿ACL与只读快照回归；合成制造夹具8848。浏览器真实视口、焦点和截图尚待根任务，不伪称已通过。见 docs/ui-device-preview.md。
+
+UI5-06 exact 最终 npm run ci：340通过，0失败/跳过；ESLint、双端TypeScript、Vite和原生后端SQLite/静态资产启动通过。没有修改生产数据或发布main；真实浏览器门禁仍待执行。
+
+- 设备预览：[真实 Chromium 核验5种CSS视口、375触控与只读权限](docs/screenshots/2026-11-17/next/device-preview/README.md)；完整 CI 340项通过。

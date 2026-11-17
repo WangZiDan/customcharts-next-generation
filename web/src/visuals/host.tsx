@@ -55,6 +55,7 @@ export interface ActiveFilter {
 }
 
 export interface VisualHost {
+  readOnlyPreview?: boolean;
   exportContext?: string;
   refreshContext?: string;
   refreshPageData?(visualId: string): Promise<void>;

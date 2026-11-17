@@ -20,7 +20,8 @@ const compiled = transformed.code
 const report = { id: 'r', name: 'Recovered', doc: { pages: [{ id: 'p', visuals: [] }] } };
 const flush = async () => { await Promise.resolve(); await Promise.resolve(); };
 
-function harness(review = false) {
+function harness(review = false, devicePreview = false) {
+  const endpoints:string[]=[];
   const visits: string[] = [];
   let menus: { reportId: string }[] | null = null;
   const states: unknown[] = [], refs: { current: any }[] = [], effects: (() => any)[] = [];
@@ -52,7 +53,7 @@ function harness(review = false) {
       };
       if (name === '../canvas/mobile-layout.ts') return { mobilePageReason };
       if (name === './button-filter-state.ts') return buttonFilters;
-      if (name === '../api.ts') return { api: { published: load, review: load } };
+      if (name === '../api.ts') return { api: { published: () => {endpoints.push("published");return load();}, review: () => {endpoints.push("review");return load();} } };
       if (name === '../auth.tsx') return { useAuth: () => ({ user: null }) };
       if (name === './Portal.tsx') return { usePublications: () => ({ index: menus ? { menus } : null, recordRecent: (id: string) => visits.push(id) }) };
       if (name === './Home.tsx') return { fmtTime: () => '' };
@@ -61,13 +62,13 @@ function harness(review = false) {
       return {};
     },
   });
-  const render = () => { stateIndex = 0; refIndex = 0; effects.length = 0; return exports.Viewer(); };
+  const render = () => { stateIndex = 0; refIndex = 0; effects.length = 0; return exports.Viewer({devicePreview}); };
   render();
   const effect = effects.find((fn) => fn.toString().includes('Initial load, polling'));
   assert.ok(effect, 'Viewer request lifecycle effect exists');
   const cleanup = effect();
   return {
-    states, document, render, cleanup, visits,
+    states, document, render, cleanup, visits, endpoints,
     setCatalog: (next: { reportId: string }[] | null) => { menus = next; },
     recordVisit: () => { render(); effects.find(fn => fn.toString().includes('recordRecent(report.id)'))!(); },
     resolve: () => succeed(report), reject: (status?: number) => fail({ status, message: 'temporary failure' }),
@@ -162,3 +163,13 @@ for (const review of [false, true]) {
     h.cleanup();
   });
 }
+
+
+test('device route forces saved review even without review query, never published or catalog writes',async()=>{
+ const h=harness(false,true);assert.deepEqual(h.endpoints,['review']);
+ h.resolve();await flush();h.setCatalog([{reportId:'r'}]);h.recordVisit();assert.deepEqual(h.visits,[]);
+ const tree=h.render();const nodes=(n:any):any[]=>!n||typeof n!=='object'?[]:[n,...[n.props?.children].flat(8).flatMap(nodes)];
+ assert.ok(nodes(tree).some(n=>n.props?.readOnlyPreview===true));
+ assert.ok(!nodes(tree).some(n=>n.props?.children==='发布此设计'||n.props?.children==='编辑设计'));
+ h.poll();assert.deepEqual(h.endpoints,['review','review']);h.reject(403);await flush();assert.equal(h.states[REPORT],null);h.cleanup();
+});

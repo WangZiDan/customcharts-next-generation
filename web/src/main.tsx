@@ -56,6 +56,7 @@ createRoot(document.getElementById("root")!).render(
           <Suspense fallback={loading}>
             <Routes>
               <Route path="/edit/:id" element={<EditorOnly />} />
+              <Route path="/device-preview/:id" element={<Viewer devicePreview />} />
               <Route element={<PortalShell />}>
                 <Route path="/" element={<PortalHome />} />
                 <Route path="/view/:id" element={<Viewer />} />

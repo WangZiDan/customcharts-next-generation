@@ -1,3 +1,4 @@
+import { DevicePreview } from "./DevicePreview.tsx";
 import { requestedStudioView } from "./studio-structure.ts";
 import { StudioOutline } from "./StudioOutline.tsx";
 import "../styles/next-studio.css";
@@ -1043,6 +1044,7 @@ const VIEWS: { key: EditorView; label: string; icon: React.ReactNode }[] = [
 ];
 
 export function Editor() {
+  const [devicePreview,setDevicePreview] = useState(false);
   const { user } = useAuth();
   const { id } = useParams();
   const nav = useNavigate();
@@ -1286,6 +1288,8 @@ export function Editor() {
             <EditorExport />
           )}
         {(user?.role === "editor" || permissions.includes("design")) && <SmartAnalysis beforeAnalyze={saveNow} />}
+        <Button onClick={() => setDevicePreview(true)}>设备预览</Button>
+        {devicePreview && id && <DevicePreview reportId={id} pageId={useEditor.getState().pageId} onClose={() => setDevicePreview(false)} />}
         <span className="topbar-sep" />
         <span
           className={cx("tag", publishedAt ? (dirty ? "amber" : "green") : "")}

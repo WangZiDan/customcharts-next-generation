@@ -97,6 +97,7 @@ export interface CanvasContext {
 import { mobileLayout } from "./mobile-layout.ts";
 
 interface Props {
+  readOnlyPreview?: boolean;
   exportContext?: string;
   compactReading?: boolean;
   mode: "draft" | "published";
@@ -219,6 +220,7 @@ function visualName(model: ModelDoc, v: Visual): string {
 
 export function ReportCanvas({
   mode,
+  readOnlyPreview = false,
   reportId,
   page,
   pageIds,
@@ -321,7 +323,7 @@ export function ReportCanvas({
             : (avail.w - pad * 2) / page.width,
         )
       : 1;
-  const compact = useMemo(() => compactReading && mode === "published" && !edit && !bare && !hires && avail.w <= 600 ? mobileLayout(page, Math.floor(avail.w) - 16) : null, [compactReading, mode, edit, bare, hires, avail.w, page]);
+  const compact = useMemo(() => compactReading && (mode === "published" || readOnlyPreview) && !edit && !bare && !hires && avail.w <= 600 ? mobileLayout(page, Math.floor(avail.w) - 16) : null, [compactReading, mode, readOnlyPreview, edit, bare, hires, avail.w, page]);
   const scale = compact ? 1 : bare ? 1 : zoom === "fit" || zoom === "page" ? fit : zoom;
   useEffect(() => onScale?.(scale), [scale, onScale]);
 
@@ -385,6 +387,7 @@ export function ReportCanvas({
     const cache = new Map<string, FilterDef[]>();
     const host: VisualHost = {
       mode,
+      readOnlyPreview,
       reportId,
       exportContext,
       refreshContext: fresh?.token,
@@ -555,6 +558,7 @@ export function ReportCanvas({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [
     mode,
+    readOnlyPreview,
     reportId,
     page.id,
     pageIds,

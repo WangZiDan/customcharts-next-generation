@@ -1,0 +1,9 @@
+.device-preview-dialog{width:calc(100vw - 24px);max-width:none;height:calc(100dvh - 24px);max-height:none;margin:auto;padding:0;border:1px solid var(--border,#cbd5e1);border-radius:10px;background:var(--bg,#f8fafc);color:var(--text,#172033);overflow:hidden;box-sizing:border-box}
+.device-preview-dialog[open]{display:flex;flex-direction:column}.device-preview-dialog::backdrop{background:#0f172a99}
+.device-preview-dialog header{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:12px 16px;border-bottom:1px solid var(--border,#cbd5e1)}
+.device-preview-dialog header>div{min-width:0}.device-preview-dialog header>button{flex-shrink:0;white-space:nowrap;min-width:44px;min-height:44px}
+.device-preview-dialog h2{font-size:16px;margin:0 0 4px}.device-preview-dialog p{font-size:12px;margin:0;max-width:70ch}
+.device-preview-tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:8px 16px}.device-preview-tools label{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.device-preview-dialog button,.device-preview-dialog select{min-height:44px;padding:6px 12px;border:1px solid var(--border,#cbd5e1);border-radius:6px;background:var(--panel,#fff);color:inherit}.device-preview-dialog button{cursor:pointer}
+.device-preview-scroll{flex:1;min-height:0;overflow:auto;background:#94a3b820;padding:8px;overscroll-behavior:contain}.device-preview-scroll iframe{display:block;max-width:none;flex:none;border:0;background:white}
+@media(max-width:600px){.device-preview-dialog header,.device-preview-tools{padding:8px}.device-preview-dialog{width:100vw;height:100dvh;border-radius:0;border-left:0;border-right:0}.device-preview-scroll{padding-left:0;padding-right:0}.device-preview-tools output{font-size:12px}}

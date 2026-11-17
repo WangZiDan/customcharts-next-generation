@@ -51,3 +51,5 @@
 
 
 | UI4-09 | P1 | 显式 typed 本页按钮筛选 | 本地候选，真实 SQLite 670→6；原生截图/远端待验；见 docs/ui-page-filter-button.md |
+
+| UI5-06 | P1 | 真实设备视口预览 | 本地候选：五种iframe视口、保存草稿权限、独立只读模式；真实 Chromium 与截图通过，待远端门禁 |

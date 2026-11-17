@@ -67,4 +67,6 @@
 - [x] CH-07：真实TOP/BOTTOM排名卡本地候选，SQL限界/空值末尾/竞争并列排名、原生选择与手机单列；已交付 dev af73a81，331自动化、真实 Chromium 与 GitHub 三项通过。[说明](docs/ui-ranking-card.md)。
 
 
-- [ ] UI4-09：同页按钮单值映射、独立可移除来源条件与后端失败关闭；本地候选，真实真实 Chromium 与截图通过，待远端门禁。见 docs/ui-page-filter-button.md。
+- [x] UI4-09：同页按钮单值映射、独立可移除来源条件与后端失败关闭；本地候选，真实已交付 dev 5abad09，336自动化、真实Chromium和GitHub三项通过。见 docs/ui-page-filter-button.md。
+
+- [ ] UI5-06：已保存设计的桌面/平板/大屏/手机真实视口预览，本地候选；见 docs/ui-device-preview.md。
