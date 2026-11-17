@@ -15,13 +15,15 @@ async function execute(args, env) {
   });
 }
 export const test = base.extend({
-  app: async ({}, provide) => {
+  seedMode: ['', {option:true}],
+  app: async ({seedMode}, provide) => {
     if (!existsSync(resolve(root, 'web/dist/index.html'))) throw new Error('Run npm run build first');
     const fixture = await mkdtemp(join(tmpdir(), 'customcharts-ui-owned-'));
     const env = Object.fromEntries(Object.entries(process.env).filter(([key]) => !/^(CC_|CUSTOMCHARTS_TEST_)/.test(key)));
     let child;
     try {
-      await execute(['scripts/seed-manufacturing-review.ts', fixture], env);
+      if (!['', '--report-parameter', '--page-filter'].includes(seedMode)) throw new Error('Unsupported owned UI fixture mode');
+      await execute(['scripts/seed-manufacturing-review.ts', ...(seedMode ? [seedMode] : []), fixture], env);
       const port = await new Promise((resolve, reject) => {
         const server = createServer(); server.on('error', reject); server.listen(0, '127.0.0.1', () => {
           const port = server.address().port; server.close(() => resolve(port));

@@ -10,7 +10,7 @@ import { seedManufacturingDb } from './seed-manufacturing-db.ts';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const [fixtureArg, ...extraArgs] = process.argv.slice(2);
-assert.equal(extraArgs.length, 0, 'Use --drillthrough, --heatmap, --trend, --buttons, --dialogs, --excel, --library-drag, --mobile-reader, --library-prefs, --visual-lock, --style-templates, --bubble, --pdf, --progress, --links, --report-links, --report-parameter, --groups, --page-filter, --waterfall, --ranking, --sankey, --reset-filters, --radar, --fresh-data, or one empty fixture directory');
+assert.ok(extraArgs.length === 0 || (extraArgs.length === 1 && fixtureArg?.startsWith('--')), 'Use --drillthrough, --heatmap, --trend, --buttons, --dialogs, --excel, --library-drag, --mobile-reader, --library-prefs, --visual-lock, --style-templates, --bubble, --pdf, --progress, --links, --report-links, --report-parameter, --groups, --page-filter, --waterfall, --ranking, --sankey, --reset-filters, --radar, --fresh-data, or one empty fixture directory; a flag may be followed by one empty output directory');
 const drillthrough = fixtureArg === '--drillthrough';
 const trend = fixtureArg === '--trend';
 const pageFilter = fixtureArg === '--page-filter';
@@ -37,14 +37,15 @@ const dialogs = fixtureArg === '--dialogs';
 const buttons = reportParameter || pageFilter || groups || fixtureArg === '--buttons' || dialogs || excel;
 const heatmap = fixtureArg === '--heatmap';
 assert.ok(!fixtureArg?.startsWith('--') || drillthrough || heatmap || trend || bubble || radar || waterfall || ranking || sankey || progress || buttons, 'Unknown synthetic review option');
-const explicit = !drillthrough && !heatmap && !trend && !bubble && !radar && !waterfall && !ranking && !sankey && !progress && !buttons && fixtureArg ? resolve(fixtureArg) : null;
+const outputArg = extraArgs[0];
+const explicit = outputArg ? resolve(outputArg) : !drillthrough && !heatmap && !trend && !bubble && !radar && !waterfall && !ranking && !sankey && !progress && !buttons && fixtureArg ? resolve(fixtureArg) : null;
 const fixture = explicit ?? join(root, '.tmp', sankey ? 'sankey-review' : reportParameter ? 'report-parameter-review' : pageFilter ? 'page-filter-review' : groups ? 'groups-review' : ranking ? 'ranking-review' : waterfall ? 'waterfall-review' : freshData ? 'fresh-data-review' : radar ? 'radar-review' : resetFilters ? 'reset-filters-review' : reportLinks ? 'report-link-review' : links ? 'link-review' : progress ? 'progress-review' : pdf ? 'pdf-review' : bubble ? 'bubble-review' : styleTemplates ? 'style-templates-review' : visualLock ? 'visual-lock-review' : libraryPrefs ? 'library-prefs-review' : mobileReader ? 'mobile-reader-review' : libraryDrag ? 'library-drag-review' : excel ? 'excel-review' : dialogs ? 'dialog-review' : buttons ? 'button-review' : trend ? 'trend-review' : heatmap ? 'heatmap-review' : drillthrough ? 'drillthrough-review' : 'manufacturing-review');
 if (explicit) {
   assert.ok(existsSync(explicit) && lstatSync(explicit).isDirectory() && !lstatSync(explicit).isSymbolicLink(), 'Explicit fixture must be an existing real directory');
   assert.equal(readdirSync(explicit).length, 0, 'Explicit fixture must be empty');
 }
 // This opt-in run never replaces an earlier fixture or the user's original files.
-if (drillthrough || heatmap || trend || bubble || radar || waterfall || ranking || sankey || progress || buttons) assert.ok(!existsSync(fixture), 'Opt-in fixture already exists; preserve it and use the printed start command.');
+if (!explicit && (drillthrough || heatmap || trend || bubble || radar || waterfall || ranking || sankey || progress || buttons)) assert.ok(!existsSync(fixture), 'Opt-in fixture already exists; preserve it and use the printed start command.');
 const data = join(fixture, 'data'), external = join(fixture, 'external');
 const signature = 'CustomCharts synthetic manufacturing acceptance fixture v1\n';
 for (const path of [join(root,'.tmp'),fixture,data,external]) {

@@ -1,0 +1,144 @@
+{
+  "combined": {
+    "startTime": "2026-11-17T14:43:40.115Z",
+    "duration": 78589.77,
+    "expected": 10,
+    "skipped": 2,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "business": [
+    {
+      "title": "typed customer selection opens authorized report and real matching rows",
+      "project": "chromium-1440",
+      "status": "passed",
+      "durationMs": 5968,
+      "evidence": {
+        "runtime": {
+          "node": "v24.22.1",
+          "browser": "156.0.8078.79",
+          "browserSource": "explicit system executable",
+          "synthetic": true
+        },
+        "customer-result": {
+          "synthetic": true,
+          "count": 20,
+          "uniqueOrders": 20,
+          "allCustomerIds": 1,
+          "authorizedIdUpperBound": 2000,
+          "urlHasNoParameter": true
+        }
+      }
+    },
+    {
+      "title": "typed customer selection opens authorized report and real matching rows",
+      "project": "chromium-1366",
+      "status": "passed",
+      "durationMs": 6012,
+      "evidence": {
+        "runtime": {
+          "node": "v24.22.1",
+          "browser": "156.0.8078.79",
+          "browserSource": "explicit system executable",
+          "synthetic": true
+        },
+        "customer-result": {
+          "synthetic": true,
+          "count": 20,
+          "uniqueOrders": 20,
+          "allCustomerIds": 1,
+          "authorizedIdUpperBound": 2000,
+          "urlHasNoParameter": true
+        }
+      }
+    },
+    {
+      "title": "typed customer selection opens authorized report and real matching rows",
+      "project": "chromium-375",
+      "status": "passed",
+      "durationMs": 5113,
+      "evidence": {
+        "runtime": {
+          "node": "v24.22.1",
+          "browser": "156.0.8078.79",
+          "browserSource": "explicit system executable",
+          "synthetic": true
+        },
+        "customer-result": {
+          "synthetic": true,
+          "count": 20,
+          "uniqueOrders": 20,
+          "allCustomerIds": 1,
+          "authorizedIdUpperBound": 2000,
+          "urlHasNoParameter": true
+        }
+      }
+    },
+    {
+      "title": "button narrows real linked chart and table then restores authored defaults",
+      "project": "chromium-1440",
+      "status": "passed",
+      "durationMs": 6928,
+      "evidence": {
+        "runtime": {
+          "node": "v24.22.1",
+          "browser": "156.0.8078.79",
+          "browserSource": "explicit system executable",
+          "synthetic": true
+        },
+        "filter-result": {
+          "synthetic": true,
+          "countBefore": 670,
+          "countAfter": 6,
+          "countRestored": 670,
+          "uniqueMatchingOrders": 6,
+          "publishedDefinitionUnchanged": true
+        }
+      }
+    },
+    {
+      "title": "button narrows real linked chart and table then restores authored defaults",
+      "project": "chromium-1366",
+      "status": "passed",
+      "durationMs": 10928,
+      "evidence": {
+        "runtime": {
+          "node": "v24.22.1",
+          "browser": "156.0.8078.79",
+          "browserSource": "explicit system executable",
+          "synthetic": true
+        },
+        "filter-result": {
+          "synthetic": true,
+          "countBefore": 670,
+          "countAfter": 6,
+          "countRestored": 670,
+          "uniqueMatchingOrders": 6,
+          "publishedDefinitionUnchanged": true
+        }
+      }
+    },
+    {
+      "title": "button narrows real linked chart and table then restores authored defaults",
+      "project": "chromium-375",
+      "status": "passed",
+      "durationMs": 6188,
+      "evidence": {
+        "runtime": {
+          "node": "v24.22.1",
+          "browser": "156.0.8078.79",
+          "browserSource": "explicit system executable",
+          "synthetic": true
+        },
+        "filter-result": {
+          "synthetic": true,
+          "countBefore": 670,
+          "countAfter": 6,
+          "countRestored": 670,
+          "uniqueMatchingOrders": 6,
+          "publishedDefinitionUnchanged": true
+        }
+      }
+    }
+  ]
+}

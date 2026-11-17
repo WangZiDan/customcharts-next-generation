@@ -298,3 +298,10 @@ CH-07原生门禁纠错：修复草稿排名查询参数被省略与即时查询
 - 仅对 docgen 插件的 glob 依赖限定 14.0.6，复用既有已修复 minimatch 11.0.8，移除 3 个旧嵌套依赖；应用依赖版本不变。
 - 新增并执行 2 项 ESM API 兼容性测试，每次组件中心构建自动运行。干净 npm ci、全量 audit（全部严重级别 0）、353 项应用回归、类型检查和构建通过；真实组件浏览器复测 28 项通过。
 - [修复依据、许可证来源与限制](docs/security/STORYBOOK_DEPENDENCY_REMEDIATION.md) · [真实图表运行截图](docs/screenshots/2026-11-17/storybook-security/echarts-1440.jpg) · [375px 深色截图](docs/screenshots/2026-11-17/storybook-security/library-dark-375.jpg)。组件截图使用明确标识的合成数据，不代表真实数据库兼容性验证。未发布生产。
+
+## 2026-11-17 — Real business browser regressions
+
+- Promoted authorized single-customer report navigation and same-page filter action into repository-native Playwright, using fresh synthetic SQLite fixtures at1440/1366/375.
+- Real six business cases passed in combined 10-pass / 2 intentional-skip run (78.6s): customer target20 unique authorized orders; linked count/table670→6→670; published definition unchanged. No app runtime or dependency modifications.
+- Test seeder flags can now target an explicitly empty owned temporary directory while preserving previous invocation behavior.
+- [Run report](UI_TEST_REPORT.md), [screenshots/results](docs/screenshots/2026-11-17/ui-business/), [test guide](docs/ui-business-regression.md). No remote CI/push/dev merge claimed by this local task.
