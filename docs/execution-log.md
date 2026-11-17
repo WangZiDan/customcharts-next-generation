@@ -73,3 +73,7 @@
 ## 2026-11-17 · UI4-03 plain-text modal, refresh cache assessment
 
 Dot 内部原生子代理在新的隔离 detached 工作区继续，没有新建 Codex/Work 任务、没有新增依赖或付费服务，也没有额外 Credits。先确认原刷新只清客户端、服务端 TTL 为 45 秒，按父任务预授权改做纯文字弹窗，不冒称刷新已解决。实际修改/测试与夹具见 [记录](ui-stage4-dialog.md)。父任务保留真实 Chromium、截图、远端 CI 和 dev 推广职责。既有 UI4-01 已完成浏览器和 GitHub 三项检查，AI/dev 已验证为 7e1251b，main 未改。
+
+## 2026-11-17 · UI4-05 scoped detail-table Excel action
+
+Dot 内部原生代理在独立本地 detached 工作区实现；没有新 Codex/Work 任务、无新增依赖/额外 Credits 或付费服务。复用既有 Excel/查询/权限模块，实际 SQLite/API 和 XLSX 内容测试；父任务负责真实浏览器下载对账、截图、GitHub 与 dev 门禁。此前 UI4-03 已验证到 AI/dev b75a7fe（远端三项通过），本任务不自行修改远端或生产。

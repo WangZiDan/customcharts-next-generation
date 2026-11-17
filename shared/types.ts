@@ -276,7 +276,11 @@ export interface DialogButtonAction extends ButtonAppearance {
   title: string;
   body: string;
 }
-export type ButtonAction = NavigateButtonAction | DialogButtonAction;
+export interface ExcelButtonAction extends ButtonAppearance {
+  kind: "exportExcel";
+  targetVisualId: string;
+}
+export type ButtonAction = NavigateButtonAction | DialogButtonAction | ExcelButtonAction;
 
 export interface Visual {
   buttonAction?: ButtonAction;

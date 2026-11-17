@@ -83,6 +83,8 @@ export interface VisualHost {
   /** 点带跳转的流程卡片时跳到另一页 */
   gotoPage?(pageId: string, filters?: FilterDef[]): void;
   pageIds?: string[];
+  /** Only visual objects from the currently scoped mounted page. */
+  exportTable?(visualId: string): Visual | undefined;
   /** 编辑时双击流程卡片直接改文字 */
   editText?(visual: Visual, text: string): void;
   /** 对这个视觉对象起作用的筛选（不含它自己点选的） */

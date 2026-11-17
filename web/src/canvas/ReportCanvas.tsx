@@ -336,6 +336,7 @@ export function ReportCanvas({
       reportId,
       pageId: page.id,
       pageIds,
+      exportTable: (id) => latestVisuals.current.find(v => v.id === id && v.type === "table"),
       model,
       theme,
       scale,

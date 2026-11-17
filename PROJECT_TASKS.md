@@ -26,5 +26,6 @@
 
 - [x] UI4-01：同看板交互按钮与唯一筛选参数。269 本地测试、真实 Chromium 1440/1366/375 px、991→3,000 和页面权限通过；[截图](docs/screenshots/2026-11-17/next/buttons/README.md)。GitHub AI/dev 已验证为 `7e1251b2d8e59a5050f03a0651178e6fd6ac86b6`，main 未修改。
 - [ ] UI4-02：其他按钮事件（刷新、跨看板/应用路由、外链、导出、弹窗、授权 API）独立评估实现，不将未完成项算入 UI4-01。
-- [ ] UI4-03：纯文字弹窗按钮。本地实现、实际持久化/权限自动化验证，待父任务浏览器/截图与 GitHub/dev 门禁。见 [范围与验收](docs/ui-stage4-dialog.md)。
+- [x] UI4-03：纯文字弹窗按钮。271 测试与真实 Chromium 的编辑/保存预览/发布、1440/1366/375、Escape/焦点/全屏/参数及权限通过；[截图](docs/screenshots/2026-11-17/next/dialog/README.md)。AI/dev `b75a7fe4d307bab6310bbd7baeb5d6ca9b44c5e7`，远端三项检查通过，main 未变。
 - [ ] UI4-04：真正刷新当前页源数据。现有服务端缓存 45 秒，禁止把客户端清缓存冒充强制新查询；需有界、限频、用户/看板/页面隔离设计，当前未改缓存。
+- [ ] UI4-05：已发布页的同页明细表 Excel 按钮。本地实现、实库/XLSX 自动化完成，父任务真实 Chromium 下载与权限验收已通过，截图归档/GitHub CI/dev 门禁待完成。见 [范围和证据](docs/ui-stage4-excel.md)。

@@ -108,3 +108,11 @@ Validation: `npm run ci` passed (266 tests, 0 failures/skips; ESLint, both TypeS
 - Refresh is not implemented: current server 45-second cache needs bounded report/page/user-scoped refresh design; no cache bypass or global invalidation added.
 
 - 开发说明弹窗动作：真实 Chromium 验证三视口、全屏 Escape、焦点与筛选保持。[截图](docs/screenshots/2026-11-17/next/dialog/README.md)。
+
+## 2026-11-17 · UI4-05 current-page Excel button (local candidate)
+
+- Added configurable export of an existing same-page detail table from a published view only. Reuses production table query/XLSX path with the target's filters, navigation context, authored configuration and server permissions.
+- Denied/missing/preview targets cannot initiate export; duplicate activations are suppressed and changed context cancels pending downloads. Server permission denial/revocation produces no file. No arbitrary SQL, URL, cross-report or full-database export.
+- Full CI 273/273 passes; real SQLite/API workbook IDs match independent SQL, including target-owned filters. Parent verified true Chromium downloads at three widths, 991 filtered/3,000 cleared and no-export denial. Screenshot/remote promotion remains parent responsibility. [Report](docs/ui-stage4-excel.md).
+
+- 同页明细表 Excel 按钮：[配置、下载和无导出权限截图](docs/screenshots/2026-11-17/next/excel/README.md)。

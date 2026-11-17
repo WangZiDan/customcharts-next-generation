@@ -3,7 +3,8 @@ import type { ButtonAction, ButtonAppearance, Visual } from '../../../shared/typ
 import { updateVisual, useEditor } from './store.ts';
 
 export function ButtonActionEditor({ visual }: { visual: Visual }) {
-  const { doc, model } = useEditor();
+  const { doc, model, pageId } = useEditor();
+  const tables = doc.pages.find(p => p.id === pageId)?.visuals.filter(v => v.type === "table") ?? [];
   const action: ButtonAction = isButtonAction(visual.buttonAction) ? visual.buttonAction : { kind: 'navigate', pageId: '', label: '查看详情', carry: [], icon: 'arrow' };
   const setAction = (next: ButtonAction) => updateVisual(visual.id, v => { v.buttonAction = next; });
   const write = (patch: Partial<ButtonAppearance>) => setAction({ ...action, ...patch });
@@ -14,8 +15,8 @@ export function ButtonActionEditor({ visual }: { visual: Visual }) {
     <label>点击动作<select aria-label="按钮点击动作" value={action.kind} onChange={e => {
       const { label, icon, background, color, fontSize } = action;
       const appearance = { label, icon, background, color, fontSize };
-      setAction(e.target.value === 'dialog' ? { ...appearance, kind: 'dialog', title: '数据口径说明', body: '' } : { ...appearance, kind: 'navigate', pageId: '', carry: [] });
-    }}><option value="navigate">跳转同看板页面</option><option value="dialog">打开文字弹窗</option></select></label>
+      setAction(e.target.value === 'exportExcel' ? { ...appearance, kind: 'exportExcel', targetVisualId: '' } : e.target.value === 'dialog' ? { ...appearance, kind: 'dialog', title: '数据口径说明', body: '' } : { ...appearance, kind: 'navigate', pageId: '', carry: [] });
+    }}><option value="navigate">跳转同看板页面</option><option value="dialog">打开文字弹窗</option><option value="exportExcel">导出同页明细表 Excel</option></select></label>
     <label>按钮文字<input aria-label="按钮文字" value={action.label} maxLength={120} onChange={e => write({ label: e.target.value })} /></label>
     {action.kind === "navigate" && <label>目标页面<select aria-label="按钮目标页面" value={action.pageId} onChange={e => setAction({ ...action, pageId: e.target.value })}><option value="">选择同看板页面</option>{doc.pages.map(p => <option key={p.id} value={p.id}>{p.name}</option>)}</select></label>}
     <label>图标<select aria-label="按钮图标" value={action.icon ?? 'none'} onChange={e => write({ icon: e.target.value as 'arrow' | 'none' })}><option value="none">无</option><option value="arrow">向右箭头</option></select></label>
@@ -24,6 +25,10 @@ export function ButtonActionEditor({ visual }: { visual: Visual }) {
     <label>字号<input aria-label="按钮字号" type="number" min={12} max={40} value={action.fontSize ?? 14} onChange={e => write({ fontSize: Number(e.target.value) })}/></label>
     {action.kind === "navigate" && <label>传递当前唯一筛选值<select aria-label="按钮参数来源" value={carry ? key(carry.source) : ''} onChange={e => { const f = fields.find(f => key(f.ref) === e.target.value); setAction({ ...action, carry: f ? [{ source: f.ref, target: f.ref }] : [] }); }}><option value="">不传递参数</option>{fields.map(f => <option key={key(f.ref)} value={key(f.ref)}>{f.label}</option>)}</select></label>}
     {action.kind === "navigate" && carry && <label>目标字段<select aria-label="按钮参数目标" value={key(carry.target)} onChange={e => { const f = fields.find(f => key(f.ref) === e.target.value); if (f) setAction({ ...action, carry: [{ ...carry, target: f.ref }] }); }}>{fields.filter(f => f.type === fields.find(x => key(x.ref) === key(carry.source))?.type).map(f => <option key={key(f.ref)} value={key(f.ref)}>{f.label}</option>)}</select></label>}
+    {action.kind === 'exportExcel' && <>
+      <label>目标明细表<select aria-label="Excel 目标明细表" value={action.targetVisualId} onChange={e => setAction({ ...action, targetVisualId: e.target.value })}><option value="">选择当前页明细表</option>{tables.map(table => <option key={table.id} value={table.id}>{table.format?.title?.text || table.id}</option>)}</select></label>
+      <p className="fmt-note">仅已发布查看页且当前用户有导出权限时可下载。使用目标表的当前筛选/跳转上下文和服务端权限，最多 10 万行；不是整库导出。设计与预览不下载。目标被删除、跨页或权限失效时停止。</p>
+    </>}
     {action.kind === 'dialog' && <>
       <label>弹窗标题<input aria-label="弹窗标题" value={action.title} maxLength={120} onChange={e => setAction({ ...action, title: e.target.value })}/></label>
       <label>弹窗正文<textarea aria-label="弹窗正文" value={action.body} maxLength={6000} rows={8} onChange={e => setAction({ ...action, body: e.target.value })}/></label>

@@ -102,7 +102,7 @@ test('button native semantic control only navigates validated reader/preview con
   const host = { editable: false, model, pageIds: ['detail'], reportFilters: [], pageFilters: [], extraFor: () => [filter()], gotoPage: (...args: unknown[]) => nav.push(args) };
   const exports: any = {};
   vm.runInNewContext(compiled, { exports, require: (name: string) => {
-    if (name === 'react') return { useState: () => [null, () => {}] };
+    if (name === 'react') return { useState: () => [null, () => {}], useRef: (current: unknown) => ({ current }), useEffect: () => {} };
     if (name === 'react/jsx-runtime') return { jsx: (type: any, props: any) => ({ type, props }), jsxs: (type: any, props: any) => ({ type, props }) };
     if (name.includes('button-action')) return { isButtonAction, resolveButtonAction };
     if (name === './host.tsx') return { useHost: () => host };

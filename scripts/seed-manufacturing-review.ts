@@ -10,15 +10,16 @@ import { seedManufacturingDb } from './seed-manufacturing-db.ts';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const [fixtureArg, ...extraArgs] = process.argv.slice(2);
-assert.equal(extraArgs.length, 0, 'Use --drillthrough, --heatmap, --trend, --buttons, --dialogs, or one empty fixture directory');
+assert.equal(extraArgs.length, 0, 'Use --drillthrough, --heatmap, --trend, --buttons, --dialogs, --excel, or one empty fixture directory');
 const drillthrough = fixtureArg === '--drillthrough';
 const trend = fixtureArg === '--trend';
+const excel = fixtureArg === '--excel';
 const dialogs = fixtureArg === '--dialogs';
-const buttons = fixtureArg === '--buttons' || dialogs;
+const buttons = fixtureArg === '--buttons' || dialogs || excel;
 const heatmap = fixtureArg === '--heatmap';
 assert.ok(!fixtureArg?.startsWith('--') || drillthrough || heatmap || trend || buttons, 'Unknown synthetic review option');
 const explicit = !drillthrough && !heatmap && !trend && !buttons && fixtureArg ? resolve(fixtureArg) : null;
-const fixture = explicit ?? join(root, '.tmp', dialogs ? 'dialog-review' : buttons ? 'button-review' : trend ? 'trend-review' : heatmap ? 'heatmap-review' : drillthrough ? 'drillthrough-review' : 'manufacturing-review');
+const fixture = explicit ?? join(root, '.tmp', excel ? 'excel-review' : dialogs ? 'dialog-review' : buttons ? 'button-review' : trend ? 'trend-review' : heatmap ? 'heatmap-review' : drillthrough ? 'drillthrough-review' : 'manufacturing-review');
 if (explicit) {
   assert.ok(existsSync(explicit) && lstatSync(explicit).isDirectory() && !lstatSync(explicit).isSymbolicLink(), 'Explicit fixture must be an existing real directory');
   assert.equal(readdirSync(explicit).length, 0, 'Explicit fixture must be empty');
@@ -45,7 +46,7 @@ for (const dir of [data,external]) {
 const database = join(external,'manufacturing-v2.sqlite');
 if (!existsSync(database)) seedManufacturingDb(database);
 const edition = root.endsWith('customcharts-next-generation') ? 'b' : 'a';
-const port = dialogs ? 8805 : buttons ? 8804 : trend ? 8803 : heatmap ? 8802 : drillthrough ? 8801 : edition === 'b' ? 8800 : 8799;
+const port = excel ? 8806 : dialogs ? 8805 : buttons ? 8804 : trend ? 8803 : heatmap ? 8802 : drillthrough ? 8801 : edition === 'b' ? 8800 : 8799;
 process.env.CC_DATA_DIR=data; process.env.CC_EXTERNAL_SQLITE_DIR=external; process.env.CC_PORT=String(port); process.env.CC_HOST='127.0.0.1';
 const env = join(fixture,'.env');
 assert.ok(!existsSync(env)||!lstatSync(env).isSymbolicLink());
@@ -164,6 +165,15 @@ if (dialogs) {
       kind: 'dialog', label: '查看数据说明', icon: 'none', title: '合成订单统计口径',
       body: '这是合成测试数据，不是真实客户业务。\n\n订单指标按销售订单编号去重统计，事业部参数只改变当前页面的筛选条件。\n\n关闭弹窗不会重置筛选、页面参数或选中的数据。\n\n<b>仅作为文字显示，不解析 HTML。</b>\nhttps://example.invalid 只是文字，不会打开或请求网址。'
     } }));
+  }
+}
+if (excel) {
+  for (const pageId of ['button_source', 'button_target']) {
+    const targetId = pageId === 'button_source' ? 'excel_source_table' : 'excel_target_table';
+    doc.pages.find(p => p.id === pageId)!.visuals.push(
+      visual(targetId, 'table', '合成订单明细 · 当前范围', 24, 430, 1200, 450, { columns: [dim('sales_orders', 'id', '订单编号'), dim('sales_orders', 'department_id', '事业部编号'), dim('sales_orders', 'order_date', '订单日期')] }),
+      visual(pageId === 'button_source' ? 'excel_source' : 'excel_target', 'actionButton', '', 640, 110, 260, 64, {}, { buttonAction: { kind: 'exportExcel', targetVisualId: targetId, label: '导出当前订单 Excel', icon: 'none' } })
+    );
   }
 }
 const credentials=[{username:'manufacturing_admin',password:'SyntheticAdmin2026!',displayName:'合成验收管理员',role:'editor' as const},{username:'manufacturing_viewer',password:'SyntheticViewer2026!',displayName:'合成验收查看者',role:'viewer' as const},{username:'manufacturing_department',password:'SyntheticDept2026!',displayName:'事业部 1 验收查看者',role:'viewer' as const}];

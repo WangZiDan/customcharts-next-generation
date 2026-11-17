@@ -155,3 +155,13 @@ Validation: `npm run ci` passed (266 tests, 0 failures/skips; ESLint, both TypeS
 - SSR checks native dialog markup, accessible title/Close, no generated HTML/link, report light/dark colors and empty-title fallback. These are not actual focus-trap, Escape or fullscreen browser results.
 - Synthetic `--dialogs` fixture generated at a new isolated owned path, port 8805; real manufacturing queries and existing permissions passed. No external DB instances were rerun. Earlier initial type inference issue in an existing test helper was corrected; final exact CI passed after title fallback fix.
 - True Chromium 1440/1366/375 checked design persistence, preview/publish, literal text, focus, fullscreen and preservation of query context. [Screenshots](docs/screenshots/2026-11-17/next/dialog/README.md). No production deployment. [Runbook](docs/ui-stage4-dialog.md).
+
+## 2026-11-17 · UI4-05 detail-table Excel local candidate
+
+- Final `npm run ci`: **273 passed, 0 failures/skips**, ESLint, both TypeScript workspaces, Vite production build and actual native-TypeScript/Fastify/SQLite runtime readiness passed.
+- Two focused Excel tests pass. Production host/context/query/table-sheet/XLSX code is used with actual Fastify and SQLite; only download notification/delivery is intercepted. The exported ID set equals independent SQL for the target's own `id <= 2000` condition combined with department 1 navigation/slicer filters. Workbook uses literal escaped strings, no formula nodes.
+- Local denial guards submit no request; server denial 403, response-time revocation 409 and a changed current context produce no additional file. Repeat-click handler gate suppresses duplicates until pending export finishes. Existing authorization and button regressions remain passing.
+- Parent independently reported true Chromium authoring/reopen, draft denial, real download at 1440/1366/375, exact 991-ID set, clearing → 3,000 including null department IDs, and an allowed-page non-export actor generating neither export query nor file. Screenshot archiving and GitHub/dev gates remain pending parent work in this local report.
+- No new dependencies, external database-instance retest, remote mutation or production operation. Source refresh/PDF/API actions remain unimplemented. See [scope and fixture](docs/ui-stage4-excel.md).
+
+- Excel 动作：273 测试，Chromium 1440/1366/375 实际下载 991 行，清除 3,000，独立 SQLite 对账、预览及无权限账号无下载。[截图](docs/screenshots/2026-11-17/next/excel/README.md)。

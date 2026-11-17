@@ -216,6 +216,8 @@ export function scopedDoc(
   const pages = new Set(result.pages.map((p) => p.id));
   for (const p of result.pages)
     for (const v of p.visuals) {
+      const button = v.buttonAction;
+      if (button?.kind === 'exportExcel' && !p.visuals.some(target => target.id === button.targetVisualId && target.type === 'table')) delete v.buttonAction;
       if (v.buttonAction?.kind === 'navigate' && !pages.has(v.buttonAction.pageId)) delete v.buttonAction;
       if (v.rowLink && !pages.has(v.rowLink.pageId)) delete v.rowLink;
       if (v.format?.flow?.link && !pages.has(v.format.flow.link))
