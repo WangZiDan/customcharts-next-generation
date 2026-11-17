@@ -7,6 +7,7 @@ import { fileURLToPath } from 'node:url';
 import { spawn } from 'node:child_process';
 import { createServer } from 'node:net';
 import { get } from 'node:http';
+import { randomBytes } from 'node:crypto';
 const root = fileURLToPath(new URL('../../', import.meta.url));
 async function execute(args, env) {
   await new Promise((resolve, reject) => {
@@ -16,7 +17,9 @@ async function execute(args, env) {
 }
 export const test = base.extend({
   seedMode: ['', {option:true}],
-  app: async ({seedMode}, provide) => {
+  randomEditorCredential: [false, {option:true}],
+  editorPassword: async ({randomEditorCredential}, provide) => { await provide(randomEditorCredential ? randomBytes(32).toString('base64url') : undefined); },
+  app: async ({seedMode,editorPassword}, provide) => {
     if (!existsSync(resolve(root, 'web/dist/index.html'))) throw new Error('Run npm run build first');
     const fixture = await mkdtemp(join(tmpdir(), 'customcharts-ui-owned-'));
     const env = Object.fromEntries(Object.entries(process.env).filter(([key]) => !/^(CC_|CUSTOMCHARTS_TEST_)/.test(key)));
@@ -24,6 +27,7 @@ export const test = base.extend({
     try {
       if (!['', '--report-parameter', '--page-filter', '--sankey', '--first-setup'].includes(seedMode)) throw new Error('Unsupported owned UI fixture mode');
       if (seedMode !== '--first-setup') await execute(['scripts/seed-manufacturing-review.ts', ...(seedMode ? [seedMode] : []), fixture], env);
+      if (editorPassword) await execute(['scripts/seed-ephemeral-editor.ts', fixture], {...env, CC_TEST_EDITOR_PASSWORD:editorPassword});
       const port = await new Promise((resolve, reject) => {
         const server = createServer(); server.on('error', reject); server.listen(0, '127.0.0.1', () => {
           const port = server.address().port; server.close(() => resolve(port));
@@ -31,6 +35,7 @@ export const test = base.extend({
       });
       const url = `http://127.0.0.1:${port}`;
       Object.assign(env, {CC_HOST:'127.0.0.1', CC_PORT:String(port), CC_DATA_DIR:join(fixture,'data'), CC_EXTERNAL_SQLITE_DIR:join(fixture,'external'), CC_LOG_LEVEL:'silent', CC_SESSION_COOKIE_NAME:'cc_session_uitest'});
+      if ('CC_TEST_EDITOR_PASSWORD' in env) throw new Error('Seed credential leaked into server environment');
       child = spawn(process.execPath, ['server/src/index.ts'], {cwd:root, env, stdio:['ignore','ignore','pipe']});
       let diagnostics=''; child.stderr.on('data', chunk=>{ diagnostics=(diagnostics+String(chunk)).slice(-6000); });
       child.on('error', error=>{diagnostics=String(error);});

@@ -11,7 +11,7 @@ node scripts/seed-manufacturing-review.ts
 node --env-file=.tmp/manufacturing-review/.env server/src/index.ts
 ```
 
-打开 `http://127.0.0.1:8800/`，同一销售看板：`/view/r_manufacturing_review?page=sales`。测试管理员 `manufacturing_admin` / `SyntheticAdmin2026!`。这些是隔离生成的测试账号与数据，不得用于生产；安装包不带生成的数据库文件。两版初始器生成不同会话名和端口。对生产数据配置独立目录，不要使用测试初始化脚本。
+测试登录信息仅用于本地隔离的合成验收环境，请使用初始化流程提供的临时凭据；不得将测试账号或密码用于真实系统，也不要把凭据提交到代码或日志。
 
 [版本对比](AB_COMPARISON.md) · [路线图](PROJECT_ROADMAP.md) · [状态](PROJECT_TASKS.md) · [架构](PROJECT_ARCHITECTURE.md) · [设计指南](UI_DESIGN_GUIDE.md) · [数据库报告](DATABASE_TEST_REPORT.md) · [自动化测试](TEST_REPORT.md) · [性能](PERFORMANCE_REPORT.md) · [变更](CHANGELOG.md) · [部署](docs/deployment.md)
 
@@ -215,3 +215,10 @@ npm run typecheck
 - [部署和运行手册](docs/deployment.md)
 - [数据升级演练及回退](docs/migration.md)
 - [升级变更记录](docs/enterprise-changelog.md)
+
+## UI 工程资料
+
+- [十一项 UI/UX 工具评估](UI_TOOLING_EVALUATION.md)：兼容性、依赖与许可证、取舍、UI UX Pro Max 隔离试用。
+- [设计系统](UI_DESIGN_SYSTEM.md) · [组件目录](UI_COMPONENT_CATALOG.md)：现有组件、浅深主题、布局、键盘和命令。
+- [UI 验收与真实截图索引](UI_TEST_REPORT.md)：Playwright/axe、独立 Storybook、视觉基线，区分真实通过和待复核范围。
+- [新增依赖及许可证清单](docs/ui-dependency-notices.md) · [视觉回归基线规则](docs/ui-visual-baselines.md)。

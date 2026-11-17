@@ -233,3 +233,8 @@ UI4-10组合：从独立341测试候选rebase到ce7c32b设备预览证据，保�
 - 2026-11-17 · 图表失效指标显式替换：Dot 原生云端完成代码与三视口真实 SQLite/Chromium 测试；未另行启动 Work/Codex 或购买额度。[验收范围及原图校验值](screenshots/2026-11-17/measure-recovery/README.md)。
 
 - 2026-11-17 · 登录与首次设置标签：Dot 原生云端开发和真实三视口测试，未另启 Work/Codex 或购买额度。[证据](screenshots/2026-11-17/login-labels/README.md)。
+
+- 2026-11-17 · 系统数据集键盘切换：Dot 原生云端开发、三尺寸真实 SQLite/Chromium 验证，无单独 Work/Codex 或额外购买。[验收证据](screenshots/2026-11-17/dataset-keyboard-tabs/README.md)。
+
+### 2026-11-17 dataset keyboard test credential hardening
+Dot native only. Isolated per-test crypto credential rekeys the existing synthetic editor hash; original seeder unchanged and its output discarded. Server environment does not receive plaintext. A real seed/helper test validates hash, plaintext absence and session revocation. CI381 pass; real Chromium3/3 pass16.541s at17:08:24.177Z. Final same-size screenshots/provenance refreshed. No separately launched Work/Codex, purchase, push, dev/main merge or deployment.

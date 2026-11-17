@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import type {
   ModelTable,
@@ -7,6 +7,8 @@ import type {
 } from "../../../shared/types.ts";
 import { api } from "../api.ts";
 import { Button, Checkbox, Field, Modal, Spinner, TextInput, confirmDialog } from "../ui.tsx";
+
+import { datasetTabTarget } from "./dataset-tabs.ts";
 
 export function SystemDatasetDialog({
   id,
@@ -18,6 +20,8 @@ export function SystemDatasetDialog({
   onSaved: () => void;
 }) {
   const navigate = useNavigate();
+  const tabsId = useId();
+  const tabButtons = useRef<(HTMLButtonElement | null)[]>([]);
   const [baseline, setBaseline] = useState("");
   const [query, setQuery] = useState("");
   const [visibility, setVisibility] = useState("all");
@@ -142,13 +146,25 @@ export function SystemDatasetDialog({
             className="system-dataset-tabs"
             role="tablist"
             aria-label="数据集中的表"
+            aria-orientation="horizontal"
           >
-            {draft.model.tables.map((t) => (
+            {draft.model.tables.map((t, index) => (
               <button
                 type="button"
                 role="tab"
                 key={t.id}
+                ref={node => { tabButtons.current[index] = node; }}
+                id={`${tabsId}-tab-${index}`}
+                aria-controls={`${tabsId}-panel`}
+                tabIndex={t.id === tableId ? 0 : -1}
                 aria-selected={t.id === tableId}
+                onKeyDown={event => {
+                  const next = datasetTabTarget(event.key, index, draft.model.tables.length);
+                  if (next === null) return;
+                  event.preventDefault();
+                  setTableId(draft.model.tables[next]!.id);
+                  tabButtons.current[next]?.focus();
+                }}
                 onClick={() => setTableId(t.id)}
               >
                 {t.label || t.name}
@@ -156,7 +172,7 @@ export function SystemDatasetDialog({
             ))}
           </div>
           {table && (
-            <>
+            <section role="tabpanel" id={`${tabsId}-panel`} aria-labelledby={`${tabsId}-tab-${draft.model.tables.findIndex(t=>t.id===tableId)}`}>
               <div className="dictionary-head">
                 <Field label="表的显示名">
                   <TextInput
@@ -257,7 +273,7 @@ export function SystemDatasetDialog({
                   </tbody>
                 </table>
               </div>
-            </>
+            </section>
           )}
         </>
       )}

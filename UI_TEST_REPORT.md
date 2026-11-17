@@ -162,3 +162,22 @@ Local chart-search ancestor `008e8d4`, exact source `bbc8fe5`: all **374 Node te
 Login artwork was already hidden from accessibility APIs; reduced-motion and alert behavior existed. No invented artwork fix. A separately reproduced visible-label click gap is fixed only in auth markup with native label/input associations. Real baseline6/6 and candidate6/6 login/setup interactions at1440/1366/375 pass; 378 Node tests plus lint/types/build/runtime pass. Full login axe scans report zero violations; incomplete findings and screenshot provenance are retained in [evidence](docs/screenshots/2026-11-17/login-labels/README.md). First-run setup executes only in automatically deleted throwaway platform SQLite. UI-F07 artwork/manual screen-reader review remains open; hosted CI not yet claimed.
 
 上一项失效指标原位替换已实际同步到 AI/dev：[提交 6b98916](https://github.com/WangZiDan/customcharts-next-generation/commit/6b989165706f8a42ee192870b7773b42e292bd99)，[GitHub 浏览器与视觉门禁](https://github.com/WangZiDan/customcharts-next-generation/actions/runs/44129610536) 与构建、安全检查通过。
+
+## 2026-11-17 — 系统数据集表选择的键盘标签页
+
+- 切点 `df680e2d9704f3b20789386d6c9b819b29ccf761`，只修改 SystemDataset 表选择器及纯键位辅助函数。补充左右循环/Home/End、单一 Tab 入口和 tab/panel ARIA 关联；自动激活已加载表，不改搜索/可见性/草稿状态。
+- `npm run build`（前后端类型检查）、ESLint 通过；`test:ci` **380 通过 / 0 失败 / 0 跳过**，包括两个新增键盘规则测试。
+- 真实 Fastify/SQLite + 显式原生系统 Chromium，1440/1366/375 **3 通过，15.208 秒**；开始 `2026-11-17T16:57:50.663Z`。不是托管官方 Chromium 验证。
+- 键盘左右/首尾/循环、选中/焦点/TabIndex/面板关联、Tab 进入输入框、搜索与隐藏字段筛选跨表保留、草稿往返保留全部通过。保存前数据集完整 JSON 不变；显式保存后仅首表显示名改变、revision+1；重开恢复真实标签，取消无新写入，制造看板发布 JSON 全量不变。
+- 浏览器 runtime/console error 零。检查真实截图，375px 原标签自然换行；未增加全局样式或滚动跳转。[6 张真实操作截图及结果](docs/screenshots/2026-11-17/dataset-keyboard-tabs/README.md)。
+- 无 API/schema/权限/依赖变更，未推送或合并 main/dev；等待整合门禁。不宣称全站无障碍或全部读屏器测试通过。
+
+登录与首次设置标签任务已实际同步 AI/dev：[提交 694bae4](https://github.com/WangZiDan/customcharts-next-generation/commit/694bae43c202159343655a0206856fb9be36ce7e)，[托管浏览器与视觉门禁](https://github.com/WangZiDan/customcharts-next-generation/actions/runs/44131154397) 与构建、安全检查通过。
+
+### 2026-11-17 — 数据集测试凭据加固后的精确复验
+
+- 从 `07d977fd8da850da3c4d3f932f87babde2bc57e9` 接续。新增数据集测试移除固定密码，采用每测试 Node crypto 32字节随机值；只传给受路径/合成标记约束的临时账号哈希重设助手，服务器环境不含该值。原种子脚本未修改，避免影响历史测试。
+- 实际隔离助手验证：正确随机值校验哈希成功、其他随机值失败、旧会话已撤销；输出/环境文件/验证文件/数据库无随机明文。新增测试及 README 无固定凭据，未将旧值搬移到新文件。
+- Build/typecheck、ESLint 通过；`test:ci` **381/381 通过**。最终真实 Chromium 三尺寸 **3/3通过，16.541秒**，开始 `2026-11-17T17:08:24.177Z`，保存/重开/发布不变断言全部重新运行。
+- 原始 PNG 重新采集，六张最终 JPEG 同像素尺寸编码，文件名+原 PNG 哈希归档，不含临时路径或凭据。截图为登录后的合成业务页；见原数据集证据目录。
+- 历史其他测试仍使用原合成默认账号；本次不宣称全仓库凭据治理完成。未上传、推送或合并，尚待整合远端门禁。

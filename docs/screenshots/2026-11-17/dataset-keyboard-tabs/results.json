@@ -1,0 +1,104 @@
+{
+  "sourceBase": "07d977fd8da850da3c4d3f932f87babde2bc57e9",
+  "credentialMode": "per-test Node crypto random; child-only owned-fixture rekey; no plaintext artifact",
+  "stats": {
+    "startTime": "2026-11-17T17:08:24.177Z",
+    "duration": 16540.803,
+    "expected": 3,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "results": [
+    {
+      "project": "chromium-1440",
+      "status": "passed",
+      "duration": 5051,
+      "proof": [
+        {
+          "name": "runtime",
+          "value": {
+            "node": "v24.22.1",
+            "browser": "156.0.8078.79",
+            "browserSource": "explicit system executable",
+            "synthetic": true
+          }
+        },
+        {
+          "name": "dataset-tab-proof",
+          "value": {
+            "synthetic": true,
+            "tableCount": 5,
+            "label": "合成键盘验收 1440",
+            "revision": 1,
+            "noWriteBeforeSave": true,
+            "onlyModelTableLabelChanged": true,
+            "publishedUnchanged": true,
+            "keyboard": "ArrowLeft/Right wrap, Home/End, Tab into field",
+            "reopened": true
+          }
+        }
+      ]
+    },
+    {
+      "project": "chromium-1366",
+      "status": "passed",
+      "duration": 5107,
+      "proof": [
+        {
+          "name": "runtime",
+          "value": {
+            "node": "v24.22.1",
+            "browser": "156.0.8078.79",
+            "browserSource": "explicit system executable",
+            "synthetic": true
+          }
+        },
+        {
+          "name": "dataset-tab-proof",
+          "value": {
+            "synthetic": true,
+            "tableCount": 5,
+            "label": "合成键盘验收 1366",
+            "revision": 1,
+            "noWriteBeforeSave": true,
+            "onlyModelTableLabelChanged": true,
+            "publishedUnchanged": true,
+            "keyboard": "ArrowLeft/Right wrap, Home/End, Tab into field",
+            "reopened": true
+          }
+        }
+      ]
+    },
+    {
+      "project": "chromium-375",
+      "status": "passed",
+      "duration": 4727,
+      "proof": [
+        {
+          "name": "runtime",
+          "value": {
+            "node": "v24.22.1",
+            "browser": "156.0.8078.79",
+            "browserSource": "explicit system executable",
+            "synthetic": true
+          }
+        },
+        {
+          "name": "dataset-tab-proof",
+          "value": {
+            "synthetic": true,
+            "tableCount": 5,
+            "label": "合成键盘验收 375",
+            "revision": 1,
+            "noWriteBeforeSave": true,
+            "onlyModelTableLabelChanged": true,
+            "publishedUnchanged": true,
+            "keyboard": "ArrowLeft/Right wrap, Home/End, Tab into field",
+            "reopened": true
+          }
+        }
+      ]
+    }
+  ]
+}
