@@ -358,3 +358,15 @@ UI5-07 合并基线639e67b（跨看板证据）后最终npm run ci：348通过�
 - 原生云端真实 Chromium 156.0.8078.79、实际合成 Fastify/SQLite，1440 / 1366 / 375 CSS px，前后无页面错误；实际验证跳过、键盘搜索、回焦点、双主题、密度及减少动画。 [截图和复现](docs/screenshots/2026-11-17/ui-foundation/README.md)。
 - [同环境生产构建体积](docs/ui-build-measurement.md)：与基线相比，JS +810 原始/+320 gzip 字节；CSS +1,966 原始/+402 gzip 字节。确实改动产品界面；不是首屏性能测试。
 - 未验证屏幕阅读器、其他浏览器或数据库兼容性；无障碍不能以此标为整体通过。后续 Playwright+axe 与 Storybook 分开验收。
+
+
+## UI5-08 草稿保存竞争恢复候选
+真实Fastify/SQLite保存竞争、权限/强制范围/数据源/角色/会话及发布拒绝；实际React hook一次恢复与取消边界。原生延迟夹具8852就绪，真实截图和远端待根验收。见 docs/ui-draft-query-recovery.md。
+
+UI5-08 独立基线a9c334c完整CI352通过；rebase桑基证据cbd5f63后完整CI354通过、0失败/跳过，lint/双端类型/Vite/原生SQLite后端及静态资产启动通过。权限+rev同发与会话失效均实测拒绝，原生浏览器尚待根任务。
+
+UI5-08原生终端运行真实Chromium/Fastify/SQLite，实际UI应用样式与原autosave产生409 draft_revision_changed→一次新授权请求200，卡片与明细均恢复，计数3000；保存颜色核对、已发布快照未改。原生四项负例/有界hook测试通过。[真实截图与时序](docs/screenshots/2026-11-17/next/draft-recovery/README.md)，没有声称远端发布或375验收。
+
+UI5-08 最新视觉候选整合：以 d5073d832e641a19408bca7c1748b8919333bb22 建独立工作区，仅移植已验恢复源代码/测试和旧基线实拍证据，保留新UI工具及文档历史。独立 npm ci --offline 安装锁定450包（无共享node_modules），完整 npm run ci 364通过、0失败/跳过；lint/双端类型/Vite/原生SQLite及静态资产通过。旧三张截图只证明原0566519基线，不替代此整合基线浏览器复验。新独立8854合成真SQLite延迟夹具与原生脚本已准备，当前视觉/axe/Storybook/截图golden未在此整合候选重跑；未推送或晋升dev/main。
+
+UI5-08 新视觉整合精确36b13caca原生复验通过：真实Chromium/Fastify/SQLite，受控保存10.426s、双视觉409在13.656/13.668s、各一次新授权200在17.803/17.806s；应用后无人工刷新，发布快照不变。原生4项定向/拒绝测试通过；既有全量364通过。新增[三张实拍与边界](docs/screenshots/2026-11-17/next/draft-recovery-integration/README.md)；本归档不改运行时，远端及视觉8fc6de7精确门禁仍待。

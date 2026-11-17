@@ -339,3 +339,11 @@ CH-07原生门禁纠错：修复草稿排名查询参数被省略与即时查询
 - Local YAML/security-shape checks, shell syntax and lint pass; hosted execution is not yet claimed.
 
 - Visual CI: approved two genuine Ubuntu Chromium regions (desktop navigation, mobile active filters) from the pinned browser; default comparisons are read-only and can retain failure-only expected/actual/diff screenshots. See [operating guide](docs/ui-visual-baselines.md).
+
+
+## UI5-08 草稿查询恢复候选
+区分纯草稿revision变化409，所有原安全拒绝不放宽；真正编辑器同请求身份最多一次恢复，其他上下文不自动重试。增加真实SQLite竞争与实际hook回归。见 docs/ui-draft-query-recovery.md。
+
+UI5-08真实Chromium验收：实际样式autosave导致安全409后，指标卡与明细各自有界自动恢复200；未再次人工刷新，已发布快照不变。[三张截图与脱敏时序](docs/screenshots/2026-11-17/next/draft-recovery/README.md)。
+
+UI5-08 新视觉候选整合实拍归档：真实设计器保存竞争有界恢复，1440/1366截图及脱敏时序，保留安全拒绝、发布快照不变；[证据](docs/screenshots/2026-11-17/next/draft-recovery-integration/README.md)。仅本地验收，未推送或晋升。

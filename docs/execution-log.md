@@ -198,3 +198,7 @@ UI4-10组合：从独立341测试候选rebase到ce7c32b设备预览证据，保�
 ## 2026-11-17 · 实际视觉对照门禁
 
 - Dot 云端/原生子代理，没有另发 Work/Codex 或购买 Credits。真实本地方法测试和独立 GitHub Ubuntu 24.04 基线生成；审核压缩包及源校验、实际图像后纳入两个窄范围金图。默认不自动更新，托管实际比较结果看精确提交的 UI quality。
+
+## 2026-11-17 · 草稿自动保存与查询恢复
+
+- Dot 云端及原生子代理，未另发 Work/Codex 任务或购买 Credits。每次新查询仍按服务器授权检查，非纯草稿版本变化不自动重试。完整本地 CI 364，真实 Fastify/SQLite + Chromium 验证 409 后一次恢复及发布不变。仅使用合成数据。见 [实际浏览器记录](screenshots/2026-11-17/next/draft-recovery-integration/README.md)。

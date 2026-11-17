@@ -1,0 +1,60 @@
+import assert from 'node:assert/strict';
+import {test} from 'node:test';
+import Fastify from 'fastify';
+import cookie from '@fastify/cookie';
+import {mkdtempSync,rmSync} from 'node:fs';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
+import {SqliteStore} from '../src/store.ts';
+import {AccessStore} from '../src/access.ts';
+import {HttpError,registerRoutes} from '../src/routes.ts';
+import {sha256} from '../src/crypto.ts';
+import {seedManufacturingDb} from '../../scripts/seed-manufacturing-db.ts';
+import {openDriver} from '../src/db/drivers.ts';
+import {parseConnString} from '../src/db/connstring.ts';
+import {clearQueryCache} from '../src/engine/run.ts';
+import type {ModelDoc,Visual,ReportDoc,FilterDef,PageFilterButtonAction} from '../../shared/types.ts';
+test('isolated actual SQLite draft save and permission-conflict evidence',async()=>{
+ const root=mkdtempSync(join(tmpdir(),'cc-page-filter-')),old=process.env.CC_EXTERNAL_SQLITE_DIR;process.env.CC_EXTERNAL_SQLITE_DIR=root;
+ seedManufacturingDb(join(root,'fixture.sqlite'));const driver=await openDriver(parseConnString('sqlite','fixture.sqlite'));
+ let release=()=>{},entered=()=>{};let gate=Promise.resolve();
+ const gatedDriver={...driver,query:async (sql:string,params:any[])=>{const result=await driver.query(sql,params);entered();await gate;return result;}};
+ const store=new SqliteStore(':memory:'),acl=new AccessStore(':memory:'),app=Fastify();
+ try {
+ const tables=await driver.listTables(),cols=await driver.listColumns(tables);
+ const model:ModelDoc={tables:tables.filter(t=>['sales_orders','products'].includes(t.name)).map(t=>({...t,id:t.name,x:0,y:0,columns:cols['main.'+t.name]!})),relationships:[],measures:[]};
+ const source={table:'sales_orders',column:'department_id'},target={table:'sales_orders',column:'customer_id'};
+ const action:PageFilterButtonAction={kind:'applyPageFilter',label:'同号客户（合成）',carry:[{source,target}]};
+ const button:Visual={id:'apply',type:'actionButton',x:20,y:20,w:200,h:64,z:1,filters:[],format:{},wells:{},buttonAction:action};
+ const card:Visual={...button,id:'count',type:'card',buttonAction:undefined,wells:{values:[{id:'count',kind:'column',field:{table:'sales_orders',column:'id'},agg:'countDistinct'}]}};
+ const disconnected:Visual={...card,id:'products',wells:{values:[{id:'pc',kind:'column',field:{table:'products',column:'id'},agg:'countDistinct'}]}};
+ const doc:ReportDoc={filters:[],theme:{mode:'light',palette:'default'},pages:[{id:'p',name:'Same page',width:900,height:600,filters:[{id:'fixed',field:{table:'sales_orders',column:'id'},op:'lte',values:[2000]}],visuals:[button,card,disconnected]}]};
+ const user=store.createUser({username:'synthetic',displayName:'Synthetic',role:'editor',passwordHash:''});store.createSession(sha256('page-filter-token'),user.id,new Date(Date.now()+300000).toISOString());
+ store.saveDataSource({id:'ds',name:'Synthetic',kind:'sqlite',database:'fixture.sqlite',secretEnc:null,mode:'fields',createdAt:'',updatedAt:''});
+ store.saveReport({id:'r',name:'Same page synthetic',datasourceId:'ds',model,doc,rev:1,updatedAt:'',createdBy:user.id,published:null,publishedRev:null,publishedAt:null,visibility:'all',viewerIds:[],allowExport:false});
+ const grant={id:'g',subject:'user' as const,subjectId:user.id,actions:['view','design','publish'] as ('view'|'design'|'publish')[],pageIds:null,visualIds:null,hiddenBlockIds:[],deniedFields:[],filters:[]};
+ const policy=(patch:object={})=>acl.savePolicy({reportId:'r',revision:acl.policy('r')?.revision??0,enabled:true,grants:[{...grant,...patch}]});policy();
+ await app.register(cookie);app.setErrorHandler((e,_q,r)=>r.status(e instanceof HttpError?e.status:500).send({error:e instanceof Error?e.message:'error',code:e instanceof HttpError?e.code:undefined}));registerRoutes(app,{store,accessStore:acl,driverFor:async()=>gatedDriver});
+ const request=(method:'GET'|'POST'|'PUT',url:string,payload?:any)=>app.inject({method,url,payload,cookies:{cc_session:'page-filter-token'}});
+ store.updateUser(user.id,{role:'viewer'});
+ const run=async(change:()=>Promise<void>,expected:string|undefined,mode:"draft"|"published"="draft",status=409)=>{
+  clearQueryCache();policy({actions:['view','design']});
+  gate=new Promise<void>(r=>{release=r;});const started=new Promise<void>(r=>{entered=r;});
+  const pending=request('POST','/api/query',{reportId:'r',pageId:'p',visualId:'count',mode,pageFilters:doc.pages[0]!.filters}).then(x=>x);
+  await started;await change();release();const result=await pending;
+  assert.equal(result.statusCode,status,result.body);assert.equal(result.json().code,expected);assert.equal(result.json().main,undefined);
+ };
+ const save=async()=>{const saved=await request('PUT','/api/reports/r',{model,doc:{...doc,pages:doc.pages.map(p=>({...p,visuals:p.visuals.map(v=>v.id==='count'?{...v,format:{card:{color:'#123456'}}}:v)}))}});assert.equal(saved.statusCode,200,saved.body);};
+ await run(save,'draft_revision_changed');
+ const retry=await request('POST','/api/query',{reportId:'r',pageId:'p',visualId:'count',mode:'draft',pageFilters:doc.pages[0]!.filters});assert.equal(retry.statusCode,200,retry.body);assert.deepEqual(retry.json().main.rows,[[2000]]);
+ await run(async()=>{policy({actions:['view']});},'query_context_changed');
+ await run(async()=>{await save();policy({actions:['view']});},'query_context_changed');
+ await run(async()=>{await save();policy({actions:['view','design'],filters:[{id:'scope',field:source,op:'eq',values:[1]}]});},'query_context_changed');
+ await run(async()=>{const r=store.getReport('r')!;store.saveReport({...r,rev:r.rev+1,datasourceId:'different'});},'query_context_changed');
+ {const r=store.getReport('r')!;store.saveReport({...r,datasourceId:'ds'});}
+ await run(async()=>{store.updateUser(user.id,{role:'editor'});},'query_context_changed');store.updateUser(user.id,{role:'viewer'});
+ policy({actions:['view','design','publish']});assert.equal((await request('POST','/api/reports/r/publish',{})).statusCode,200);
+ await run(async()=>{const r=store.getReport('r')!;store.saveReport({...r,publishedRev:(r.publishedRev??0)+1});},'query_context_changed','published');
+ await run(async()=>{store.deleteSession(sha256('page-filter-token'));},undefined,'draft',401);
+ } finally {await app.close();store.close();acl.close();await driver.close();clearQueryCache();if(old===undefined)delete process.env.CC_EXTERNAL_SQLITE_DIR;else process.env.CC_EXTERNAL_SQLITE_DIR=old;rmSync(root,{recursive:true,force:true});}
+});

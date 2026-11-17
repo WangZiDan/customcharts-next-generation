@@ -69,19 +69,26 @@
 
 - [x] UI4-09：同页按钮单值映射、独立可移除来源条件与后端失败关闭；本地候选，真实已交付 dev 5abad09，336自动化、真实Chromium和GitHub三项通过。见 docs/ui-page-filter-button.md。
 
-- [x] UI5-06：设备预览已交付，真实浏览器/340测试及AI/dev49fa282三项远端通过，main未改。
+- [x] UI5-06：设备预览已交付，真实浏览器/340测试及AI/dev49fa282三项远端通过，main未改。 [范围说明](docs/ui-device-preview.md)。
 
 
-- [ ] UI4-10：明确受理的同源跨报告单键参数，本地候选：服务器源值证明/会话opaque上下文/目标逐请求严格过滤；真实 Chromium 及截图通过，待远端门禁。[说明](docs/ui-report-parameter.md)。
+- [x] UI4-10：明确受理的同源跨报告单键参数，服务器源值证明/会话opaque上下文/目标逐请求严格过滤；真实浏览器及远端通过，已交付 AI/dev 2fb900f7。[说明](docs/ui-report-parameter.md)。
 
-- [ ] UI5-06：已保存设计的桌面/平板/大屏/手机真实视口预览，本地候选；见 docs/ui-device-preview.md。
 
-- [x] UI5-07：基于现有白名单的个人纯样式交换，不含业务配置，待原生浏览器/远端。见 docs/ui-style-transfer.md。
-- [ ] CH-08：两阶段真实桑基图本地候选，授权单SQL/阶段类型ID/正权重/双条件边选择/缺失截断提示。待真实Chromium与远端门禁。[说明](docs/ui-sankey-chart.md)。
+- [x] UI5-07：基于现有白名单的个人纯样式交换，不含业务配置；AI/dev 193fb877、348测试与真实浏览器导入导出/三张截图已交付。见 docs/ui-style-transfer.md。
+- [x] CH-08：两阶段桑基图与边联动已交付 AI/dev 872eec94，后续修复8beb56fb；真实Chromium及远端门禁通过。多阶段/循环不在首版范围。[说明](docs/ui-sankey-chart.md)。
 
-- [x] UI-F01 本地门禁：11 工具评估、Pro Max 隔离生成与 UI 基础首批（现有主题、密度、图标和键盘搜索），353 项及真实三尺寸浏览器，证据随候选；远端晋升以提交的 GitHub CI 为准。
-- [ ] UI-F02：锁定 Playwright + axe 浏览器质量门禁，先覆盖真实合成看板、图表与分支前回归；已进入开发与复测。
-- [ ] UI-F03：独立 Storybook 组件目录，使用实际组件，分离于 Web 生产构建；已进入浏览器复测。
+- [x] UI-F01 已交付 AI/dev 88876a9：11 工具评估、Pro Max 隔离生成与 UI 基础首批（现有主题、密度、图标和键盘搜索），353 项及真实三尺寸浏览器，真实证据与远端门禁均已验证。
+- [x] UI-F02：锁定 Playwright + axe 浏览器质量门禁，真实合成看板与图表流程；已交付 AI/dev a47d1aa，远端门禁已验证。
+- [x] UI-F03：独立真实组件 Storybook 目录，分离生产构建，已交付 AI/dev 5dd1ec5；托管门禁 d79448d 已验证。
 
-- [x] UI-F05 本地门禁：修复九处导航/顶栏文字对比度，复用语义 token；358 自动化与两主题三视口真实浏览器通过，UI 7 通过/2 计划跳过；[截图与边界](docs/screenshots/2026-11-17/ui-shell-contrast/README.md)。远端发布另行验证。
+- [x] UI-F05 已交付 AI/dev 69d4445：修复九处导航/顶栏文字对比度，复用语义 token；358 自动化与两主题三视口真实浏览器通过，UI 7 通过/2 计划跳过；[截图与边界](docs/screenshots/2026-11-17/ui-shell-contrast/README.md)。远端门禁已验证。
 - [ ] UI-F07：人工复核 axe incomplete（登录插图、viewer-toolbar ARIA、动态表格），扩展编辑器/屏幕阅读器验收；不得把自动未判定当作通过。
+
+
+- [ ] UI5-08：纯草稿revision竞争有界恢复，权限/数据源/发布拒绝保持；整合全量364测试、精确36b13caca真实Chromium/新三张截图及原生4项通过，待远端门禁；见 docs/ui-draft-query-recovery.md。
+
+- [x] UI-F04：阅读端优化已交付 AI/dev 71fbd0d，真实验收及远端门禁已验证。
+- [x] UI-F06：业务流程质量门禁已交付 AI/dev 438bfcf，真实验收及远端门禁已验证。
+- [x] 视觉基线门禁：8fc6de7 已通过精确 GitHub CI 并同步 dev。官方 Ubuntu/Chromium 拍摄审核两张，日常比较只读，不自动更新；生成分支合并后已清理。
+- [ ] UI5-08：草稿自动保存查询恢复的组合实测通过，待本候选精确远端晋升。

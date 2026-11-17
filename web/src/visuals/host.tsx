@@ -367,8 +367,8 @@ export function useVisualData(
       ].join("\u0001")
     : "";
 
-  const latest = useRef({ host, visual, extra, search, drill });
-  latest.current = { host, visual, extra, search, drill };
+  const latest = useRef({ host, visual, extra, search, drill, key });
+  latest.current = { host, visual, extra, search, drill, key };
 
   useEffect(() => {
     if (!key) {
@@ -386,18 +386,24 @@ export function useVisualData(
         drill: lv,
       } = latest.current;
       const make = () => queryRequest(h, v, x, { search: q, drill: lv });
-      fetchCached(key, make).then(
-        (data) => !cancelled && setState({ data, loading: false, error: null, queryKey: key }),
-        (e) =>
-          !cancelled &&
-          setState({
-            data: null,
-            loading: false,
-            error: e?.message ?? "查询出错",
-            errorCode: e?.code,
-            queryKey: key,
-          }),
-      );
+      const run = (retried: boolean) => {
+        fetchCached(key, make).then(
+          (data) => !cancelled && latest.current.key === key && setState({ data, loading: false, error: null, queryKey: key }),
+          (e) => {
+            if (cancelled || latest.current.key !== key) return;
+            const current = latest.current.host;
+            if (!retried && e?.status === 409 && e?.code === "draft_revision_changed" &&
+                h.mode === "draft" && h.editable && !h.readOnlyPreview &&
+                current.mode === "draft" && current.editable && !current.readOnlyPreview) {
+              setState({ data: null, loading: true, error: null, queryKey: key });
+              run(true); // One new authorized request; never reuse a rejected result.
+              return;
+            }
+            setState({ data: null, loading: false, error: e?.message ?? "查询出错", errorCode: e?.code, queryKey: key });
+          },
+        );
+      };
+      run(false);
     }, 90);
     return () => {
       cancelled = true;

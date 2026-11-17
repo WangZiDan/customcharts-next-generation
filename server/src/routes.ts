@@ -1535,10 +1535,16 @@ export function registerRoutes(
     return () => {
       const current = requireUser(req);
       const latest = getReport(report.id);
-      if (current.id !== user.id || current.role !== user.role ||
-          JSON.stringify(accessStore.effective(current, latest, mode)) !== scope ||
-          (mode === "published" && !latest.published) || selection(latest) !== selected)
-        throw new HttpError(409, "查询期间设计、发布版本或权限已变化，请刷新后重试", "query_context_changed");
+      // Classification only: every changed context is still rejected before any data returns.
+      // Identity, scope and datasource changes take priority even when revision also changed.
+      const contextChanged = current.id !== user.id || current.role !== user.role ||
+        JSON.stringify(accessStore.effective(current, latest, mode)) !== scope ||
+        (mode === "draft" && latest.datasourceId !== report.datasourceId) ||
+        (mode === "published" && !latest.published);
+      if (contextChanged || selection(latest) !== selected)
+        throw new HttpError(409, "查询期间设计、发布版本或权限已变化，请刷新后重试",
+          !contextChanged && mode === "draft" && latest.rev !== report.rev
+            ? "draft_revision_changed" : "query_context_changed");
     };
   };
   const queryBudget = createQueryBudget();
