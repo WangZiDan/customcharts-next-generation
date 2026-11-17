@@ -1,0 +1,22 @@
+{
+  "stage": "before",
+  "status": "passed",
+  "synthetic": true,
+  "chromium": "156.0.8078.79",
+  "checks": [
+    {
+      "width": 1440,
+      "observedOpenerRetainsFocusAndEscapeDoesNotClose": true
+    },
+    {
+      "width": 1366,
+      "observedOpenerRetainsFocusAndEscapeDoesNotClose": true
+    },
+    {
+      "width": 375,
+      "observedOpenerRetainsFocusAndEscapeDoesNotClose": true
+    }
+  ],
+  "pageErrors": [],
+  "database": "owned synthetic SQLite; no new SQL/database compatibility claim"
+}

@@ -1,0 +1,37 @@
+{
+  "stage": "after",
+  "status": "passed",
+  "synthetic": true,
+  "chromium": "156.0.8078.79",
+  "checks": [
+    {
+      "width": 1440,
+      "keyboardEntryEscapeReturn": true,
+      "nonmodalTab": true,
+      "pointerOpen": true,
+      "actualPageSelectorAndReaderFilter": true,
+      "publishedModelDocTimeUnchanged": true,
+      "noWriteRequests": true
+    },
+    {
+      "width": 1366,
+      "keyboardEntryEscapeReturn": true,
+      "nonmodalTab": true,
+      "pointerOpen": true,
+      "actualPageSelectorAndReaderFilter": true,
+      "publishedModelDocTimeUnchanged": true,
+      "noWriteRequests": true
+    },
+    {
+      "width": 375,
+      "keyboardEntryEscapeReturn": true,
+      "nonmodalTab": true,
+      "pointerOpen": true,
+      "actualPageSelectorAndReaderFilter": true,
+      "publishedModelDocTimeUnchanged": true,
+      "noWriteRequests": true
+    }
+  ],
+  "pageErrors": [],
+  "database": "owned synthetic SQLite; no new SQL/database compatibility claim"
+}

@@ -138,3 +138,9 @@ Exact source `4602e3f63025dace7ef1b26109c1eede44eadf1e`: full local CI **374 pas
 - 无结果可以复位筛选；键盘先聚焦结果，再确认插入；中文输入组合不触发快捷键。核验 375px 原有组件抽屉插入后可本地重新打开，没有跳过手机流程。
 - [前后实际截图、SHA 来源和界限](docs/screenshots/2026-11-17/component-search/README.md)。验证限于该任务，不是整站无障碍合规或其他数据库验收。
 - 上一项草稿指标由 GitHub [提交 8eaa1e5](https://github.com/WangZiDan/customcharts-next-generation/commit/8eaa1e55ee6d30df77f1fdc511796b57504e8108) 实际同步 AI/dev；[托管 UI/视觉回归](https://github.com/WangZiDan/customcharts-next-generation/actions/runs/44124524139) 已通过。
+
+## Viewer rail keyboard entry · 2026-11-17
+
+Local chart-search ancestor `008e8d4`, exact source `bbc8fe5`: all **374 Node tests**, lint/types/build/runtime passed. Real Chromium 156 before/after at 1440/1366/375 reproduces baseline focus/Escape defect and verifies focused entry, repeated Escape/return, nonmodal Tab, pointer use, real page selectors and reader filter application/reset. New focused Node Playwright regression **3 passed**, with shared console/page/external-request checks. Published model/doc/publishedAt unchanged; no PUT/PATCH/DELETE requests. Filter-control state verified, not independent aggregate reconciliation. [Genuine images/results and exact limits](docs/screenshots/2026-11-17/viewer-rail-focus/README.md). Hosted full integration gates pending root coordination.
+
+图表设计器组件库搜索验收已完成：[提交 cf78166](https://github.com/WangZiDan/customcharts-next-generation/commit/cf781667522d3b078588655966e94a511cca0105) 已同步 AI/dev；[托管浏览器与视觉](https://github.com/WangZiDan/customcharts-next-generation/actions/runs/44126504204)、构建、安全均通过。

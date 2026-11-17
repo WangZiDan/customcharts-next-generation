@@ -224,3 +224,8 @@ UI4-10组合：从独立341测试候选rebase到ce7c32b设备预览证据，保�
 - 2026-11-17 · 指标草稿保存后定位：Dot 原生云端开发及实际浏览器/SQLite 验证；未另启 Work 或 Codex 委派，未购买额外额度。三尺寸交互图见 `docs/screenshots/2026-11-17/metric-location/`。
 
 - 2026-11-17 · 图表设计器组件库搜索：Dot 原生云端开发、Chrome 前后实测与 CI；未另启 Work/Codex，未购买额外额度。[证据](screenshots/2026-11-17/component-search/README.md)。
+
+## 2026-11-17 · 看板目录与筛选焦点
+
+- Dot 自身云端/内部工程代理实现并在原生 Chromium 验证；未另外委派 Work/Codex、未购买 Credits。以本地已验证图表搜索候选 008e8d4 为祖先。
+- 五行产品焦点调整，无新依赖/后端/查询变更。374 Node 通过；真实 1440/1366/375 前后行为与 3 项 Node Playwright 检查通过。保存真实焦点截图和脱敏结果，不将筛选控件状态检查夸大为聚合数值认证。[证据](screenshots/2026-11-17/viewer-rail-focus/README.md)。未自行推送。

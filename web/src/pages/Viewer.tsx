@@ -70,6 +70,10 @@ export function Viewer({devicePreview = false}: {devicePreview?:boolean} = {}) {
   const [readerFilters, setReaderFilters] = useState<Record<string, FilterDef[]>>({});
   const [railOpen, setRailOpen] = useState(false);
   const railToggle = useRef<HTMLButtonElement>(null);
+  const railClose = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    if (railOpen) railClose.current?.focus({ preventScroll: true });
+  }, [railOpen]);
   const closeRail = () => { setRailOpen(false); railToggle.current?.focus(); };
 
   useEffect(() => {
@@ -362,7 +366,7 @@ export function Viewer({devicePreview = false}: {devicePreview?:boolean} = {}) {
         </div>
         <div className={`reader-body ${railOpen ? "reader-rail-open" : ""}`}>
           <div id="reader-navigation" className="reader-navigation" hidden={!railOpen} onKeyDown={e => { if (e.key === 'Escape') { e.stopPropagation(); closeRail(); } }}>
-            <button className="reader-close" onClick={closeRail}>关闭目录与筛选</button>
+            <button ref={railClose} className="reader-close" onClick={closeRail}>关闭目录与筛选</button>
             <ReaderRail report={report} pageId={page?.id ?? ""} userId={devicePreview ? undefined : user?.id} review={review}
               selectPage={next => { selectPage(next); closeRail(); }}
               filters={readerConditions.map(item=>item.filter)} filterSources={Object.fromEntries(readerConditions.map(item=>[item.filter.id,item.source]))}
