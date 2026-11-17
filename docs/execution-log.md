@@ -38,3 +38,10 @@
 - 跟踪文件策略 267 文件通过、暂存 whitespace 检查通过、依赖审计 0 vulnerabilities；无生成库或认证输出入库。
 
 - 2026-11-17 P1-02：原 Codex 委派创建浏览器测试脚本，Dot 修复实际浏览器发现的选择器问题、合并与实跑，未另调 Work 或购买 Credits；实际额度不可见。
+
+## 2026-11-17 · P1-03 数据源异步测试恢复
+
+- 父任务实际委派 Codex，在已有 AI checkout 实现连接测试代次控制、8 项确定性回归及维护浏览器脚本的定向 opt-in；未另派子代理或 Work，未购买 Credits，具体 Pro 用量无法核实。
+- 实跑定向单元/SQLite 19 通过；npm run ci 251 通过、0 失败/跳过，类型、构建和真实运行门禁通过。Python 语法检查通过。没有运行 Chromium，也没有新增截图证据。
+- 只提交本地 AI；父任务负责真实浏览器暂停/编辑/重试截图、远端推送与 dev 门禁。当前尚未满足该浏览器验收，不宣称完成整个 P1-03。未使用外部数据库、生产、账户设置或额外收费服务。
+- 提交前 `npm run lint`、Python AST 检查、`node scripts/check-tracked-files.mjs`（279 文件）及 `git -c core.whitespace=cr-at-eol diff --cached --check` 均通过；无数据库、会话或生成配置入库。

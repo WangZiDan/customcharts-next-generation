@@ -71,3 +71,14 @@
 合成夹具运行于真实 Chromium：从左表事业部 1 跳往过滤结果 991，刷新后仍为 991；清除跳转筛选恢复 3,000；从缺失携带字段的右表点击行，显示错误并停留原页。[真实截图](docs/screenshots/2026-11-17/next/drillthrough-integrity/README.md)。未声称浏览器覆盖 NULL／撤销边界、移动尺寸或外库；相关逻辑有独立合成回归。
 
 - P1-02 整合候选：npm run ci 243 通过、0 失败/跳过，实际 HTTP 启动通过。Chromium/Playwright 两轮各 7 项通过，覆盖图表说明、新增与键盘移动、受控保存失败和恢复、模型表名、重开和 390px 检查器。未连接外库，默认 CI 不运行浏览器。[运行与截图](docs/browser-regression.md)。
+
+## P1-03 · 数据源测试响应归属 · 2026-11-17
+
+- 基线：本地 AI `b6190fd`，tree `017fee738f08812c9c09d97527867eb6cde67d43`，开始时工作区干净。只提交本地既有 AI 分支；未推送、未操作 main/dev、未运行远端 Actions。
+- `node --disable-warning=ExperimentalWarning --test server/test/connection-test.test.ts server/test/sqlite-external.test.ts`：19 通过、0 失败/跳过；其中 8 项新回归覆盖旧成功/拒绝在编辑后无重试、重试等待中、重试完成后三种顺序，当前失败重试成功及关闭/卸载后不写状态。通过可控 Promise，无计时睡眠。
+- `npm run ci`：退出 0；lint、双工作区类型检查、Vite 构建、251 本地测试（0 失败/跳过）、真实本机 HTTP/SQLite 就绪和静态资源门禁通过。完整日志 `/tmp/customcharts-p1-03-ci.log`（不提交）。已有大 bundle 提示属于构建建议，未扩展范围。复用现有依赖，无新依赖。
+- SQLite 定向测试保留只读、路径/符号链接限制、错误隐私、排队与预算覆盖；未连接外部数据库服务或生产。此处的 SQLite 是隔离合成文件，不代表 SQL Server/MySQL/PostgreSQL 实库。
+- 浏览器工具新增 `CC_BROWSER_CONNECTION_TEST=1 npm run test:browser` 模式，复用原 fixture、域名限制、浏览器上下文和清理；只检查本次连接对话框，不重跑 P1-02 操作。Python AST 语法检查通过；**本轮未运行 Chromium**，模式的真实执行与截图由父任务负责，详见 docs/browser-regression.md。指标绑定恢复不在本次实现范围。
+- 提交前 `npm run lint`、Python AST 检查、`node scripts/check-tracked-files.mjs`（279 文件）及 `git -c core.whitespace=cr-at-eol diff --cached --check` 均通过；无数据库、会话或生成配置入库。
+
+- 父任务 Chromium 验收已执行，真正运行候选 f390e42：旧成功和旧失败均忽略；真实无效 SQLite 显示错误，有效文件重试成功。另在未修复基线真实观察对比。详见 [四张截图](docs/screenshots/2026-11-17/next/connection-recovery/README.md)。三项通过；不代表其他数据库认证。

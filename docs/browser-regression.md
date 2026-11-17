@@ -44,3 +44,29 @@ Observed in this task:
 - Lint/build and tracked-file checks rerun after implementation; Python source syntax checked. External SQL Server/MySQL/PostgreSQL tests and dependency audit were not run for this increment.
 
 Resolution: use the normal cloud desktop terminal to run the same project harness without changing machine security settings. Dot scoped the chart-description selector to a textbox and selected the visible model workflow action. Then run twice on the integrated candidate; both runs passed all seven checks. A successful run also saves local before/reopen/narrow viewport images. See [reviewed real browser evidence](screenshots/2026-11-17/next/browser-regression/README.md). The original shell-level socket restriction is historical and does not imply an application failure.
+
+## P1-03 · connection response recovery (opt-in)
+
+Status: authored and Python syntax checked; **not run in Chromium by this Codex task**. Parent owns actual browser execution and capture. This mode reuses the maintained harness, fresh synthetic SQLite fixture, loopback guard and cleanup. No connection is saved; no external database or credentials are added.
+
+From the native desktop terminal in the AI checkout (managed shell historically restricts Chromium AF_UNIX):
+
+```sh
+npm run build
+CC_BROWSER_CONNECTION_TEST=1 npm run test:browser
+```
+
+The opt-in mode skips the P1-02 chart/model edits. It logs in with the fixture account and opens `/workspace?section=sources`, adds an unsaved SQLite connection, and intercepts only the exact owned `/api/datasources/test` URL. `route.fetch()` obtains a **real** backend response, retained until explicit release; no synthetic success/version is substituted.
+
+Capture/acceptance sequence, also useful for interactive reproduction using the same held-route technique:
+
+1. Test `manufacturing-v2.sqlite`; hold its successful response. Capture the pending spinner. Edit to `missing-review.sqlite`: old feedback clears and the test button enables. Start the new test and hold it too.
+2. Release only the older success. The current missing filename must remain, with no success banner and the new test spinner still active. Capture `old-success-ignored.jpg`; release the retry, which must show the real failure.
+3. Repeat with the missing filename first, then edit to the valid filename and retry. Release the older failure while the valid retry is pending: no stale failure banner, spinner remains. Capture `old-failure-ignored.jpg`; release the valid retry and require success.
+4. Remove the interception. Test the missing file and then the valid file without reloading. Capture `real-error.jpg` and `real-ok.jpg`. Cancel the unsaved dialog. The new unit regressions separately cover older responses arriving after newer success and dismissal/unmount.
+
+Output also includes `old-success-pending.jpg`, `old-failure-pending.jpg` and `result.json` in the printed unique `/tmp/customcharts-browser-evidence-*` directory. Any failed assertion exits nonzero; do not mark this mode passed based on syntax or startup. For baseline comparison, run this same harness mode against a separate built baseline tree before the fix: the edit should fail to re-enable the test button, and failure screenshot/text record that behavior. Do not reset the shared AI checkout or label a pending image as baseline evidence.
+
+After parent execution, inspect images and copy only real synthetic UI captures into `docs/screenshots/2026-11-17/next/connection-recovery/`, recording exact commit/tree, browser version, commands and result. Add actual links to CHANGELOG and TEST_REPORT only then. This authored procedure is not screenshot evidence or dev promotion.
+
+实际验证已完成：见 [连接探测前后和重试截图](screenshots/2026-11-17/next/connection-recovery/README.md)。

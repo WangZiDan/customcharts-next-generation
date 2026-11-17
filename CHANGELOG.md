@@ -38,3 +38,8 @@
 - 表格跳转：[有效行携带条件](docs/screenshots/2026-11-17/next/drillthrough-integrity/interaction.jpg) · [字段缺失留在原页](docs/screenshots/2026-11-17/next/drillthrough-integrity/blocked.jpg)。
 
 - P1-02：加入可重复的浏览器回归，验证图表编辑、失败恢复、模型保存和 390px 画布；[真实运行截图](docs/screenshots/2026-11-17/next/browser-regression/README.md)。
+
+## 未发布 · P1-03 数据源测试响应归属
+
+- DataSourceDialog 在编辑表单、取消或卸载时作废旧连接测试；旧成功、错误及 finally 不再覆盖当前提示或停止新请求的加载状态。编辑后可立即重试，当前失败仍可恢复。保留验证、标签和 SQLite 凭据裁剪。
+- 新增 8 个确定性异步回归，完整 CI 251 通过；复用维护中的浏览器工具新增显式 opt-in SQLite 延迟响应模式。[验收操作与截图计划](docs/browser-regression.md#p1-03--connection-response-recovery-opt-in)。已实跑 Chromium，见 [修复前后与实际重试截图](docs/screenshots/2026-11-17/next/connection-recovery/README.md)。指标绑定不在这次改动中。

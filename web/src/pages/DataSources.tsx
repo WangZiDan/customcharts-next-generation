@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import {
   CircleAlert,
   CircleCheck,
@@ -17,6 +17,7 @@ import type {
 } from "../../../shared/types.ts";
 import "../styles/next-data-hub.css";
 import { api } from "../api.ts";
+import { createConnectionTester } from "../connection-test.ts";
 import { useListLoad } from "../list-load.ts";
 import { SystemDatasetDialog } from "./SystemDataset.tsx";
 import {
@@ -102,9 +103,15 @@ export function DataSourceDialog({
   const [result, setResult] = useState<{ ok: boolean; text: string } | null>(
     null,
   );
+  const tester = useMemo(() => createConnectionTester(setTesting, setResult), []);
+  useEffect(() => () => tester.invalidate(), [tester]);
+  const close = () => {
+    tester.invalidate();
+    onClose();
+  };
   const set = (patch: Partial<DataSourceInput>) => {
+    tester.reset();
     setForm((f) => ({ ...f, ...patch }));
-    setResult(null);
   };
   const isSqlite = form.kind === "sqlite";
   const connectionValid = isSqlite
@@ -116,21 +123,10 @@ export function DataSourceDialog({
     ? { name: form.name, kind: "sqlite", mode: "fields", database: form.database?.trim() }
     : form;
 
-  const test = async () => {
-    setTesting(true);
-    setResult(null);
-    try {
-      const r = await api.testDataSource(
-        { ...payload(), name: form.name || "测试" },
-        source?.id,
-      );
-      setResult({ ok: true, text: `连接成功：${r.version}` });
-    } catch (e: any) {
-      setResult({ ok: false, text: e.message });
-    } finally {
-      setTesting(false);
-    }
-  };
+  const test = () => tester.test(() => api.testDataSource(
+    { ...payload(), name: form.name || "测试" },
+    source?.id,
+  ));
 
   const save = async () => {
     setSaving(true);
@@ -149,7 +145,7 @@ export function DataSourceDialog({
   return (
     <Modal
       title={source ? "编辑数据源" : "新建数据源"}
-      onClose={onClose}
+      onClose={close}
       width={560}
       footer={
         <>
@@ -162,7 +158,7 @@ export function DataSourceDialog({
             测试连接
           </Button>
           <span className="grow" />
-          <Button onClick={onClose}>取消</Button>
+          <Button onClick={close}>取消</Button>
           <Button
             variant="primary"
             onClick={save}

@@ -19,6 +19,73 @@ REPORT = '/api/reports/r_manufacturing_review'
 EDITOR = '/edit/r_manufacturing_review'
 
 
+def connection_recovery(page, base, evidence, passed):
+    """Use real SQLite responses, held until after a form edit; no saved config writes."""
+    page.goto(base + '/workspace?section=sources')
+    page.get_by_role('button', name='添加连接', exact=True).click()
+    dialog = page.get_by_role('dialog')
+    dialog.get_by_role('button', name='SQLite（外部文件）', exact=True).click()
+    filename = dialog.get_by_placeholder('例如 sales.sqlite', exact=True)
+    test = dialog.get_by_role('button', name='测试连接', exact=True)
+    status = dialog.get_by_role('status')
+    endpoint = base + '/api/datasources/test'
+    held = []
+
+    def hold(route):
+        # Forward to the owned backend now; defer only browser delivery.
+        response = route.fetch()
+        held.append((route, response))
+        page.evaluate("count => window.__heldConnectionProbes = count", len(held))
+
+    def settle():
+        route, response = held.pop(0)
+        with page.expect_request_finished(lambda request: request.url == endpoint):
+            route.fulfill(response=response)
+        # Let fetch continuations and React paint finish before negative assertions.
+        page.evaluate('() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)))')
+
+    for label, old_file, new_file in [
+        ('old-success', 'manufacturing-v2.sqlite', 'missing-review.sqlite'),
+        ('old-failure', 'missing-review.sqlite', 'manufacturing-v2.sqlite'),
+    ]:
+        page.evaluate("window.__heldConnectionProbes = 0")
+        page.route(endpoint, hold)
+        filename.fill(old_file)
+        test.click()
+        expect(test).to_be_disabled()
+        page.wait_for_function('window.__heldConnectionProbes === 1')
+        page.screenshot(path=str(evidence / (label + '-pending.jpg')), type='jpeg')
+        filename.fill(new_file)
+        expect(test).to_be_enabled()
+        expect(status).to_have_count(0)
+        test.click()
+        expect(test).to_be_disabled()
+        # Waiting on an actual event also pumps the route handlers (no sleeps).
+        page.wait_for_function('window.__heldConnectionProbes === 2')
+        assert len(held) == 2, 'both SQLite probes must have reached the interceptor'
+        settle()
+        expect(test).to_be_disabled()
+        expect(status).to_have_count(0)
+        page.screenshot(path=str(evidence / (label + '-ignored.jpg')), type='jpeg')
+        settle()
+        expect(test).to_be_enabled()
+        expect(status).to_have_class('banner error' if label == 'old-success' else 'banner ok')
+        page.unroute(endpoint, hold)
+        passed(label + ' ignored after edit; current retry owns result and spinner')
+
+    # Uninterposed probes validate actual recovery and public error presentation.
+    for filename_value, banner in [('missing-review.sqlite', 'banner error'),
+                                   ('manufacturing-v2.sqlite', 'banner ok')]:
+        filename.fill(filename_value)
+        test.click()
+        expect(status).to_have_class(banner)
+        expect(test).to_be_enabled()
+        page.screenshot(path=str(evidence / ('real-' + banner.split()[-1] + '.jpg')), type='jpeg')
+    dialog.get_by_role('button', name='取消', exact=True).click()
+    expect(dialog).to_have_count(0)
+    passed('real invalid/valid read-only SQLite probes recover without reload')
+
+
 def run():
     chromium = os.environ.get('CC_BROWSER_CHROMIUM') or shutil.which('chromium')
     if not chromium:
@@ -109,6 +176,14 @@ def run():
                         print('PASS:', name, flush=True)
 
                     try:
+                        if os.environ.get('CC_BROWSER_CONNECTION_TEST') == '1':
+                            phase = 'connection test edit and retry'
+                            login()
+                            connection_recovery(page, base, evidence, passed)
+                            assert not errors, errors
+                            assert not outbound, outbound
+                            result['status'] = 'passed'
+                            return
                         phase = 'login and chart edit'
                         login()
                         original = report()
