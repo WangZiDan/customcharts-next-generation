@@ -84,6 +84,7 @@ import { CanvasMenu } from "./CanvasMenu.tsx";
 import { paintedFormat, withoutMissingFields } from "./actions.ts";
 import { FiltersPane } from "./FiltersPane.tsx";
 import { DataView, GetDataDialog } from "./GetData.tsx";
+import { updateComponentPreference } from "./component-preferences.ts";
 import { ComponentLibrary } from "./ComponentLibrary.tsx";
 import { VizPane } from "./VizPane.tsx";
 import {
@@ -575,6 +576,7 @@ function ArrangeMenu({ close }: { close: () => void }) {
 }
 
 function ReportView() {
+  const { user } = useAuth();
   const navigate = useNavigate();
   const reportId = useEditor((s) => s.reportId);
   const model = useEditor((s) => s.model);
@@ -640,7 +642,7 @@ function ReportView() {
     onMove: (changes, key) => moveVisuals(changes, key),
     onDrop(payload, target) {
       if (payload.kind === "component") {
-        addLibraryComponent(payload.type, target);
+        if (addLibraryComponent(payload.type, target)) updateComponentPreference(user?.id, "insert", payload.type);
         setDockMode("build");
         return;
       }
@@ -782,7 +784,7 @@ function ReportView() {
           <button type="button" aria-pressed={leftTab === "library"} onClick={() => setLeftTab("library")}>组件库</button>
           <button type="button" aria-pressed={leftTab === "outline"} onClick={() => setLeftTab("outline")}>页面与图层</button>
         </div>
-        <div className="studio-library-body" hidden={leftTab !== "library"}><ComponentLibrary onInsert={type => { addVisual(type); setDockMode("build"); }}/></div>
+        <div className="studio-library-body" hidden={leftTab !== "library"}><ComponentLibrary key={user?.id ?? "anonymous"} userId={user?.id} onInsert={type => { if (addVisual(type)) updateComponentPreference(user?.id, "insert", type); setDockMode("build"); }}/></div>
         <div className="studio-library-body" hidden={leftTab !== "outline"}><StudioOutline /></div>
       </aside>
       <div className="report-main">

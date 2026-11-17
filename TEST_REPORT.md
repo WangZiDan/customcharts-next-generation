@@ -181,3 +181,11 @@ These are local tests, not native mouse-browser evidence. True Chromium drag, zo
 Native 375px matched screenshots, actual query counts on toggle, filter/navigation preservation, desktop geometry and PNG restoration remain parent browser gates. No claim that unit tests replace those. Fixture port8809 and explicit scope: [MR-01](docs/ui-mobile-reader.md).
 
 - 手机单列阅读：277 自动化测试，Chromium 375px 同报表前后、44px 触点、切换零新查询、991/3,000、权限、复杂回退及 PNG 原稿比；桌面 1440/1366 同布局。[证据](docs/screenshots/2026-11-17/next/mobile-reader/README.md)。
+
+## 2026-11-17 · UI5-02 component library preferences
+
+`npm run ci`: **279 tests passed, 0 failed/skipped**, ESLint, both TS checks, Vite build and real backend/SQLite/HTML smoke passed. Preference tests cover allowlisting, JSON/oversize/malformed handling, dedupe/recent12 cap, account key isolation, no anonymous writes, denied storage fallback, favorite toggle and data minimization. Existing transformed library native click/drag/store tests now assert no nested buttons and accessible favorite names.
+
+Synthetic8811 fixture includes a second editor with explicit report permissions; actual login/design GET200 and SQLite count checks pass. Browser screenshots, same-browser real account switching and canceled-vs-successful drag recency remain separate pending parent gates, not inferred from storage doubles. [Scope](docs/ui-stage5-library-preferences.md).
+
+- 组件收藏和最近插入：279 项通过，真实 Chromium 1440/1366/375 验证筛选、键盘、原生拖放取消、刷新和同浏览器实际账号隔离。[实拍](docs/screenshots/2026-11-17/next/library-preferences/README.md)。

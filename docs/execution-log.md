@@ -85,3 +85,7 @@ Dot 内部原生代理在独立 detached 工作区完成单项拖放增量；未
 ## 2026-11-17 · MR-01 mobile reading
 
 Dot 内部原生子代理在独立 detached 工作区执行；无新 Codex/Work 委派、新依赖、额外 Credits 或付费服务。复用同一 ReportCanvas 与 VisualView，只派生显示布局，不更改已保存文档或数据授权。父任务负责真实375px前后、桌面与导出证据及远端门禁。
+
+## 2026-11-17 · UI5-02 component preferences
+
+Dot 内部原生子代理在独立 detached 工作区实现，未新建 Codex/Work 委派、依赖、付费服务或额外 Credits。只读写当前浏览器的账号隔离组件类型偏好，不触及业务数据或服务端权限。真实浏览器、截图、GitHub/dev 由父任务负责。

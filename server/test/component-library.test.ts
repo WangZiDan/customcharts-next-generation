@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import vm from 'node:vm';
 import { transformWithOxc } from 'vite';
+import * as preferences from '../../web/src/editor/component-preferences.ts';
 import * as library from '../../web/src/editor/component-library.ts';
 import * as visuals from '../../shared/visuals.ts';
 import { isChart } from '../../web/src/visuals/defaults.ts';
@@ -37,8 +38,9 @@ test('library search and category clicks insert real store objects without conve
   const before = structuredClone(currentPage(useEditor.getState())!.visuals[0]);
   let index = 0; const hooks: any[] = []; const exports: any = {};
   vm.runInNewContext(compiled, { exports, require: (name: string) => {
-    if (name === 'react') return { useState: (value: any) => { const i = index++; if (!(i in hooks)) hooks[i] = value; return [hooks[i], (next: any) => hooks[i] = next]; } };
+    if (name === 'react') return { useEffect: () => {}, useState: (value: any) => { const i = index++; if (!(i in hooks)) hooks[i] = typeof value === 'function' ? value() : value; return [hooks[i], (next: any) => hooks[i] = next]; } };
     if (name === 'react/jsx-runtime') return { jsx: (type: any, props: any) => ({ type, props }), jsxs: (type: any, props: any) => ({ type, props }) };
+    if (name === './component-preferences.ts') return preferences;
     if (name === './store.ts') return { setDrag };
     if (name === './component-library.ts') return library;
     if (name === '../../../shared/visuals.ts') return visuals;
@@ -48,6 +50,8 @@ test('library search and category clicks insert real store objects without conve
   render().find(n => n.type === 'input').props.onChange({ target: { value: 'line' } });
   let tiles = render().filter(n => n.props['data-component-type']);
   assert.equal(tiles.length, 1);
+  for (const button of render().filter(n => n.type === 'button')) assert.equal(nodes(button.props.children).some(n => n.type === 'button'), false, 'interactive controls are siblings, not nested');
+  assert.ok(render().some(n => n.props['aria-label'] === '收藏折线图'));
   assert.equal(tiles[0].props.type, 'button', 'native button provides Enter/Space activation');
   assert.equal(tiles[0].props.draggable, true);
   const transfer = { effectAllowed: '', setData: () => {} };

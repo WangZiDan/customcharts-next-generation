@@ -132,3 +132,11 @@ Validation: `npm run ci` passed (266 tests, 0 failures/skips; ESLint, both TypeS
 - Desktop/designer/PDF remain fixed; PNG capture temporarily uses original geometry. [Scope and browser gates](docs/ui-mobile-reader.md).
 
 - 看板手机单列阅读：[同屏前后、筛选和回退实拍](docs/screenshots/2026-11-17/next/mobile-reader/README.md)。
+
+## 2026-11-17 · UI5-02 library preferences
+
+- Account-scoped local favorites and latest12 successful library insertions, integrated with category/search and desktop drag/keyboard/tap.
+- Accessible sibling star controls; canceled dragging doesn't count. Malformed/denied storage handled without breaking insertion.
+- No backend/schema/permissions change or report content stored. [Scope and acceptance](docs/ui-stage5-library-preferences.md).
+
+- 收藏和最近使用：[前后、重开和手机实拍](docs/screenshots/2026-11-17/next/library-preferences/README.md)。
