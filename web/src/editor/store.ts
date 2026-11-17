@@ -454,7 +454,9 @@ export function updateVisual(
       const v = p.visuals.find((x) => x.id === id);
       if (v) {
         // 不要把 recipe 的返回值交给 immer：既改了草稿又返回值会被它当成错误
+        const position = v.positionLocked === true ? { x:v.x, y:v.y, w:v.w, h:v.h } : null;
         recipe(v);
+        if (position) Object.assign(v, position);
         return;
       }
     }
@@ -578,6 +580,16 @@ export const pasteVisual = (src: Visual, offset = 24): void =>
   void pasteVisuals([src], [], offset);
 
 // ------------------------------------------------------------ 多个对象：移动、对齐、层级
+export function setVisualPositionLock(ids: string[], locked: boolean): void {
+  const s = useEditor.getState();
+  const page = currentPage(s);
+  if (!page || !page.visuals.some(v => ids.includes(v.id) && (v.positionLocked === true) !== locked)) return;
+  s.change(d => {
+    for (const v of d.doc.pages.find(p => p.id === page.id)!.visuals)
+      if (ids.includes(v.id)) { if (locked) v.positionLocked = true; else delete v.positionLocked; }
+  });
+}
+
 export function moveVisuals(
   changes: { id: string; x: number; y: number; w?: number; h?: number }[],
   coalesce?: string,
@@ -587,6 +599,8 @@ export function moveVisuals(
   const page = currentPage(s);
   if (!page) return;
   const byId = new Map(changes.map((c) => [c.id, c]));
+  // Mixed positioning is atomic: never distort a selected group around a locked member.
+  if (page.visuals.some(v => byId.has(v.id) && v.positionLocked === true)) return;
   s.change((d) => {
     for (const v of d.doc.pages.find((p) => p.id === page.id)!.visuals) {
       const c = byId.get(v.id);
@@ -825,7 +839,7 @@ export function autoLayoutFlow(dir: "LR" | "TB"): "ok" | "grown" | false {
   );
   const linked = new Set(used.flatMap((l) => [l.from.id, l.to.id]));
   const nodes = page.visuals.filter((v) => linked.has(v.id));
-  if (nodes.length < 2) return false;
+  if (nodes.length < 2 || nodes.some(v => v.positionLocked === true)) return false;
   const edges = used.map((l) => ({ id: l.id, from: l.from.id, to: l.to.id }));
   const sizeOf = new Map(nodes.map((n) => [n.id, n]));
   const MARGIN = 8;

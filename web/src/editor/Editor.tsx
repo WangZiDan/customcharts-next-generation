@@ -102,6 +102,7 @@ import {
   duplicatePage,
   isMeasureLike,
   moveVisuals,
+  setVisualPositionLock,
   pasteVisuals,
   removeLink,
   removePage,
@@ -488,7 +489,7 @@ function ArrangeMenu({ close }: { close: () => void }) {
       const res = autoLayoutFlow(dir);
       if (!res)
         toast(
-          "这一页还没有连线。把鼠标移到卡片上，按住四边的小圆点拖到另一张卡片，先把流程连起来。",
+          "无法整理：需要有效连线，且参与整理的对象不能锁定位置。请先解锁，或只选择未锁定的对象。",
           "info",
         );
       else if (res === "grown") {
@@ -791,6 +792,10 @@ function ReportView() {
         <div className="ribbon">
           <button type="button" className="studio-compact-toggle" aria-expanded={outline} onClick={() => { setOutline(v => !v); if (window.innerWidth <= 900) setDock(null); }}>组件与图层</button>
           <span className="ribbon-sep" />
+          <button type="button" className="position-lock-toggle" disabled={!selectedIds.length} aria-pressed={!!selectedIds.length && selectedIds.every(id => page?.visuals.find(v => v.id === id)?.positionLocked === true)} onClick={() => {
+            const allLocked = selectedIds.every(id => page?.visuals.find(v => v.id === id)?.positionLocked === true);
+            setVisualPositionLock(selectedIds, !allLocked);
+          }} title="只锁定位置和尺寸；内容、样式、层级及删除仍可编辑。混合选择含锁定项时不会移动或对齐。">{selectedIds.length && selectedIds.every(id => page?.visuals.find(v => v.id === id)?.positionLocked === true) ? '解锁位置' : '锁定位置'}</button>
           <Dropdown
             trigger={({ onClick }) => (
               <Button

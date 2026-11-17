@@ -283,6 +283,8 @@ export interface ExcelButtonAction extends ButtonAppearance {
 export type ButtonAction = NavigateButtonAction | DialogButtonAction | ExcelButtonAction;
 
 export interface Visual {
+  /** Designer-only position/size guard; not an access permission. Missing means unlocked. */
+  positionLocked?: boolean;
   buttonAction?: ButtonAction;
   /** 使用模型中启用的直接一对多关系；one 端为父，many 端为子。 */
   parentChild?: { relationshipId: string };

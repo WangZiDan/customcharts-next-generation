@@ -89,3 +89,7 @@ Dot 内部原生子代理在独立 detached 工作区执行；无新 Codex/Work 
 ## 2026-11-17 · UI5-02 component preferences
 
 Dot 内部原生子代理在独立 detached 工作区实现，未新建 Codex/Work 委派、依赖、付费服务或额外 Credits。只读写当前浏览器的账号隔离组件类型偏好，不触及业务数据或服务端权限。真实浏览器、截图、GitHub/dev 由父任务负责。
+
+## 2026-11-17 · UI5-03 positioning lock
+
+Dot 内部原生子代理在独立 detached 工作区检查既有代码后实现缺失的位置锁定。无新 Codex/Work 委派、依赖、额外 Credits、生产或权限操作。复用编辑历史、移动 API 和现有保存发布链路；父任务负责实际鼠标/键盘浏览器截图及 GitHub/dev 门禁。

@@ -535,6 +535,7 @@ export function ReportCanvas({
     collapseOnClick: boolean,
   ) => {
     if (!edit || e.button !== 0) return;
+    const positionBlocked = moving.some(v => v.positionLocked === true);
     const target = e.target as HTMLElement;
     if (!dir) {
       if (target.closest("input,textarea,select,a,[data-nodrag]")) return;
@@ -608,8 +609,9 @@ export function ReportCanvas({
       if (!moved && Math.hypot(ev.clientX - sx, ev.clientY - sy) < 4) return;
       if (!moved) {
         moved = true;
-        setDragging(true);
+        if (!positionBlocked) setDragging(true);
       }
+      if (positionBlocked) return;
       if (!dir) {
         dx = Math.max(40 - box.r, Math.min(page.width - 40 - box.x, dx));
         dy = Math.max(-box.y, Math.min(page.height - 24 - box.y, dy));
@@ -970,6 +972,7 @@ export function ReportCanvas({
                     "vframe",
                     edit && "editable",
                     selected && "selected",
+                    edit && v.positionLocked === true && "position-locked",
                     selected && !single && "multi",
                     dropOn === v.id && "drop",
                     pending?.target?.id === v.id && "link-target",
@@ -1013,6 +1016,7 @@ export function ReportCanvas({
                   <ErrorBoundary label="这个视觉对象">
                     <VisualView visual={v} />
                   </ErrorBoundary>
+                  {edit && v.positionLocked === true && <span className="position-lock-badge" title="位置已锁定，仍可选择和编辑内容">位置锁定</span>}
                   {dragging && selected && <div className="drag-shield" />}
                   {edit &&
                     !dragging &&
@@ -1028,6 +1032,7 @@ export function ReportCanvas({
                       </span>
                     ))}
                   {selected &&
+                    v.positionLocked !== true &&
                     single &&
                     HANDLES.map((h) => (
                       <span

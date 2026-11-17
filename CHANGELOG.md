@@ -140,3 +140,11 @@ Validation: `npm run ci` passed (266 tests, 0 failures/skips; ESLint, both TypeS
 - No backend/schema/permissions change or report content stored. [Scope and acceptance](docs/ui-stage5-library-preferences.md).
 
 - 收藏和最近使用：[前后、重开和手机实拍](docs/screenshots/2026-11-17/next/library-preferences/README.md)。
+
+## 2026-11-17 · UI5-03 visual positioning lock
+
+- Discoverable native lock/unlock toolbar control, designer-only badge and protected xywh; content/style remains editable.
+- Atomic mixed positioning guard across pointer, keyboard, resize, align/distribute and flow arrangement; undo/redo and saved optional metadata.
+- No published BI/ACL semantics change. [Scope and acceptance](docs/ui-stage5-position-lock.md).
+
+- 组件位置锁定：[前后与多选、发布实拍](docs/screenshots/2026-11-17/next/position-lock/README.md)。

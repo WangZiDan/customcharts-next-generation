@@ -189,3 +189,13 @@ Native 375px matched screenshots, actual query counts on toggle, filter/navigati
 Synthetic8811 fixture includes a second editor with explicit report permissions; actual login/design GET200 and SQLite count checks pass. Browser screenshots, same-browser real account switching and canceled-vs-successful drag recency remain separate pending parent gates, not inferred from storage doubles. [Scope](docs/ui-stage5-library-preferences.md).
 
 - 组件收藏和最近插入：279 项通过，真实 Chromium 1440/1366/375 验证筛选、键盘、原生拖放取消、刷新和同浏览器实际账号隔离。[实拍](docs/screenshots/2026-11-17/next/library-preferences/README.md)。
+
+## 2026-11-17 · UI5-03 positioning lock
+
+`npm run ci`: **281 passed, 0 failed/skipped**, ESLint, both TS checks, Vite build and real backend/SQLite/HTML smoke passed. Added store regression for default unlocked compatibility, history, mixed movement/resize/alignment/distribution no-op, format editing with xywh protection, reload/unlock and locked flow arrangement no-op. Existing real Fastify/SQLite test verifies authenticated save/reopen/publish of lock metadata and unchanged991 plus ACL behavior.
+
+Actual native pointer/keyboard/screenshot and remote gates remain parent-owned, not claimed from store tests. [Fixture8813 and acceptance](docs/ui-stage5-position-lock.md).
+
+UI5-03 native-review follow-up: actual pointer-handler regression now covers locked mixed-group plain click collapse, subthreshold jitter and attempted-drag retention with zero geometry requests. Full CI rerun: **282 passed, 0 failed/skipped**, lint/types/build/runtime passed; this corrects the browser-discovered selection UX gap rather than weakening the lock.
+
+- 组件位置锁定：282 自动化测试，真实 Chromium 1440/1366/375 检查位置保护、混合选择单击恢复、样式、重开、撤销重做及发布查询 991。[证据](docs/screenshots/2026-11-17/next/position-lock/README.md)。

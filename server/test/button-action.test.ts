@@ -55,7 +55,7 @@ test('button real Fastify/SQLite save reopen publish, scoped page and field meta
   try {
     const tables = await driver.listTables(), cols = await driver.listColumns(tables), fks = await driver.listForeignKeys();
     const full: ModelDoc = { tables: tables.map(t => ({ ...t, id: t.name, x: 0, y: 0, columns: cols['main.' + t.name]! })), relationships: fks.map((fk, i) => ({ id: String(i), fromTable: fk.table, fromColumn: fk.column, fromCard: 'many', toTable: fk.refTable, toColumn: fk.refColumn, toCard: 'one', active: true })), measures: [] };
-    const metric: Visual = { ...visual, id: 'count', type: 'card', buttonAction: undefined, wells: { values: [{ id: 'count', kind: 'column', field: { table: 'sales_orders', column: 'id' }, agg: 'countDistinct' }] } };
+    const metric: Visual = { ...visual, id: 'count', type: 'card', positionLocked: true, buttonAction: undefined, wells: { values: [{ id: 'count', kind: 'column', field: { table: 'sales_orders', column: 'id' }, agg: 'countDistinct' }] } };
     const doc = { theme: { mode: 'light' as const, palette: 'default' }, filters: [], pages: [{ id: 'source', name: 'Source', width: 1000, height: 700, filters: [], visuals: [visual, dialogVisual] }, { id: 'detail', name: 'Detail', width: 1000, height: 700, filters: [], visuals: [metric] }] };
     const user = store.createUser({ username: 'synthetic', displayName: 'Synthetic', role: 'editor', passwordHash: '' });
     store.createSession(sha256('button-token'), user.id, new Date(Date.now() + 300000).toISOString());
@@ -69,10 +69,12 @@ test('button real Fastify/SQLite save reopen publish, scoped page and field meta
     const request = (method: 'POST'|'GET'|'PUT', url: string, payload?: any) => app.inject({ method, url, cookies: { cc_session: 'button-token' }, payload });
     const saved = await request('PUT', '/api/reports/r', { model: full, doc }); assert.equal(saved.statusCode, 200, saved.body);
     const reopen = await request('GET', '/api/reports/r'); assert.deepEqual(reopen.json().doc.pages[0].visuals[0].buttonAction, action); assert.deepEqual(reopen.json().doc.pages[0].visuals[1].buttonAction, dialogAction);
+    assert.equal(reopen.json().doc.pages[1].visuals[0].positionLocked, true, 'position lock survives authenticated save/reopen');
     const publish = await request('POST', '/api/reports/r/publish', {}); assert.equal(publish.statusCode, 200, publish.body);
     store.updateUser(user.id, { role: 'viewer' });
     const published = await request('GET', '/api/reports/r/published'); assert.equal(published.statusCode, 200, published.body);
     assert.deepEqual(published.json().doc.pages[0].visuals[0].buttonAction, action); assert.deepEqual(published.json().doc.pages[0].visuals[1].buttonAction, dialogAction);
+    assert.equal(published.json().doc.pages[1].visuals[0].positionLocked, true, 'position lock survives publication without changing query access');
     const resolved = resolveButtonAction(action, full, ['source', 'detail'], [filter()]); assert.ok(resolved.ok);
     const query = (extra: FilterDef[]) => request('POST', '/api/query', { mode: 'published', reportId: 'r', pageId: 'detail', visualId: 'count', extra });
     const result = await query(resolved.filters); assert.equal(result.statusCode, 200, result.body); assert.equal(result.json().main.rows[0][0], 991);

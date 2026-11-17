@@ -141,3 +141,9 @@ html[data-workspace-theme=dark] .next-studio .topbar .btn-primary { color:#201d2
 .component-favorite[aria-pressed="true"] { color:var(--accent); }
 .component-favorite:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
 @media(max-width:600px) { .component-favorite { flex-basis:44px; min-height:44px; } }
+
+.position-lock-toggle { min-height:32px; padding:4px 9px; border:1px solid var(--border); border-radius:5px; color:var(--text); background:var(--panel); cursor:pointer; }
+.position-lock-toggle:disabled { opacity:.5; cursor:default; }
+.position-lock-toggle[aria-pressed="true"] { color:var(--accent); border-color:var(--accent); }
+.vframe.editable.position-locked { cursor:default; }
+.position-lock-badge { position:absolute; right:4px; top:4px; z-index:5; padding:3px 6px; border-radius:4px; background:#e8efff; color:#163b7a; font-size:12px; pointer-events:none; }
