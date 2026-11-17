@@ -1,0 +1,58 @@
+name: UI visual baseline candidate
+on:
+  push:
+    branches: [feature/ui-visual-baseline]
+permissions:
+  contents: read
+concurrency:
+  group: ui-visual-candidate-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  generate-candidate:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/feature/ui-visual-baseline'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      CI: 'true'
+      TZ: UTC
+      CC_BROWSER_CHROMIUM: ''
+      CC_VISUAL_LOCAL_FALLBACK: '0'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version: '24.22.1'
+          package-manager-cache: false
+      - run: npm ci
+      - run: npm run build
+      - name: Install lockfile-matched official Chromium and required OS dependencies
+        run: npx --no-install playwright install --with-deps chromium
+      - name: Generate candidates, never mark them reviewed
+        env:
+          CC_VISUAL_GENERATE: '1'
+        run: npm run test:ui:visual -- --update-snapshots=all
+      - name: Collect only allowlisted visual candidates and provenance
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/ui-visual-candidate"
+          baseline=docs/visual-baselines/ubuntu24-playwright1651
+          mkdir -p "$out/ubuntu24-playwright1651/desktop1440" "$out/ubuntu24-playwright1651/mobile375"
+          cp "$baseline/environment.json" "$out/ubuntu24-playwright1651/environment.json"
+          cp "$baseline/desktop1440/dense-navigation.png" "$out/ubuntu24-playwright1651/desktop1440/"
+          cp "$baseline/mobile375/active-filter-controls.png" "$out/ubuntu24-playwright1651/mobile375/"
+          git rev-parse HEAD > "$out/source-sha.txt"
+          git rev-parse HEAD^{tree} > "$out/source-tree.txt"
+          sha256sum package-lock.json scripts/ui-visual/*.mjs > "$out/source-file-sha256.txt"
+          printf '%s\n' "$GITHUB_RUN_ID/$GITHUB_RUN_ATTEMPT" > "$out/run.txt"
+          (cd "$out" && sha256sum ubuntu24-playwright1651/environment.json ubuntu24-playwright1651/desktop1440/dense-navigation.png ubuntu24-playwright1651/mobile375/active-filter-controls.png > SHA256SUMS)
+      - name: Upload review candidates only (no database, credentials, trace or log)
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: ui-visual-candidate-${{ github.sha }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/ui-visual-candidate/
+          retention-days: 3
+          if-no-files-found: error
+          include-hidden-files: false

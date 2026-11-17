@@ -319,3 +319,14 @@ CH-07原生门禁纠错：修复草稿排名查询参数被省略与即时查询
 - 新增两主题、三视口、连续三次计算颜色稳定性测试，局部 axe 与完整 UI 回归均保留。358 自动化通过；真实 Chromium UI 7 通过、2 项计划内跳过。
 - 已测试状态未报告 axe violations，但登录插图、工具栏及动态表格仍有 incomplete 人工检查项，不宣称全产品合规。
 - [真实截图与测试证据](docs/screenshots/2026-11-17/ui-shell-contrast/README.md)。尚未推送或合并 dev/main；无生产操作。
+
+## 2026-11-17 — Bounded visual-regression method
+
+- Added separate actual screenshot assertions for dense desktop navigation and narrow active-filter controls, preserving functional browser tests and task screenshots.
+- Fail-closed official environment/review fingerprint; default comparisons cannot create or update snapshots. Controlled Ubuntu artifact-generation/review procedure documented, not activated in CI here.
+- Explicit Debian/system-browser local method:2 generated and2 compared successfully. Fallback golden files remain ignored; [actual evidence and limitations](UI_TEST_REPORT.md). No approved Ubuntu goldens or hosted visual-pass claim.
+
+### Scoped Ubuntu visual baseline candidate generation
+- Added a read-only candidate job restricted to `feature/ui-visual-baseline`; ordinary AI/dev/main/PR events cannot regenerate goldens.
+- Pinned official actions, exact Node and lockfile browser, environment/font drift fingerprints, three-day allowlisted artifacts with source provenance. Candidates require separate technical visual review before a normal comparison gate.
+- Local YAML/security-shape checks, shell syntax and lint pass; hosted execution is not yet claimed.
