@@ -38,7 +38,7 @@ test('library search and category clicks insert real store objects without conve
   const before = structuredClone(currentPage(useEditor.getState())!.visuals[0]);
   let index = 0; const hooks: any[] = []; const exports: any = {};
   vm.runInNewContext(compiled, { exports, require: (name: string) => {
-    if (name === 'react') return { useEffect: () => {}, useState: (value: any) => { const i = index++; if (!(i in hooks)) hooks[i] = typeof value === 'function' ? value() : value; return [hooks[i], (next: any) => hooks[i] = next]; } };
+    if (name === 'react') return { useId: () => 'test-search-hint', useRef: () => ({current:null}), useEffect: () => {}, useState: (value: any) => { const i = index++; if (!(i in hooks)) hooks[i] = typeof value === 'function' ? value() : value; return [hooks[i], (next: any) => hooks[i] = next]; } };
     if (name === 'react/jsx-runtime') return { jsx: (type: any, props: any) => ({ type, props }), jsxs: (type: any, props: any) => ({ type, props }) };
     if (name === './component-preferences.ts') return preferences;
     if (name === './store.ts') return { setDrag };
@@ -80,6 +80,18 @@ test('library search and category clicks insert real store objects without conve
   assert.deepEqual(tiles.map(n => n.props['data-component-type']), ['slicer', 'actionButton']);
   tiles[0].props.onClick();
   assert.equal(currentPage(useEditor.getState())!.visuals[2]!.type, 'slicer');
+  const search = () => render().find(n => n.type === 'input');
+  search().props.onChange({target:{value:'不存在'}});
+  let prevented = 0;
+  const key = (key: string, isComposing = false) => search().props.onKeyDown({key,nativeEvent:{isComposing},preventDefault:()=>prevented++,stopPropagation:()=>{}});
+  key('Enter'); assert.equal(prevented,0,'empty results must not consume Enter');
+  key('Escape',true); assert.equal(search().props.value,'不存在','IME Escape must not reset search');
+  key('Escape'); assert.equal(search().props.value,'');
+  assert.deepEqual(render().filter(n=>n.props['data-component-type']).map(n=>n.props['data-component-type']),['slicer','actionButton'],'Escape preserves category');
+  key('Enter'); assert.equal(currentPage(useEditor.getState())!.visuals.length,3,'search Enter never inserts a component');
+  render().find(n=>n.type==='button' && n.props.children==='重置筛选').props.onClick();
+  assert.equal(render().filter(n=>n.props['data-component-type']).length,35,'reset restores all categories');
+
 });
 
 test('component drop validates type and position, preserves existing wells, clamps tiny edges and participates in history', () => {

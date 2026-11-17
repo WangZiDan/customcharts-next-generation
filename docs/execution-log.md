@@ -222,3 +222,5 @@ UI4-10组合：从独立341测试候选rebase到ce7c32b设备预览证据，保�
 - 视觉审查发现手机状态行局部裁切，局部增加结果区高度并加入真实边界检查后重跑。仅归档真实最终 JPG、合成结果 JSON 与说明，不归档原始日志或凭据。[证据](screenshots/2026-11-17/model-relationship/README.md)。本代理未推送远端或部署。
 
 - 2026-11-17 · 指标草稿保存后定位：Dot 原生云端开发及实际浏览器/SQLite 验证；未另启 Work 或 Codex 委派，未购买额外额度。三尺寸交互图见 `docs/screenshots/2026-11-17/metric-location/`。
+
+- 2026-11-17 · 图表设计器组件库搜索：Dot 原生云端开发、Chrome 前后实测与 CI；未另启 Work/Codex，未购买额外额度。[证据](screenshots/2026-11-17/component-search/README.md)。

@@ -1,0 +1,56 @@
+{
+  "baseline": "e1a3016a8c6cfc5e2dfdcb3b355d38ff9eb922c3",
+  "testStats": {
+    "startTime": "2026-11-17T16:26:02.776Z",
+    "duration": 19925.753,
+    "expected": 3,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "screenshots": [
+    {
+      "file": "1440-before-empty.jpg",
+      "sourcePngSha256": "e5536b1266db5ed38d9f3e815b7b047a8319e4e903f7939bb55cc01915ace525",
+      "width": 1440,
+      "height": 900,
+      "conversion": "JPEG quality88; no crop, resize, compositing or generated content"
+    },
+    {
+      "file": "1440-after-empty.jpg",
+      "sourcePngSha256": "ee133631d653e819f65ba6010426fbd625eae54c98730c7aab8eeb614d6ed02b",
+      "width": 1440,
+      "height": 900,
+      "conversion": "JPEG quality88; no crop, resize, compositing or generated content"
+    },
+    {
+      "file": "1440-keyboard-result.jpg",
+      "sourcePngSha256": "39849ed68724510b680d9591b5a07adaab6631e291334993069ece6c5f1281c9",
+      "width": 1440,
+      "height": 900,
+      "conversion": "JPEG quality88; no crop, resize, compositing or generated content"
+    },
+    {
+      "file": "1366-recovered-inserted.jpg",
+      "sourcePngSha256": "110a6eb1ca6b29d98eb609f9a2d21192e193e117f395e4324c15547ab4ceaf22",
+      "width": 1366,
+      "height": 900,
+      "conversion": "JPEG quality88; no crop, resize, compositing or generated content"
+    },
+    {
+      "file": "375-before-empty.jpg",
+      "sourcePngSha256": "49102fcad1b281f2d568188537697325c7185015aebb09b4fd9bec12e565a850",
+      "width": 375,
+      "height": 900,
+      "conversion": "JPEG quality88; no crop, resize, compositing or generated content"
+    },
+    {
+      "file": "375-after-empty.jpg",
+      "sourcePngSha256": "14f9e150b666082d539e06276a61fb0fdb97e26d573c39ce9f7f41fb5cd60f84",
+      "width": 375,
+      "height": 900,
+      "conversion": "JPEG quality88; no crop, resize, compositing or generated content"
+    }
+  ],
+  "environment": "Dot native, system Chromium, isolated synthetic SQLite; not hosted CI"
+}

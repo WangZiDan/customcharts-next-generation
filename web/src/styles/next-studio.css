@@ -156,3 +156,12 @@ html[data-workspace-theme=dark] .next-studio .topbar .btn-primary { color:#201d2
 @media(max-width:600px) { .personal-style-templates button, .personal-style-templates .input { min-height:44px; } }
 
 .style-transfer{display:flex;flex-direction:column;gap:8px;min-width:0}.style-transfer input[type=file]{max-width:100%;min-width:0;min-height:44px;font:inherit}.style-transfer .row{flex-wrap:wrap}
+
+/* Search recovery stays inside the existing component dock, never overlays the canvas. */
+.component-search input { min-width:0; flex:1; }
+.component-search button { display:grid; place-items:center; flex:none; width:28px; height:28px; border:0; border-radius:4px; background:transparent; color:var(--studio-muted); cursor:pointer; }
+.component-search-help { margin:0 12px 8px; font-size:10px; line-height:1.6; color:var(--studio-muted); }
+.component-search-summary { display:flex; align-items:center; justify-content:space-between; gap:4px; padding-right:10px; }
+.component-search-summary .component-count { min-width:0; }
+.component-search-summary button { flex:none; background:transparent; border:0; color:var(--studio-accent); font-size:11px; cursor:pointer; padding:6px 3px; }
+.component-search button:focus-visible, .component-search-summary button:focus-visible, .component-tile:focus-visible { outline:2px solid var(--studio-accent); outline-offset:2px; }

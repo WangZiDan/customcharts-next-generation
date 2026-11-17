@@ -131,3 +131,10 @@ Exact source `4602e3f63025dace7ef1b26109c1eede44eadf1e`: full local CI **374 pas
 - 验证 POST201/真实 ID、草稿指标仅增加一项、revision、保留搜索与聚焦、无重复、收起后查询、刷新持久化；全量已发布 JSON 不变；查看者无新建按钮且真实 POST403，拒绝后完整草稿与发布 JSON 仍不变。两个角色浏览器运行时/console error 零；1440/1366/375 无横向溢出。
 - 视觉检查后将保存结果区改为紧凑详情，避免单卡片 auto-fill 网格的空列；最终三尺寸重新通过并截图。[8 张选录的真实交互截图、结果 JSON 及范围](docs/screenshots/2026-11-17/metric-location/README.md)。保存前后是同一候选真实交互，不冒充旧源码对照。
 - 尚未推送、合并 dev 或运行整合托管门禁。仅验证查看者写入拒绝，不扩大为全部编辑员权限或四数据库兼容认证。
+
+## 2026-11-17 · 图表设计器组件库搜索
+
+- 真实 Fastify、合成 SQLite、Chromium 已跑旧版对照 3 项与候选流程 3 项，均覆盖 1440/1366/375；最终候选运行 19.9 秒。Node CI 374 项、类型检查、构建、ESLint 与服务运行检查通过。
+- 无结果可以复位筛选；键盘先聚焦结果，再确认插入；中文输入组合不触发快捷键。核验 375px 原有组件抽屉插入后可本地重新打开，没有跳过手机流程。
+- [前后实际截图、SHA 来源和界限](docs/screenshots/2026-11-17/component-search/README.md)。验证限于该任务，不是整站无障碍合规或其他数据库验收。
+- 上一项草稿指标由 GitHub [提交 8eaa1e5](https://github.com/WangZiDan/customcharts-next-generation/commit/8eaa1e55ee6d30df77f1fdc511796b57504e8108) 实际同步 AI/dev；[托管 UI/视觉回归](https://github.com/WangZiDan/customcharts-next-generation/actions/runs/44124524139) 已通过。

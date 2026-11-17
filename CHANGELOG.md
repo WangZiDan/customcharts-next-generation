@@ -368,8 +368,14 @@ UI5-08 新视觉候选整合实拍归档：真实设计器保存竞争有界恢�
 - 原生按钮支持 Enter/点击打开原有关系配置面板，聚焦并在关闭后返回；缺少端点的关系不可打开。手机关系结果区显示完整首行。
 - 不改变关系模型、SQL 生成、查询、保存接口或权限。整套 CI 374 通过；真实 Chromium 三尺寸导航后完整已保存 JSON、revision 与 updatedAt 均不变。[真实截图及验证边界](docs/screenshots/2026-11-17/model-relationship/README.md)。
 
-## 未发布 · 草稿指标保存后定位
+## 2026-11-17 · 草稿指标保存后定位
 
 - 使用现有 measures 接口返回的 ID，在刷新后的授权目录展示新指标、真实口径和模型入口；保存不再清空搜索。
 - 新草稿独立定位并获取焦点，匹配搜索不重复显示，支持收起和刷新后查找；局部紧凑布局适配 375px。
-- 374 项测试及三尺寸实际 SQLite/Chromium 流程通过；已发布 JSON 不变，查看者写入403且无数据变更。[截图与真实测试范围](docs/screenshots/2026-11-17/metric-location/README.md)。待远端发布门禁，不代表已同步 dev。
+- 374 项测试及三尺寸实际 SQLite/Chromium 流程通过；已发布 JSON 不变，查看者写入403且无数据变更。[截图与真实测试范围](docs/screenshots/2026-11-17/metric-location/README.md)。2026-11-17 已验证 `8eaa1e55ee6d30df77f1fdc511796b57504e8108` 全部门禁通过并同步 AI/dev：[UI CI](https://github.com/WangZiDan/customcharts-next-generation/actions/runs/44124524139)。main/生产未变更。
+
+## 未发布 · 组件搜索恢复与键盘定位
+
+- 组件库搜索支持定位首项而不误插入、Esc 清空、显式清空与重置分类/收藏筛选；空收藏、最近列表和无匹配项提供可操作提示。保留原插入、拖拽与浏览器收藏。
+- 无新增依赖、后台/权限/查询/发布协议变更。关键文件：`ComponentLibrary.tsx`、`next-studio.css`、组件单测及 `component-search.spec.mjs`。
+- 本地完整CI374通过；真实SQLite+Chromium基线3/3、修改后3/3（1440/1366/375）通过，含焦点、实际插入与无横向溢出。[证据与范围](docs/COMPONENT_SEARCH_WORKFLOW.md)。此项尚未推送/合并，托管门禁待执行。
