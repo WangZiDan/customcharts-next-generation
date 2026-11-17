@@ -83,3 +83,11 @@
 - 本任务无浏览器截图：父任务负责真实 canvas/预览/发布与 1440/1366/375 验收及截图；本地实现不等于 dev 发布验收。无远端操作、部署、真实数据或额外 Credits；其他新图表与按钮动作仍排队。
 
 - 阶段三首个增量：真实热力图。[编辑、发布、联动和三种宽度实际截图](docs/screenshots/2026-11-17/next/heatmap/README.md)。
+
+## 2026-11-17 · Stage 3 trend KPI local candidate
+
+Added a real date-grained trend KPI with latest value, previous-valid-period comparison and accessible SVG sparkline; bounded latest-120 query through existing ACL/BI engine, metric library eligibility 27, heatmap preserved. See [behavior, code locations and reproducible browser sequence](docs/ui-stage3-trend-kpi.md).
+
+Validation: `npm run ci` passed (266 tests, 0 failures/skips; ESLint, both TypeScript workspaces, Vite build and real runtime/SQLite checks). Focused query/ACL/date/save/reopen/publish and React formatting tests passed. Opt-in `--trend` fixture independently reconciled published monthly orders for full and department roles. Python browser harness syntax checked; tracked-file guard passed. Real browser screenshots remain pending parent Chromium acceptance at `docs/screenshots/2026-11-17/next/trend-kpi/` (directory/evidence not yet created). No browser pass, external DB certification, remote push, dev promotion or deployment claimed. Other card types and typed actions remain planned.
+
+- 趋势指标卡：试验 SQLite 和真实 Chromium 验证组件插入、重开发布、1440／1366／375px、部门权限。[运行截图](docs/screenshots/2026-11-17/next/trend-kpi/README.md)。

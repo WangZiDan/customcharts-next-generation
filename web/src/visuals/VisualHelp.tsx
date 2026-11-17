@@ -10,6 +10,7 @@ export function VisualExplanation({ visual }: { visual: Visual }) {
   return <span data-nodrag><Dropdown align="right" width={340} trigger={({ onClick }) => <button type="button" className="visual-help-button" aria-label="图表说明" title="图表说明和统计口径" onClick={onClick}><CircleHelp size={14} /></button>}>
     {() => <div className="visual-explanation"><strong>{visual.format?.title?.text || autoTitle(host.model, visual) || '图表说明'}</strong>
       {visual.description && <p>{visual.description}</p>}
+      {visual.type === 'trendKpi' && <p>按时间升序显示最近 120 个有记录的期间；变化对比前一有效期间，百分比以其绝对值为分母。缺失期间不补零；最新期间可能未结束。接收筛选，不支持点击联动、下钻或按钮动作。</p>}
       {visual.type === 'heatmap' && <p>点击一个单元格按 X、Y 两个类别联动筛选；不支持多选和层级下钻。空缺或无效数值不按零填充。前 N 按单元格排序。</p>}
       {fields.length > 0 && <><small className="muted">使用的字段和汇总方式</small>{fields.map((f, i) => <p key={i}><b>{f.label}</b><br />{f.text}</p>)}</>}
       {!visual.description && !fields.length && <p className="muted">作者还没有补充说明。</p>}

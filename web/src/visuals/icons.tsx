@@ -163,6 +163,7 @@ const ICONS: Record<VisualType, ReactNode> = {
       />
     </>
   ),
+  trendKpi: (<g><path d="M3 18 8 12 13 15 21 5" fill="none" stroke="currentColor" strokeWidth="2"/><path d="M3 22h18" stroke="currentColor"/></g>),
   heatmap: (<g>{[0,1,2].flatMap(y => [0,1,2].map(x => <rect key={`${x}:${y}`} x={3+x*7} y={3+y*7} width={6} height={6} fill="currentColor" opacity={0.2+(x+y)*0.18}/>))}</g>),
   scatter: (
     <>

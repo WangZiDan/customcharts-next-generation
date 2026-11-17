@@ -10,9 +10,9 @@ import { addVisual, currentPage, useEditor } from '../../web/src/editor/store.ts
 import type { ReportFull } from '../../shared/types.ts';
 
 test('library exposes only existing semantic renderers, with unique types and complete categories', () => {
-  const custom = ['card', 'multiCard', 'table', 'matrix', 'parentChildTable', 'slicer', 'text', 'flowCard', 'colorCards'];
-  assert.equal(library.COMPONENT_TYPES.length, 26);
-  assert.equal(new Set(library.COMPONENT_TYPES).size, 26);
+  const custom = ['trendKpi', 'card', 'multiCard', 'table', 'matrix', 'parentChildTable', 'slicer', 'text', 'flowCard', 'colorCards'];
+  assert.equal(library.COMPONENT_TYPES.length, 27);
+  assert.equal(new Set(library.COMPONENT_TYPES).size, 27);
   for (const type of library.COMPONENT_TYPES) {
     assert.ok(isChart(type) || custom.includes(type), type);
     assert.ok(visuals.VISUAL_WELLS[type]);

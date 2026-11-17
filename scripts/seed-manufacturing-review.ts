@@ -9,18 +9,19 @@ import { seedManufacturingDb } from './seed-manufacturing-db.ts';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const [fixtureArg, ...extraArgs] = process.argv.slice(2);
-assert.equal(extraArgs.length, 0, 'Use --drillthrough, --heatmap, or one empty fixture directory');
+assert.equal(extraArgs.length, 0, 'Use --drillthrough, --heatmap, --trend, or one empty fixture directory');
 const drillthrough = fixtureArg === '--drillthrough';
+const trend = fixtureArg === '--trend';
 const heatmap = fixtureArg === '--heatmap';
-assert.ok(!fixtureArg?.startsWith('--') || drillthrough || heatmap, 'Unknown synthetic review option');
-const explicit = !drillthrough && !heatmap && fixtureArg ? resolve(fixtureArg) : null;
-const fixture = explicit ?? join(root, '.tmp', heatmap ? 'heatmap-review' : drillthrough ? 'drillthrough-review' : 'manufacturing-review');
+assert.ok(!fixtureArg?.startsWith('--') || drillthrough || heatmap || trend, 'Unknown synthetic review option');
+const explicit = !drillthrough && !heatmap && !trend && fixtureArg ? resolve(fixtureArg) : null;
+const fixture = explicit ?? join(root, '.tmp', trend ? 'trend-review' : heatmap ? 'heatmap-review' : drillthrough ? 'drillthrough-review' : 'manufacturing-review');
 if (explicit) {
   assert.ok(existsSync(explicit) && lstatSync(explicit).isDirectory() && !lstatSync(explicit).isSymbolicLink(), 'Explicit fixture must be an existing real directory');
   assert.equal(readdirSync(explicit).length, 0, 'Explicit fixture must be empty');
 }
 // This opt-in run never replaces an earlier fixture or the user's original files.
-if (drillthrough || heatmap) assert.ok(!existsSync(fixture), 'Opt-in fixture already exists; preserve it and use the printed start command.');
+if (drillthrough || heatmap || trend) assert.ok(!existsSync(fixture), 'Opt-in fixture already exists; preserve it and use the printed start command.');
 const data = join(fixture, 'data'), external = join(fixture, 'external');
 const signature = 'CustomCharts synthetic manufacturing acceptance fixture v1\n';
 for (const path of [join(root,'.tmp'),fixture,data,external]) {
@@ -41,7 +42,7 @@ for (const dir of [data,external]) {
 const database = join(external,'manufacturing-v2.sqlite');
 if (!existsSync(database)) seedManufacturingDb(database);
 const edition = root.endsWith('customcharts-next-generation') ? 'b' : 'a';
-const port = heatmap ? 8802 : drillthrough ? 8801 : edition === 'b' ? 8800 : 8799;
+const port = trend ? 8803 : heatmap ? 8802 : drillthrough ? 8801 : edition === 'b' ? 8800 : 8799;
 process.env.CC_DATA_DIR=data; process.env.CC_EXTERNAL_SQLITE_DIR=external; process.env.CC_PORT=String(port); process.env.CC_HOST='127.0.0.1';
 const env = join(fixture,'.env');
 assert.ok(!existsSync(env)||!lstatSync(env).isSymbolicLink());
@@ -118,6 +119,12 @@ if (heatmap) {
     { x: [dim('calendar', 'month_label', '月份')], y: [dim('departments', 'name', '事业部')], values: [val('sales_orders', 'id', 'countDistinct', '订单数')] },
     { format: { labels: { show: true, decimals: 0 }, heatmap: { scale: 'blue' } } }));
 }
+if (trend) {
+  const sales = doc.pages.find(p => p.id === 'sales')!;
+  sales.height = 1230;
+  sales.visuals.push(visual('sales_trend_kpi', 'trendKpi', '月度订单趋势（合成）', 24, 960, 400, 240,
+    { axis: [{ ...dim('calendar', 'day_id', '月份'), grain: 'month' }], values: [val('sales_orders', 'id', 'countDistinct', '订单数')] }));
+}
 // Both tables render real query results. The second retains a stale mapping after
 // removal of its source well, exercising the same guard as an edited report.
 if (drillthrough) {
@@ -163,6 +170,12 @@ for(const [i,credential] of credentials.entries()){
  const token=login.cookies.find(c=>c.name==='cc_session')!; assert.ok(token); const cookies={cc_session:token.value};
  const publication=await app.inject({method:'GET',url:`/api/reports/${reportId}/published`,cookies});assert.equal(publication.statusCode,200,publication.body);
  const query=async(pageId:string,visualId:string,more:object={})=>{const r=await app.inject({method:'POST',url:'/api/query',cookies,payload:{reportId,mode:'published',pageId,visualId,...more}});assert.equal(r.statusCode,200,`${visualId}: ${r.body}`);return r.json().main.rows as unknown[][];};
+ if (trend) {
+   const rows = await query('sales', 'sales_trend_kpi');
+   const control = await driver.query(`SELECT strftime('%Y-%m',c.day_id),COUNT(DISTINCT s.id) FROM sales_orders s JOIN calendar c ON c.day_id=s.order_date ${i === 2 ? 'WHERE s.department_id=1' : ''} GROUP BY 1 ORDER BY 1`);
+   assert.deepEqual(rows, control.rows, 'Trend must reconcile with independent monthly SQL and department ACL');
+   console.log(JSON.stringify({ scope: i, trend: rows }));
+ }
  if (heatmap) {
    const cells = await query('sales', 'sales_heatmap');
    const control = await driver.query(`SELECT c.month_label,d.name,COUNT(DISTINCT s.id) FROM sales_orders s JOIN calendar c ON c.day_id=s.order_date LEFT JOIN departments d ON d.id=s.department_id ${i === 2 ? 'WHERE s.department_id=1' : ''} GROUP BY c.month_label,d.name ORDER BY c.month_label,d.name IS NULL,d.name`);

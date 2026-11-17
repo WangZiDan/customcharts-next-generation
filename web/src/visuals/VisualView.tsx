@@ -31,6 +31,7 @@ import {
 } from "../../../shared/visuals.ts";
 import { Checkbox, Dropdown, cx, toast } from "../ui.tsx";
 import { EChart } from "./EChart.tsx";
+import { TrendKpi } from "./TrendKpi.tsx";
 import { FlowCard } from "./FlowCard.tsx";
 import { ColorCards } from "./ColorCards.tsx";
 import { ParentChildTable } from "./ParentChildTable.tsx";
@@ -721,6 +722,8 @@ export const VisualView = memo(function VisualView({
         onBlank={onBlank}
       />
     );
+  } else if (visual.type === "trendKpi") {
+    body = <TrendKpi fmt={fmt} data={data} theme={theme} />;
   } else if (visual.type === "card") {
     body = <CardVisual fmt={fmt} data={data} theme={theme} />;
   } else if (visual.type === "multiCard") {

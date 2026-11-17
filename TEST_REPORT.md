@@ -131,3 +131,9 @@
 - 未运行 Chromium / 未生成截图；SVG SSR 不冒充浏览器 canvas。父任务完成真实插入绑定、编辑、预览、重开、发布和 1440/1366/375 截图后方可验收；[确定性操作单](docs/ui-stage3-heatmap.md)。仅本地提交，dev/main/远端保持不动。
 
 - 热力图：263 常规测试、4 项定向、SQLite 独立 SQL 对账通过。真实 Chromium 通过插入/字段井、色阶、重开、发布、三个宽度彩色像素、单元格联动 103/3,000、部门隔离 991。[实际截图](docs/screenshots/2026-11-17/next/heatmap/README.md)。
+
+## 2026-11-17 · Stage 3 trend KPI local candidate
+
+Added a real date-grained trend KPI with latest value, previous-valid-period comparison and accessible SVG sparkline; bounded latest-120 query through existing ACL/BI engine, metric library eligibility 27, heatmap preserved. See [behavior, code locations and reproducible browser sequence](docs/ui-stage3-trend-kpi.md).
+
+Validation: `npm run ci` passed (266 tests, 0 failures/skips; ESLint, both TypeScript workspaces, Vite build and real runtime/SQLite checks). Focused query/ACL/date/save/reopen/publish and React formatting tests passed. Opt-in `--trend` fixture independently reconciled published monthly orders for full and department roles. Python browser harness syntax checked; tracked-file guard passed. Real Chromium checked component insertion, prebound preview, reload, publish, 1440/1366/375 px and department scoping. [Browser screenshots](docs/screenshots/2026-11-17/next/trend-kpi/README.md). No external DB certification or deployment claimed. Other card types and typed actions remain planned.

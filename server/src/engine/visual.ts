@@ -422,6 +422,22 @@ export async function queryVisual(
       break;
     }
 
+    case "trendKpi": {
+      const ds = dimsOf("axis"), ms = measuresOf("values");
+      if (["axis", "values"].some(key => visual.wells[key]?.length !== 1) ||
+          ds.length !== 1 || !ds[0]!.isDate || ms.length !== 1 ||
+          dims.length !== 1 || measures.length !== 1 || ms[0]!.dataType !== "number")
+        throw new QueryError("趋势指标卡需要一个日期字段及一个数值度量");
+      // Fixed chronological semantics: sorts/top-N must not hide the latest period.
+      const res = await runSpec(ctx, specOf(ds, ms, [...filters,
+        { id: "_trend_date", field: ds[0]!.field, grain: ds[0]!.grain, op: "notNull", values: [] }],
+        [{ dim: 0, dir: "desc" }], 120));
+      sortRows(res.rows, allDimsAsc(1), 1);
+      out.main = { fields: fieldsOf(ds, ms), rows: res.rows.map(row => [row[0] ?? null,
+        typeof row[1] === "number" && Number.isFinite(row[1]) ? row[1] : null]), truncated: res.truncated };
+      break;
+    }
+
     case "heatmap": {
       const x = dimsOf("x"), y = dimsOf("y"), ms = measuresOf("values");
       if (["x", "y", "values"].some(key => visual.wells[key]?.length !== 1) ||
