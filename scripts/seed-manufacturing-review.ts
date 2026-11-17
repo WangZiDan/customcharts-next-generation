@@ -7,7 +7,12 @@ import type { ModelDoc, ReportDoc, Visual, VisualType, WellItem } from '../share
 import { seedManufacturingDb } from './seed-manufacturing-db.ts';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-const fixture = join(root, '.tmp', 'manufacturing-review');
+// Browser QA supplies a freshly created temporary directory; default manual fixture is unchanged.
+const fixture = process.argv[2] ? resolve(process.argv[2]) : join(root, '.tmp', 'manufacturing-review');
+if (process.argv[2]) {
+  assert.ok(existsSync(fixture) && lstatSync(fixture).isDirectory() && !lstatSync(fixture).isSymbolicLink(), 'Explicit fixture must be an existing real directory');
+  assert.equal(readdirSync(fixture).length, 0, 'Explicit fixture must be empty');
+}
 const data = join(fixture, 'data'), external = join(fixture, 'external');
 const signature = 'CustomCharts synthetic manufacturing acceptance fixture v1\n';
 for (const path of [join(root,'.tmp'),fixture,data,external]) {
