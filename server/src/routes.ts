@@ -1,3 +1,7 @@
+import { randomBytes } from "node:crypto";
+import { createReportParameters, type ParameterLease } from "./report-parameter.ts";
+import { acceptedParameter, parameterColumn, parameterValue } from "../../shared/report-parameter.ts";
+import { isButtonAction } from "../../shared/button-action.ts";
 import { createPageRefresh } from "./page-refresh.ts";
 import { planLocalAnalysis } from "./engine/local-analysis.ts";
 import { summarizeAnalysis } from "../../shared/analysis.ts";
@@ -912,6 +916,12 @@ export function registerRoutes(
     const a = accessStore.effective(u, r, "published");
     const doc = presentationDoc(scopedDoc(r.published!.doc, r.published!.model, a));
     const allowed = new Map<string, boolean>();
+    for (const page of doc.pages) {
+      if (page.acceptParameter && !acceptedParameter(page,scopedModel(r.published!.model,a))) delete page.acceptParameter;
+      for (const visual of page.visuals) {
+        if (visual.buttonAction?.kind === "reportParameter") { try { parameterDetails(u,r,page.id,visual.id); } catch { delete visual.buttonAction; } }
+      }
+    }
     for (const page of doc.pages) for (const visual of page.visuals) {
       const action = visual.buttonAction;
       if (action?.kind !== "reportLink") continue;
@@ -924,6 +934,50 @@ export function registerRoutes(
       model: scopedModel(r.published!.model, a),
     };
   };
+  const parameterDetails = (u:StoredUser, source:StoredReport, pageId:string, buttonId:string) => {
+    const fail=()=>{throw new HttpError(403,"跨看板参数配置当前不可用");};
+    if(!source.published || !source.publishedAt) return fail();
+    const sa=accessStore.effective(u,source,"published"); if(!sa.actions.includes("view"))return fail();
+    const sp=scopedDoc(source.published.doc,source.published.model,sa).pages.find(p=>p.id===pageId);
+    const button=sp?.visuals.find(v=>v.id===buttonId&&v.type==="actionButton"), action=button?.buttonAction;
+    if(!isButtonAction(action)||action.kind!=="reportParameter"||action.reportId===source.id)return fail();
+    const sv=sp!.visuals.find(v=>v.id===action.sourceVisualId), item=sv?.wells.axis?.[0];
+    if(sv?.type!=="slicer"||sv.wells.axis?.length!==1||!item?.field||item.kind!=="column"||(item.grain&&item.grain!=="raw"))return fail();
+    const target=store.getReport(action.reportId);
+    if(!target?.published||!target.publishedAt||publishedDatasource(target)!==publishedDatasource(source))return fail();
+    const ta=accessStore.effective(u,target,"published");if(!ta.actions.includes("view"))return fail();
+    const tp=scopedDoc(target.published.doc,target.published.model,ta).pages.find(p=>p.id===action.pageId);
+    if(!tp)return fail();
+    const field=acceptedParameter(tp,scopedModel(target.published.model,ta)), column=parameterColumn(scopedModel(source.published.model,sa),item.field);
+    if(!field||!column||parameterColumn(target.published.model,field)?.dataType!==column.dataType||!["number","string"].includes(column.dataType))return fail();
+    return {source,target,sa,ta,sp:sp!,tp,sv,button:button!,sourceField:item.field,targetField:field,type:column.dataType};
+  };
+  const parameterBinding=(req:FastifyRequest,u:StoredUser,d:ReturnType<typeof parameterDetails>)=>JSON.stringify([sha256(req.cookies[COOKIE]!),u.id,u.role,d.source.id,d.source.publishedRev,d.source.publishedAt,publishedDatasource(d.source),d.sa,d.target.id,d.target.publishedRev,d.target.publishedAt,publishedDatasource(d.target),d.ta]);
+  const parameters=createReportParameters();
+  const verifyParameter=(req:FastifyRequest,token:unknown,targetId:string,pageId?:string) => {
+    const lease=parameters.get(token);
+    if(!lease||lease.targetId!==targetId||(pageId!==undefined&&lease.targetPage!==pageId))throw new HttpError(409,"跳转上下文已失效，请从来源重新打开","navigation_context_expired");
+    const u=requireUser(req),d=parameterDetails(u,getReport(lease.sourceId),lease.sourcePage,lease.buttonId);
+    if(parameterBinding(req,u,d)!==lease.binding)throw new HttpError(409,"跳转权限或发布已变化，请从来源重新打开","navigation_context_expired");
+    return lease;
+  };
+  app.get("/api/reports/:id/parameter-targets",req=>{
+    const source=getReport(str((req.params as {id:string}).id,200)),u=requireAction(req,source,"design");
+    if(!source.published)return [];
+    return store.listReports().flatMap(target=>{
+      if(target.id===source.id||!target.published||!target.publishedAt||publishedDatasource(target)!==publishedDatasource(source))return [];
+      const a=accessStore.effective(u,target,"published");if(!a.actions.includes("view"))return [];
+      const model=scopedModel(target.published.model,a);
+      return scopedDoc(target.published.doc,target.published.model,a).pages.flatMap(page=>{
+        const field=acceptedParameter(page,model);if(!field)return [];
+        return [{reportId:target.id,pageId:page.id,name:target.published!.name+" / "+page.name,field,type:parameterColumn(model,field)!.dataType}];
+      });
+    });
+  });
+  app.post("/api/reports/:id/parameter-context",req=>{
+    const id=str((req.params as {id:string}).id,200),body=req.body as {token?:unknown};
+    const lease=verifyParameter(req,body?.token,id);return {pageId:lease.targetPage,expiresAt:lease.expires};
+  });
   const exportFingerprint = (req: FastifyRequest, u: StoredUser, r: StoredReport, access: EffectiveAccess) =>
     exportContextMac(JSON.stringify([
       "pdf-export-v1",sha256(req.cookies[COOKIE]!),u.id,u.role,r.id,r.publishedRev,r.publishedAt,publishedDatasource(r),access,
@@ -1604,6 +1658,26 @@ export function registerRoutes(
     // No raw rows, query SQL or provider request is included in the response.
     return { plan: { ...plan, visual }, report: summarizeAnalysis(data) };
   });
+  app.post("/api/reports/:id/prepare-parameter",async(req)=>{
+    const u=requireUser(req),source=getReport(str((req.params as {id:string}).id,200));
+    const body=req.body as {pageId?:unknown;visualId?:unknown;value?:unknown;extra?:unknown};
+    const d=parameterDetails(u,source,str(body?.pageId,200),str(body?.visualId,200));
+    if(!parameterValue(d.type,body?.value)||!Array.isArray(body?.extra)||body.extra.length>20)throw new HttpError(400,"需要一个有效类型值及有限的当前筛选");
+    if(body.extra.some((f:any)=>f?.grain&&f.grain!=="raw"))throw new HttpError(400,"不支持分组参数筛选");
+    const extra=sanitizeFilters(body.extra);
+    for(const f of extra){const col=parameterColumn(scopedModel(source.published!.model,d.sa),f.field);if(!col||!["eq","in"].includes(f.op)||(f.grain&&f.grain!=="raw")||f.values.length!==1||!parameterValue(col.dataType,f.values[0]))throw new HttpError(400,"当前筛选必须是可访问字段的单个未分组等值");}
+    if(!parameters.admit(u.id))throw new HttpError(429,"跳转过于频繁或服务繁忙，请稍后重试");
+    const binding=parameterBinding(req,u,d),check=()=>{const current=requireUser(req),latest=parameterDetails(current,getReport(source.id),d.sp.id,d.button.id);if(parameterBinding(req,current,latest)!==binding)throw new HttpError(409,"查询期间发布或权限变化");};
+    const fixed=[...source.published!.doc.filters,...d.sp.filters,...d.sv.filters,...d.button.filters,...extra,{id:"candidate",field:d.sourceField,op:"eq" as const,values:[body.value]}].map((f,i)=>({...f,id:`parameter_source_${i}`}));
+    if(fixed.some(f=>deniedField(d.sa,f.field)))throw new HttpError(403,"参数筛选字段不可访问");
+    const data=await executeReportQuery(req,u,source,publishedDatasource(source),{...d.sa,filters:[...d.sa.filters,...fixed]},source.published!.model,d.sv,[],check,undefined,undefined,"parameter-proof-"+randomBytes(24).toString("hex"));
+    const index=data.main.fields.findIndex(f=>f.role==="dim"&&f.field?.table===d.sourceField.table&&f.field.column===d.sourceField.column);
+    if(index<0||data.main.truncated||data.main.rows.length!==1||data.main.rows[0]?.[index]!==body.value)throw new HttpError(403,"参数值不在当前授权来源范围内");
+    check();
+    const token=parameters.issue({sourceId:source.id,sourcePage:d.sp.id,buttonId:d.button.id,targetId:d.target.id,targetPage:d.tp.id,filter:{id:"parameter_target",field:d.targetField,op:"eq",values:[body.value]},binding});
+    if(!token)throw new HttpError(429,"跳转上下文容量已满");
+    return {token,reportId:d.target.id,pageId:d.tp.id};
+  });
   app.post("/api/query", async (req) => {
     const u = requireUser(req);
     const b = req.body as QueryRequest;
@@ -1653,14 +1727,18 @@ export function registerRoutes(
       (b.childParent !== null && !["string", "number", "boolean"].includes(typeof b.childParent)) ||
       (typeof b.childParent === "number" && !Number.isFinite(b.childParent))
     )) throw new HttpError(400, "父键格式不对或组件不支持展开");
+    if(b.navigationContext!==undefined&&(b.exportRows===true||b.exportContext!==undefined||b.refreshContext!==undefined))throw new HttpError(403,"参数受理模式暂不支持导出或回源代次");
     if (b.exportContext !== undefined) {
       if (mode !== "published" || !effective.actions.includes("export")) throw new HttpError(403, "PDF 导出权限已失效");
       if (typeof b.exportContext !== "string" || b.exportContext !== exportFingerprint(req,u,r,effective))
         throw new HttpError(409, "PDF 发布版本或权限已变化，请重新导出", "query_context_changed");
     }
+    let navigation:ParameterLease|undefined;
+    if(b.navigationContext!==undefined){if(mode!=="published")throw new HttpError(400,"跨看板参数仅供发布阅读");navigation=verifyParameter(req,b.navigationContext,r.id,b.pageId);}
     const verifyBase = queryResponseGuard(req,u,r,mode,effective);
     const verifyRefresh = () => {
       verifyBase();
+      if(b.navigationContext!==undefined)verifyParameter(req,b.navigationContext,r.id,b.pageId);
       if (b.refreshContext !== undefined && (mode !== "published" || !refreshGenerations.valid(b.refreshContext,refreshBinding(req,u,r,b.pageId,effective))))
         throw new HttpError(409,"回源刷新已过期或不属于当前页面/会话，请重新点击回源刷新","refresh_context_expired");
     };
@@ -1680,7 +1758,7 @@ export function registerRoutes(
       throw new HttpError(403, "不能使用无权限字段筛选");
     return executeReportQuery(req, u, r,
       mode === "draft" ? r.datasourceId : publishedDatasource(r),
-      effective, model, visual, [...base, ...extra],
+      navigation ? {...effective,filters:[...effective.filters,navigation.filter]} : effective, model, visual, [...base, ...extra],
       verifyRefresh,
       typeof b.search === "string" ? b.search.slice(0, 200) : undefined,
       { drill, exportRows, childParent: b.childParent },

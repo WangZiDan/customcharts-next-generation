@@ -328,3 +328,10 @@ UI4-09 组合排名证据 807776b 后最终 npm run ci：336 项通过、0失败
 UI5-06 exact 最终 npm run ci：340通过，0失败/跳过；ESLint、双端TypeScript、Vite和原生后端SQLite/静态资产启动通过。没有修改生产数据或发布main；真实浏览器门禁仍待执行。
 
 - 设备预览：[真实 Chromium 核验5种CSS视口、375触控与只读权限](docs/screenshots/2026-11-17/next/device-preview/README.md)；完整 CI 340项通过。
+
+## UI4-10 跨报告单键候选
+独立基线完整CI341通过（0失败/跳过）后rebase到设备预览证据ce7c32b；双方Viewer/ReportCanvas/ActionButton行为合并，设备预览显式不读临时跨参数上下文，draft query不携token。源保存范围条件只在服务器strict mandatory加入，真实值证明不信client字段/目标；目标query注入参数且禁止nav与exportRows/exportContext/refreshContext混用，普通导出保留。真实SQLite包括数字/文字键、固定范围不可省略、目标670交集、source查询期间撤权不签发token；Viewer真实组件受控门禁测试捕获并修复render位置遗漏，再验证typed/ordinary同report切换先阻止绘制。
+新8849合成夹具生成，CustomerId1目标20行与独立SQL一致；旧夹具保留before-device-rebase。原生浏览器/截图/远端仍待父任务。
+最终组合exact `npm run ci`：345通过、0失败/跳过；ESLint、前后端TypeScript、Vite、实际后端SQLite/HTML启动全部通过。设备预览即使history包含需要参数标记也只访问review，不读transfer。安全文件检查另行完成。8849未启动，等待父任务原生验收。
+
+- 客户键跨看板：[真实 Chromium 1440/1366/375、精确20行、会话隔离、缺失和撤权拒绝](docs/screenshots/2026-11-17/next/customer-parameter/README.md)；组合 CI 345项通过。

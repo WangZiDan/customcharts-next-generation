@@ -253,3 +253,8 @@ CH-07原生门禁纠错：修复草稿排名查询参数被省略与即时查询
 新增固定同源真实iframe视口与只读保存草稿查看模式；原有编辑/普通预览/发布不变。五种预设、手机原版/安全单列、键盘关闭恢复焦点；动作及下载禁用。见 docs/ui-device-preview.md，原生截图待验。
 
 - 设备预览：[真实 Chromium 核验5种CSS视口、375触控与只读权限](docs/screenshots/2026-11-17/next/device-preview/README.md)；完整 CI 340项通过。
+
+## UI4-10 跨看板单键参数候选
+新增目标页明确受理声明、授权同源目录、真实源值证明、opaque上下文和目标服务器mandatory过滤。源固定条件不作为客户端临时条件发送；上下文模式服务器禁止导出/回源混用。普通无参跨报告跳转不变。无迁移/新服务；原生和远端尚待门禁。详见docs/ui-report-parameter.md。
+
+- 客户键跨看板：[真实 Chromium 1440/1366/375、精确20行、会话隔离、缺失和撤权拒绝](docs/screenshots/2026-11-17/next/customer-parameter/README.md)；组合 CI 345项通过。

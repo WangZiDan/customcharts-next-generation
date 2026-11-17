@@ -317,6 +317,7 @@ const PAGE_SIZES = [
 
 function PageFormat() {
   const page = useEditor(currentPage);
+  const parameterModel = useEditor(s=>s.model);
   const theme = useEditor((s) => s.doc.theme);
   const change = useEditor((s) => s.change);
   if (!page) return null;
@@ -390,6 +391,12 @@ function PageFormat() {
               }
             />
           </div>
+          <label className="prop-col">跨看板受理字段（单个键，可选）
+            <select aria-label="跨看板受理字段" value={page.acceptParameter ? JSON.stringify(page.acceptParameter) : ""} onChange={e=>{const value=e.target.value;patchPage(p=>{p.acceptParameter=value?JSON.parse(value):undefined;},"page:parameter");}}>
+              <option value="">不受理参数</option>
+              {parameterModel.tables.flatMap(t=>t.columns.filter(c=>!c.hidden&&["number","string"].includes(c.dataType)).map(c=><option key={t.id+"/"+c.name} value={JSON.stringify({table:t.id,column:c.name})}>{t.label||t.name} / {c.label||c.name}</option>))}
+            </select><span>发布后仅同一数据源可传入，固定筛选和权限仍强制生效。</span>
+          </label>
           <div className="prop-col">
             <span>画布尺寸</span>
             <Select

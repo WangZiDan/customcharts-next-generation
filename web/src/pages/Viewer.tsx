@@ -1,3 +1,4 @@
+import { readParameterTransfer, validateParameterTransfer } from '../visuals/parameter-transfer.ts';
 // 查看端只改变呈现方式，不写入已发布的看板设计。
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useNavigate, useParams, useSearchParams } from "react-router-dom";
@@ -27,8 +28,11 @@ const ZOOM_STEPS = [0.25, 0.5, 0.75, 1, 1.25, 1.5, 2, 2.5, 3];
 export function Viewer({devicePreview = false}: {devicePreview?:boolean} = {}) {
   const { id } = useParams();
   const nav = useNavigate();
+  const needsParameter = !devicePreview && window.history?.state?.usr?.requiresParameter === true;
+  const incomingParameter = id && needsParameter ? readParameterTransfer(id) : undefined;
   const [params, setParams] = useSearchParams();
   const review = devicePreview || params.get("review") === "1";
+  const intentKey = `${id}:${review}:${needsParameter ? incomingParameter?.token??"missing" : "ordinary"}`;
   const requestedPage = params.get("page");
   const [publishing, setPublishing] = useState(false);
   const [compactReading, setCompactReading] = useState(false);
@@ -46,6 +50,7 @@ export function Viewer({devicePreview = false}: {devicePreview?:boolean} = {}) {
   const [refreshing, setRefreshing] = useState(false);
   // 自动刷新失败但仍保留着上次的内容时的提示
   const [stale, setStale] = useState("");
+  const [loadedIntent,setLoadedIntent]=useState("");
   const refreshNow = useRef<() => void>(() => {});
   const recorded = useRef('');
   const [pageId, setPageId] = useState("");
@@ -164,8 +169,9 @@ export function Viewer({devicePreview = false}: {devicePreview?:boolean} = {}) {
   };
 
   useEffect(() => {
-    if (!report) return;
+    if (!report || report.id !== id || loadedIntent!==intentKey || (needsParameter&&!incomingParameter?.resolved)) return;
     setPageId(
+      (needsParameter ? incomingParameter?.pageId : undefined) ??
       report.doc.pages.find((page) => page.id === requestedPage)?.id ??
       report.doc.pages.find((page) => page.id === report.publicationMenu?.startPageId)?.id ??
       report.doc.pages[0]?.id ?? "",
@@ -173,6 +179,7 @@ export function Viewer({devicePreview = false}: {devicePreview?:boolean} = {}) {
   }, [requestedPage, report?.id, report?.doc.pages]);
 
   const selectPage = (nextId: string) => {
+    if(needsParameter){if(nextId!==incomingParameter?.pageId)toast("参数仅适用于受理页，请返回来源重新打开");return;}
     setPageId(nextId);
     setParams((current) => {
       const next = new URLSearchParams(current);
@@ -189,6 +196,7 @@ export function Viewer({devicePreview = false}: {devicePreview?:boolean} = {}) {
     restoreView();
     setZoom("fit");
     setReport(null);
+    setLoadedIntent("");
     recorded.current = "";
     setRailOpen(false);
     setPageId("");
@@ -204,17 +212,21 @@ export function Viewer({devicePreview = false}: {devicePreview?:boolean} = {}) {
       inFlight = true;
       setRefreshing(true);
       try {
+        if(needsParameter){if(review)throw new Error("参数上下文不能用于草稿");await validateParameterTransfer(id);}
         const r = await (review ? api.review(id) : api.published(id));
+        const incoming=needsParameter?readParameterTransfer(id):undefined;
+        if(needsParameter&&(!incoming?.resolved||!r.doc.pages.some(p=>p.id===incoming.pageId)))throw new Error("受理页或参数上下文不可用，请从来源重新打开");
         if (cancelled) return;
         hasReport = true;
         setReport(r);
+        setLoadedIntent(intentKey);
         setError("");
         setStale("");
-        setPageId((current) => r.doc.pages.some((p) => p.id === current) ? current : (
+        setPageId((current) => incoming?.pageId ?? (r.doc.pages.some((p) => p.id === current) ? current : (
           r.doc.pages.find((p) => p.id === requestedPage)?.id ??
           r.doc.pages.find((p) => p.id === r.publicationMenu?.startPageId)?.id ??
           r.doc.pages[0]?.id ?? ""
-        ));
+        )));
         document.title = `${!review && r.publicationMenu ? r.publicationMenu.name : r.name} · CustomCharts`;
         clearDataCache();
         setToken((n) => n + 1);
@@ -224,7 +236,7 @@ export function Viewer({devicePreview = false}: {devicePreview?:boolean} = {}) {
         const message = failure?.message || "加载失败，请稍后重试";
         // 登录失效、权限被收回、看板下线：必须停止展示。其余（断网、服务暂时出错）保留上次内容。
         const status = failure?.status;
-        if (status === 401 || status === 403 || status === 404) {
+        if (needsParameter || status === 401 || status === 403 || status === 404) {
           hasReport = false;
           exitFull();
           setError(message);
@@ -251,7 +263,7 @@ export function Viewer({devicePreview = false}: {devicePreview?:boolean} = {}) {
       clearDataCache();
       document.title = "CustomCharts";
     };
-  }, [id, review, user?.id, exitFull, restoreView]);
+  }, [id, review, user?.id, exitFull, restoreView, intentKey, needsParameter]);
 
   if (error) return (
     <div className="viewer-error" role="alert">
@@ -260,7 +272,7 @@ export function Viewer({devicePreview = false}: {devicePreview?:boolean} = {}) {
       {!devicePreview && <Button onClick={() => nav("/")}>返回展示首页</Button>}
     </div>
   );
-  if (!report) return <div className="boot"><Spinner size={22} /></div>;
+  if (!report || report.id!==id || loadedIntent!==intentKey || (needsParameter&&!incomingParameter?.resolved)) return <div className="boot"><Spinner size={22} /></div>;
   const page = report.doc.pages.find((p) => p.id === pageId) ?? report.doc.pages[0];
   const buttonConditions = review ? [] : activeButtonFilters(page,report.model,buttonFilters[page?.id ?? ""] ?? []);
   const readerConditions = [...(readerFilters[page?.id ?? ""] ?? []).map(filter=>({filter,source:"我的页面筛选"})),...buttonConditions];
@@ -299,7 +311,7 @@ export function Viewer({devicePreview = false}: {devicePreview?:boolean} = {}) {
         </div>
         <div className="viewer-actions">
           <IconButton label="刷新数据" onClick={() => { clearDataCache(); setToken((t) => t + 1); }}><RefreshCw size={16} /></IconButton>
-          {report.allowExport && !review && <ExportMenu
+          {report.allowExport && !review && !needsParameter && <ExportMenu
             mode="published" reportId={report.id} name={report.name} model={report.model} doc={report.doc} page={page}
             renderTrigger={(onClick, busy) => <IconButton label="更多操作" onClick={onClick} disabled={busy}><MoreHorizontal size={18} /></IconButton>}
           />}
@@ -367,9 +379,12 @@ export function Viewer({devicePreview = false}: {devicePreview?:boolean} = {}) {
         </div>}
         {review && <div className="viewer-context">{devicePreview ? "设备预览：仅已保存版本，不保存、发布或执行按钮动作。" : "正在预览已保存的设计，发布后才会更新展示页面。"}</div>}
         {page && !!pageContext[page.id]?.length && <div className="viewer-context"><span>正在查看上一页所选记录</span><Button size="sm" variant="ghost" onClick={() => setPageContext((p) => ({ ...p, [page.id]: [] }))}>清除跳转筛选</Button></div>}
+        {needsParameter && <div className="viewer-context" role="status">跨看板单键上下文已验证；仅受理页生效，固定筛选与权限仍生效。临时上下文5分钟有效，刷新丢失时须从来源重新打开；当前模式不导出。</div>}
         {page ? <ReportCanvas
           compactReading={smallScreen && compactReading && (!review || devicePreview)} filterBar zoom={zoom} onScale={setScale} key={page.id} mode={review ? "draft" : "published"}
           readOnlyPreview={devicePreview} reportId={report.id} page={page} pageIds={report.doc.pages.map(p => p.id)} model={report.model} themeDef={report.doc.theme}
+          navigationContext={needsParameter?incomingParameter?.token:undefined}
+          parameterFilters={[...(pageContext[page.id]??[]),...(readerFilters[page.id]??[]),...buttonConditions.map(c=>c.filter)]}
           reportFilters={[...(report.doc.filters ?? []), ...(pageContext[page.id] ?? []), ...readerConditions.map(item=>item.filter)]} refreshToken={token}
           readerConditions={readerConditions} onRemoveReaderCondition={removeCondition}
           onApplyPageFilter={review ? undefined : (visualId,filters)=>setButtonFilters(old=>({...old,[page.id]:applyButtonFilters(page,report.model,old[page.id]??[],visualId,filters)}))}
@@ -378,13 +393,13 @@ export function Viewer({devicePreview = false}: {devicePreview?:boolean} = {}) {
             setReaderFilters(old => withoutPageFilters(old, page.id));
             setButtonFilters(old=>{const next={...old};delete next[page.id];return next;});
           }}
-          onGotoReport={review ? undefined : target => nav(`/view/${encodeURIComponent(target)}`)}
+          onGotoReport={review ? undefined : (target,parameter) => nav(`/view/${encodeURIComponent(target)}`,{state:parameter?{requiresParameter:true}:null})}
           onGotoPage={(nextId, filters) => {
             if (report.doc.pages.some((p) => p.id === nextId)) {
               setPageContext((old) => ({ ...old, [nextId]: filters ?? [] }));
               selectPage(nextId);
             }
-          }} canExport={!devicePreview && report.allowExport}
+          }} canExport={!devicePreview && report.allowExport && !needsParameter}
         /> : <div className="viewer-error"><h2>看板还没有可显示的页面</h2><p>请联系看板设计者添加并发布页面。</p></div>}
           </div>
         </div>

@@ -57,6 +57,9 @@ export interface ActiveFilter {
 export interface VisualHost {
   readOnlyPreview?: boolean;
   exportContext?: string;
+  navigationContext?: string;
+  parameterFilters?:FilterDef[];
+  sourceSlicer?(id:string):Visual|undefined;
   refreshContext?: string;
   refreshPageData?(visualId: string): Promise<void>;
   refreshBusy?: boolean;
@@ -90,7 +93,7 @@ export interface VisualHost {
   /** 点带跳转的流程卡片时跳到另一页 */
   applyPageFilter?(visualId:string, filters:FilterDef[]): void;
   resetPageFilters?(): void;
-  gotoReport?(reportId: string): void;
+  gotoReport?(reportId: string, parameter?:boolean): void;
   gotoPage?(pageId: string, filters?: FilterDef[]): void;
   pageIds?: string[];
   /** Only visual objects from the currently scoped mounted page. */
@@ -252,6 +255,7 @@ export function queryRequest(
     reportId: h.reportId,
     exportContext: h.exportContext,
     refreshContext: h.refreshContext,
+    navigationContext:h.mode==="published"&&!h.readOnlyPreview?h.navigationContext:undefined,
     pageId: h.pageId,
     visualId: v.id,
     extra: h.mode === "published" ? [...h.reportFilters, ...extra] : extra,
@@ -355,6 +359,7 @@ export function useVisualData(
         visual.id,
         host.refreshToken,
         host.refreshContext ?? "",
+        host.navigationContext ?? "",
         nonce,
         visualPart,
         rest,

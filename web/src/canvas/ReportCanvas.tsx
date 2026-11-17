@@ -117,7 +117,9 @@ interface Props {
   onRemoveReaderCondition?: (id:string)=>void;
   onApplyPageFilter?: (visualId:string, filters:FilterDef[])=>void;
   onResetPageFilters?: () => void;
-  onGotoReport?: (reportId: string) => void;
+  navigationContext?:string;
+  parameterFilters?:FilterDef[];
+  onGotoReport?: (reportId: string,parameter?:boolean) => void;
   onGotoPage?: (pageId: string, filters?: FilterDef[]) => void;
   /** 能不能导出表格里的数据 */
   canExport?: boolean;
@@ -233,6 +235,8 @@ export function ReportCanvas({
   onScale,
   onGotoPage,
   onGotoReport,
+  navigationContext,
+  parameterFilters,
   onResetPageFilters,
   readerConditions = [],
   onRemoveReaderCondition,
@@ -391,7 +395,10 @@ export function ReportCanvas({
       reportId,
       exportContext,
       refreshContext: fresh?.token,
-      refreshPageData: mode === "published" && !edit && !bare ? id => latestFresh.current(id) : undefined,
+      navigationContext:readOnlyPreview?undefined:navigationContext,
+      parameterFilters:readOnlyPreview?[]:parameterFilters,
+      sourceSlicer:(id)=>latestVisuals.current.find(v=>v.id===id&&v.type==="slicer"),
+      refreshPageData: mode === "published" && !edit && !bare && !navigationContext ? id => latestFresh.current(id) : undefined,
       refreshBusy, refreshCooldown, refreshExpired,
       pageId: page.id,
       pageIds,
@@ -474,7 +481,7 @@ export function ReportCanvas({
           reader: () => latestReset.current?.(),
         });
       } : undefined,
-      gotoReport: hasReportGoto ? id => latestReportGoto.current?.(id) : undefined,
+      gotoReport: hasReportGoto ? (id,parameter) => latestReportGoto.current?.(id,parameter) : undefined,
       gotoPage: hasGoto
         ? (id, filters) => latestGoto.current?.(id, filters)
         : undefined,
@@ -578,6 +585,8 @@ export function ReportCanvas({
     drills,
     hasGoto,
     hasReportGoto,
+    navigationContext,
+    parameterFilters,
     canResetPage,
     canApplyFilter,
     readerConditions,

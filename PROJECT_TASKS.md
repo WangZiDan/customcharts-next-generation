@@ -69,4 +69,7 @@
 
 - [x] UI4-09：同页按钮单值映射、独立可移除来源条件与后端失败关闭；本地候选，真实已交付 dev 5abad09，336自动化、真实Chromium和GitHub三项通过。见 docs/ui-page-filter-button.md。
 
-- [ ] UI5-06：已保存设计的桌面/平板/大屏/手机真实视口预览，本地候选；见 docs/ui-device-preview.md。
+- [x] UI5-06：设备预览已交付，真实浏览器/340测试及AI/dev49fa282三项远端通过，main未改。
+
+
+- [ ] UI4-10：明确受理的同源跨报告单键参数，本地候选：服务器源值证明/会话opaque上下文/目标逐请求严格过滤；真实 Chromium 及截图通过，待远端门禁。[说明](docs/ui-report-parameter.md)。

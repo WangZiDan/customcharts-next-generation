@@ -291,7 +291,8 @@ export interface ReportButtonAction extends ButtonAppearance { kind: "reportLink
 export interface ResetButtonAction extends ButtonAppearance { kind: "resetPageFilters" }
 export interface RefreshButtonAction extends ButtonAppearance { kind: "refreshPageData" }
 export interface PageFilterButtonAction extends ButtonAppearance { kind: "applyPageFilter"; carry: {source:FieldRef;target:FieldRef}[] }
-export type ButtonAction = PageFilterButtonAction | NavigateButtonAction | DialogButtonAction | ExcelButtonAction | PdfButtonAction | LinkButtonAction | ReportButtonAction | ResetButtonAction | RefreshButtonAction;
+export interface ReportParameterButtonAction extends ButtonAppearance { kind: "reportParameter"; reportId:string; pageId:string; sourceVisualId:string }
+export type ButtonAction = ReportParameterButtonAction | PageFilterButtonAction | NavigateButtonAction | DialogButtonAction | ExcelButtonAction | PdfButtonAction | LinkButtonAction | ReportButtonAction | ResetButtonAction | RefreshButtonAction;
 
 export interface Visual {
   /** Page-local designer selection group. No query, permission, or published layout semantics. */
@@ -356,6 +357,8 @@ export interface FlowRule {
 }
 
 export interface Page {
+  /** Explicit single inbound key; never an authorization grant. */
+  acceptParameter?: FieldRef;
   id: string;
   name: string;
   width: number;
@@ -472,6 +475,7 @@ export interface VisualData {
 }
 
 export interface QueryRequest {
+  navigationContext?: string;
   refreshContext?: string;
   /** Optional opaque authority binding for guarded PDF queries; never grants access. */
   exportContext?: string;

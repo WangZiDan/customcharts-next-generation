@@ -11,6 +11,7 @@ export function isButtonAction(value: unknown): value is ButtonAction {
   if (a.kind === 'applyPageFilter') return Array.isArray(a.carry) && a.carry.length <= 1 && a.carry.every(m=>!!m && typeof m==='object' && fieldRef(m.source) && fieldRef(m.target)) && Object.keys(a).every(key=>['kind','carry','label','icon','background','color','fontSize'].includes(key));
   if (a.kind === 'refreshPageData') return Object.keys(a).every(key => ['kind','label','icon','background','color','fontSize'].includes(key));
   if (a.kind === 'resetPageFilters') return Object.keys(a).every(key => ['kind','label','icon','background','color','fontSize'].includes(key));
+  if (a.kind === 'reportParameter') return [a.reportId,a.pageId,a.sourceVisualId].every(id=>typeof id==='string'&&/^[a-zA-Z0-9_-]{0,200}$/.test(id)) && Object.keys(a).every(key=>['kind','reportId','pageId','sourceVisualId','label','icon','background','color','fontSize'].includes(key));
   if (a.kind === 'reportLink') return typeof a.reportId === 'string' && /^(?:[a-zA-Z0-9_-]{1,200})?$/.test(a.reportId) && Object.keys(a).every(key => ['kind','reportId','label','icon','background','color','fontSize'].includes(key));
   if (a.kind === 'externalLink') return typeof a.url === 'string' && a.url.length <= 2048 && Object.keys(a).every(key => ['kind','url','label','icon','background','color','fontSize'].includes(key));
   if (a.kind === 'exportPdf') return !['carry','pageId','targetVisualId','body','title','url'].some(key => key in a);

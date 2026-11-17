@@ -76,6 +76,9 @@ const patch = <T>(url: string, body: unknown) => call<T>("PATCH", url, body);
 const del = <T>(url: string) => call<T>("DELETE", url);
 
 export const api = {
+  parameterTargets: (id:string) => get<{reportId:string;pageId:string;name:string;field:{table:string;column:string};type:string}[]>(`/api/reports/${encodeURIComponent(id)}/parameter-targets`),
+  prepareParameter: (id:string,body:unknown) => post<{token:string;reportId:string;pageId:string}>(`/api/reports/${encodeURIComponent(id)}/prepare-parameter`,body),
+  resolveParameter: (id:string,token:string) => post<{pageId:string;expiresAt:number}>(`/api/reports/${encodeURIComponent(id)}/parameter-context`,{token}),
   analyzeReport: (id: string, body: { prompt: string; pageId: string }) =>
     post<import("../../shared/analysis.ts").AnalysisResponse>(`/api/reports/${encodeURIComponent(id)}/analysis`, body),
   refreshPage: (id: string, pageId: string, visualId: string) => post<{token:string;expiresAt:number;cooldownMs:number}>(`/api/reports/${encodeURIComponent(id)}/refresh-page`, {pageId,visualId}),

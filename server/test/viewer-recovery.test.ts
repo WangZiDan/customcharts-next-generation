@@ -20,7 +20,7 @@ const compiled = transformed.code
 const report = { id: 'r', name: 'Recovered', doc: { pages: [{ id: 'p', visuals: [] }] } };
 const flush = async () => { await Promise.resolve(); await Promise.resolve(); };
 
-function harness(review = false, devicePreview = false) {
+function harness(review = false, devicePreview = false, parameter = false, validParameter = false) {
   const endpoints:string[]=[];
   const visits: string[] = [];
   let menus: { reportId: string }[] | null = null;
@@ -29,10 +29,12 @@ function harness(review = false, devicePreview = false) {
   let succeed: (value: any) => void = () => {}, fail: (error: unknown) => void = () => {};
   const document = { title: '', fullscreenElement: null };
   const load = () => { calls++; return new Promise((resolve, reject) => { succeed = resolve; fail = reject; }); };
+  const browser={history:{state:{usr:{requiresParameter:parameter}}},matchMedia:()=>({matches:false})};
+  const transfer={token:'opaque-test-token',reportId:'r',pageId:'p',resolved:true};
   const exports: any = {};
   const ui = { Button: 'button', Spinner: 'spinner' };
   vm.runInNewContext(compiled, {
-    exports, document, window: { matchMedia: () => ({ matches: false }) },
+    exports, document, window: browser,
     setInterval: (fn: () => void) => { poll = fn; return 1; }, clearInterval: () => {},
     cancelAnimationFrame: () => {}, requestAnimationFrame: () => 1,
     require: (name: string) => {
@@ -53,6 +55,7 @@ function harness(review = false, devicePreview = false) {
       };
       if (name === '../canvas/mobile-layout.ts') return { mobilePageReason };
       if (name === './button-filter-state.ts') return buttonFilters;
+      if (name === '../visuals/parameter-transfer.ts') return {readParameterTransfer:()=>{if(devicePreview)throw new Error("device must not read transfer");return validParameter?transfer:undefined;},validateParameterTransfer:async()=>{if(validParameter)return transfer;throw new Error('临时跳转上下文已丢失');}};
       if (name === '../api.ts') return { api: { published: () => {endpoints.push("published");return load();}, review: () => {endpoints.push("review");return load();} } };
       if (name === '../auth.tsx') return { useAuth: () => ({ user: null }) };
       if (name === './Portal.tsx') return { usePublications: () => ({ index: menus ? { menus } : null, recordRecent: (id: string) => visits.push(id) }) };
@@ -69,6 +72,7 @@ function harness(review = false, devicePreview = false) {
   const cleanup = effect();
   return {
     states, document, render, cleanup, visits, endpoints,
+    intent:(value:boolean)=>{browser.history.state.usr.requiresParameter=value;const tree=render();const nextEffect=effects.find(fn=>fn.toString().includes('Initial load, polling'))!;return {tree,start:nextEffect};},
     setCatalog: (next: { reportId: string }[] | null) => { menus = next; },
     recordVisit: () => { render(); effects.find(fn => fn.toString().includes('recordRecent(report.id)'))!(); },
     resolve: () => succeed(report), reject: (status?: number) => fail({ status, message: 'temporary failure' }),
@@ -166,10 +170,19 @@ for (const review of [false, true]) {
 
 
 test('device route forces saved review even without review query, never published or catalog writes',async()=>{
- const h=harness(false,true);assert.deepEqual(h.endpoints,['review']);
+ const h=harness(false,true,true,true);assert.deepEqual(h.endpoints,['review']);
  h.resolve();await flush();h.setCatalog([{reportId:'r'}]);h.recordVisit();assert.deepEqual(h.visits,[]);
  const tree=h.render();const nodes=(n:any):any[]=>!n||typeof n!=='object'?[]:[n,...[n.props?.children].flat(8).flatMap(nodes)];
  assert.ok(nodes(tree).some(n=>n.props?.readOnlyPreview===true));
  assert.ok(!nodes(tree).some(n=>n.props?.children==='发布此设计'||n.props?.children==='编辑设计'));
  h.poll();assert.deepEqual(h.endpoints,['review','review']);h.reject(403);await flush();assert.equal(h.states[REPORT],null);h.cleanup();
+});
+test('Viewer required parameter context lost on reload fails closed before ordinary publication fetch',async()=>{
+ const h=harness(false,false,true);await flush();assert.equal(h.calls(),0);assert.equal(h.states[REPORT],null);assert.match(String(h.states[ERROR]),/上下文已丢失/);h.poll();await flush();assert.equal(h.calls(),0);h.cleanup();
+});
+
+test('Viewer same-report typed/ordinary intent switch blocks painting until matching request identity loads',async()=>{
+ const h=harness(false,false,false,true);h.resolve();await flush();assert.equal(h.states[REPORT],report);
+ const typed=h.intent(true);assert.equal(typed.tree.props.className,'boot');h.cleanup();const typedCleanup=typed.start();await flush();h.resolve();await flush();assert.equal(h.states[REPORT],report);
+ const ordinary=h.intent(false);assert.equal(ordinary.tree.props.className,'boot');typedCleanup();const ordinaryCleanup=ordinary.start();h.resolve();await flush();assert.equal(h.states[REPORT],report);ordinaryCleanup();
 });

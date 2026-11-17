@@ -150,3 +150,8 @@ CH-06合并复验：隔离rebase到分组证据989a0af，保留两套脚本开�
 Dot内部原生代理在独立detached工作区执行；不新委派Work/Codex、不购买额度。真实SQLite/Fastify/React SSR与排序测试，三种外部方言仅已有生成逻辑检查；父任务负责浏览器/截图和远端门禁。
 
 CH-07原生门禁捕获草稿TOP3错误5项，Dot内部定位并修复请求白名单和查询identity，补actual host→Fastify/SQLite测试及hook依赖测试。没有重启父任务8844服务，没有将原错误视为通过。
+
+### UI4-10 跨报告单键参数
+按父任务批准在隔离worktree由Dot内部原生执行，未新委派Work/Codex、未购买额度。真实SQLite/Fastify先验证来源存在性和目标授权交集，再补客户端内存交接/意图渲染门禁。独立审查要求的源固定范围、服务器export/refresh组合拒绝、同报告意图切换均补实现和回归；原生截图及远端不由此代理执行。
+
+UI4-10组合：从独立341测试候选rebase到ce7c32b设备预览证据，保留强制saved draft/readOnlyPreview门禁，并新增设备预览history标记存在也不读取transfer的组件测试。旧fixture保留、重建8849；未启动服务或推送。上一项设备预览已由父任务核实AI/dev49fa282及340本地/三远端成功。
