@@ -502,6 +502,8 @@ export const VisualView = memo(function VisualView({
   const [bodyRef, size] = useSize<HTMLDivElement>();
   const selected = host.selectedKeys(visual.id);
   const onPoint = (sel: PointSel, additive: boolean) => {
+    // Tuple selection cannot use the host's per-field union without selecting extra cells.
+    if (visual.type === "heatmap") additive = false;
     const item = level >= 0 && level < levels.length - 1 ? levels[level] : null;
     const mine = item
       ? sel.filters.filter(

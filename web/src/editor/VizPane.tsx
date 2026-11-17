@@ -266,6 +266,7 @@ const TOPN_TYPES: VisualType[] = [
   "donut",
   "funnel",
   "treemap",
+  "heatmap",
 ];
 const SORT_TYPES: VisualType[] = [...TOPN_TYPES, "table"];
 

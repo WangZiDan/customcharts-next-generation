@@ -195,6 +195,7 @@ export type VisualType =
   | "combo"
   | "pie"
   | "donut"
+  | "heatmap"
   | "scatter"
   | "funnel"
   | "treemap"

@@ -13,6 +13,7 @@ export const COMPONENT_TYPES: VisualType[] = [
   "combo",
   "pie",
   "donut",
+  "heatmap",
   "scatter",
   "funnel",
   "treemap",

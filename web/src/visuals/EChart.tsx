@@ -1,13 +1,13 @@
 import { useEffect, useRef } from 'react';
 // 只装用到的图表类型和组件，整个图表库不必都打进来
-import { BarChart, FunnelChart, GaugeChart, LineChart, PieChart, ScatterChart, TreemapChart } from 'echarts/charts';
-import { DataZoomComponent, GridComponent, LegendComponent, TooltipComponent } from 'echarts/components';
+import { HeatmapChart, BarChart, FunnelChart, GaugeChart, LineChart, PieChart, ScatterChart, TreemapChart } from 'echarts/charts';
+import { VisualMapComponent, DataZoomComponent, GridComponent, LegendComponent, TooltipComponent } from 'echarts/components';
 import * as echarts from 'echarts/core';
 import { LabelLayout } from 'echarts/features';
 import { CanvasRenderer } from 'echarts/renderers';
 import type { PointSel } from './chartOption.ts';
 
-echarts.use([BarChart, LineChart, PieChart, ScatterChart, FunnelChart, TreemapChart, GaugeChart, GridComponent, TooltipComponent, LegendComponent, DataZoomComponent, LabelLayout, CanvasRenderer]);
+echarts.use([HeatmapChart, VisualMapComponent, BarChart, LineChart, PieChart, ScatterChart, FunnelChart, TreemapChart, GaugeChart, GridComponent, TooltipComponent, LegendComponent, DataZoomComponent, LabelLayout, CanvasRenderer]);
 
 interface Props {
   option: any;
@@ -50,7 +50,7 @@ export function EChart({ option, dpr, onPoint, onBlank }: Props) {
   }, [bucket]);
 
   useEffect(() => {
-    chart.current?.setOption(option, { replaceMerge: ['series', 'xAxis', 'yAxis', 'grid', 'legend', 'dataZoom'], lazyUpdate: true });
+    chart.current?.setOption(option, { replaceMerge: ['series', 'xAxis', 'yAxis', 'grid', 'legend', 'dataZoom', 'visualMap'], lazyUpdate: true });
   }, [option]);
 
   return <div ref={el} className="echart" />;

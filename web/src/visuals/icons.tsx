@@ -163,6 +163,7 @@ const ICONS: Record<VisualType, ReactNode> = {
       />
     </>
   ),
+  heatmap: (<g>{[0,1,2].flatMap(y => [0,1,2].map(x => <rect key={`${x}:${y}`} x={3+x*7} y={3+y*7} width={6} height={6} fill="currentColor" opacity={0.2+(x+y)*0.18}/>))}</g>),
   scatter: (
     <>
       <circle cx="5" cy="13.5" r="1.7" {...o(1)} />

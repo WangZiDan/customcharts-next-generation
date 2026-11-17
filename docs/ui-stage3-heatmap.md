@@ -1,0 +1,36 @@
+# Stage 3 bounded delivery: categorical heatmap
+
+Status: implemented and verified with real Chromium editor/save/reopen/publish, responsive reader canvas and crossfilter. No remote calls, deployment, production data, dependency changes or extra Credits. Existing React 19 / TypeScript / Vite 8 / Fastify 5 and report JSON identifiers remain intact. Other new charts and button actions remain queued.
+
+## Data and rendering contract
+
+- New `heatmap` discriminator, library entry and icon (26 eligible components). Shared wells: `x` = one categorical column; `y` = one categorical column; `values` = one numeric aggregate or model measure. Existing date grains, field numeric formats, label formats, sorts, filters and themes remain usable.
+- `queryVisual` uses the existing `runSpec` relationship/SQL engine, scoped model, mandatory row filters and response authorization. No parallel query engine. Missing, extra or unresolved required bindings and nonnumeric resolved measures are rejected before SQL. Denying either axis or a measure dependency hides the entire visual through existing ACL logic.
+- Limit: 5,000 returned cells, including Top N and export requests. Top N ranks **cells**, not whole axes; explicit sort applies after ranking. Normal truncation is preserved; a requested Top N larger than the cap reports truncation. Renderer allows at most 200 categories per axis and 20,000 potential grid cells; it shows a filter prompt beyond that bound.
+- Returned order establishes category order. Typed scalar keys preserve `1` versus `"1"` and true null categories even if labels look alike. Null categories use `isNull` selections. Duplicate cell coordinates and nonfinite category values show an invalid-data hint.
+- Sparse tuples are not expanded. Numeric zero remains a cell. Missing, null, NaN and infinite measures are not drawn; the query normalizes nonfinite numeric output to null. Entirely missing numeric results show an explicit hint. This does not change SQL/driver semantics or other charts.
+- ECharts `HeatmapChart` and `VisualMapComponent` are registered with the existing canvas host. The scale uses dimension 2, theme/blue/sequential or symmetric blue-red diverging colors, optional reversal and visibility. Cell border and label formatting are editable. Numeric tooltip/scale formatting follows the field. Grid uses the installed ECharts outer-bounds layout API.
+- Single-cell selection supplies both dimension filters to existing crossfiltering. Ctrl/Meta does not accumulate tuples: the host's per-field union would otherwise select unwanted cross-products. Blank click clears selection. Hierarchical drill and row-link drillthrough are not supported. These limits are exposed in chart help.
+- Preview/presentation and published pages share `VisualView`/`EChart`; save/reopen and publish use ordinary report JSON and existing Fastify routes. No screenshot/demo renderer.
+
+Design sources: [repository design research](ui-design-research.md), [official ECharts option reference](https://echarts.apache.org/en/option.html), and installed ECharts module/type definitions (including `GridModel` outer-bounds API).
+
+## Actual automated evidence
+
+`node --disable-warning=ExperimentalWarning --test server/test/heatmap.test.ts server/test/component-library.test.ts` tests the real ECharts SVG SSR renderer, scalar mapping, sparse cells/zero/nonfinite values, style/theme/formatting, selection payload, bounds and invalid configurations. SSR proves ECharts option rendering, **not browser canvas**.
+
+The query test creates a fresh temporary external SQLite manufacturing database through the existing seed utility and read-only worker driver. Month (`calendar.month_label`) × department (`departments.name`) count-distinct order ID matches independent SQL over the existing relationships: 44 cells, 3,000 orders, and 991 orders under department 1 scope. It also tests denied X/Y/measure dependencies, named measures, invalid model/bindings, 5,100 synthetic rows capped at 5,000, Top N/re-sort, null/infinite values, selection filters, Fastify save/reopen/publish, published payload override rejection, hidden-visual 404s and valid/invalid draft requests.
+
+`node --disable-warning=ExperimentalWarning scripts/seed-manufacturing-review.ts --heatmap` creates an isolated opt-in `.tmp/heatmap-review` fixture, refusing to overwrite an existing directory. Its API self-check compares full and restricted published heatmap rows against SQL. It retains four pages and adds `sales_heatmap` below the sales page. Generated credentials/data remain ignored.
+
+## Deterministic browser handoff (parent-owned)
+
+1. Use the already generated fixture; do not reseed over it. On a fresh checkout run the seed command above once. Build with `npm run build`, then start `node --env-file=.tmp/heatmap-review/.env server/src/index.ts`. URL: `http://127.0.0.1:8802`. Synthetic accounts are printed by the fixture command; see its existing credential definitions.
+2. Log in as `manufacturing_admin`; open `/edit/r_manufacturing_review`. Search the left component library for `热力图`; insert via its native button. Confirm the right panel has `X 轴（类别）`, `Y 轴（类别）`, `颜色数值`, each limited to one field. Empty bindings must show a configuration hint/error, not invented data.
+3. Drag `日期维度 / month_label` into X, `事业部 / name` into Y, and `销售订单 / id` into color value; select `非重复计数`. Or inspect the prebound `sales_heatmap`. Expect 11 months × four observed department labels (three named plus blank), 44 populated cells. January East = 103, January blank = 5; full total = 3,000.
+4. Change field decimals, enable data labels, choose blue-red and reverse color scale in Format → 热力图. Try a dark report theme. Verify actual `.echart canvas` dimensions and pixels, visible cell labels/tooltip/color scale, and no ECharts console errors. Record canvas evidence, not only a successful query response.
+5. Wait for `.save-state` = `已保存`. Reload/reopen the editor; assert wells, aggregate, scale and numeric formats persist. Enter preview/presentation and inspect the actual canvas. Click January/East: the existing order KPI should become 103; clear selection to return 3,000. Ctrl-click another cell replaces the selected pair. No hierarchy drill should appear for this heatmap.
+6. Publish with the existing UI, then open `/view/r_manufacturing_review?page=sales` in a fresh `manufacturing_viewer` context. Confirm `/api/query` uses `mode: published` and renders the saved heatmap. In a separate `manufacturing_department` context expect only East's 11 month cells, total 991. Published config is authoritative; draft changes must not affect it until republished.
+7. Check 1440×900, 1366×768 and 375×844 using the existing responsive canvas behavior. Capture actual screenshots under `docs/screenshots/2026-11-17/next/heatmap/` and attach evidence to the exact tested commit. Existing Stage 2 harness now expects the exact eligible set of 26.
+
+Parent completed real browser acceptance and archived [editor, viewer, selection and role scope screenshots](screenshots/2026-11-17/next/heatmap/README.md). Real drag binding and dark theme were not separately exercised in this browser run; prebound data went through the existing engine and published viewer. Dedicated SQL Server/MySQL/PostgreSQL services were not rerun and no production publication took place.

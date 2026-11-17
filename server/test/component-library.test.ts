@@ -11,8 +11,8 @@ import type { ReportFull } from '../../shared/types.ts';
 
 test('library exposes only existing semantic renderers, with unique types and complete categories', () => {
   const custom = ['card', 'multiCard', 'table', 'matrix', 'parentChildTable', 'slicer', 'text', 'flowCard', 'colorCards'];
-  assert.equal(library.COMPONENT_TYPES.length, 25);
-  assert.equal(new Set(library.COMPONENT_TYPES).size, 25);
+  assert.equal(library.COMPONENT_TYPES.length, 26);
+  assert.equal(new Set(library.COMPONENT_TYPES).size, 26);
   for (const type of library.COMPONENT_TYPES) {
     assert.ok(isChart(type) || custom.includes(type), type);
     assert.ok(visuals.VISUAL_WELLS[type]);
@@ -22,7 +22,9 @@ test('library exposes only existing semantic renderers, with unique types and co
   assert.deepEqual(library.searchComponents('parentChild'), ['parentChildTable']);
   assert.deepEqual(library.searchComponents('切片', 'controls'), ['slicer']);
   assert.deepEqual(library.searchComponents('line', 'tables'), []);
-  assert.deepEqual(library.searchComponents('unimplemented heatmap'), []);
+  assert.deepEqual(library.searchComponents('heatmap'), ['heatmap']);
+  assert.deepEqual(library.searchComponents('热力图', 'charts'), ['heatmap']);
+  assert.deepEqual(visuals.VISUAL_WELLS.heatmap.map(w => [w.key, w.accepts, w.max]), [['x', 'dim', 1], ['y', 'dim', 1], ['values', 'measure', 1]]);
 });
 
 const transformed = await transformWithOxc(readFileSync(new URL('../../web/src/editor/ComponentLibrary.tsx', import.meta.url), 'utf8'), 'ComponentLibrary.tsx', { jsx: { runtime: 'automatic' } });

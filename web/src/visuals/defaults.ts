@@ -6,7 +6,7 @@ import { deepMerge } from './format.ts';
 export const CARTESIAN: VisualType[] = ['columnClustered', 'columnStacked', 'column100', 'barClustered', 'barStacked', 'bar100', 'line', 'area', 'areaStacked', 'combo'];
 export const BAR_LIKE: VisualType[] = ['columnClustered', 'columnStacked', 'column100', 'barClustered', 'barStacked', 'bar100', 'combo'];
 export const LINE_LIKE: VisualType[] = ['line', 'area', 'areaStacked', 'combo'];
-export const CHARTS: VisualType[] = [...CARTESIAN, 'pie', 'donut', 'scatter', 'funnel', 'treemap', 'gauge'];
+export const CHARTS: VisualType[] = [...CARTESIAN, 'pie', 'donut', 'scatter', 'funnel', 'treemap', 'gauge', 'heatmap'];
 export const isChart = (t: VisualType) => CHARTS.includes(t);
 
 const BASE = {
@@ -26,6 +26,7 @@ const BASE = {
   line: { width: 2, smooth: false, step: false, symbols: 'auto', symbolSize: 7 },
   area: { opacity: 0.16 },
   pie: { inner: 0, outer: 72, rose: false, startAngle: 90, gap: 2, centerTotal: true },
+  heatmap: { scale: 'theme', reverse: false, showScale: true, borderWidth: 1 },
   scatter: { size: 12, opacity: 0.78 },
   funnel: { gap: 3, sort: 'descending', align: 'center' },
   treemap: { gap: 2, labels: true },
@@ -336,7 +337,7 @@ export const FORMAT_SECTIONS: FSection[] = [
     id: 'labels',
     label: '数据标签',
     toggle: 'labels.show',
-    types: [...CARTESIAN, 'pie', 'donut', 'scatter', 'funnel', 'treemap'],
+    types: [...CARTESIAN, 'pie', 'donut', 'scatter', 'funnel', 'treemap', 'heatmap'],
     fields: [
       {
         path: 'labels.content',
@@ -348,7 +349,7 @@ export const FORMAT_SECTIONS: FSection[] = [
         path: 'labels.position',
         label: '位置',
         ctl: { t: 'select', options: [['auto', '自动'], ['outside', '外侧'], ['inside', '内侧']] },
-        when: (_f, v) => !['treemap', 'scatter'].includes(v.type),
+        when: (_f, v) => !['treemap', 'scatter', 'heatmap'].includes(v.type),
       },
       { path: 'labels.fontSize', label: '字号', ctl: num({ min: 8, max: 32, suffix: 'px' }) },
       { path: 'labels.color', label: '颜色', ctl: { t: 'color' } },
@@ -359,7 +360,7 @@ export const FORMAT_SECTIONS: FSection[] = [
   {
     id: 'colors',
     label: '数据颜色',
-    types: CHARTS.filter((t) => t !== 'gauge'),
+    types: CHARTS.filter((t) => t !== 'gauge' && t !== 'heatmap'),
     fields: [
       { path: 'colors.byCategory', label: '每个类别一种颜色', ctl: { t: 'toggle' }, when: (_f, v) => BAR_LIKE.includes(v.type) && !(v.wells.legend?.length) },
       { path: 'colors.series', label: '', ctl: { t: 'seriesColors' } },
@@ -398,6 +399,17 @@ export const FORMAT_SECTIONS: FSection[] = [
       { path: 'pie.startAngle', label: '起始角度', ctl: num({ min: 0, max: 360, suffix: '°' }) },
       { path: 'pie.rose', label: '玫瑰图（半径表示大小）', ctl: { t: 'toggle' } },
       { path: 'pie.centerTotal', label: '中心显示合计', ctl: { t: 'toggle' }, when: (f) => f.pie.inner >= 35 },
+    ],
+  },
+  {
+    id: 'heatmap',
+    label: '热力图',
+    types: ['heatmap'],
+    fields: [
+      { path: 'heatmap.scale', label: '色阶', ctl: { t: 'select', options: [['theme', '主题渐变'], ['blue', '蓝色渐变'], ['diverging', '蓝红发散']] } },
+      { path: 'heatmap.reverse', label: '反转色阶', ctl: { t: 'toggle' } },
+      { path: 'heatmap.showScale', label: '显示色标', ctl: { t: 'toggle' } },
+      { path: 'heatmap.borderWidth', label: '单元格间隔', ctl: num({ min: 0, max: 4 }) },
     ],
   },
   {

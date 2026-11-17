@@ -147,12 +147,81 @@ export function buildChart(visual: Visual, fmt: VisualFormat, data: VisualData, 
       return funnel();
     case 'treemap':
       return treemap();
+    case 'heatmap':
+      return heatmap();
     case 'scatter':
       return scatter();
     case 'gauge':
       return gauge();
     default:
       return cartesian();
+  }
+
+  function heatmap(): ChartBuild {
+    const xi = idx('dim', 'x'), yi = idx('dim', 'y'), mi = idx('measure', 'values');
+    const empty = (hint: string): ChartBuild => ({ option: null, series: [], hint });
+    if (xi.length !== 1 || yi.length !== 1 || mi.length !== 1 || fields[mi[0]!]!.dataType !== 'number')
+      return empty('请配置 X、Y 各一个类别字段及一个数值度量');
+    if (!rows.length) return empty('没有符合条件的数据');
+    if (rows.length > 5000) return empty('热力图最多显示 5000 个单元格，请筛选数据');
+    const x = xi[0]!, y = yi[0]!, m = mi[0]!;
+    const xs: Cell[] = [], ys: Cell[] = [];
+    const xm = new Map<string, number>(), ym = new Map<string, number>();
+    // Keys preserve scalar types even when display labels coincide (1 versus "1").
+    const keyOf = (value: Cell) => JSON.stringify([typeof value, value]);
+    const indexOf = (value: Cell, map: Map<string, number>, values: Cell[]) => {
+      const key = keyOf(value);
+      if (!map.has(key)) { map.set(key, values.length); values.push(value); }
+      return map.get(key)!;
+    };
+    const seen = new Set<string>();
+    const cells: { value: number[]; sel: PointSel; itemStyle: { opacity: number } }[] = [];
+    for (const row of rows) {
+      if (row[x] === undefined || row[y] === undefined) continue;
+      const xv = row[x]!, yv = row[y]!;
+      if ([xv, yv].some(v => typeof v === 'number' && !Number.isFinite(v)))
+        return empty('类别值无效，请检查字段绑定');
+      const cx = indexOf(xv, xm, xs), cy = indexOf(yv, ym, ys);
+      const key = JSON.stringify([keyOf(xv), keyOf(yv)]);
+      if (seen.has(key)) return empty('类别组合重复，请检查字段绑定');
+      seen.add(key);
+      const value = num(row[m]);
+      if (value === null) continue;
+      const sel = { key, filters: [dimFilter(fields[x]!, xv), dimFilter(fields[y]!, yv)] };
+      cells.push({ value: [cx, cy, value], sel, itemStyle: { opacity: fade(key) } });
+    }
+    if (xs.length > 200 || ys.length > 200 || xs.length * ys.length > 20000)
+      return empty('热力图每轴最多 200 个类别、网格最多 20000 格，请筛选数据');
+    if (!cells.length) return empty('没有可显示的有限数值（空值不会按零绘制）');
+    const values = cells.map(c => c.value[2]!);
+    let min = Math.min(...values), max = Math.max(...values);
+    const scale = fmt.heatmap.scale;
+    if (scale === 'diverging') { max = Math.max(Math.abs(min), Math.abs(max)); min = -max; }
+    if (min === max) { if (min === 0) max = 1; else if (min > 0) min = 0; else max = 0; }
+    const colors = scale === 'diverging' ? ['#2166ac', '#f7f7f7', '#b2182b'] :
+      scale === 'blue' ? ['#deebf7', '#08519c'] : [mix(theme.surface, theme.accent, 0.12), theme.accent];
+    if (fmt.heatmap.reverse) colors.reverse();
+    const axis = (values: Cell[], field: ResultField) => ({
+      type: 'category', data: values.map((_, i) => String(i)), splitArea: { show: true },
+      name: field.label, nameTextStyle: { color: theme.text2 },
+      axisLabel: { color: theme.text2, fontSize: 11, formatter: (v: string) => dimText(values[Number(v)] ?? null) },
+      axisLine: { lineStyle: { color: theme.axis } }, splitLine: { show: false },
+    });
+    return { series: [], option: {
+      ...base, grid: { left: 12, right: 35, top: 28, bottom: fmt.heatmap.showScale ? 65 : 20, outerBoundsMode: 'same', outerBoundsContain: 'all' },
+      xAxis: axis(xs, fields[x]!), yAxis: axis(ys, fields[y]!),
+      visualMap: { type: 'continuous', dimension: 2, min, max, show: fmt.heatmap.showScale,
+        calculable: false, orient: 'horizontal', left: 'center', bottom: 0,
+        inRange: { color: colors }, textStyle: { color: theme.text2 }, formatter: valueFmt(fields[m]) },
+      tooltip: { ...tooltipBase, trigger: 'item', formatter: (p: any) =>
+        tipHead(`${dimText(xs[p.value[0]] ?? null)} · ${dimText(ys[p.value[1]] ?? null)}`) +
+        tipRow(null, fields[m]!.label, valueFmt(fields[m])(p.value[2])) },
+      series: [{ type: 'heatmap', data: cells, animation: false,
+        itemStyle: { borderWidth: fmt.heatmap.borderWidth, borderColor: theme.surface },
+        label: { show: fmt.labels.show, color: fmt.labels.color ?? theme.text, fontSize: fmt.labels.fontSize,
+          formatter: (p: any) => labelFmt(fields[m])(p.value[2]) },
+        emphasis: { itemStyle: { borderColor: theme.text, borderWidth: 2 } } }],
+    } };
   }
 
   // ------------------------------------------------------------ 柱形 / 条形 / 折线 / 面积 / 组合

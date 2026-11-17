@@ -120,3 +120,14 @@
 - node scripts/check-tracked-files.mjs：308 个跟踪文件通过；git -c core.whitespace=cr-at-eol diff --cached --check 通过，保留现有 TSX CRLF 行尾。
 
 - UI 阶段二：261 常规测试；真实 Chromium 组件库 6 组、原编辑流程 7 项通过。测试覆盖插入而不替换现有绑定、重做/撤销、重开持久化和 1440／1366／375px 面板；[截图](docs/screenshots/2026-11-17/next/ui-stage2-library/README.md)。不算新渲染器/拖拽入库验收。
+
+## 2026-11-17 · Stage 3 categorical heatmap（本地，浏览器门禁待父任务）
+
+- 基线 `8f22bd5` / tree `328d0b3d0866d7f7ce6e208d5d3090103cc61524`；既有 Pro Codex 委派执行，无新依赖、远端调用、部署、真实数据或额外 Credits。
+- `npm run ci`：ESLint、双工作区 typecheck、Vite production build、**263 本地测试全部通过，0 失败/跳过**、真实 HTTP/SQLite/runtime readiness 通过。外部专用数据库 suite 未运行。npm 输出既有 http-proxy 环境配置提示。
+- 聚焦 `heatmap.test.ts` + `component-library.test.ts`：4 项通过；真实 ECharts SVG SSR 渲染、typed categories、null/zero/nonfinite、单元格选择、格式/深色主题/发散色阶、基数/行数限制、独立 SQLite SQL 对账、字段和模型 ACL、保存重开与 Fastify 发布/草稿接口。发布查询忽略伪造客户端 visual/model；受限 viewer 的被拒绝视觉返回 404，不返回 main 数据。
+- `scripts/seed-manufacturing-review.ts --heatmap` 已运行成功：生成隔离 `.tmp/heatmap-review`、4 页和 heatmap；真实 SQLite/Fastify 全量及部门发布查询对账通过，44 格合计 3,000，部门 1 合计 991。该目录和生成凭据不提交。
+- 测试开发时纠正独立 SQL null 排序、viewer 404 预期及 draft/published 请求差异；还据真实 SQLite Infinity 输出增加 heatmap 专用 null 归一化。最终成功结果才计入上面的通过数。
+- 未运行 Chromium / 未生成截图；SVG SSR 不冒充浏览器 canvas。父任务完成真实插入绑定、编辑、预览、重开、发布和 1440/1366/375 截图后方可验收；[确定性操作单](docs/ui-stage3-heatmap.md)。仅本地提交，dev/main/远端保持不动。
+
+- 热力图：263 常规测试、4 项定向、SQLite 独立 SQL 对账通过。真实 Chromium 通过插入/字段井、色阶、重开、发布、三个宽度彩色像素、单元格联动 103/3,000、部门隔离 991。[实际截图](docs/screenshots/2026-11-17/next/heatmap/README.md)。

@@ -422,6 +422,22 @@ export async function queryVisual(
       break;
     }
 
+    case "heatmap": {
+      const x = dimsOf("x"), y = dimsOf("y"), ms = measuresOf("values");
+      if (["x", "y", "values"].some(key => visual.wells[key]?.length !== 1) ||
+          x.length !== 1 || y.length !== 1 || ms.length !== 1 ||
+          dims.length !== 2 || measures.length !== 1 || ms[0]!.dataType !== "number")
+        throw new QueryError("热力图需要 X、Y 各一个类别字段及一个数值度量");
+      const ds = [...x, ...y];
+      const sort = sortTarget(ds, ms), top = topTarget(ms);
+      const limit = Math.min(5000, top?.n ?? 5000);
+      const res = await runSpec(ctx, specOf(ds, ms, filters, top ? [top.order] : sort ? [sort] : allDimsAsc(2), limit));
+      if (top) sortRows(res.rows, sort ? [sort] : allDimsAsc(2), 2);
+      // Keep sparse cells and null measures intact; never manufacture zero cells.
+      out.main = { fields: fieldsOf(ds, ms), rows: res.rows.map(row => [row[0] ?? null, row[1] ?? null, typeof row[2] === "number" && Number.isFinite(row[2]) ? row[2] : null]), truncated: res.truncated && (!top || top.n > 5000) };
+      break;
+    }
+
     case "scatter": {
       const ds = [...dimsOf("axis"), ...dimsOf("legend")];
       const ms = [
