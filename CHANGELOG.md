@@ -59,3 +59,10 @@
 - 当前 Chromium 截图由父任务另行验收，尚无本轮截图；未推送、未变更 dev/main 或部署。
 
 - 数据库复验：[SQLite 连接和字段目录实际截图](docs/screenshots/2026-11-17/next/database-matrix/after.jpg)。
+
+
+## Stage 1 · 本地待浏览器验收
+
+已实现全局授权目录搜索、收藏/最近直达、可收起主导航、本地密度偏好及紧凑看板命令栏；第二阅读栏默认关闭，保留目录/书签/筛选。尚无本增量截图；Chromium managed exec socket 限制，父任务需桌面终端实跑后再推广。详见 [范围与验收](docs/ui-stage1-navigation.md)。
+
+- UI 阶段一：[三种宽度的真实前后对比及搜索截图](docs/screenshots/2026-11-17/next/ui-stage1-navigation/README.md)。

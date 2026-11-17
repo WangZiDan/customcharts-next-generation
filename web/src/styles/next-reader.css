@@ -64,3 +64,39 @@
   .reader-navigation-toggle { flex: none; }
   .next-reader .viewer-stage .canvas-wrap.readonly:not(.bare) .canvas-sizer { margin: 12px auto; }
 }
+
+/* Optional analysis rail at every width; hidden keeps controls out of tab order. */
+.reader-navigation[hidden] { display: none !important; }
+.reader-navigation-toggle { display: inline-flex; }
+.reader-navigation:not([hidden]) { display: block; }
+.reader-rail { padding: 12px; }
+.reader-close { margin: 10px 12px 0; padding: 8px; background: var(--reader-blue-soft); color: var(--reader-blue); border: 0; border-radius: 5px; }
+.next-reader .viewer-header { min-height: 56px; padding: 8px 16px; }
+.next-reader .viewer-title-row h1 { font-size: 17px; }
+.next-reader .viewer-meta { font-size: 10px; }
+.next-reader .viewer-stage .canvas-wrap.readonly:not(.bare) .canvas-sizer { margin: 10px auto; }
+@media (min-width: 1101px) {
+  .next-reader { position: relative; }
+  .next-reader .viewer-header { min-height: 0; height: 48px; padding: 6px 16px; }
+  .next-reader .viewer-heading-copy { flex-direction: row; align-items: center; gap: 12px; }
+  .next-reader .viewer-status { padding: 2px 6px; }
+  .density-compact .next-reader .viewer-header { height: 42px; }
+}
+@media (max-width: 760px) {
+  .next-reader .viewer-header { padding: 8px 12px; }
+  .next-reader .viewer-status { display: none; }
+  .next-reader .viewer-page-switch { width: 100%; }
+  .next-reader .viewer-page-select { flex: 1; }
+  .next-reader .viewer-display-controls { justify-content: flex-start; margin-left: 0; gap: 3px; }
+  .next-reader .viewer-toolbar { gap: 4px; padding: 5px 8px; }
+}
+
+.next-reader .viewer-toolbar > .viewer-header { padding: 0; height: auto; min-height: 32px; border: 0; gap: 8px; }
+.next-reader .viewer-toolbar { justify-content: flex-start; }
+.next-reader .viewer-toolbar .viewer-heading-copy { flex-direction: column; align-items: flex-start; gap: 0; }
+.next-reader .viewer-toolbar .viewer-title-row h1 { max-width: 210px; font-size: 14px; }
+.next-reader .viewer-toolbar .viewer-meta { font-size: 9px; }
+@media (max-width: 760px) {
+  .next-reader .viewer-toolbar > .viewer-header { width: 100%; justify-content: space-between; }
+  .next-reader .viewer-toolbar .viewer-title-row h1 { max-width: 230px; }
+}

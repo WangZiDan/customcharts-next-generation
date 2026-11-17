@@ -37,7 +37,6 @@ export function ReaderRail({ report, pageId, userId, review, selectPage, filters
     } catch { setStorageMessage('浏览器无法保存书签。'); }
   };
   return <aside className="reader-rail" aria-label="分析导航与筛选">
-    <div className="reader-rail-heading"><span>READING ROOM</span><h2>分析目录</h2><p>浏览页面，聚焦你的问题。</p></div>
     <nav className="reader-pages" aria-label="分析页面">
       {report.doc.pages.map((item, index) => <button type="button" key={item.id} aria-current={pageId === item.id ? 'page' : undefined} onClick={() => selectPage(item.id)}>
         <span className="reader-page-index">{String(index + 1).padStart(2, '0')}</span><span>{item.name}</span>{bookmark === item.id ? <Bookmark size={13} /> : <ChevronRight size={13} />}

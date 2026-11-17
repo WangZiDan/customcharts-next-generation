@@ -2,6 +2,7 @@
 import json
 from importlib.metadata import version
 import os
+import re
 from pathlib import Path
 import shutil
 import socket
@@ -84,6 +85,85 @@ def connection_recovery(page, base, evidence, passed):
     dialog.get_by_role('button', name='取消', exact=True).click()
     expect(dialog).to_have_count(0)
     passed('real invalid/valid read-only SQLite probes recover without reload')
+
+
+def navigation_smoke(page, base, evidence, passed):
+    """Real published fixture, UI-only preference changes; no authored layout writes."""
+    page.goto(base + '/')
+    published = page.get_by_role('navigation', name='已发布看板', exact=True)
+    report_link = published.get_by_role('link').first
+    expect(report_link).to_be_visible()
+    report_name = report_link.inner_text()
+    published.get_by_role('button', name='收藏 ' + report_name, exact=True).click()
+    report_link.click()
+    expect(page.locator('.viewer-toolbar')).to_be_visible()
+    expect(page.locator('#reader-navigation')).to_be_hidden()
+    expect(page.locator('.next-quick').filter(has=page.get_by_role('heading', name='最近打开')).get_by_role('link')).to_have_count(1)
+    for width in [1440, 1366, 375]:
+        page.set_viewport_size({'width': width, 'height': 900})
+        expect(page.locator('#reader-navigation')).to_be_hidden()
+        assert page.evaluate('document.documentElement.scrollWidth <= innerWidth + 1'), 'viewport overflow'
+        # Capture a loaded page, not the preceding viewport transition or a query skeleton.
+        page.evaluate("() => document.activeElement instanceof HTMLElement && document.activeElement.blur()")
+        expect(page.get_by_role('textbox', name='全局搜索已发布看板', exact=True)).to_have_value('')
+        expect(page.get_by_text('3,000',exact=True).first).to_be_visible()
+        expect(page.locator('.viewer-stage canvas').first).to_be_visible()
+        page.screenshot(path=str(evidence / f'navigation-{width}.jpg'), type='jpeg', animations='disabled')
+        rail = page.get_by_role('button', name='目录与筛选', exact=True)
+        rail.click()
+        expect(page.get_by_role('complementary', name='分析导航与筛选')).to_be_visible()
+        page.get_by_role('button', name='关闭目录与筛选', exact=True).click()
+        expect(rail).to_be_focused()
+        full = page.get_by_role('button', name='全屏查看看板', exact=True)
+        full.click()
+        expect(page.locator('.viewer-stage')).to_have_class(re.compile('is-fullscreen'))
+        page.get_by_role('button', name='退出全屏', exact=True).click()
+        expect(full).to_be_focused()
+        if width > 760:
+            page.get_by_role('button', name='收起主导航', exact=True).click()
+            expect(page.locator('#global-navigation')).to_be_hidden()
+            page.get_by_role('button', name='展开主导航', exact=True).click()
+        else:
+            page.get_by_role('button', name='打开主导航', exact=True).click()
+            expect(report_link).to_be_visible()
+            page.get_by_role('button', name='关闭主导航', exact=True).click()
+            expect(page.get_by_role('button', name='打开主导航', exact=True)).to_be_focused()
+        search = page.get_by_role('textbox', name='全局搜索已发布看板', exact=True)
+        search.fill(report_name)
+        expect(page.get_by_role('navigation', name='搜索结果').get_by_role('link', name=re.compile(report_name))).to_have_count(1)
+        search.fill('does-not-exist-synthetic')
+        expect(page.get_by_text('没有匹配的已发布看板', exact=True)).to_be_visible()
+        search.fill('')
+        search.press('Escape')
+        expect(page.locator('#global-search-results')).to_have_count(0)
+        passed(f'{width}px navigation, rail, fullscreen, catalog search and focus')
+    page.set_viewport_size({'width': 1440, 'height': 900})
+    page.get_by_label('显示密度', exact=True).select_option('comfortable')
+    page.reload()
+    expect(page.get_by_label('显示密度', exact=True)).to_have_value('comfortable')
+    expect(published.get_by_role('button', name='取消收藏 ' + report_name, exact=True)).to_have_attribute('aria-pressed', 'true')
+    # Inspect only this feature's non-sensitive preference payload, never auth storage.
+    prefs = page.evaluate("() => Object.keys(localStorage).filter(k => k.startsWith('cc:portal:v1:')).map(k => JSON.parse(localStorage.getItem(k)))")
+    assert prefs and all(set(p) == {'starred', 'recent', 'collapsed', 'compact'} for p in prefs)
+    assert all(len(p['recent']) <= 20 and len(p['starred']) <= 20 for p in prefs)
+    passed('account-local density and starred IDs survive reload without serialized labels or URLs')
+    page.goto(base + '/')
+    saved_report = page.locator('.next-quick').filter(has=page.get_by_role('heading',name='已收藏')).get_by_role('link',name=report_name,exact=True)
+    saved_report.click()
+    expect(page.get_by_text('3,000',exact=True).first).to_be_visible()
+    page.keyboard.press('Control+k')
+    global_search=page.get_by_role('textbox',name='全局搜索已发布看板',exact=True)
+    expect(global_search).to_be_focused()
+    global_search.fill('生产与质量')
+    matches=page.get_by_role('navigation',name='搜索结果')
+    match=matches.get_by_role('link',name=re.compile(report_name))
+    expect(match).to_have_count(1)
+    page.screenshot(path=str(evidence / 'search-1440.jpg'),type='jpeg',animations='disabled')
+    match.click()
+    page.get_by_label('当前看板页面',exact=True).select_option('production')
+    expect(page.get_by_text('每月计划与完成量',exact=True).first).to_be_visible()
+    passed('one-click favorite and keyboard page-name search open the published dashboard')
+
 
 
 def run():
@@ -176,6 +256,18 @@ def run():
                         print('PASS:', name, flush=True)
 
                     try:
+                        if os.environ.get('CC_BROWSER_NAVIGATION_TEST') == '1':
+                            phase = 'Stage 1 navigation'
+                            page.goto(base + '/')
+                            page.locator('input[name=username]').fill('manufacturing_viewer')
+                            page.locator('input[name=password]').fill('SyntheticViewer2026!')
+                            page.get_by_role('button', name='登录', exact=True).click()
+                            expect(page.get_by_role('navigation', name='已发布看板')).to_be_visible()
+                            navigation_smoke(page, base, evidence, passed)
+                            assert not errors, errors
+                            assert not outbound, outbound
+                            result['status'] = 'passed'
+                            return
                         if os.environ.get('CC_BROWSER_CONNECTION_TEST') == '1':
                             phase = 'connection test edit and retry'
                             login()

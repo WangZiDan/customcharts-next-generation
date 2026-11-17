@@ -19,6 +19,8 @@ const report = { id: 'r', name: 'Recovered', doc: { pages: [{ id: 'p' }] } };
 const flush = async () => { await Promise.resolve(); await Promise.resolve(); };
 
 function harness(review = false) {
+  const visits: string[] = [];
+  let menus: { reportId: string }[] | null = null;
   const states: unknown[] = [], refs: { current: any }[] = [], effects: (() => any)[] = [];
   let stateIndex = 0, refIndex = 0, calls = 0, poll: () => void = () => {};
   let succeed: (value: any) => void = () => {}, fail: (error: unknown) => void = () => {};
@@ -48,6 +50,8 @@ function harness(review = false) {
       };
       if (name === '../api.ts') return { api: { published: load, review: load } };
       if (name === '../auth.tsx') return { useAuth: () => ({ user: null }) };
+      if (name === './Portal.tsx') return { usePublications: () => ({ index: menus ? { menus } : null, recordRecent: (id: string) => visits.push(id) }) };
+      if (name === './Home.tsx') return { fmtTime: () => '' };
       if (name === '../ui.tsx') return ui;
       if (name === '../visuals/host.tsx') return { clearDataCache: () => {} };
       return {};
@@ -59,7 +63,9 @@ function harness(review = false) {
   assert.ok(effect, 'Viewer request lifecycle effect exists');
   const cleanup = effect();
   return {
-    states, document, render, cleanup,
+    states, document, render, cleanup, visits,
+    setCatalog: (next: { reportId: string }[] | null) => { menus = next; },
+    recordVisit: () => { render(); effects.find(fn => fn.toString().includes('recordRecent(report.id)'))!(); },
     resolve: () => succeed(report), reject: (status?: number) => fail({ status, message: 'temporary failure' }),
     poll: () => poll(), retry: () => refs[0]!.current(), calls: () => calls,
   };
@@ -135,3 +141,20 @@ test('Viewer ignores a late completion and retries after navigation/unmount clea
   h.retry(); h.poll();
   assert.equal(h.calls(), 1);
 });
+
+for (const review of [false, true]) {
+  test(`Viewer records successful catalog-backed visits only, review=${review}`, async () => {
+    const h = harness(review);
+    h.setCatalog([{ reportId: 'r' }]); h.recordVisit();
+    assert.deepEqual(h.visits, [], 'pending load is not a recent visit');
+    h.reject(403); await flush(); h.recordVisit();
+    assert.deepEqual(h.visits, [], 'failed load is not a recent visit');
+    h.setCatalog(null); h.retry(); h.resolve(); await flush(); h.recordVisit();
+    assert.deepEqual(h.visits, [], 'successful viewer waits for current catalog');
+    h.setCatalog([{ reportId: 'other' }]); h.recordVisit();
+    assert.deepEqual(h.visits, [], 'non-catalog report is excluded');
+    h.setCatalog([{ reportId: 'r' }]); h.recordVisit(); h.recordVisit();
+    assert.deepEqual(h.visits, review ? [] : ['r'], 'record once, never for draft review');
+    h.cleanup();
+  });
+}

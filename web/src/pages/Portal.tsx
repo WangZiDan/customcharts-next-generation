@@ -1,6 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from "react";
 import { Link, Navigate, Outlet, useLocation, useSearchParams } from "react-router-dom";
-import { ArrowUpRight, BookOpen, ChartNoAxesCombined, ChevronRight, Compass, Database, LayoutDashboard, Menu, Plus, RefreshCw, Search, ShieldCheck, X } from "lucide-react";
+import { ArrowUpRight, BookOpen, ChartNoAxesCombined, ChevronRight, Compass, Database, LayoutDashboard, Menu, Plus, RefreshCw, Search, ShieldCheck, Star, X } from "lucide-react";
 import type { PublicationIndex } from "../../../shared/publications.ts";
 import { publishedHref } from "../../../shared/publications.ts";
 import { api } from "../api.ts";
@@ -8,17 +8,47 @@ import { useAuth } from "../auth.tsx";
 import { Button, Spinner } from "../ui.tsx";
 import { AccountMenu } from "./AccountMenu.tsx";
 import { WorkspaceThemeControl } from "../workspace/WorkspaceTheme.tsx";
+import { addRecent, catalogEntries, parsePreferences, preferenceKey, reconcilePreferences, searchCatalog, type PortalPreferences } from './portal-preferences.ts';
 import "../styles/portal.css";
 import "../next/next-product.css";
+import "../styles/portal-navigation.css";
 
-const PublicationContext = createContext<{ index: PublicationIndex | null; error: string; refresh(): Promise<void> }>({ index: null, error: "", refresh: async () => {} });
+const PublicationContext = createContext<{ index: PublicationIndex | null; error: string; refresh(): Promise<void>; recordRecent(id: string): void }>({ index: null, error: "", refresh: async () => {}, recordRecent: () => {} });
 export const usePublications = () => useContext(PublicationContext);
 
 export function PortalShell() {
   const { user } = useAuth();
+  return <AccountPortal key={user?.id} />;
+}
+function AccountPortal() {
+  const { user } = useAuth();
   const location = useLocation();
   const [params] = useSearchParams();
   const [index, setIndex] = useState<PublicationIndex | null>(null), [error, setError] = useState("");
+  const storageKey = user ? preferenceKey(user.id) : null;
+  const [prefs, setPrefs] = useState<PortalPreferences>(() => {
+    try { return parsePreferences(storageKey ? localStorage.getItem(storageKey) : null); } catch { return parsePreferences(null); }
+  });
+  const [storageError, setStorageError] = useState('');
+  const [searchOpen, setSearchOpen] = useState(false);
+  const [query, setQuery] = useState('');
+  const searchInput = useRef<HTMLInputElement>(null);
+  useEffect(() => {
+    if (!storageKey) return;
+    try { localStorage.setItem(storageKey, JSON.stringify(prefs)); setStorageError(''); }
+    catch { setStorageError('浏览器无法保存偏好；本次会话仍可使用。'); }
+  }, [prefs, storageKey]);
+  useEffect(() => {
+    const key = (event: KeyboardEvent) => {
+      if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k' && !document.querySelector('.viewer-stage.is-fullscreen') && !searchInput.current?.closest('[inert]')) {
+        event.preventDefault(); setSearchOpen(true); searchInput.current?.focus();
+      }
+    };
+    window.addEventListener('keydown', key); return () => window.removeEventListener('keydown', key);
+  }, []);
+  const recordRecent = useCallback((id: string) => {
+    if (index?.menus.some(m => m.reportId === id)) setPrefs(old => ({ ...old, recent: addRecent(old.recent, id) }));
+  }, [index]);
   const [mobileOpen, setMobileOpen] = useState(false);
   const toggle = useRef<HTMLButtonElement>(null);
   const side = useRef<HTMLElement>(null);
@@ -26,17 +56,17 @@ export function PortalShell() {
   const [mobile, setMobile] = useState(() => matchMedia("(max-width: 760px)").matches);
   const refresh = useCallback(async () => {
     const seq = ++generation.current;
-    try { const data = await api.publications(); if (seq === generation.current) { setIndex(data); setError(""); } }
-    catch(e) { if (seq === generation.current) setError(e instanceof Error ? e.message : "目录暂时不可用"); }
+    try { const data = await api.publications(); if (seq === generation.current) { setIndex(data); setPrefs(old => reconcilePreferences(old, data.menus)); setError(""); } }
+    catch(e) { if (seq === generation.current) { setIndex(null); setError(e instanceof Error ? e.message : "目录暂时不可用"); } }
   }, []);
   useEffect(() => { void refresh(); const poll = setInterval(() => void refresh(), 30000); const on = () => void refresh(); window.addEventListener("cc:publications", on); return () => { generation.current++; clearInterval(poll); window.removeEventListener("cc:publications", on); }; }, [user?.id, refresh]);
-  useEffect(() => setMobileOpen(false), [location.pathname, location.search]);
+  useEffect(() => { setMobileOpen(false); setSearchOpen(false); setQuery(""); }, [location.pathname, location.search]);
   useEffect(() => { const m = matchMedia("(max-width: 760px)"); const change = () => { setMobile(m.matches); setMobileOpen(false); }; m.addEventListener("change", change); return () => m.removeEventListener("change", change); }, []);
   useEffect(() => {
     if (!mobileOpen) return;
     side.current?.querySelector<HTMLElement>("a")?.focus();
     const key = (e: KeyboardEvent) => {
-      if(e.key === "Escape") { setMobileOpen(false); toggle.current?.focus(); }
+      if(e.key === "Escape") { setMobileOpen(false); requestAnimationFrame(() => toggle.current?.focus()); }
       if(e.key === "Tab") {
         const items = side.current?.querySelectorAll<HTMLElement>('a[href],button:not([disabled]),select,input');
         if (!items?.length) return;
@@ -59,28 +89,44 @@ export function PortalShell() {
       { label: "访问与协作", en: "Access", to: "/workspace?section=users", icon: ShieldCheck, active: section === "users" },
     ] : []),
   ];
-  return <PublicationContext.Provider value={{ index, error, refresh }}>
-    <div className="next-shell">
-      {mobileOpen && <button className="next-scrim" aria-label="关闭导航" onClick={() => setMobileOpen(false)} />}
-      <aside ref={side} className={`next-rail ${mobileOpen ? "is-open" : ""}`} inert={mobile && !mobileOpen} aria-label="主导航">
+  const results = searchCatalog(index?.menus ?? [], query);
+  const closeMobile = () => { setMobileOpen(false); requestAnimationFrame(() => toggle.current?.focus()); };
+  const quickLinks = (label: string, ids: string[]) => {
+    const entries = catalogEntries(index?.menus ?? [], ids);
+    return entries.length > 0 && <section className="next-quick"><h2>{label}</h2>{entries.slice(0, 5).map(m => <Link key={m.reportId} to={publishedHref(m.reportId, m.startPageId)}>{m.name}</Link>)}</section>;
+  };
+  return <PublicationContext.Provider value={{ index, error, refresh, recordRecent }}>
+    <div className={`next-shell ${prefs.collapsed ? "nav-collapsed" : ""} ${prefs.compact ? "density-compact" : ""}`}>
+      {mobileOpen && <button className="next-scrim" aria-label="关闭导航" onClick={closeMobile} />}
+      <aside id="global-navigation" ref={side} className={`next-rail ${mobileOpen ? "is-open" : ""}`} inert={mobile && !mobileOpen} aria-label="主导航">
+        {mobile && <button className="next-drawer-close" onClick={closeMobile} aria-label="关闭主导航"><X size={18}/></button>}
         <Link className="next-brand" to="/"><span className="next-mark"><ChartNoAxesCombined size={23} /></span><span>CustomCharts<small>NEXT / 数据决策空间</small></span></Link>
         <div className="next-space"><span className="next-space-avatar">{user?.displayName?.slice(0,1) || "C"}</span><span>{user?.displayName || "我的空间"}<small>{user?.role === "editor" ? "管理员工作空间" : "授权协作空间"}</small></span></div>
         <nav className="next-primary-nav">{links.map(({icon:Icon,...l}) => <Link key={l.to} to={l.to} aria-current={l.active ? "page" : undefined} className={l.active ? "active" : ""}><Icon size={18} /><span>{l.label}</span><small>{l.en}</small></Link>)}</nav>
+        {quickLinks('已收藏', prefs.starred)}
+        {quickLinks('最近打开', prefs.recent)}
         <div className="next-rail-label">已发布视图 <span>{index?.menus.length ?? "—"}</span></div>
         <nav className="next-published-nav" aria-label="已发布看板">
           {!index && !error && <Spinner />}
-          {index?.menus.map(m => <Link key={m.reportId} to={publishedHref(m.reportId,m.startPageId)} aria-current={location.pathname === `/view/${m.reportId}` ? "page" : undefined}><ChartNoAxesCombined size={16}/><span>{m.name}</span><ChevronRight size={13}/></Link>)}
+          {index?.menus.map(m => <div className="next-report-link" key={m.reportId}><Link to={publishedHref(m.reportId,m.startPageId)} aria-current={location.pathname === `/view/${m.reportId}` ? "page" : undefined}><ChartNoAxesCombined size={16}/><span>{m.name}</span><ChevronRight size={13}/></Link><button aria-label={`${prefs.starred.includes(m.reportId) ? "取消收藏" : "收藏"} ${m.name}`} aria-pressed={prefs.starred.includes(m.reportId)} onClick={() => setPrefs(old => ({ ...old, starred: old.starred.includes(m.reportId) ? old.starred.filter(id => id !== m.reportId) : addRecent(old.starred, m.reportId) }))}><Star size={15}/></button></div>)}
           {index?.menus.length === 0 && <p>发布后的授权看板会出现在这里。</p>}
           {error && <div className="next-inline-error" role="alert">目录暂时不可用<Button size="sm" onClick={() => void refresh()}>重试</Button></div>}
         </nav>
-        <div className="next-rail-footer"><WorkspaceThemeControl/><AccountMenu/></div>
+        <div className="next-rail-footer"><label className="next-density">显示密度<select aria-label="显示密度" value={prefs.compact ? 'compact' : 'comfortable'} onChange={e => setPrefs(old => ({ ...old, compact: e.target.value === 'compact' }))}><option value="compact">紧凑</option><option value="comfortable">舒适</option></select></label><small role="status">{storageError || '收藏、最近打开和显示偏好仅保存在此账号、此浏览器。'}</small><WorkspaceThemeControl/><AccountMenu/></div>
       </aside>
       <div className="next-stage" inert={mobile && mobileOpen}>
         <header className="next-topbar">
-          <button ref={toggle} className="next-mobile-menu" aria-label="打开主导航" aria-expanded={mobileOpen} onClick={() => setMobileOpen(true)}><Menu size={20}/></button>
+          <button ref={toggle} className="next-mobile-menu" aria-label={mobile ? "打开主导航" : prefs.collapsed ? "展开主导航" : "收起主导航"} aria-controls="global-navigation" aria-expanded={mobile ? mobileOpen : !prefs.collapsed} onClick={() => mobile ? setMobileOpen(true) : setPrefs(old => ({ ...old, collapsed: !old.collapsed }))}><Menu size={20}/></button>
           <div className="next-breadcrumb">工作空间 <ChevronRight size={13}/><strong>{title}</strong></div>
-          <span className="next-topnote"><span/>权限内实时分析</span>
-          <Link className="next-help-link" to="/">探索首页 <ArrowUpRight size={13}/></Link>
+          <div className="next-global-search" onBlur={e => { if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setSearchOpen(false); }} onKeyDown={e => { if (e.key === 'Escape') { e.stopPropagation(); searchInput.current?.focus(); setSearchOpen(false); } }}>
+            <div className="next-search"><Search size={16}/><input ref={searchInput} aria-label="全局搜索已发布看板" aria-controls="global-search-results" aria-expanded={searchOpen} placeholder="搜索看板 / 页面 · Ctrl K" value={query} onFocus={() => setSearchOpen(true)} onChange={e => { setQuery(e.target.value); setSearchOpen(true); }}/></div>
+            {searchOpen && <nav id="global-search-results" className="next-search-results" aria-label="搜索结果">
+              {!index ? <p>{error ? '目录暂时不可用，请重试。' : '正在加载授权目录…'}</p> : <>{results.slice(0, 20).map(m => <Link key={m.reportId} to={publishedHref(m.reportId, m.startPageId)}>{m.name}<small>{m.pages.length} 页</small></Link>)}{results.length === 0 && <p>没有匹配的已发布看板</p>}</>}
+              {results.length > 20 && <p>显示前 20 个结果，请输入更多关键词。</p>}
+              {error && <button onClick={() => void refresh()}>重试目录</button>}
+              <button onClick={() => { searchInput.current?.focus(); setSearchOpen(false); }}>关闭搜索</button>
+            </nav>}
+          </div>
         </header>
         <main className="next-content"><Outlet/></main>
       </div>
@@ -99,8 +145,7 @@ export function PortalHome() {
   const menus = (index?.menus ?? []).filter(m => `${m.name} ${m.pages.map(p=>p.name).join(" ")}`.toLocaleLowerCase().includes(query.trim().toLocaleLowerCase()));
   const preferred = index?.menus.find(m => m.reportId === user?.homeReportId) ?? index?.menus[0];
   return <div className="next-page next-explore">
-    <div className="next-eyebrow">YOUR ANALYTICS, CONNECTED</div>
-    <section className="next-hero"><div><h1>从数据，<br/><span>找到下一步。</span></h1><p>从已发布的分析视图出发，观察变化、追踪原因，<br className="next-desktop-only"/>把每一次发现带回业务。</p><div className="next-hero-actions">{preferred && <Link className="btn btn-primary" to={publishedHref(preferred.reportId,preferred.startPageId)}>打开我的默认看板 <ArrowUpRight size={16}/></Link>}{index?.canWork && <Link className="btn" to="/workspace">进入设计空间 <Plus size={15}/></Link>}</div></div><aside className="next-hero-aside"><BookOpen size={28}/><span>你的分析目录</span><strong>{index ? index.menus.length : "—"}<small>个可访问看板</small></strong><p>只显示已发布且获授权的内容。<br/>数据来自各看板绑定的实际数据源。</p></aside></section>
+    <section className="next-explore-intro"><div><h1>探索看板</h1><p>已发布且获授权的分析视图</p></div><div className="next-hero-actions">{preferred && <Link className="btn btn-primary" to={publishedHref(preferred.reportId,preferred.startPageId)}>打开默认看板 <ArrowUpRight size={16}/></Link>}{index?.canWork && <Link className="btn" to="/workspace">设计空间 <Plus size={15}/></Link>}</div></section>
     <section className="next-library"><div className="next-section-head"><div><span className="next-eyebrow">EXPLORE LIBRARY</span><h2>已发布的分析视图</h2></div><div className="next-search"><Search size={17}/><input aria-label="搜索已发布看板" placeholder="搜索看板或页面…" value={query} onChange={e=>setQuery(e.target.value)}/>{query && <button aria-label="清除搜索" onClick={()=>setQuery("")}><X size={14}/></button>}</div></div>
       {error && <div role="alert" className="next-error">目录加载失败：{error}<Button onClick={()=>void refresh()}>重新加载</Button></div>}
       {!index && !error && <div className="next-empty"><Spinner/><p>正在读取可访问的分析目录…</p></div>}

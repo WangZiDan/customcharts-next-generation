@@ -102,3 +102,10 @@
 - 没有运行 Docker 三库 gate、SQL Server 实库、浏览器/截图、联网依赖审计或远端 Actions；不复用历史截图声称本轮通过。父任务负责当前提交真实 Chromium 与推广，仍待其实际记录。
 
 - 数据库复验补充：真实 Chromium 中 SQLite 3.53.4 连接成功，字段目录显示 sales_orders.order_date 为 DATE；[截图](docs/screenshots/2026-11-17/next/database-matrix/README.md)。仅为 SQLite 界面证据。
+
+
+## Stage 1 · 2026-11-17
+
+`npm run ci` 通过：259 tests，0 failed/skipped，lint/typecheck/build/runtime 通过。新增偏好/catalog 与成功阅读记录回归。实际 Chromium 在首个 UI assertion 之前因 socket 权限退出，**不是浏览器通过**。新增 `CC_BROWSER_NAVIGATION_TEST=1` 隔离合成验收模式，1440/1366/375 与截图待父任务执行；见 [详细记录](docs/ui-stage1-navigation.md)。
+
+- UI 阶段一整合验证：259 项常规测试通过；真实 Chromium 下导航专项 5 组通过（1440／1366／375px、折叠、目录与筛选、全屏、收藏持久化及搜索）。[前后与交互截图](docs/screenshots/2026-11-17/next/ui-stage1-navigation/README.md)。权限目录和失效偏好由单元回归覆盖；未宣称全部人工专项或移动画布自动重排。

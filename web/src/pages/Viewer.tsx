@@ -15,6 +15,7 @@ import { clearDataCache } from "../visuals/host.tsx";
 import { fmtTime } from "./Home.tsx";
 import "../styles/precision-viewer.css";
 import "../styles/next-reader.css";
+import { usePublications } from "./Portal.tsx";
 import { ReaderRail } from "./ReaderRail.tsx";
 import { replaceReaderFilter } from "./reader-state.ts";
 
@@ -29,12 +30,14 @@ export function Viewer() {
   const requestedPage = params.get("page");
   const [publishing, setPublishing] = useState(false);
   const { user } = useAuth();
+  const { index, recordRecent } = usePublications();
   const [report, setReport] = useState<PublishedReport | null>(null);
   const [error, setError] = useState("");
   const [refreshing, setRefreshing] = useState(false);
   // 自动刷新失败但仍保留着上次的内容时的提示
   const [stale, setStale] = useState("");
   const refreshNow = useRef<() => void>(() => {});
+  const recorded = useRef('');
   const [pageId, setPageId] = useState("");
   const [token, setToken] = useState(0);
   const [zoom, setZoom] = useState<Zoom>("fit");
@@ -50,6 +53,16 @@ export function Viewer() {
   const [pageContext, setPageContext] = useState<Record<string, FilterDef[]>>({});
   const [readerFilters, setReaderFilters] = useState<Record<string, FilterDef[]>>({});
   const [railOpen, setRailOpen] = useState(false);
+  const railToggle = useRef<HTMLButtonElement>(null);
+  const closeRail = () => { setRailOpen(false); railToggle.current?.focus(); };
+
+  useEffect(() => {
+    const key = `${user?.id}:${report?.id}`;
+    if (!review && report && recorded.current !== key && index?.menus.some(m => m.reportId === report.id)) {
+      recorded.current = key;
+      recordRecent(report.id);
+    }
+  }, [report, index, review, user?.id, recordRecent]);
 
   const restoreView = useCallback(() => {
     fullWanted.current = false;
@@ -165,6 +178,8 @@ export function Viewer() {
     restoreView();
     setZoom("fit");
     setReport(null);
+    recorded.current = "";
+    setRailOpen(false);
     setPageId("");
     setError("");
     setStale("");
@@ -224,7 +239,7 @@ export function Viewer() {
       clearDataCache();
       document.title = "CustomCharts";
     };
-  }, [id, review, exitFull, restoreView]);
+  }, [id, review, user?.id, exitFull, restoreView]);
 
   if (error) return (
     <div className="viewer-error" role="alert">
@@ -246,7 +261,14 @@ export function Viewer() {
 
   return (
     <div className="viewer viewer-workspace next-reader">
-      <header className="viewer-header">
+      <div ref={stage} className={`viewer-stage ${full ? "is-fullscreen" : ""}`} data-overlay-root={full ? "" : undefined} role={full ? "dialog" : "region"} aria-modal={full || undefined} aria-label={`${reportName}看板`}>
+        {stale && <div className="viewer-stale" role="status">
+          <CircleAlert size={14} aria-hidden="true" />
+          <span>数据刷新失败，当前显示的是上次成功加载的内容（{stale}）。系统会继续自动重试。</span>
+          <button type="button" onClick={() => refreshNow.current()} disabled={refreshing} aria-busy={refreshing}>{refreshing ? "正在重试…" : "立即重试"}</button>
+        </div>}
+        <div className="viewer-toolbar" aria-label="看板显示工具">
+      <div className="viewer-header">
         <div className="viewer-heading">
           {review && <IconButton label="返回设计工作台" onClick={() => nav("/workspace")}><ArrowLeft size={18} /></IconButton>}
           <div className="viewer-heading-copy">
@@ -279,16 +301,10 @@ export function Viewer() {
             }}>发布此设计</Button>
           )}
         </div>
-      </header>
-      <div ref={stage} className={`viewer-stage ${full ? "is-fullscreen" : ""}`} data-overlay-root={full ? "" : undefined} role={full ? "dialog" : "region"} aria-modal={full || undefined} aria-label={`${reportName}看板`}>
-        {stale && <div className="viewer-stale" role="status">
-          <CircleAlert size={14} aria-hidden="true" />
-          <span>数据刷新失败，当前显示的是上次成功加载的内容（{stale}）。系统会继续自动重试。</span>
-          <button type="button" onClick={() => refreshNow.current()} disabled={refreshing} aria-busy={refreshing}>{refreshing ? "正在重试…" : "立即重试"}</button>
-        </div>}
-        <div className="viewer-toolbar" aria-label="看板显示工具">
+      </div>
+
           <div className="viewer-page-switch">
-            <button type="button" className="reader-navigation-toggle" aria-expanded={railOpen} aria-controls="reader-navigation" onClick={() => setRailOpen(open => !open)}><PanelLeft size={15} /><span>目录与筛选{readerFilters[page?.id ?? ""]?.length ? ` · ${readerFilters[page!.id]!.length}` : ""}</span></button>
+            <button ref={railToggle} type="button" className="reader-navigation-toggle" aria-expanded={railOpen} aria-controls="reader-navigation" onClick={() => setRailOpen(open => !open)}><PanelLeft size={15} /><span>目录与筛选{readerFilters[page?.id ?? ""]?.length ? ` · ${readerFilters[page!.id]!.length}` : ""}</span></button>
             {report.doc.pages.length > 1 ? <label className="viewer-page-select">
               <select aria-label="当前看板页面" value={page?.id ?? ""} onChange={(e) => selectPage(e.target.value)}>
                 {report.doc.pages.map((p) => <option key={p.id} value={p.id}>{p.name}</option>)}
@@ -315,9 +331,10 @@ export function Viewer() {
           </div>
         </div>
         <div className={`reader-body ${railOpen ? "reader-rail-open" : ""}`}>
-          <div id="reader-navigation" className="reader-navigation">
+          <div id="reader-navigation" className="reader-navigation" hidden={!railOpen} onKeyDown={e => { if (e.key === 'Escape') { e.stopPropagation(); closeRail(); } }}>
+            <button className="reader-close" onClick={closeRail}>关闭目录与筛选</button>
             <ReaderRail report={report} pageId={page?.id ?? ""} userId={user?.id} review={review}
-              selectPage={next => { selectPage(next); setRailOpen(false); }}
+              selectPage={next => { selectPage(next); closeRail(); }}
               filters={readerFilters[page?.id ?? ""] ?? []}
               addFilter={filter => { if (page) setReaderFilters(old => ({ ...old, [page.id]: replaceReaderFilter(old[page.id] ?? [], filter) })); }}
               removeFilter={filterId => { if (page) setReaderFilters(old => ({ ...old, [page.id]: (old[page.id] ?? []).filter(filter => filter.id !== filterId) })); }}

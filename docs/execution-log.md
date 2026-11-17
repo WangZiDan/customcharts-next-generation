@@ -59,3 +59,8 @@
 - 先检查旧 wrapper 的 A/B 硬编码路径及 socket 启动限制，再用临时 wrapper 对当前树建立新合成 fixture。SQLite 11、MySQL 16、PG 12 独立检查通过；CI 253 通过、跟踪文件策略通过。服务和夹具已清理；只复用既有官方 runtime，未安装软件或接受 EULA。
 - SQL Server 未发现可用服务运行时；仅记录真实编译测试，不把未执行项写成成功。完整命令、日志位置、wrapper 摘要和复现步骤见 DATABASE_TEST_REPORT.md。
 - 本地仅文档提交，父任务保留真实 Chromium、截图、远端 CI 与 dev 推广职责。本任务无远端/生产操作。
+
+
+## Stage 1 UI Codex 委派 · 2026-11-17
+
+实际 Codex 委派实现于隔离 detached worktree `customcharts-next-ui`；基线树 `7329e57e55a46b7427b625315e6b97d53d277311`。使用已授权现有 Pro Codex；未另开 Work、未购买额外 Credits/增补、未引入付费服务；可归因额度/账单无法核实。未调用子代理。实现/259 项 CI/浏览器 socket 阻塞详见 [任务记录](ui-stage1-navigation.md)。本任务只本地提交；父任务负责截图验收和集成。

@@ -70,3 +70,7 @@ Output also includes `old-success-pending.jpg`, `old-failure-pending.jpg` and `r
 After parent execution, inspect images and copy only real synthetic UI captures into `docs/screenshots/2026-11-17/next/connection-recovery/`, recording exact commit/tree, browser version, commands and result. Add actual links to CHANGELOG and TEST_REPORT only then. This authored procedure is not screenshot evidence or dev promotion.
 
 实际验证已完成：见 [连接探测前后和重试截图](screenshots/2026-11-17/next/connection-recovery/README.md)。
+
+## Stage 1 navigation mode
+
+`CC_BROWSER_NAVIGATION_TEST=1 npm run test:browser` uses the existing disposable fixture and real published dashboard. It verifies 1440/1366/375 navigation, optional reader rail, fullscreen, focus, catalog search, and local star/density persistence. It saves one initial dashboard image per viewport. Current task execution stopped before UI assertions at Chromium's restricted socket startup. Run from native desktop terminal; see [exact scope, evidence limits and manual checklist](ui-stage1-navigation.md). This does not supersede the original editor or connection modes.
