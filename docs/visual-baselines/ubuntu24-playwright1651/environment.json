@@ -1,0 +1,29 @@
+{
+  "environment": {
+    "os": "VERSION_ID=\"24.04\"\nID=ubuntu",
+    "node": "v24.22.1",
+    "playwright": "1.65.1",
+    "browser": "159.0.8154.6",
+    "fontSha256": "fb0970bef19c5c6edf782b18904386f50b0d503ff4b720e533d79726ef1455a6",
+    "fontFileCount": 88,
+    "rendering": {
+      "locale": "zh-CN",
+      "timezone": "UTC",
+      "colorScheme": "light",
+      "dpr": 1,
+      "reducedMotion": "reduce"
+    },
+    "status": "Ubuntu24 matching-browser candidate; requires visual review"
+  },
+  "diagnostics": {
+    "runnerImage": "20261111.370.1"
+  },
+  "generatedFrom": "1632e5199800fa6522409ce2d0562ddfa6f958df",
+  "review": "reviewed",
+  "reviewEvidence": {
+    "workflowRun": 44111868624,
+    "artifactSha256": "fb4d43d1c3e9c2e131fae5ca8079f96c1e00cac06d44ae83bbe158b00df63910",
+    "sourceTree": "db7048358b8bca269afdb6c6a436eb1a0cae872e",
+    "inspection": "Both unaltered PNG regions opened and visually checked, including actual selected filter chips, locking and clear control."
+  }
+}

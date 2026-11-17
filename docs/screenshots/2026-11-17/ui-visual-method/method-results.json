@@ -1,0 +1,79 @@
+{
+  "status": "LOCAL FALLBACK METHOD PROOF ONLY. No approved Ubuntu goldens or hosted visual gate.",
+  "generation": {
+    "startTime": "2026-11-17T15:01:43.109Z",
+    "duration": 14178.015000000001,
+    "expected": 2,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "comparison": {
+    "startTime": "2026-11-17T15:01:57.803Z",
+    "duration": 13959.089,
+    "expected": 2,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "results": [
+    {
+      "title": "dense desktop navigation golden",
+      "project": "desktop1440",
+      "status": "passed",
+      "durationMs": 5398,
+      "environment": [
+        {
+          "environment": {
+            "os": "VERSION_ID=\"13\"\nID=debian",
+            "node": "v24.22.1",
+            "playwright": "1.65.1",
+            "browser": "156.0.8078.79",
+            "fontSha256": "42ebaf525795976c7b7fa3bbd5f1861c41c4848ecf316367e1dffb249c32cc51",
+            "fontFileCount": 557,
+            "rendering": {
+              "locale": "zh-CN",
+              "timezone": "UTC",
+              "colorScheme": "light",
+              "dpr": 1,
+              "reducedMotion": "reduce"
+            },
+            "status": "LOCAL METHOD CHECK ONLY; not approved goldens"
+          },
+          "diagnostics": {
+            "runnerImage": "local-not-hosted"
+          }
+        }
+      ]
+    },
+    {
+      "title": "mobile active filter controls golden",
+      "project": "mobile375",
+      "status": "passed",
+      "durationMs": 6695,
+      "environment": [
+        {
+          "environment": {
+            "os": "VERSION_ID=\"13\"\nID=debian",
+            "node": "v24.22.1",
+            "playwright": "1.65.1",
+            "browser": "156.0.8078.79",
+            "fontSha256": "42ebaf525795976c7b7fa3bbd5f1861c41c4848ecf316367e1dffb249c32cc51",
+            "fontFileCount": 557,
+            "rendering": {
+              "locale": "zh-CN",
+              "timezone": "UTC",
+              "colorScheme": "light",
+              "dpr": 1,
+              "reducedMotion": "reduce"
+            },
+            "status": "LOCAL METHOD CHECK ONLY; not approved goldens"
+          },
+          "diagnostics": {
+            "runnerImage": "local-not-hosted"
+          }
+        }
+      ]
+    }
+  ]
+}

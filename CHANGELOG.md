@@ -326,3 +326,16 @@ CH-07原生门禁纠错：修复草稿排名查询参数被省略与即时查询
 - 新增文件路径/符号链接隔离单测，服务只读取已构建组件目录，不启动业务 API，不产生费用。原 Python 28 项组件套件保持不变。
 - 本地原生运行：应用 CI 356/356、运行时验证、组件构建/依赖契约、路径隔离 1/1、Node 浏览器 4/4 通过，全量依赖审计 0。远程 Actions 仍须推送后核验，未声称已运行。
 - [实际弹窗](docs/screenshots/2026-11-17/catalog-hosted-gate/dialog-open.jpg) · [375px 深色搜索](docs/screenshots/2026-11-17/catalog-hosted-gate/library-dark-375.jpg) · [测试范围及可复现视觉基线建议](docs/STORYBOOK_HOSTED_GATE.md)。截图差异门禁仅有建议，未标为已实现。
+
+## 2026-11-17 — Bounded visual-regression method
+
+- Added separate actual screenshot assertions for dense desktop navigation and narrow active-filter controls, preserving functional browser tests and task screenshots.
+- Fail-closed official environment/review fingerprint; default comparisons cannot create or update snapshots. Controlled Ubuntu artifact-generation/review procedure documented, not activated in CI here.
+- Explicit Debian/system-browser local method:2 generated and2 compared successfully. Fallback golden files remain ignored; [actual evidence and limitations](UI_TEST_REPORT.md). No approved Ubuntu goldens or hosted visual-pass claim.
+
+### Scoped Ubuntu visual baseline candidate generation
+- Added a read-only candidate job restricted to `feature/ui-visual-baseline`; ordinary AI/dev/main/PR events cannot regenerate goldens.
+- Pinned official actions, exact Node and lockfile browser, environment/font drift fingerprints, three-day allowlisted artifacts with source provenance. Candidates require separate technical visual review before a normal comparison gate.
+- Local YAML/security-shape checks, shell syntax and lint pass; hosted execution is not yet claimed.
+
+- Visual CI: approved two genuine Ubuntu Chromium regions (desktop navigation, mobile active filters) from the pinned browser; default comparisons are read-only and can retain failure-only expected/actual/diff screenshots. See [operating guide](docs/ui-visual-baselines.md).

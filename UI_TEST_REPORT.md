@@ -95,3 +95,22 @@ Exact integrated run (released business-regression baseline): **13 Playwright pa
 - [Before/after screenshots, exact scope and sanitized machine evidence](docs/screenshots/2026-11-17/ui-shell-contrast/README.md). These current observations supersede the UI-F04 nine-node contrast defect list above, not its preserved historical evidence. Local validation does not claim GitHub/dev promotion.
 
 The exact combined post-Sankey run passed all **360** application checks and **16** real browser checks, with 2 expected non-desktop authoring skips. Evidence refreshed from that Chromium. No broader manual WCAG verification is claimed.
+
+## Bounded visual-comparison method (Ubuntu goldens pending)
+
+Separate `npm run test:ui:visual` adds real `toHaveScreenshot` comparisons for dense1440 navigation and375 active filter controls. No dependencies, runtime code or workflows changed. Animation/caret suppression, document-font readiness, stable real-query assertions and a zero-differing-pixel limit are configured; there are no masked controls. This is a focused slice, not whole-product visual coverage.
+
+**Actual local method validation:** explicitly separate Debian13/system-Chromium fallback generation2/2 passed14.2s; fresh comparison2/2 passed14.0s. The fallback expected images remain untracked under `.tmp/visual-fallback/`. [Method results](docs/screenshots/2026-11-17/ui-visual-method/method-results.json) and [actual navigation capture](docs/screenshots/2026-11-17/ui-visual-method/navigation-actual.png), [actual filter-controls capture](docs/screenshots/2026-11-17/ui-visual-method/filter-controls-actual.png) are task evidence only, not accepted Ubuntu goldens.
+
+Build/typecheck/lint and356 existing Node tests passed. No approved Ubuntu24.04 pinned-browser baselines exist yet; official visual gate is **not ready or passed**. The official mode rejects other OS/browser, missing/unreviewed manifests and Node/font/render-setting drift. Runner image build is diagnostic only. Snapshot auto-update is disabled; explicit candidate mode plus --update-snapshots=all is required for generation. [Controlled private CI branch generation/artifact/review procedure](docs/ui-visual-baselines.md) is provided for root integration. No .github workflow files were edited and main remains untouched.
+
+## 2026-11-17 — scoped hosted visual candidate workflow (local validation)
+
+- Added only `.github/workflows/ui-visual-candidate.yml`; existing UI workflow is unchanged. Runs on pushes to the exact temporary `feature/ui-visual-baseline` branch only, with read-only contents permission and three upstream-verified full-SHA actions.
+- YAML parsed with Python PyYAML; assertions passed for trigger, permissions, action pins, fail behavior, three-day artifact retention and no stored checkout credentials. Every shell block passed `bash -n`; `npm run lint` passed. No new browser run is claimed: application and visual test source are unchanged from the genuine 2-generation/2-comparison method evidence above.
+- Artifact allowlist includes two PNGs, candidate environment manifest, exact source commit/tree and source-file hashes. No database, trace, auth storage or logs uploaded. No CI-generated automatic review or baseline commit.
+- Hosted Ubuntu execution, artifact download, visual review and official comparison gate remain pending root integration. No push, main change, production deployment or purchase occurred.
+
+## Reviewed visual baselines
+
+An actual Ubuntu 24.04 GitHub Actions candidate captured two review regions with the lockfile-matched Playwright Chromium. The two PNGs, compatibility manifest, exact SHA/tree and package/test source hashes were verified and visually reviewed. Default CI comparison does not update snapshots and must pass on its own release commit. Local fallback assets were not accepted. [Provenance and scope](docs/ui-visual-baselines.md).

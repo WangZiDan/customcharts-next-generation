@@ -30,3 +30,19 @@ jobs:
         run: npm run test:storybook
       - name: Run owned synthetic SQLite UI checks
         run: npm run test:ui
+      - name: Compare reviewed desktop and mobile image baselines
+        id: visual_compare
+        env:
+          TZ: UTC
+        run: npm run test:ui:visual
+      - name: Attach only failed visual comparison images
+        if: ${{ failure() && steps.visual_compare.outcome == 'failure' }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: ui-visual-diff-${{ github.run_attempt }}
+          path: |
+            .tmp/ui-visual-results/**/*-actual.png
+            .tmp/ui-visual-results/**/*-expected.png
+            .tmp/ui-visual-results/**/*-diff.png
+          retention-days: 3
+          if-no-files-found: ignore
