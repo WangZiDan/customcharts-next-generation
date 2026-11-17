@@ -50,6 +50,7 @@ import { queryVisual, type QueryOpts } from "./engine/visual.ts";
 import { createQueryBudget, QueryBusyError } from "./engine/query-budget.ts";
 import {
   getStore,
+  publishedDatasource,
   type Store,
   type StoredDataSource,
   type StoredReport,
@@ -102,8 +103,6 @@ const COOKIE = process.env.CC_SESSION_COOKIE_NAME || "cc_session";
 if (!/^cc_session(?:_[a-z0-9]{1,24})?$/.test(COOKIE))
   throw new Error("CC_SESSION_COOKIE_NAME must be cc_session or cc_session_<lowercase suffix>");
 const KINDS: DbKind[] = ["postgres", "mssql", "mysql", "sqlite"];
-const publishedDatasource = (r: StoredReport): string =>
-  r.published?.datasourceId ?? r.datasourceId;
 
 function validateModelMeasures(model: unknown): asserts model is ModelDoc {
   if (!model || typeof model !== "object")
@@ -900,7 +899,7 @@ export function registerRoutes(
     return u;
   };
   const safePublished = (u: StoredUser, r: StoredReport) => {
-    const a = accessStore.effective(u, r);
+    const a = accessStore.effective(u, r, "published");
     return {
       access: a,
       doc: presentationDoc(scopedDoc(r.published!.doc, r.published!.model, a)),
@@ -1459,7 +1458,7 @@ export function registerRoutes(
       const current = requireUser(req);
       const latest = getReport(report.id);
       if (current.id !== user.id || current.role !== user.role ||
-          JSON.stringify(accessStore.effective(current, latest)) !== scope ||
+          JSON.stringify(accessStore.effective(current, latest, mode)) !== scope ||
           (mode === "published" && !latest.published) || selection(latest) !== selected)
         throw new HttpError(409, "查询期间设计、发布版本或权限已变化，请刷新后重试", "query_context_changed");
     };
@@ -1573,8 +1572,9 @@ export function registerRoutes(
     let model: ModelDoc;
     let visual;
     let base: FilterDef[];
-    const effective = accessStore.effective(u, r);
-    if (b.mode === "draft") {
+    const mode = b.mode === "draft" ? "draft" : "published";
+    const effective = accessStore.effective(u, r, mode);
+    if (mode === "draft") {
       if (!effective.actions.some((a) => a === "design" || a === "publish"))
         throw new HttpError(403, "没有草稿预览权限");
       if (effective.pageIds && !effective.pageIds.includes(b.pageId))
@@ -1628,9 +1628,9 @@ export function registerRoutes(
     if ([...base, ...extra].some((f) => deniedField(effective, f.field)))
       throw new HttpError(403, "不能使用无权限字段筛选");
     return executeReportQuery(req, u, r,
-      b.mode === "draft" ? r.datasourceId : publishedDatasource(r),
+      mode === "draft" ? r.datasourceId : publishedDatasource(r),
       effective, model, visual, [...base, ...extra],
-      queryResponseGuard(req, u, r, b.mode === "draft" ? "draft" : "published", effective),
+      queryResponseGuard(req, u, r, mode, effective),
       typeof b.search === "string" ? b.search.slice(0, 200) : undefined,
       { drill, exportRows, childParent: b.childParent },
     );

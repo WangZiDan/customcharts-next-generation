@@ -1,6 +1,6 @@
 import type { FastifyInstance, FastifyRequest } from "fastify";
 import type { AccessStore } from "../access.ts";
-import type { StoredReport, StoredUser } from "../store.ts";
+import { publishedDatasource, type StoredReport, type StoredUser } from "../store.ts";
 import { HttpError } from "../routes.ts";
 import { deniedField } from "../../../shared/access.ts";
 import {
@@ -28,10 +28,10 @@ export function registerRecordRoutes(
     const user = deps.requireUser(req),
       { id, sampleId } = req.params as { id: string; sampleId: string },
       r = deps.report(id),
-      access = deps.access.effective(user, r);
+      access = deps.access.effective(user, r, "published");
     if (
       !r.published ||
-      r.datasourceId !== TEXTILE_SOURCE.id ||
+      publishedDatasource(r) !== TEXTILE_SOURCE.id ||
       !access.actions.includes("view") ||
       !access.actions.includes(action)
     )

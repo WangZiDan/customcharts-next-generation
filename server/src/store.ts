@@ -55,6 +55,9 @@ export interface StoredReport {
   allowExport: boolean;
 }
 
+export const publishedDatasource = (report: StoredReport): string =>
+  report.published?.datasourceId ?? report.datasourceId;
+
 export interface Store {
   // 账号
   countUsers(): number;

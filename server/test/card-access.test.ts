@@ -547,4 +547,69 @@ describe("可设计颜色看板与权限隔离", () => {
       400,
     );
   });
+
+  it("发布的纺织看板在草稿切换数据源后仍按发布模型应用字段限制", async () => {
+    const original = accounts.getReport(board.id)!;
+    const p = structuredClone(policy);
+    p.grants[0]!.actions = ["view", "maintain", "export"];
+    p.grants[0]!.deniedFields = [{ table: "samples", column: "lab_a" }];
+    await updatePolicy(p);
+    const legacySnapshot = structuredClone(original);
+    delete legacySnapshot.published!.datasourceId;
+    accounts.saveReport(legacySnapshot);
+    accounts.saveDataSource({
+      id: "synthetic_alternate", name: "隔离测试连接", kind: "sqlite",
+      mode: "fields", secretEnc: null, createdAt: original.updatedAt, updatedAt: original.updatedAt,
+    });
+    try {
+      const changed = await req("PUT", `/api/reports/${board.id}/datasource`, admin, {
+        datasourceId: "synthetic_alternate",
+      });
+      assert.equal(changed.statusCode, 200, changed.body);
+      const draft = accounts.getReport(board.id)!;
+      assert.equal(draft.published!.datasourceId, "builtin_textile");
+      draft.model = { tables: [], relationships: [], measures: [] };
+      accounts.saveReport(draft);
+
+      const published = await req("GET", `/api/reports/${board.id}/published`, viewer);
+      assert.equal(published.statusCode, 200, published.body);
+      for (const table of ["samples", "measurements"]) {
+        const columns = published.json().model.tables.find((t: any) => t.id === table).columns;
+        assert.ok(!columns.some((c: any) => ["lab_a", "lch_c", "lch_h", "color"].includes(c.name)));
+      }
+      for (const exportRows of [false, true]) {
+        const result = await req("POST", "/api/query", viewer, {
+          reportId: board.id, mode: "published", pageId: "colors", visualId: "sample_cards", exportRows,
+        });
+        assert.equal(result.statusCode, 200, result.body);
+        assert.ok(result.json().main.rows.length > 0);
+        assert.ok(!result.json().main.fields.some((f: any) =>
+          ["lab_a", "lch_c", "lch_h", "color"].includes(f.field?.column)));
+      }
+      const record = await req("GET", `/api/reports/${board.id}/records/${sampleId}`, viewer);
+      assert.equal(record.statusCode, 200, record.body);
+      assert.equal(record.json().fields.lab_a, undefined);
+    } finally {
+      accounts.saveReport(original);
+    }
+  });
+
+  it("非纺织发布快照不因纺织草稿获得内置业务记录权限", async () => {
+    const original = accounts.getReport(board.id)!;
+    try {
+      const external = structuredClone(original);
+      external.published!.datasourceId = "synthetic_alternate";
+      accounts.saveReport(external);
+      const viewerAccount = accounts.getUser(userId)!;
+      assert.ok(access.effective(viewerAccount, external, "draft").deniedFields
+        .some((f) => f.column === "color"));
+      assert.ok(!access.effective(viewerAccount, external, "published").deniedFields
+        .some((f) => f.column === "color"));
+      const record = await req("GET", `/api/reports/${board.id}/records/${sampleId}`, viewer);
+      assert.equal(record.statusCode, 403, record.body);
+    } finally {
+      accounts.saveReport(original);
+    }
+  });
+
 });
