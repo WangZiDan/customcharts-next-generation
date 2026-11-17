@@ -25,6 +25,7 @@ import {
   isDimItem,
   type WellDef,
 } from "../../../shared/visuals.ts";
+import { expandGroups, groupOf, hasGroups, remapGroups, validGroupMove } from "./visual-groups.ts";
 import { layoutFlow } from "../canvas/flowLayout.ts";
 import type { SeriesInfo } from "../visuals/chartOption.ts";
 
@@ -188,10 +189,12 @@ export const useEditor = create<EditorState>((set, get) => ({
   set(patch) {
     const p: Partial<EditorState> = { ...patch };
     // 选中状态只有这一个入口：给了 selectedIds 就按它算 selectedId，只给 selectedId 就反过来补上 selectedIds
-    if (p.selectedIds)
+    if (p.selectedIds || "selectedId" in p) {
+      const now = get();
+      const page = now.doc.pages.find(page => page.id === (p.pageId ?? now.pageId));
+      p.selectedIds = expandGroups(page, p.selectedIds ?? (p.selectedId ? [p.selectedId] : []));
       p.selectedId = p.selectedIds.length === 1 ? p.selectedIds[0]! : null;
-    else if ("selectedId" in p)
-      p.selectedIds = p.selectedId ? [p.selectedId] : [];
+    }
     if (p.selectedLinkId) {
       p.selectedIds = [];
       p.selectedId = null;
@@ -208,9 +211,7 @@ export const useEditor = create<EditorState>((set, get) => ({
 /** 撤销后当前页、选中的视觉对象或连线可能已经不存在了 */
 function fixSelection(doc: ReportDoc, s: EditorState): Partial<EditorState> {
   const page = doc.pages.find((p) => p.id === s.pageId) ?? doc.pages[0];
-  const ids = s.selectedIds.filter((id) =>
-    page?.visuals.some((v) => v.id === id),
-  );
+  const ids = expandGroups(page, s.selectedIds);
   return {
     pageId: page?.id ?? "",
     selectedIds: ids,
@@ -456,7 +457,7 @@ export function updateVisual(
       const v = p.visuals.find((x) => x.id === id);
       if (v) {
         // 不要把 recipe 的返回值交给 immer：既改了草稿又返回值会被它当成错误
-        const position = v.positionLocked === true ? { x:v.x, y:v.y, w:v.w, h:v.h } : null;
+        const position = v.positionLocked === true || groupOf(p.visuals,v.id) ? { x:v.x, y:v.y, w:v.w, h:v.h } : null;
         recipe(v);
         if (position) Object.assign(v, position);
         return;
@@ -468,7 +469,7 @@ export function updateVisual(
 export function removeVisuals(ids: string[]): void {
   if (!ids.length) return;
   const s = useEditor.getState();
-  const dead = new Set(ids);
+  const dead = new Set(expandGroups(currentPage(s),ids));
   s.change((d) => {
     for (const p of d.doc.pages) {
       if (!p.visuals.some((v) => dead.has(v.id))) continue;
@@ -560,6 +561,7 @@ export function pasteVisuals(
       idMap.set(src.id, copy.id);
       return copy;
     });
+  remapGroups([...srcs].sort((a,b) => a.z-b.z), copies, () => uid("group"));
   const newLinks = links
     .filter((l) => idMap.has(l.from.id) && idMap.has(l.to.id))
     .map((l): LinkDef => ({
@@ -592,6 +594,24 @@ export function setVisualPositionLock(ids: string[], locked: boolean): void {
   });
 }
 
+/** Non-nested selection groups retain independent visual IDs, queries and geometry. */
+export function groupSelection(): boolean {
+  const s=useEditor.getState(), page=currentPage(s), ids=expandGroups(page,s.selectedIds);
+  if (!page || ids.length<2) return false;
+  const picked=page.visuals.filter(v=>ids.includes(v.id));
+  const existing=groupOf(page.visuals,picked[0]!.id);
+  if (existing && picked.every(v=>v.groupId===existing)) return false;
+  const id=uid("group");
+  s.change(d=>{ for(const v of d.doc.pages.find(p=>p.id===page.id)!.visuals) if(ids.includes(v.id)) v.groupId=id; });
+  s.set({selectedIds:ids}); return true;
+}
+export function ungroupSelection(): boolean {
+  const s=useEditor.getState(), page=currentPage(s), ids=expandGroups(page,s.selectedIds);
+  if(!page || !ids.some(id=>groupOf(page.visuals,id))) return false;
+  s.change(d=>{ for(const v of d.doc.pages.find(p=>p.id===page.id)!.visuals) if(ids.includes(v.id)) delete v.groupId; });
+  s.set({selectedIds:ids}); return true;
+}
+
 export function moveVisuals(
   changes: { id: string; x: number; y: number; w?: number; h?: number }[],
   coalesce?: string,
@@ -600,6 +620,7 @@ export function moveVisuals(
   const s = useEditor.getState();
   const page = currentPage(s);
   if (!page) return;
+  if (!validGroupMove(page.visuals, changes)) return;
   const byId = new Map(changes.map((c) => [c.id, c]));
   // Mixed positioning is atomic: never distort a selected group around a locked member.
   if (page.visuals.some(v => byId.has(v.id) && v.positionLocked === true)) return;
@@ -620,7 +641,7 @@ export type AlignMode =
 
 export function alignVisuals(mode: AlignMode): void {
   const vs = selectedVisuals(useEditor.getState());
-  if (vs.length < 2) return;
+  if (vs.length < 2 || hasGroups(vs)) return;
   const left = Math.min(...vs.map((v) => v.x));
   const right = Math.max(...vs.map((v) => v.x + v.w));
   const top = Math.min(...vs.map((v) => v.y));
@@ -653,7 +674,7 @@ export function alignVisuals(mode: AlignMode): void {
 /** 等距分布：两头的不动，中间的排成间隔相等 */
 export function distributeVisuals(axis: "h" | "v"): void {
   const vs = selectedVisuals(useEditor.getState());
-  if (vs.length < 3) return;
+  if (vs.length < 3 || hasGroups(vs)) return;
   const pos = (v: Visual) => (axis === "h" ? v.x : v.y);
   const size = (v: Visual) => (axis === "h" ? v.w : v.h);
   const sorted = [...vs].sort((a, b) => pos(a) - pos(b));
@@ -841,7 +862,7 @@ export function autoLayoutFlow(dir: "LR" | "TB"): "ok" | "grown" | false {
   );
   const linked = new Set(used.flatMap((l) => [l.from.id, l.to.id]));
   const nodes = page.visuals.filter((v) => linked.has(v.id));
-  if (nodes.length < 2 || nodes.some(v => v.positionLocked === true)) return false;
+  if (nodes.length < 2 || nodes.some(v => v.positionLocked === true || groupOf(page.visuals,v.id))) return false;
   const edges = used.map((l) => ({ id: l.id, from: l.from.id, to: l.to.id }));
   const sizeOf = new Map(nodes.map((n) => [n.id, n]));
   const MARGIN = 8;
@@ -1070,6 +1091,7 @@ export function duplicatePage(id: string): void {
       if (b.link?.pageId === src.id) b.link.pageId = copy.id;
     return c;
   });
+  remapGroups(src.visuals, copy.visuals, () => uid("group"));
   copy.links = (copy.links ?? []).flatMap((l) =>
     idMap.has(l.from.id) && idMap.has(l.to.id)
       ? [

@@ -1,0 +1,45 @@
+import assert from 'node:assert/strict';
+import {test} from 'node:test';
+import Fastify from 'fastify';
+import cookie from '@fastify/cookie';
+import {mkdtempSync,rmSync} from 'node:fs';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
+import {SqliteStore} from '../src/store.ts';
+import {AccessStore} from '../src/access.ts';
+import {HttpError,registerRoutes} from '../src/routes.ts';
+import {sha256} from '../src/crypto.ts';
+import {seedManufacturingDb} from '../../scripts/seed-manufacturing-db.ts';
+import {openDriver} from '../src/db/drivers.ts';
+import {parseConnString} from '../src/db/connstring.ts';
+import {clearQueryCache} from '../src/engine/run.ts';
+import type {ModelDoc,Visual} from '../../shared/types.ts';
+test('group metadata saves/reopens/publishes without changing geometry, aggregate results or mandatory ACL',async()=>{
+ const root=mkdtempSync(join(tmpdir(),'cc-group-')),old=process.env.CC_EXTERNAL_SQLITE_DIR;process.env.CC_EXTERNAL_SQLITE_DIR=root;
+ seedManufacturingDb(join(root,'fixture.sqlite'));const driver=await openDriver(parseConnString('sqlite','fixture.sqlite'));
+ const store=new SqliteStore(':memory:'),acl=new AccessStore(':memory:'),app=Fastify();
+ try {
+ const tables=await driver.listTables(),cols=await driver.listColumns(tables);
+ const model:ModelDoc={tables:tables.filter(t=>t.name==='sales_orders').map(t=>({...t,id:t.name,x:0,y:0,columns:cols['main.'+t.name]!})),relationships:[],measures:[]};
+ const a:Visual={id:'a',groupId:'design-group',type:'card',x:20,y:20,w:200,h:100,z:1,filters:[],format:{},wells:{values:[{id:'count',kind:'column',field:{table:'sales_orders',column:'id'},agg:'countDistinct'}]}};
+ const b={...structuredClone(a),id:'b',x:250};const doc={filters:[],theme:{mode:'light' as const,palette:'default'},pages:[{id:'p',name:'Synthetic grouped',width:900,height:600,filters:[],visuals:[a,b]}]};
+ const user=store.createUser({username:'synthetic',displayName:'Synthetic',role:'editor',passwordHash:''});store.createSession(sha256('group-token'),user.id,new Date(Date.now()+300000).toISOString());
+ store.saveDataSource({id:'ds',name:'Synthetic',kind:'sqlite',database:'fixture.sqlite',secretEnc:null,mode:'fields',createdAt:'',updatedAt:''});
+ store.saveReport({id:'r',name:'Grouped synthetic',datasourceId:'ds',model,doc,rev:1,updatedAt:'',createdBy:user.id,published:null,publishedRev:null,publishedAt:null,visibility:'all',viewerIds:[],allowExport:false});
+ const grant={id:'g',subject:'user' as const,subjectId:user.id,actions:['view','design','publish'] as ('view'|'design'|'publish')[],pageIds:null,visualIds:null,hiddenBlockIds:[],deniedFields:[],filters:[]};
+ acl.savePolicy({reportId:'r',revision:0,enabled:true,grants:[grant]});
+ await app.register(cookie);app.setErrorHandler((e,_q,r)=>r.status(e instanceof HttpError?e.status:500).send({error:e instanceof Error?e.message:'error'}));registerRoutes(app,{store,accessStore:acl,driverFor:async()=>driver});
+ const request=(method:'GET'|'POST'|'PUT',url:string,payload?:any)=>app.inject({method,url,payload,cookies:{cc_session:'group-token'}});
+ assert.equal((await request('PUT','/api/reports/r',{model,doc})).statusCode,200);
+ assert.deepEqual((await request('GET','/api/reports/r')).json().doc,doc);
+ assert.equal((await request('POST','/api/reports/r/publish',{})).statusCode,200);
+ const published=(await request('GET','/api/reports/r/published')).json().doc;
+ assert.deepEqual(published.pages[0].visuals.map((v:Visual)=>[v.id,v.x,v.y,v.w,v.h]),[['a',20,20,200,100],['b',250,20,200,100]]);
+ const query=(id:string)=>request('POST','/api/query',{reportId:'r',pageId:'p',visualId:id,mode:'published',extra:[]});
+ assert.deepEqual((await query('a')).json().main.rows,[[3000]]);assert.deepEqual((await query('b')).json().main.rows,[[3000]]);
+ store.updateUser(user.id,{role:'viewer'});
+ acl.savePolicy({reportId:'r',revision:acl.policy('r')!.revision,enabled:true,grants:[{...grant,actions:['view'],visualIds:['a'],filters:[{id:'mandatory',field:{table:'sales_orders',column:'department_id'},op:'eq',values:[1]}]}]});
+ assert.equal((await request('GET','/api/reports/r/published')).json().doc.pages[0].visuals.length,1);
+ assert.deepEqual((await query('a')).json().main.rows,[[991]]);assert.notEqual((await query('b')).statusCode,200);
+ } finally {await app.close();store.close();acl.close();await driver.close();clearQueryCache();if(old===undefined)delete process.env.CC_EXTERNAL_SQLITE_DIR;else process.env.CC_EXTERNAL_SQLITE_DIR=old;rmSync(root,{recursive:true,force:true});}
+});

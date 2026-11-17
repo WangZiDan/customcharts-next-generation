@@ -86,3 +86,6 @@
   .precision-editor .rail { width: 52px; padding-inline: 4px; }
   .precision-editor .editor-panel-switches { padding-inline: 4px; gap: 0; }
 }
+
+.visual-group-badge { position:absolute; bottom:3px; right:6px; padding:2px 5px; border:1px solid var(--accent); border-radius:4px; font-size:10px; color:var(--accent); background:var(--panel); pointer-events:none; }
+.vframe.is-grouped.selected { outline-style:dashed; }

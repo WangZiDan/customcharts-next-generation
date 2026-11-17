@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import vm from 'node:vm';
 import { transformWithOxc } from 'vite';
+import { groupOf } from '../../web/src/editor/visual-groups.ts';
 import { VISUAL_LABELS } from '../../shared/visuals.ts';
 
 const transformed = await transformWithOxc(readFileSync(new URL('../../web/src/editor/StudioOutline.tsx', import.meta.url),'utf8'),'StudioOutline.tsx',{jsx:{runtime:'automatic'}});
@@ -17,6 +18,7 @@ function harness() {
  vm.runInNewContext(compiled,{exports,require:(name:string)=>{
   if(name==='react')return{useState:(value:any)=>{const n=index++;if(!(n in hooks))hooks[n]=value;return[hooks[n],(next:any)=>hooks[n]=typeof next==='function'?next(hooks[n]):next];}};
   if(name==='react/jsx-runtime')return{jsx:(type:any,props:any)=>({type,props}),jsxs:(type:any,props:any)=>({type,props})};
+  if(name==='./visual-groups.ts')return{groupOf};
   if(name==='../../../shared/visuals.ts')return{VISUAL_LABELS};
   if(name==='../visuals/host.tsx')return{autoTitle:()=> 'Chart'};
   if(name==='./store.ts')return{useEditor:(fn:any)=>fn(state),addPage:()=>added++};

@@ -16,6 +16,7 @@ import type {
 } from "react";
 import { api } from "../api.ts";
 import { resetTemporaryPage } from "./reset-page.ts";
+import { expandGroups, groupOf, toggleGroup } from "../editor/visual-groups.ts";
 import { FilterBar } from "./FilterBar.tsx";
 import type {
   FilterDef,
@@ -581,6 +582,8 @@ export function ReportCanvas({
     collapseOnClick: boolean,
   ) => {
     if (!edit || e.button !== 0) return;
+    if (dir && groupOf(page.visuals,v.id)) return;
+    if (!dir) { const expanded=new Set(expandGroups(page,moving.map(v=>v.id))); moving=page.visuals.filter(v=>expanded.has(v.id)); }
     const positionBlocked = moving.some(v => v.positionLocked === true);
     const target = e.target as HTMLElement;
     if (!dir) {
@@ -690,8 +693,8 @@ export function ReportCanvas({
         edit.onMove(
           group.map((g) => ({
             ...g,
-            x: Math.round(g.x + dx),
-            y: Math.round(g.y + dy),
+            x: moving.some(v=>groupOf(page.visuals,v.id)) ? g.x + Math.round(dx) : Math.round(g.x + dx),
+            y: moving.some(v=>groupOf(page.visuals,v.id)) ? g.y + Math.round(dy) : Math.round(g.y + dy),
           })),
           key,
         );
@@ -735,7 +738,7 @@ export function ReportCanvas({
     if (e.shiftKey) {
       // 按住 Shift 点：加进选中的一组，或从里面去掉
       edit.onSelect(
-        ids.includes(v.id) ? ids.filter((id) => id !== v.id) : [...ids, v.id],
+        toggleGroup(page,ids,v.id),
       );
       return;
     }
@@ -983,6 +986,7 @@ export function ReportCanvas({
                     edit && "editable",
                     selected && "selected",
                     edit && v.positionLocked === true && "position-locked",
+                    edit && groupOf(page.visuals,v.id) && "is-grouped",
                     selected && !single && "multi",
                     dropOn === v.id && "drop",
                     pending?.target?.id === v.id && "link-target",
@@ -1026,6 +1030,7 @@ export function ReportCanvas({
                   <ErrorBoundary label="这个视觉对象">
                     <VisualView visual={v} />
                   </ErrorBoundary>
+                  {edit && groupOf(page.visuals,v.id) && <span className="visual-group-badge" title="组合成员：点击选择整组，解组后可单独编辑">组合</span>}
                   {edit && v.positionLocked === true && <span className="position-lock-badge" title="位置已锁定，仍可选择和编辑内容">位置锁定</span>}
                   {dragging && selected && <div className="drag-shield" />}
                   {edit &&

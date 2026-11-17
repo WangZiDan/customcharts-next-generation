@@ -95,6 +95,8 @@ import {
   addVisual,
   addLibraryComponent,
   alignVisuals,
+  groupSelection,
+  ungroupSelection,
   autoLayoutFlow,
   columnOf,
   currentPage,
@@ -115,6 +117,7 @@ import {
   type EditorView,
 } from "./store.ts";
 
+import { groupOf, hasGroups } from "./visual-groups.ts";
 import "../styles/precision-editor.css";
 
 // 模型视图用到的连线图库比较大，切到模型视图时才加载
@@ -480,6 +483,7 @@ const ALIGNS: { mode: AlignMode; label: string; icon: React.ReactNode }[] = [
 
 function ArrangeMenu({ close }: { close: () => void }) {
   const count = useEditor((s) => s.selectedIds.length);
+  const grouped = useEditor(s => hasGroups(selectedVisuals(s)));
   const run = (fn: () => void) => () => {
     close();
     fn();
@@ -489,7 +493,7 @@ function ArrangeMenu({ close }: { close: () => void }) {
       const res = autoLayoutFlow(dir);
       if (!res)
         toast(
-          "无法整理：需要有效连线，且参与整理的对象不能锁定位置。请先解锁，或只选择未锁定的对象。",
+          "无法整理：需要有效连线，且参与整理的对象不能锁定位置或属于组合。请先解锁/解组，或选择其他对象。",
           "info",
         );
       else if (res === "grown") {
@@ -503,14 +507,14 @@ function ArrangeMenu({ close }: { close: () => void }) {
   return (
     <div className="menu arrange-menu">
       <div className="menu-title">
-        对齐{count < 2 && <span>先选中两个以上的对象</span>}
+        对齐{grouped ? <span>请先解组，避免改变组内相对位置</span> : count < 2 && <span>先选中两个以上的对象</span>}
       </div>
       <div className="menu-grid">
         {ALIGNS.map((a) => (
           <IconButton
             key={a.mode}
             label={a.label}
-            disabled={count < 2}
+            disabled={count < 2 || grouped}
             onClick={run(() => alignVisuals(a.mode))}
           >
             {a.icon}
@@ -519,17 +523,17 @@ function ArrangeMenu({ close }: { close: () => void }) {
       </div>
       <MenuItem
         icon={<AlignHorizontalSpaceAround size={14} />}
-        disabled={count < 3}
+        disabled={count < 3 || grouped}
         onClick={run(() => distributeVisuals("h"))}
-        hint={count < 3 ? "选三个以上" : undefined}
+        hint={grouped ? "请先解组" : count < 3 ? "选三个以上" : undefined}
       >
         横向等距
       </MenuItem>
       <MenuItem
         icon={<AlignVerticalSpaceAround size={14} />}
-        disabled={count < 3}
+        disabled={count < 3 || grouped}
         onClick={run(() => distributeVisuals("v"))}
-        hint={count < 3 ? "选三个以上" : undefined}
+        hint={grouped ? "请先解组" : count < 3 ? "选三个以上" : undefined}
       >
         纵向等距
       </MenuItem>
@@ -792,6 +796,8 @@ function ReportView() {
         <div className="ribbon">
           <button type="button" className="studio-compact-toggle" aria-expanded={outline} onClick={() => { setOutline(v => !v); if (window.innerWidth <= 900) setDock(null); }}>组件与图层</button>
           <span className="ribbon-sep" />
+          <button type="button" className="position-lock-toggle" disabled={selectedIds.length < 2 || !!page && selectedIds.every(id => groupOf(page.visuals,id) === groupOf(page.visuals,selectedIds[0]!)) && !!groupOf(page.visuals,selectedIds[0]!)} onClick={groupSelection} title="将所选组件作为一组选择和移动，不改变数据和布局">组合</button>
+          <button type="button" className="position-lock-toggle" disabled={!page || !selectedIds.some(id=>groupOf(page.visuals,id))} onClick={ungroupSelection} title="解除所选组合，保留组件和位置">取消组合</button>
           <button type="button" className="position-lock-toggle" disabled={!selectedIds.length} aria-pressed={!!selectedIds.length && selectedIds.every(id => page?.visuals.find(v => v.id === id)?.positionLocked === true)} onClick={() => {
             const allLocked = selectedIds.every(id => page?.visuals.find(v => v.id === id)?.positionLocked === true);
             setVisualPositionLock(selectedIds, !allLocked);

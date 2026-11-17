@@ -225,3 +225,9 @@ Validation: `npm run ci` passed (266 tests, 0 failures/skips; ESLint, both TypeS
 - [单实例范围与验收](docs/ui-stage4-data-refresh.md)。旧顶栏软刷新、PDF保存筛选语义不变；截图/远端门禁待验。
 
 - 回源刷新：[真实 Chromium 1440/1366/375、普通缓存不变、受限范围和 Excel](docs/screenshots/2026-11-17/next/source-refresh/README.md)；组合 CI 317通过。
+
+## UI5-05 持久化组件组合（本地候选）
+- 多选成组/解组、整组选中和移动，位置锁/几何兜底、撤销重做，复制重映射组标识，图层组合提示。
+- 不改变查询/ACL/发布原几何；首版无嵌套或组缩放，对齐/自动整理先解组。[验收与边界](docs/ui-visual-groups.md)。
+
+- 持久化组件组合：[真实 Chromium 1440/1366/375、拖动复测、独立副本与发布权限](docs/screenshots/2026-11-17/next/visual-groups/README.md)；全量 CI 323 项通过。

@@ -1,3 +1,4 @@
+import { expandGroups, groupOf } from '../../web/src/editor/visual-groups.ts';
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { addVisual, alignVisuals, autoLayoutFlow, currentPage, distributeVisuals, moveVisuals, setVisualPositionLock, updateVisual, useEditor } from '../../web/src/editor/store.ts';
@@ -55,7 +56,7 @@ test('actual canvas pointer handler collapses blocked mixed selection only on a 
   const exports:any={};
   vm.runInNewContext(compiled,{exports,edit:{onSelect:(ids:string[])=>selected.push([...ids]),onMove:(...args:unknown[])=>moves.push(args)},
     window:{addEventListener:(name:string,fn:(e:any)=>void)=>handlers.set(name,fn),removeEventListener:(name:string)=>handlers.delete(name)},
-    scale:1,page:{width:1280,height:720},latestVisuals:{current:[locked,other]},setDragging:()=>{},setGuides:()=>{},setTimeout:(fn:()=>void)=>fn()});
+    expandGroups,groupOf,scale:1,page:{width:1280,height:720,visuals:[locked,other]},latestVisuals:{current:[locked,other]},setDragging:()=>{},setGuides:()=>{},setTimeout:(fn:()=>void)=>fn()});
   const start=()=>exports.startDrag({button:0,target:{closest:()=>null},clientX:100,clientY:100},locked,null,[locked,other],true);
   start(); handlers.get('pointerup')!({});
   assert.equal(selected.length,1); assert.deepEqual(selected[0],['locked']);

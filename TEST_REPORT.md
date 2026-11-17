@@ -289,3 +289,10 @@ Actual PDF writer with a valid4×4 synthetic JPEG produced a1-page PDF1.4; local
 - 已rebase到手机标题正式证据 c58155b156891d2d799584ecfb01a3d507efbd79，保留双方文档追加；组合最终CI317通过、0失败/跳过，Lint/类型/构建/运行冒烟通过。原生回源截图与远端门禁仍待父任务。
 
 - 回源刷新：[真实 Chromium 1440/1366/375、普通缓存不变、受限范围和 Excel](docs/screenshots/2026-11-17/next/source-refresh/README.md)；组合 CI 317通过。
+
+## UI5-05 持久化组件组合
+- Store状态/撤销重做/整组与孤立标识/复制与跨页隔离，实际画布指针函数验证分数相对坐标；真实Fastify/SQLite保存重开发布与3000/强制991及单成员拒绝。
+- 原生Chromium三视口、保存重开/锁定/复制和截图待根任务，不把函数模拟当作实际拖拽通过。
+- 最终完整npm run ci：323通过，0失败/跳过；ESLint、前后端TypeScript、Vite构建和实际后端/SQLite/HTML启动通过。首轮测试夹具修复（注入实际分组helper与使用viewer身份验证权限）后重新全量通过；未放宽权限代码。
+
+- 持久化组件组合：[真实 Chromium 1440/1366/375、拖动复测、独立副本与发布权限](docs/screenshots/2026-11-17/next/visual-groups/README.md)；全量 CI 323 项通过。

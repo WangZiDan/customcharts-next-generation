@@ -291,6 +291,8 @@ export interface RefreshButtonAction extends ButtonAppearance { kind: "refreshPa
 export type ButtonAction = NavigateButtonAction | DialogButtonAction | ExcelButtonAction | PdfButtonAction | LinkButtonAction | ReportButtonAction | ResetButtonAction | RefreshButtonAction;
 
 export interface Visual {
+  /** Page-local designer selection group. No query, permission, or published layout semantics. */
+  groupId?: string;
   /** Designer-only position/size guard; not an access permission. Missing means unlocked. */
   positionLocked?: boolean;
   buttonAction?: ButtonAction;
