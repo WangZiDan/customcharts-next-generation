@@ -150,6 +150,8 @@ export function buildChart(visual: Visual, fmt: VisualFormat, data: VisualData, 
       return treemap();
     case 'heatmap':
       return heatmap();
+    case 'radar':
+      return radar();
     case 'bubble':
       return scatter(true);
     case 'scatter':
@@ -158,6 +160,38 @@ export function buildChart(visual: Visual, fmt: VisualFormat, data: VisualData, 
       return gauge();
     default:
       return cartesian();
+  }
+
+  function radar(): ChartBuild {
+    const di = idx('dim', 'axis'), mi = idx('measure', 'values');
+    const empty = (hint: string): ChartBuild => ({ option: null, series: [], hint });
+    if (di.length > 1 || mi.length < 3 || mi.length > 8) return empty('雷达图需要3–8个数值指标，比较类别可选');
+    const complete = rows.slice(0, 12).filter(row => mi.every(i => typeof row[i] === 'number' && Number.isFinite(row[i])));
+    if (!complete.length) return empty(rows.length ? '没有指标完整的类别；缺失值不补零' : '没有符合条件的数据');
+    const names = complete.map(row => di.length ? dimText(row[di[0]!] ?? null) : '汇总');
+    const legend = legendOf(names);
+    const width = size.w - legend.space.left - legend.space.right;
+    const height = size.h - legend.space.top - legend.space.bottom;
+    const radius = Math.min((width - 220) / 2, (height - 90) / 2);
+    if (!Number.isFinite(radius) || radius < 30) return empty('雷达图空间不足，请增大图表');
+    const indicator = mi.map(i => {
+      const values = complete.map(row => row[i] as number), min = Math.min(0, ...values), rawMax = Math.max(0, ...values), max = rawMax === min ? min + 1 : rawMax;
+      const label = fields[i]!.label, short = label.length > 14 ? label.slice(0, 13) + '…' : label;
+      return { name: short + '\n' + valueFmt(fields[i])(min) + '–' + valueFmt(fields[i])(max), min, max };
+    });
+    if (indicator.some(axis => !Number.isFinite(axis.max - axis.min))) return empty('指标范围超出数值范围，无法绘制雷达图');
+    const bound = (n: number, fallback: number, min: number, max: number) => Number.isFinite(n) ? Math.max(min, Math.min(max, n)) : fallback;
+    const items = complete.map((row, index) => {
+      const name = names[index]!, color = custom[name] ?? colorAt(theme.colors, index);
+      const sel = di.length ? { key: JSON.stringify([row[di[0]!] ?? null]), filters: [dimFilter(fields[di[0]!]!, row[di[0]!] ?? null)] } : null;
+      return { name, value: mi.map(i => row[i]), sel, itemStyle: { color, opacity: fade(sel?.key ?? null) }, lineStyle: { color, width: bound(fmt.radar.lineWidth, 2, 1, 6), opacity: fade(sel?.key ?? null) }, areaStyle: { color, opacity: bound(fmt.radar.fillOpacity, 0.12, 0, 0.6) * fade(sel?.key ?? null) } };
+    });
+    return { series: names.map((name,i) => ({name,color:custom[name] ?? colorAt(theme.colors,i)})), option: {
+      ...base, legend: legend.option,
+      tooltip: { ...tooltipBase, trigger: 'item', formatter: (p: any) => tipHead(p.name ?? '') + mi.map((i,j) => tipRow(null, fields[i]!.label, valueFmt(fields[i])(p.data?.value?.[j] ?? null))).join('') },
+      radar: { indicator, center: [legend.space.left + width / 2, legend.space.top + height / 2], radius, shape: fmt.radar.shape === 'circle' ? 'circle' : 'polygon', splitNumber: 4, axisNameGap: 10, axisName: { color: theme.text2, fontSize: 11, width: 100, overflow: 'truncate' }, axisLine: { lineStyle: { color: theme.border } }, splitLine: { lineStyle: { color: theme.border } }, splitArea: { show: false } },
+      series: [{ type: 'radar', symbol: 'circle', symbolSize: bound(fmt.radar.symbolSize, 5, 2, 12), data: items, emphasis: { focus: 'self' } }],
+    } };
   }
 
   function heatmap(): ChartBuild {

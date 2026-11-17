@@ -199,3 +199,10 @@ Validation: `npm run ci` passed (266 tests, 0 failures/skips; ESLint, both TypeS
 - 新增发布阅读按钮动作，恢复作者切片器默认，移除本页临时阅读/跳转筛选与点选/下钻。
 - 保留固定条件、强制权限、其他页条件与原清除按钮语义；不强制刷新缓存，不修改保存配置。
 - [实现与验收](docs/ui-stage6-reset-filters.md)；[真实交互截图](docs/screenshots/2026-11-17/next/reset-filters/README.md)。
+
+## CH-05 雷达图（本地候选）
+- 新增真实3–8数值轴、可选比较类别，复用BI聚合和权限，最多12类且缺失不伪零。
+- 负值、零值、独立轴范围提示、完整格式tooltip与同页类别联动；专属圆形/多边形、填充/线宽/点设置。
+- [语义、官方依据、测试和验收](docs/ui-radar-chart.md)。真实截图和远端门禁待父任务。
+
+- 雷达图：[真实 Chromium 1440/1366/375、样式保存重开发布、点选 3,000→996、授权范围与缺失提示](docs/screenshots/2026-11-17/next/radar/README.md)。

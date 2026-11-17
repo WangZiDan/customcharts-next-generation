@@ -454,6 +454,18 @@ export async function queryVisual(
       break;
     }
 
+    case "radar": {
+      const ds = dimsOf("axis"), ms = measuresOf("values");
+      if (ds.length > 1 || dims.length !== ds.length || (visual.wells.axis?.length ?? 0) > 1 || ms.length < 3 || ms.length > 8 || measures.length !== ms.length || visual.wells.values?.length !== ms.length || ms.some(m => m.dataType !== "number"))
+        throw new QueryError("雷达图需要3–8个数值指标和最多1个比较类别");
+      const res = await runSpec(ctx, specOf(ds, ms, filters, allDimsAsc(ds.length), ds.length ? 12 : 1));
+      const invalid = res.rows.filter(row => row.slice(ds.length).some(v => typeof v !== "number" || !Number.isFinite(v))).length;
+      if (invalid) ctx.warnings.add(`雷达图有 ${invalid} 个类别指标不完整，未绘制完整多边形；缺失值不补零`);
+      if (res.truncated) ctx.warnings.add("雷达图仅显示按类别排序的前12类，请筛选缩小范围；不是按指标排名");
+      out.main = { fields: fieldsOf(ds, ms), rows: res.rows, truncated: res.truncated };
+      break;
+    }
+
     case "bubble":
     case "scatter": {
       const ds = [...dimsOf("axis"), ...dimsOf("legend")];

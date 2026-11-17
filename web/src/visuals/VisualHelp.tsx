@@ -10,6 +10,7 @@ export function VisualExplanation({ visual }: { visual: Visual }) {
   return <span data-nodrag><Dropdown align="right" width={340} trigger={({ onClick }) => <button type="button" className="visual-help-button" aria-label="图表说明" title="图表说明和统计口径" onClick={onClick}><CircleHelp size={14} /></button>}>
     {() => <div className="visual-explanation"><strong>{visual.format?.title?.text || autoTitle(host.model, visual) || '图表说明'}</strong>
       {visual.description && <p>{visual.description}</p>}
+      {visual.type === 'radar' && <p>每个指标独立轴域（含0与负值），轴名显示范围；不同单位不可比较多边形面积。3–8个数值指标，最多12个比较类别（按类别顺序，非排名）。有缺失或非有限指标的类别不画，不补零；悬停保留原始指标格式。可点选类别筛选同页，不支持层级下钻。</p>}
       {visual.type === 'progressCard' && <p>实际与目标必须采用相同业务单位，两个度量共同接收当前筛选和权限。差额为实际减目标，完成率为实际除目标；目标为零、负数或缺失时不计算完成率。负实际或超额的进度条限制在 0–100%，文字保留原值。不支持点击联动、下钻。</p>}
       {visual.type === 'trendKpi' && <p>按时间升序显示最近 120 个有记录的期间；变化对比前一有效期间，百分比以其绝对值为分母。缺失期间不补零；最新期间可能未结束。接收筛选，不支持点击联动、下钻或按钮动作。</p>}
       {visual.type === 'heatmap' && <p>点击一个单元格按 X、Y 两个类别联动筛选；不支持多选和层级下钻。空缺或无效数值不按零填充。前 N 按单元格排序。</p>}

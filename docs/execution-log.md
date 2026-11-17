@@ -121,3 +121,7 @@ Dot 内部原生子代理在隔离工作区复用已有 PDF 渲染和写入器�
 ## UI6-01 本页临时筛选重置
 - Dot内部原生代理在隔离工作区实现；没有新增Work/Codex调用、额外Credits、权限或生产变更。
 - 实际CI306通过，fixture真实SQLite/API通过；父任务负责浏览器证据与GitHub/dev门禁。
+
+## CH-05 Radar
+- Dot内部代理在隔离工作区实际实现；复用已有ECharts6/聚合/安全模块，无新依赖、Work/Codex委派、Credits或生产操作。
+- 父任务提供官方选项/变更记录核对，负责原生浏览器、截图和GitHub/dev门禁；本地不推送。

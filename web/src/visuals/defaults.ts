@@ -6,7 +6,7 @@ import { deepMerge } from './format.ts';
 export const CARTESIAN: VisualType[] = ['columnClustered', 'columnStacked', 'column100', 'barClustered', 'barStacked', 'bar100', 'line', 'area', 'areaStacked', 'combo'];
 export const BAR_LIKE: VisualType[] = ['columnClustered', 'columnStacked', 'column100', 'barClustered', 'barStacked', 'bar100', 'combo'];
 export const LINE_LIKE: VisualType[] = ['line', 'area', 'areaStacked', 'combo'];
-export const CHARTS: VisualType[] = [...CARTESIAN, 'pie', 'donut', 'scatter', 'bubble', 'funnel', 'treemap', 'gauge', 'heatmap'];
+export const CHARTS: VisualType[] = [...CARTESIAN, 'pie', 'donut', 'scatter', 'bubble', 'funnel', 'treemap', 'gauge', 'heatmap', 'radar'];
 export const isChart = (t: VisualType) => CHARTS.includes(t);
 
 const BASE = {
@@ -27,6 +27,7 @@ const BASE = {
   area: { opacity: 0.16 },
   pie: { inner: 0, outer: 72, rose: false, startAngle: 90, gap: 2, centerTotal: true },
   heatmap: { scale: 'theme', reverse: false, showScale: true, borderWidth: 1 },
+  radar: { shape: 'polygon', fillOpacity: 0.12, lineWidth: 2, symbolSize: 5 },
   bubble: { minDiameter: 4, maxDiameter: 80, opacity: 0.7 },
   scatter: { size: 12, opacity: 0.78 },
   funnel: { gap: 3, sort: 'descending', align: 'center' },
@@ -445,6 +446,14 @@ export const FORMAT_SECTIONS: FSection[] = [
     label: '色块',
     types: ['treemap'],
     fields: [{ path: 'treemap.gap', label: '间隙', ctl: num({ min: 0, max: 10, suffix: 'px' }) }],
+  },
+  {
+    id: 'radar', label: '雷达', types: ['radar'], fields: [
+      { path: 'radar.shape', label: '网格形状', ctl: { t: 'select', options: [['polygon', '多边形'], ['circle', '圆形']] } },
+      { path: 'radar.fillOpacity', label: '填充透明度', ctl: num({ min: 0, max: 0.6, step: 0.05 }) },
+      { path: 'radar.lineWidth', label: '线宽', ctl: num({ min: 1, max: 6 }) },
+      { path: 'radar.symbolSize', label: '点大小', ctl: num({ min: 2, max: 12 }) },
+    ],
   },
   {
     id: 'gauge',

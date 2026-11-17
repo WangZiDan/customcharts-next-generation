@@ -100,6 +100,7 @@ export const VISUAL_WELLS: Record<VisualType, WellDef[]> = {
     { key: "y", label: "Y 轴（类别）", accepts: "dim", max: 1 },
     values("颜色数值", 1),
   ],
+  radar: [{ key: "axis", label: "比较类别（可选，最多12类）", accepts: "dim", max: 1 }, values("数值指标（3–8项）", 8)],
   bubble: [
     { key: "axis", label: "明细（可选）", accepts: "dim", max: 1 },
     { key: "x", label: "X 轴数值", accepts: "measure", max: 1 },
@@ -158,6 +159,7 @@ export const VISUAL_LABELS: Record<VisualType, string> = {
   heatmap: "热力图",
   scatter: "散点图",
   bubble: "气泡图",
+  radar: "雷达图",
   funnel: "漏斗图",
   treemap: "树状图",
   gauge: "仪表",

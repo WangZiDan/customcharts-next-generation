@@ -257,3 +257,10 @@ Actual PDF writer with a valid4×4 synthetic JPEG produced a1-page PDF1.4; local
 - 原生验收后的fixture文案修正：仅重置场景目标卡标题改为“订单数 · 按当前条件”，避免沿用无固定条件的991说明；保留旧fixture后重建并验证发布标题/SQL670，全量CI再次306通过。无运行时代码改动。
 
 - 真实 Chromium 1440/1366/375：临时冲突 0→670；旧清除 2,000、重置 670；受限账号不越权；编辑器保存重开发布、预览禁用、连续重置幂等且保存快照不变。[实拍](docs/screenshots/2026-11-17/next/reset-filters/README.md)。
+
+## CH-05 雷达图
+- 本地CI309通过，0失败/跳过；ESLint/类型/Vite/原生后端SQLite冒烟。
+- 实际ECharts SVG、数值边界/tooltip、真实SQLite+Fastify聚合对账/保存重开发布/字段拒绝/筛选/12类截断/缺失。
+- decimal-string形态是模拟驱动包裹SQLite，不是外部数据库实例验证；真实浏览器截图/远端门禁待验。
+
+- 雷达图：[真实 Chromium 1440/1366/375、样式保存重开发布、点选 3,000→996、授权范围与缺失提示](docs/screenshots/2026-11-17/next/radar/README.md)。

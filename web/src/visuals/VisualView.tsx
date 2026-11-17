@@ -749,6 +749,7 @@ export const VisualView = memo(function VisualView({
   }
 
   const warnings = data?.warnings ?? [];
+  const radarIncomplete = visual.type === "radar" && data ? data.main.rows.filter(row => data.main.fields.some((field, index) => field.role === "measure" && (typeof row[index] !== "number" || !Number.isFinite(row[index])))).length : 0;
   return (
     <div className="vz" style={frame} data-export-state={loading ? "loading" : error ? "error" : "ready"}>
       {(title ||
@@ -794,6 +795,9 @@ export const VisualView = memo(function VisualView({
       <div className="vz-body" ref={bodyRef}>
         {body}
       </div>
+      {visual.type === "radar" && data && <div role="status" style={{ flexShrink: 0, fontSize: 11, color: theme.text2, paddingTop: 3 }}>
+        各轴独立范围，勿比较面积{radarIncomplete > 0 ? ` · ${radarIncomplete} 类指标缺失，未绘制（不补零）` : ""}{data.main.truncated ? " · 仅前12类（按类别顺序）" : ""}
+      </div>}
       {(levels.length > 0 || canExcel) && hasFields(visual) && (
         <div
           className={cx("vz-tools", drill && "on")}
