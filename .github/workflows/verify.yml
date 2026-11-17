@@ -10,28 +10,40 @@ concurrency:
   cancel-in-progress: true
 jobs:
   unit-and-build:
+    name: TypeScript, lint, build and local integration
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
-    env:
-      CC_HOST: 127.0.0.1
-      CC_DATA_DIR: ${{ runner.temp }}/customcharts-test-data
-      CUSTOMCHARTS_TEST_DEDICATED: '0'
-      CUSTOMCHARTS_TEST_STRICT: '0'
+    timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
         with:
-          node-version: '24.10.0'
-          cache: npm
+          node-version: '24.22.1'
+          package-manager-cache: false
       - name: Install locked dependencies
         run: npm ci
-      - name: Unit and local synthetic SQLite tests (no external database suite)
-        shell: bash
-        run: |
-          mapfile -d '' tests < <(find server/test -type f -name '*.test.ts' ! -name 'integration.test.ts' -print0 | sort -z)
-          test "${#tests[@]}" -gt 0
-          node --disable-warning=ExperimentalWarning --test "${tests[@]}"
-      - name: Typecheck and production frontend build
+      - name: ESLint correctness baseline
+        run: npm run lint
+      - name: TypeScript checks and production frontend build
         run: npm run build
+      - name: Unit and local synthetic SQLite integration tests
+        run: npm run test:ci
+      - name: Verify real native-TypeScript backend and built assets
+        run: npm run verify:runtime
+  dependency-security:
+    name: Dependency security (high and critical)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version: '24.22.1'
+          package-manager-cache: false
+      - name: Install lockfile without lifecycle scripts for audit
+        run: npm ci --ignore-scripts
+      - name: Fail on high or critical advisories including dev dependencies
+        run: npm run audit:dependencies
