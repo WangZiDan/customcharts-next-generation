@@ -36,3 +36,5 @@
 - P1 截图未捕获，待父任务实际 Chromium 验收；已有 P0 图片不能替代。仅本地 AI 提交，未推送、未改 dev/main、未部署。
 
 - 表格跳转：[有效行携带条件](docs/screenshots/2026-11-17/next/drillthrough-integrity/interaction.jpg) · [字段缺失留在原页](docs/screenshots/2026-11-17/next/drillthrough-integrity/blocked.jpg)。
+
+- P1-02：加入可重复的浏览器回归，验证图表编辑、失败恢复、模型保存和 390px 画布；[真实运行截图](docs/screenshots/2026-11-17/next/browser-regression/README.md)。

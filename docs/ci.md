@@ -40,3 +40,7 @@ npm run audit:dependencies
 - 工作流 YAML 解析、三种触发、只读权限及完整 SHA 固定检查通过。
 
 这些是本地检查，不是 GitHub 已运行记录。[PR #1](https://github.com/WangZiDan/customcharts-next-generation/pull/1) 的精确提交已通过远端检查，未部署。CI 不代替真实浏览器证据。
+
+## 浏览器验收
+
+可选 `npm run test:browser` 使用 Python Playwright、Chromium 和隔离合成数据。见 [浏览器回归](browser-regression.md)。默认 CI 不执行这项，不得把构建通过写成 Chromium 通过。

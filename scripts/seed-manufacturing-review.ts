@@ -8,8 +8,16 @@ import { resolveRowDrillthrough } from '../shared/drillthrough.ts';
 import { seedManufacturingDb } from './seed-manufacturing-db.ts';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-const drillthrough = process.argv.includes('--drillthrough');
-const fixture = join(root, '.tmp', drillthrough ? 'drillthrough-review' : 'manufacturing-review');
+const [fixtureArg, ...extraArgs] = process.argv.slice(2);
+assert.equal(extraArgs.length, 0, 'Use either --drillthrough or one empty fixture directory');
+const drillthrough = fixtureArg === '--drillthrough';
+assert.ok(!fixtureArg?.startsWith('--') || drillthrough, 'Unknown synthetic review option');
+const explicit = !drillthrough && fixtureArg ? resolve(fixtureArg) : null;
+const fixture = explicit ?? join(root, '.tmp', drillthrough ? 'drillthrough-review' : 'manufacturing-review');
+if (explicit) {
+  assert.ok(existsSync(explicit) && lstatSync(explicit).isDirectory() && !lstatSync(explicit).isSymbolicLink(), 'Explicit fixture must be an existing real directory');
+  assert.equal(readdirSync(explicit).length, 0, 'Explicit fixture must be empty');
+}
 // This opt-in run never replaces an earlier fixture or the user's original files.
 if (drillthrough) assert.ok(!existsSync(fixture), 'Drillthrough fixture already exists; preserve it and use the printed start command.');
 const data = join(fixture, 'data'), external = join(fixture, 'external');

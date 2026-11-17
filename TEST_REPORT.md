@@ -69,3 +69,5 @@
 ### P1-01 · 父任务真实浏览器复核
 
 合成夹具运行于真实 Chromium：从左表事业部 1 跳往过滤结果 991，刷新后仍为 991；清除跳转筛选恢复 3,000；从缺失携带字段的右表点击行，显示错误并停留原页。[真实截图](docs/screenshots/2026-11-17/next/drillthrough-integrity/README.md)。未声称浏览器覆盖 NULL／撤销边界、移动尺寸或外库；相关逻辑有独立合成回归。
+
+- P1-02 整合候选：npm run ci 243 通过、0 失败/跳过，实际 HTTP 启动通过。Chromium/Playwright 两轮各 7 项通过，覆盖图表说明、新增与键盘移动、受控保存失败和恢复、模型表名、重开和 390px 检查器。未连接外库，默认 CI 不运行浏览器。[运行与截图](docs/browser-regression.md)。
