@@ -43,3 +43,11 @@
 
 - DataSourceDialog 在编辑表单、取消或卸载时作废旧连接测试；旧成功、错误及 finally 不再覆盖当前提示或停止新请求的加载状态。编辑后可立即重试，当前失败仍可恢复。保留验证、标签和 SQLite 凭据裁剪。
 - 新增 8 个确定性异步回归，完整 CI 251 通过；复用维护中的浏览器工具新增显式 opt-in SQLite 延迟响应模式。[验收操作与截图计划](docs/browser-regression.md#p1-03--connection-response-recovery-opt-in)。已实跑 Chromium，见 [修复前后与实际重试截图](docs/screenshots/2026-11-17/next/connection-recovery/README.md)。指标绑定不在这次改动中。
+
+## 未发布 · P2-01 可复现性能与并发报告
+
+- 扩展现有制造 benchmark 为独占临时 SQLite + 真实 loopback Fastify，拒绝任意端口/数据路径；记录首批及 1/2/4/16 并发 warm 波次、完整请求结果、百分位、吞吐及错误分类。
+- 金额/订单/数量以独立 SQL 对账，保留每个成功响应的校验与失败记录；新增 2 个确定性统计回归。没有引擎/依赖/架构改动或 CI 延迟阈值。
+- lint/build/test:ci 253 通过；实际 2301 load、18408 query 全通过。[测量与限制](PERFORMANCE_REPORT.md)。未测试外部服务端数据库；截图由父任务另验，本地 AI 提交未发布。
+
+- P2-01 [真实运行的基准看板](docs/screenshots/2026-11-17/next/query-performance/after.jpg)与 [性能数据](PERFORMANCE_REPORT.md)。未改变产品样式或引擎。

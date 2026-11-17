@@ -82,3 +82,13 @@
 - 提交前 `npm run lint`、Python AST 检查、`node scripts/check-tracked-files.mjs`（279 文件）及 `git -c core.whitespace=cr-at-eol diff --cached --check` 均通过；无数据库、会话或生成配置入库。
 
 - 父任务 Chromium 验收已执行，真正运行候选 f390e42：旧成功和旧失败均忽略；真实无效 SQLite 显示错误，有效文件重试成功。另在未修复基线真实观察对比。详见 [四张截图](docs/screenshots/2026-11-17/next/connection-recovery/README.md)。三项通过；不代表其他数据库认证。
+
+## P2-01 · 2026-11-17 本地性能报告
+
+- 基线干净 de7037d / tree cf760758a46547d57d55e0bf17547493d7fe01a9，既有 AI checkout；复用已安装依赖。
+- 最终 `npm run lint`、`npm run build`（双工作区 TypeScript + Vite）通过；`npm run test:ci` **253 通过、0 失败、0 跳过**。新增 2 个 reducer 测试覆盖 nearest-rank/空样本/不修改输入、混合 HTTP overload/拒绝、timeout、传输与校验失败计数，成功/全部时长与吞吐分母。
+- `node scripts/benchmark-manufacturing-report.ts` 实际启动独占临时 SQLite/Fastify 服务退出 0，2301 load / 18408 query 全部成功；首批 305.71 ms。1/2/4/16 并发 warm p95 23.46/32.72/55.47/262.77 ms。每个 200 校验非空，3 卡片对账独立 SQL。详见 PERFORMANCE_REPORT.md 与结构化摘要。
+- `node scripts/benchmark-manufacturing-report.ts 8800` 实际退出 1，创建临时夹具及网络访问前拒绝旧任意端口接口。没有生产数据或外库；未重跑 perf-smoke 或浏览器。
+- 初始开发测量对旧取整金额常量的严格校验失败，已记录并修正 benchmark oracle；最终测量在 CI 后运行，不隐去失败或据此修改产品引擎。原始本地日志 `/tmp/customcharts-p2-{ci,build}.log` 和 benchmark JSON；摘要随源码保存。
+
+- P2-01 补充：真实 Chromium 登录、加载及刷新本次测量的合成看板场景已验证。[实际截图](docs/screenshots/2026-11-17/next/query-performance/README.md)。

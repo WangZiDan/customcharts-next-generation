@@ -45,3 +45,9 @@
 - 实跑定向单元/SQLite 19 通过；npm run ci 251 通过、0 失败/跳过，类型、构建和真实运行门禁通过。Python 语法检查通过。没有运行 Chromium，也没有新增截图证据。
 - 只提交本地 AI；父任务负责真实浏览器暂停/编辑/重试截图、远端推送与 dev 门禁。当前尚未满足该浏览器验收，不宣称完成整个 P1-03。未使用外部数据库、生产、账户设置或额外收费服务。
 - 提交前 `npm run lint`、Python AST 检查、`node scripts/check-tracked-files.mjs`（279 文件）及 `git -c core.whitespace=cr-at-eol diff --cached --check` 均通过；无数据库、会话或生成配置入库。
+
+## 2026-11-17 · P2-01 owned manufacturing benchmark
+
+- 父任务委派现有 Pro Codex，在既有本地 AI checkout 基于 de7037d 扩展 benchmark/统计测试/性能文档；未派子代理、未使用 Work、未购买 Credits 或其他服务，具体账户用量不可见。
+- lint/build/test:ci 253 通过；修正初始开发测量暴露的取整 oracle 后，独占临时 SQLite 与真实 loopback Fastify 最终测量 2301 load / 18408 query 全成功。失败初测与最后结果均有本地原始日志，详细方法、结果、限制见 PERFORMANCE_REPORT.md。
+- 只做本地现有 AI 提交，无远端 mutation、PR、设置、分支删除或 dev/main 改动；无生产或外部 DB 服务。本任务不运行浏览器/截图，父任务按报告场景完成桌面证据及后续门禁。没有架构调优或新增依赖。

@@ -1,0 +1,300 @@
+{
+  "measuredAt": "2026-11-17T08:40:51.464Z",
+  "environment": {
+    "node": "v24.22.1",
+    "platform": "linux",
+    "arch": "x64",
+    "kernel": "6.18.57",
+    "cpu": "AMD EPYC 9V45 96-Core Processor",
+    "logicalCpus": 9,
+    "totalMemoryBytes": 10451427328,
+    "commit": "de7037d80b1755a1683501b00be352e9d4d959a4"
+  },
+  "controls": {
+    "salesYuan": 183830209.57,
+    "orders": 3000,
+    "units": 427854
+  },
+  "parameters": {
+    "rounds": 100,
+    "concurrency": [
+      1,
+      2,
+      4,
+      16
+    ],
+    "queriesPerLoad": 8,
+    "timeoutMs": 25000,
+    "seed": "manufacturing v2, default fixture",
+    "workload": "published sales page, all departments, shared viewer session, eight concurrent queries per load",
+    "scheduling": "closed waves; wait for every load before next wave; no retries",
+    "latency": "client fetch through body decode and validation; nearest-rank percentiles",
+    "isolation": "owned temporary SQLite and child Fastify process on 127.0.0.1; inherited CC_/CUSTOMCHARTS_/NODE_OPTIONS removed"
+  },
+  "firstLoad": {
+    "label": "first query batch in fresh server process, after seed self-check in separate process and login/publication; OS cache not controlled",
+    "ms": 305.70768199999975,
+    "ok": true,
+    "requests": [
+      {
+        "visualId": "sales_filter",
+        "ms": 172.7242809999998,
+        "kind": "ok",
+        "status": 200
+      },
+      {
+        "visualId": "sales_amount",
+        "ms": 173.71476299999995,
+        "kind": "ok",
+        "status": 200
+      },
+      {
+        "visualId": "sales_orders",
+        "ms": 190.02839800000038,
+        "kind": "ok",
+        "status": 200
+      },
+      {
+        "visualId": "sales_units",
+        "ms": 172.33833100000038,
+        "kind": "ok",
+        "status": 200
+      },
+      {
+        "visualId": "sales_trend",
+        "ms": 247.19064799999978,
+        "kind": "ok",
+        "status": 200
+      },
+      {
+        "visualId": "sales_region",
+        "ms": 245.97285200000033,
+        "kind": "ok",
+        "status": 200
+      },
+      {
+        "visualId": "sales_products",
+        "ms": 252.02591500000017,
+        "kind": "ok",
+        "status": 200
+      },
+      {
+        "visualId": "sales_detail",
+        "ms": 300.20392900000024,
+        "kind": "ok",
+        "status": 200
+      }
+    ]
+  },
+  "scenarios": [
+    {
+      "concurrency": 1,
+      "rounds": 100,
+      "loads": 100,
+      "successfulLoads": 100,
+      "loadsPerSecond": 61.87702076272791,
+      "successfulLoadsPerSecond": 61.87702076272791,
+      "loadLatencyMs": {
+        "samples": 100,
+        "p50": 14.729742999999871,
+        "p95": 23.45813500000031,
+        "p99": 54.56482799999958,
+        "max": 61.61106199999995
+      },
+      "successfulLoadLatencyMs": {
+        "samples": 100,
+        "p50": 14.729742999999871,
+        "p95": 23.45813500000031,
+        "p99": 54.56482799999958,
+        "max": 61.61106199999995
+      },
+      "requests": {
+        "attempted": 800,
+        "counts": {
+          "ok": 800,
+          "status": 0,
+          "timeout": 0,
+          "other": 0,
+          "validation": 0
+        },
+        "statuses": {
+          "200": 800
+        },
+        "elapsedMs": 1616.1088359999994,
+        "attemptedPerSecond": 495.0161661018233,
+        "successfulPerSecond": 495.0161661018233,
+        "allLatencyMs": {
+          "samples": 800,
+          "p50": 7.6800780000003215,
+          "p95": 16.42707900000005,
+          "p99": 31.149351000000024,
+          "max": 57.8917279999996
+        },
+        "successfulLatencyMs": {
+          "samples": 800,
+          "p50": 7.6800780000003215,
+          "p95": 16.42707900000005,
+          "p99": 31.149351000000024,
+          "max": 57.8917279999996
+        }
+      }
+    },
+    {
+      "concurrency": 2,
+      "rounds": 100,
+      "loads": 200,
+      "successfulLoads": 200,
+      "loadsPerSecond": 66.81452576453552,
+      "successfulLoadsPerSecond": 66.81452576453552,
+      "loadLatencyMs": {
+        "samples": 200,
+        "p50": 23.781057000000146,
+        "p95": 32.7163730000002,
+        "p99": 45.16836400000011,
+        "max": 143.59401499999967
+      },
+      "successfulLoadLatencyMs": {
+        "samples": 200,
+        "p50": 23.781057000000146,
+        "p95": 32.7163730000002,
+        "p99": 45.16836400000011,
+        "max": 143.59401499999967
+      },
+      "requests": {
+        "attempted": 1600,
+        "counts": {
+          "ok": 1600,
+          "status": 0,
+          "timeout": 0,
+          "other": 0,
+          "validation": 0
+        },
+        "statuses": {
+          "200": 1600
+        },
+        "elapsedMs": 2993.361065,
+        "attemptedPerSecond": 534.5162061162841,
+        "successfulPerSecond": 534.5162061162841,
+        "allLatencyMs": {
+          "samples": 1600,
+          "p50": 14.731622000000243,
+          "p95": 28.017668000000413,
+          "p99": 37.371155999999246,
+          "max": 143.36855800000012
+        },
+        "successfulLatencyMs": {
+          "samples": 1600,
+          "p50": 14.731622000000243,
+          "p95": 28.017668000000413,
+          "p99": 37.371155999999246,
+          "max": 143.36855800000012
+        }
+      }
+    },
+    {
+      "concurrency": 4,
+      "rounds": 100,
+      "loads": 400,
+      "successfulLoads": 400,
+      "loadsPerSecond": 70.50755828968072,
+      "successfulLoadsPerSecond": 70.50755828968072,
+      "loadLatencyMs": {
+        "samples": 400,
+        "p50": 34.82486699999936,
+        "p95": 55.472406000000774,
+        "p99": 159.50630199999978,
+        "max": 229.9239350000007
+      },
+      "successfulLoadLatencyMs": {
+        "samples": 400,
+        "p50": 34.82486699999936,
+        "p95": 55.472406000000774,
+        "p99": 159.50630199999978,
+        "max": 229.9239350000007
+      },
+      "requests": {
+        "attempted": 3200,
+        "counts": {
+          "ok": 3200,
+          "status": 0,
+          "timeout": 0,
+          "other": 0,
+          "validation": 0
+        },
+        "statuses": {
+          "200": 3200
+        },
+        "elapsedMs": 5673.150648000001,
+        "attemptedPerSecond": 564.0604663174457,
+        "successfulPerSecond": 564.0604663174457,
+        "allLatencyMs": {
+          "samples": 3200,
+          "p50": 27.024231999999756,
+          "p95": 51.198999000000185,
+          "p99": 151.08460800000103,
+          "max": 229.82087199999842
+        },
+        "successfulLatencyMs": {
+          "samples": 3200,
+          "p50": 27.024231999999756,
+          "p95": 51.198999000000185,
+          "p99": 151.08460800000103,
+          "max": 229.82087199999842
+        }
+      }
+    },
+    {
+      "concurrency": 16,
+      "rounds": 100,
+      "loads": 1600,
+      "successfulLoads": 1600,
+      "loadsPerSecond": 64.97835569651878,
+      "successfulLoadsPerSecond": 64.97835569651878,
+      "loadLatencyMs": {
+        "samples": 1600,
+        "p50": 125.80575899999894,
+        "p95": 262.77048300000024,
+        "p99": 319.1820660000012,
+        "max": 405.18059399999765
+      },
+      "successfulLoadLatencyMs": {
+        "samples": 1600,
+        "p50": 125.80575899999894,
+        "p95": 262.77048300000024,
+        "p99": 319.1820660000012,
+        "max": 405.18059399999765
+      },
+      "requests": {
+        "attempted": 12800,
+        "counts": {
+          "ok": 12800,
+          "status": 0,
+          "timeout": 0,
+          "other": 0,
+          "validation": 0
+        },
+        "statuses": {
+          "200": 12800
+        },
+        "elapsedMs": 24623.584004999997,
+        "attemptedPerSecond": 519.8268455721502,
+        "successfulPerSecond": 519.8268455721502,
+        "allLatencyMs": {
+          "samples": 12800,
+          "p50": 119.44911000000138,
+          "p95": 254.93603299999813,
+          "p99": 311.6774800000021,
+          "max": 405.0286669999987
+        },
+        "successfulLatencyMs": {
+          "samples": 12800,
+          "p50": 119.44911000000138,
+          "p95": 254.93603299999813,
+          "p99": 311.6774800000021,
+          "max": 405.0286669999987
+        }
+      }
+    }
+  ],
+  "sourceState": "de7037d plus P2-01 benchmark changes committed with this evidence; no product code changes"
+}
