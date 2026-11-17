@@ -249,3 +249,11 @@ Actual PDF writer with a valid4×4 synthetic JPEG produced a1-page PDF1.4; local
 - 最终 npm run ci：303通过，0失败/跳过；ESLint、前后端类型检查、Vite构建及原生后端/SQLite/HTML冒烟通过。实际组件测试覆盖重复点击、设计/预览禁用及卸载后失效；早期测试夹具误将React不可变host原地变更，已改为真实cleanup生命周期验证。
 
 - 跨看板跳转：303 测试，真实 Chromium 1440/1366/375、编辑重开发布、991→独立3000、预览/无权阻断、合成真实中途撤权留原页。[实拍](docs/screenshots/2026-11-17/next/report-link/README.md)。
+
+## UI6-01 临时筛选重置
+- 306测试通过，0失败/跳过；ESLint、类型检查、Vite与原生后端/SQLite/HTML运行冒烟通过。
+- 实际ActionButton事件、状态范围/幂等/默认恢复与Fastify/SQLite固定+强制条件保护测试。
+- fixture独立SQL：订单id<=2000且部门1为670；真实浏览器验证与截图尚待父任务，不以状态测试冒充浏览器。
+- 原生验收后的fixture文案修正：仅重置场景目标卡标题改为“订单数 · 按当前条件”，避免沿用无固定条件的991说明；保留旧fixture后重建并验证发布标题/SQL670，全量CI再次306通过。无运行时代码改动。
+
+- 真实 Chromium 1440/1366/375：临时冲突 0→670；旧清除 2,000、重置 670；受限账号不越权；编辑器保存重开发布、预览禁用、连续重置幂等且保存快照不变。[实拍](docs/screenshots/2026-11-17/next/reset-filters/README.md)。

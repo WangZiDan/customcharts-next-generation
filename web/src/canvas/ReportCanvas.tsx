@@ -14,6 +14,7 @@ import type {
   MouseEvent as ReactMouseEvent,
   PointerEvent as ReactPointerEvent,
 } from "react";
+import { resetTemporaryPage } from "./reset-page.ts";
 import { ListFilter, X } from "lucide-react";
 import type {
   FilterDef,
@@ -109,6 +110,7 @@ interface Props {
   zoom?: number | "fit" | "page";
   onScale?: (scale: number) => void;
   /** 点带跳转的流程卡片时 */
+  onResetPageFilters?: () => void;
   onGotoReport?: (reportId: string) => void;
   onGotoPage?: (pageId: string, filters?: FilterDef[]) => void;
   /** 能不能导出表格里的数据 */
@@ -224,6 +226,7 @@ export function ReportCanvas({
   onScale,
   onGotoPage,
   onGotoReport,
+  onResetPageFilters,
   canExport = false,
   bare = false,
   filterBar = false,
@@ -339,6 +342,8 @@ export function ReportCanvas({
   }, [slicerKey, selections]);
 
   const latestReportGoto = useRef(onGotoReport); latestReportGoto.current = onGotoReport;
+  const latestReset = useRef(onResetPageFilters); latestReset.current = onResetPageFilters;
+  const canResetPage = mode === "published" && !edit && !bare && !!onResetPageFilters;
   const hasReportGoto = !!onGotoReport;
   const hasGoto = !!onGotoPage;
   const barSource = useRef<{
@@ -425,6 +430,12 @@ export function ReportCanvas({
           return rest;
         });
       },
+      resetPageFilters: canResetPage ? () => {
+        resetTemporaryPage(mode, !!latestEdit.current, {
+          slicers: () => setLocalSlicers({}), selections: () => setSelections({}), drills: () => setDrills({}),
+          reader: () => latestReset.current?.(),
+        });
+      } : undefined,
       gotoReport: hasReportGoto ? id => latestReportGoto.current?.(id) : undefined,
       gotoPage: hasGoto
         ? (id, filters) => latestGoto.current?.(id, filters)
@@ -528,6 +539,7 @@ export function ReportCanvas({
     drills,
     hasGoto,
     hasReportGoto,
+    canResetPage,
     exportContext,
   ]);
 

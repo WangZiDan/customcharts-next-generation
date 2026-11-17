@@ -18,7 +18,7 @@ import "../styles/precision-viewer.css";
 import "../styles/next-reader.css";
 import { usePublications } from "./Portal.tsx";
 import { ReaderRail } from "./ReaderRail.tsx";
-import { replaceReaderFilter } from "./reader-state.ts";
+import { replaceReaderFilter, withoutPageFilters } from "./reader-state.ts";
 
 type Zoom = "fit" | "page" | number;
 const ZOOM_STEPS = [0.25, 0.5, 0.75, 1, 1.25, 1.5, 2, 2.5, 3];
@@ -362,6 +362,10 @@ export function Viewer() {
           compactReading={smallScreen && compactReading && !review} filterBar zoom={zoom} onScale={setScale} key={page.id} mode={review ? "draft" : "published"}
           reportId={report.id} page={page} pageIds={report.doc.pages.map(p => p.id)} model={report.model} themeDef={report.doc.theme}
           reportFilters={[...(report.doc.filters ?? []), ...(pageContext[page.id] ?? []), ...(readerFilters[page.id] ?? [])]} refreshToken={token}
+          onResetPageFilters={review ? undefined : () => {
+            setPageContext(old => withoutPageFilters(old, page.id));
+            setReaderFilters(old => withoutPageFilters(old, page.id));
+          }}
           onGotoReport={review ? undefined : target => nav(`/view/${encodeURIComponent(target)}`)}
           onGotoPage={(nextId, filters) => {
             if (report.doc.pages.some((p) => p.id === nextId)) {

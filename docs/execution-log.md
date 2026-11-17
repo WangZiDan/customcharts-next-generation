@@ -117,3 +117,7 @@ Dot 内部原生子代理在隔离工作区复用已有 PDF 渲染和写入器�
 ## UI4-08 授权跨看板
 - Dot内部原生代理直接开发，无新增Codex/Work委派/额外Credits；独立本地工作区。
 - 沿用授权目录/发布接口/Viewer路由，未新增权限或生产变更。父任务承担截图与GitHub/dev门禁。
+
+## UI6-01 本页临时筛选重置
+- Dot内部原生代理在隔离工作区实现；没有新增Work/Codex调用、额外Credits、权限或生产变更。
+- 实际CI306通过，fixture真实SQLite/API通过；父任务负责浏览器证据与GitHub/dev门禁。

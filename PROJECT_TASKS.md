@@ -50,4 +50,6 @@
 
 - [x] UI4-07：静态HTTPS外链已完成；真实无来源/无opener/无业务参数及手机截图通过，AI/dev 80f13272ebed917689be784621bfdd29a7ba2f62 三项检查通过。main未改。
 
-- [ ] UI4-08：其他授权已发布看板按钮，无跨模型参数；目录选择、来源权限裁剪与点击重新校验。实现/测试中，原生截图与远端门禁待验。见 [说明](docs/ui-stage4-report-link.md)。
+- [x] UI4-08：授权跨看板按钮已完成；真实无参数跳转3000、owner API撤权/恢复与三项远端检查通过；AI/dev 4b8804b71a3994bc570b9aac83faf1d14ce72a3c，main未改。见 [说明](docs/ui-stage4-report-link.md)。
+
+- [ ] UI6-01：重置本页临时筛选按钮，恢复作者切片器默认、清图表选择/下钻和本页阅读/跳转条件；固定筛选与ACL保留。306测试通过，真实 Chromium 1440/1366/375 与截图归档通过，待远端门禁。见 [说明](docs/ui-stage6-reset-filters.md)。

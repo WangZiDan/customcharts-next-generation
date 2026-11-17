@@ -194,3 +194,8 @@ Validation: `npm run ci` passed (266 tests, 0 failures/skips; ESLint, both TypeS
 - [详细边界与验收](docs/ui-stage4-report-link.md)，截图/远端门禁待父任务。
 
 - 跨已授权看板跳转：[源/目标、尺寸和撤权实拍](docs/screenshots/2026-11-17/next/report-link/README.md)。
+
+## UI6-01 重置本页临时筛选
+- 新增发布阅读按钮动作，恢复作者切片器默认，移除本页临时阅读/跳转筛选与点选/下钻。
+- 保留固定条件、强制权限、其他页条件与原清除按钮语义；不强制刷新缓存，不修改保存配置。
+- [实现与验收](docs/ui-stage6-reset-filters.md)；[真实交互截图](docs/screenshots/2026-11-17/next/reset-filters/README.md)。

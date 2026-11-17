@@ -10,11 +10,12 @@ import { seedManufacturingDb } from './seed-manufacturing-db.ts';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const [fixtureArg, ...extraArgs] = process.argv.slice(2);
-assert.equal(extraArgs.length, 0, 'Use --drillthrough, --heatmap, --trend, --buttons, --dialogs, --excel, --library-drag, --mobile-reader, --library-prefs, --visual-lock, --style-templates, --bubble, --pdf, --progress, --links, --report-links, or one empty fixture directory');
+assert.equal(extraArgs.length, 0, 'Use --drillthrough, --heatmap, --trend, --buttons, --dialogs, --excel, --library-drag, --mobile-reader, --library-prefs, --visual-lock, --style-templates, --bubble, --pdf, --progress, --links, --report-links, --reset-filters, or one empty fixture directory');
 const drillthrough = fixtureArg === '--drillthrough';
 const trend = fixtureArg === '--trend';
 const progress = fixtureArg === '--progress';
 const bubble = fixtureArg === '--bubble';
+const resetFilters = fixtureArg === '--reset-filters';
 const reportLinks = fixtureArg === '--report-links';
 const links = fixtureArg === '--links';
 const pdf = fixtureArg === '--pdf';
@@ -23,13 +24,13 @@ const visualLock = fixtureArg === '--visual-lock';
 const libraryPrefs = fixtureArg === '--library-prefs' || styleTemplates;
 const mobileReader = fixtureArg === '--mobile-reader';
 const libraryDrag = fixtureArg === '--library-drag';
-const excel = fixtureArg === '--excel' || libraryDrag || mobileReader || libraryPrefs || visualLock || pdf || links || reportLinks;
+const excel = fixtureArg === '--excel' || libraryDrag || mobileReader || libraryPrefs || visualLock || pdf || links || reportLinks || resetFilters;
 const dialogs = fixtureArg === '--dialogs';
 const buttons = fixtureArg === '--buttons' || dialogs || excel;
 const heatmap = fixtureArg === '--heatmap';
 assert.ok(!fixtureArg?.startsWith('--') || drillthrough || heatmap || trend || bubble || progress || buttons, 'Unknown synthetic review option');
 const explicit = !drillthrough && !heatmap && !trend && !bubble && !progress && !buttons && fixtureArg ? resolve(fixtureArg) : null;
-const fixture = explicit ?? join(root, '.tmp', reportLinks ? 'report-link-review' : links ? 'link-review' : progress ? 'progress-review' : pdf ? 'pdf-review' : bubble ? 'bubble-review' : styleTemplates ? 'style-templates-review' : visualLock ? 'visual-lock-review' : libraryPrefs ? 'library-prefs-review' : mobileReader ? 'mobile-reader-review' : libraryDrag ? 'library-drag-review' : excel ? 'excel-review' : dialogs ? 'dialog-review' : buttons ? 'button-review' : trend ? 'trend-review' : heatmap ? 'heatmap-review' : drillthrough ? 'drillthrough-review' : 'manufacturing-review');
+const fixture = explicit ?? join(root, '.tmp', resetFilters ? 'reset-filters-review' : reportLinks ? 'report-link-review' : links ? 'link-review' : progress ? 'progress-review' : pdf ? 'pdf-review' : bubble ? 'bubble-review' : styleTemplates ? 'style-templates-review' : visualLock ? 'visual-lock-review' : libraryPrefs ? 'library-prefs-review' : mobileReader ? 'mobile-reader-review' : libraryDrag ? 'library-drag-review' : excel ? 'excel-review' : dialogs ? 'dialog-review' : buttons ? 'button-review' : trend ? 'trend-review' : heatmap ? 'heatmap-review' : drillthrough ? 'drillthrough-review' : 'manufacturing-review');
 if (explicit) {
   assert.ok(existsSync(explicit) && lstatSync(explicit).isDirectory() && !lstatSync(explicit).isSymbolicLink(), 'Explicit fixture must be an existing real directory');
   assert.equal(readdirSync(explicit).length, 0, 'Explicit fixture must be empty');
@@ -56,7 +57,7 @@ for (const dir of [data,external]) {
 const database = join(external,'manufacturing-v2.sqlite');
 if (!existsSync(database)) seedManufacturingDb(database);
 const edition = root.endsWith('customcharts-next-generation') ? 'b' : 'a';
-const port = reportLinks ? 8832 : links ? 8821 : progress ? 8820 : pdf ? 8818 : bubble ? 8817 : styleTemplates ? 8815 : visualLock ? 8813 : libraryPrefs ? 8811 : mobileReader ? 8809 : libraryDrag ? 8807 : excel ? 8806 : dialogs ? 8805 : buttons ? 8804 : trend ? 8803 : heatmap ? 8802 : drillthrough ? 8801 : edition === 'b' ? 8800 : 8799;
+const port = resetFilters ? 8835 : reportLinks ? 8832 : links ? 8821 : progress ? 8820 : pdf ? 8818 : bubble ? 8817 : styleTemplates ? 8815 : visualLock ? 8813 : libraryPrefs ? 8811 : mobileReader ? 8809 : libraryDrag ? 8807 : excel ? 8806 : dialogs ? 8805 : buttons ? 8804 : trend ? 8803 : heatmap ? 8802 : drillthrough ? 8801 : edition === 'b' ? 8800 : 8799;
 process.env.CC_DATA_DIR=data; process.env.CC_EXTERNAL_SQLITE_DIR=external; process.env.CC_PORT=String(port); process.env.CC_HOST='127.0.0.1';
 const env = join(fixture,'.env');
 assert.ok(!existsSync(env)||!lstatSync(env).isSymbolicLink());
@@ -188,6 +189,13 @@ if (buttons) {
     visual('button_back', 'actionButton', '', 24, 280, 260, 64, {}, { buttonAction: { ...navigation, pageId: 'button_source', label: '返回参数选择', carry: [] } }),
   ]));
 }
+if (resetFilters) {
+  for (const pageId of ['button_source','button_target']) doc.pages.find(p=>p.id===pageId)!.visuals.push(visual('reset_'+pageId,'actionButton','',640,205,540,72,{}, {buttonAction:{kind:'resetPageFilters',label:'重置本页临时筛选'}}));
+  const target=doc.pages.find(p=>p.id==='button_target')!;
+  target.visuals.find(v=>v.id==='button_count')!.format.title.text='订单数 · 按当前条件';
+  target.filters=[{id:'fixed_order_limit',field:{table:'sales_orders',column:'id'},op:'lte',values:[2000]}];
+  const defaults=visual('reset_default_department','slicer','默认部门1（作者保存）',320,280,280,120,{axis:[dim('sales_orders','department_id','事业部编号')]});defaults.slicer={values:[1]};target.visuals.push(defaults);
+}
 if (reportLinks) {
   for (const pageId of ['button_source', 'button_target']) doc.pages.find(p => p.id === pageId)!.visuals.push(visual('report_' + pageId, 'actionButton', '', 640, 205, 540, 72, {}, { buttonAction: { kind: 'reportLink', label: '打开其他授权看板', reportId: 'r_synthetic_destination' } }));
 }
@@ -227,7 +235,7 @@ access.savePolicy({reportId,revision:access.policy(reportId)?.revision??0,enable
 ...(libraryPrefs ? [{id:'grant_editor_two',subject:'user' as const,subjectId:users[3]!.id,actions:['view','design','export'] as ('view'|'design'|'export')[],pageIds:null,visualIds:null,hiddenBlockIds:[],deniedFields:[],filters:[]}] : []),
 ...(pdf ? [{id:'grant_pdf_scope',subject:'user' as const,subjectId:users[3]!.id,actions:['view','export'] as ('view'|'export')[],pageIds:['button_source'],visualIds:null,hiddenBlockIds:[],deniedFields:[],filters:[{id:'pdf_dept',field:{table:'sales_orders',column:'department_id'},op:'eq' as const,values:[1]}]}] : []),
 {id:'grant_all',subject:'group',subjectId:'g_manufacturing_all',actions:['view','export'],pageIds:null,visualIds:null,hiddenBlockIds:[],deniedFields:[],filters:[]},
-{id:'grant_dept',subject:'group',subjectId:'g_manufacturing_dept',actions:['view'],pageIds:progress ? ['sales','progress_review'] : bubble ? ['sales','bubble_review'] : buttons ? ['sales','button_source'] : ['sales'],visualIds:null,hiddenBlockIds:[],deniedFields:[],filters:[{id:'department_scope',field:{table:progress ? 'production_orders' : 'sales_orders',column:'department_id'},op:'in',values:[progress ? 4 : 1]}]},
+{id:'grant_dept',subject:'group',subjectId:'g_manufacturing_dept',actions:['view'],pageIds:resetFilters ? ['sales','button_source','button_target'] : progress ? ['sales','progress_review'] : bubble ? ['sales','bubble_review'] : buttons ? ['sales','button_source'] : ['sales'],visualIds:null,hiddenBlockIds:[],deniedFields:[],filters:[{id:'department_scope',field:{table:progress ? 'production_orders' : 'sales_orders',column:'department_id'},op:'in',values:[progress ? 4 : 1]}]},
 ]});
 if (reportLinks) {
   const targetDoc: ReportDoc = { theme: doc.theme, filters: [], pages: [page('button_source', '独立目标页', [visual('destination_count', 'card', '独立看板全量订单（不接收来源筛选）', 24, 100, 800, 200, { values: [val('sales_orders','id','countDistinct','订单数')] })])] };
@@ -250,6 +258,11 @@ for(const [i,credential] of credentials.entries()){
  const publication=await app.inject({method:'GET',url:`/api/reports/${reportId}/published`,cookies});assert.equal(publication.statusCode,200,publication.body);
  if (i===3 && libraryPrefs) { const design=await app.inject({method:'GET',url:`/api/reports/${reportId}`,cookies}); assert.equal(design.statusCode,200,design.body); }
  const query=async(pageId:string,visualId:string,more:object={})=>{const r=await app.inject({method:'POST',url:'/api/query',cookies,payload:{reportId,mode:'published',pageId,visualId,...more}});assert.equal(r.statusCode,200,`${visualId}: ${r.body}`);return r.json().main.rows as unknown[][];};
+ if (resetFilters) {
+   const baseline=await query('button_target','button_count',{extra:[{id:'default',field:{table:'sales_orders',column:'department_id'},op:'in',values:[1]}]});
+   const sql=await driver.query('SELECT COUNT(DISTINCT id) FROM sales_orders WHERE id<=2000 AND department_id=1');assert.deepEqual(baseline,sql.rows);
+   console.log(JSON.stringify({resetBaseline:baseline,scope:i}));
+ }
  if (reportLinks) {
    const sourceAction = publication.json().doc.pages.find((p: {id:string}) => p.id === 'button_source').visuals.find((v: {id:string})=>v.id==='report_button_source').buttonAction;
    const destination = await app.inject({method:'GET',url:'/api/reports/r_synthetic_destination/published',cookies});
@@ -285,7 +298,7 @@ for(const [i,credential] of credentials.entries()){
  if(i===0)fullCount=actual; else if(i===1 || i===3)assert.equal(actual,fullCount);else assert.ok(actual>0&&actual<fullCount,'Department policy must restrict sales');
  if(i===1){
   for(const p of doc.pages) for(const v of p.visuals) if(Object.values(v.wells).some(w=>w.length)){const rows=await query(p.id,v.id);assert.ok(rows.length>0,`${v.id} empty`);results.push({id:v.id,rows:rows.length});}
-  if (buttons) {
+  if (buttons && !resetFilters) {
     const button = doc.pages.find(p => p.id === 'button_source')!.visuals.find(v => v.id === 'button_go')!;
     const resolved = resolveButtonAction(button.buttonAction, model, doc.pages.map(p => p.id), [{ id: 'selection', field: { table: 'departments', column: 'id' }, op: 'in', values: [1] }]);
     assert.ok(resolved.ok);

@@ -1,5 +1,12 @@
 import type { FilterDef, ModelDoc } from '../../../shared/types.ts';
 
+/** Remove only one page's transient filters/context, preserving all other pages. */
+export function withoutPageFilters<T>(state: Record<string, T[]>, pageId: string): Record<string, T[]> {
+  if (!Object.hasOwn(state, pageId)) return state;
+  const { [pageId]: _removed, ...rest } = state;
+  return rest;
+}
+
 /** Page bookmarks contain no query results, field names or filter values. */
 export function readerBookmarkKey(userId: string, reportId: string, review: boolean): string {
   return `cc:reading-page:v1:${encodeURIComponent(userId)}:${encodeURIComponent(reportId)}:${review ? 'review' : 'published'}`;
