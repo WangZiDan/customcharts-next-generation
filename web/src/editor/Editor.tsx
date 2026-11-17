@@ -92,6 +92,7 @@ import {
   addLinkedCard,
   addPage,
   addVisual,
+  addLibraryComponent,
   alignVisuals,
   autoLayoutFlow,
   columnOf,
@@ -638,6 +639,11 @@ function ReportView() {
       useEditor.getState().selectedLinkId !== id && set({ selectedLinkId: id }),
     onMove: (changes, key) => moveVisuals(changes, key),
     onDrop(payload, target) {
+      if (payload.kind === "component") {
+        addLibraryComponent(payload.type, target);
+        setDockMode("build");
+        return;
+      }
       if (payload.kind === "item") return;
       if (target.visualId) {
         addField(target.visualId, payload);

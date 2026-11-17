@@ -205,7 +205,7 @@ function Well({ visual, well }: { visual: Visual; well: WellDef }) {
 
   const accept = () => {
     const p = getDrag();
-    if (!p) return false;
+    if (!p || p.kind === "component") return false;
     if (p.kind === "item") return p.visualId === visual.id;
     if (p.kind === "measure") return well.accepts !== "dim";
     return true;

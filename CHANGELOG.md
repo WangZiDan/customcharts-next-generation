@@ -116,3 +116,11 @@ Validation: `npm run ci` passed (266 tests, 0 failures/skips; ESLint, both TypeS
 - Full CI 273/273 passes; real SQLite/API workbook IDs match independent SQL, including target-owned filters. Parent verified true Chromium downloads at three widths, 991 filtered/3,000 cleared and no-export denial. Screenshot/remote promotion remains parent responsibility. [Report](docs/ui-stage4-excel.md).
 
 - 同页明细表 Excel 按钮：[配置、下载和无导出权限截图](docs/screenshots/2026-11-17/next/excel/README.md)。
+
+## 2026-11-17 · UI5-01 component library drag
+
+- Add native desktop drag-to-insert at scaled canvas drop position, including over existing visuals without changing their bindings.
+- Preserve keyboard/click insertion and field dragging; clear canceled drag state, validate position/type, fit tiny pages, reuse undo/redo and saved document format.
+- Acceptance/fixture: [UI5-01](docs/ui-stage5-library-drag.md). Browser screenshots and remote promotion pending parent verification.
+
+- 组件库拖入画布：[修改前后、缩放与真实字段绑定截图](docs/screenshots/2026-11-17/next/library-drag/README.md)。

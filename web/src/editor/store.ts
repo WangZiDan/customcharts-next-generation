@@ -277,6 +277,7 @@ export function isMeasureLike(
 
 // ------------------------------------------------------------ 拖放
 export type DragPayload =
+  | { kind: "component"; type: VisualType }
   | { kind: "column"; table: string; column: string }
   | { kind: "measure"; measureId: string }
   | { kind: "item"; visualId: string; well: string; itemId: string };
@@ -363,8 +364,11 @@ export function newVisual(
   type: VisualType,
   page: Page,
   at?: { x: number; y: number },
+  fit = false,
 ): Visual {
-  const [w, h] = DEFAULT_SIZE[type] ?? [460, 300];
+  const size = DEFAULT_SIZE[type] ?? [460, 300];
+  const w = fit ? Math.min(size[0], page.width) : size[0];
+  const h = fit ? Math.min(size[1], page.height) : size[1];
   const n = page.visuals.length;
   let x = at ? at.x - w / 2 : 32 + ((n * 28) % 240);
   let y = at ? at.y - h / 2 : 32 + ((n * 28) % 200);
@@ -403,15 +407,30 @@ export function newVisual(
   };
 }
 
+/** Library drops are insertion only, never a conversion or field binding. */
+export function addLibraryComponent(type: unknown, at: { x: number; y: number }): string | null {
+  const page = currentPage(useEditor.getState());
+  if (typeof type !== "string" || !Object.hasOwn(VISUAL_WELLS, type) || !page ||
+      !Number.isFinite(at.x) || !Number.isFinite(at.y) ||
+      at.x < 0 || at.y < 0 || at.x > page.width || at.y > page.height) return null;
+  if (!Number.isFinite(page.width) || !Number.isFinite(page.height) || page.width <= 0 || page.height <= 0) return null;
+  return addVisual(type as VisualType, at, undefined, true);
+}
+
 export function addVisual(
   type: VisualType,
   at?: { x: number; y: number },
   first?: DragPayload,
+  fit = false,
 ): string | null {
   const s = useEditor.getState();
   const page = currentPage(s);
   if (!page) return null;
-  const visual = newVisual(type, page, at);
+  const visual = newVisual(type, page, at, fit);
+  if (fit) {
+    visual.x = Math.min(visual.x, page.width - visual.w);
+    visual.y = Math.min(visual.y, page.height - visual.h);
+  }
   if (first) {
     const well = autoWell(s.model, visual, first);
     const item = well && makeItem(s.model, first, well, type);

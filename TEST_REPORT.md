@@ -165,3 +165,11 @@ Validation: `npm run ci` passed (266 tests, 0 failures/skips; ESLint, both TypeS
 - No new dependencies, external database-instance retest, remote mutation or production operation. Source refresh/PDF/API actions remain unimplemented. See [scope and fixture](docs/ui-stage4-excel.md).
 
 - Excel 动作：273 测试，Chromium 1440/1366/375 实际下载 991 行，清除 3,000，独立 SQLite 对账、预览及无权限账号无下载。[截图](docs/screenshots/2026-11-17/next/excel/README.md)。
+
+## 2026-11-17 · UI5-01 desktop library drag
+
+`npm run ci`: **274 tests passed, 0 failed**, ESLint, both TypeScript checks, Vite build and actual backend/SQLite/HTML runtime smoke passed. Added native dragstart/end handler and store insertion assertions: invalid types/positions rejected, no premature/outside insertion, selected new object, existing binding preserved, undo/redo, JSON persistence, tiny-canvas containment. Source: `server/test/component-library.test.ts`.
+
+These are local tests, not native mouse-browser evidence. True Chromium drag, zoom/edge, reload and responsive screenshots are a separate pending parent gate. Fixture/steps: [UI5-01](docs/ui-stage5-library-drag.md). No external database compatibility claims or production operations in this UI-only increment.
+
+- 组件库拖放：274 自动化测试，真实 Chromium 1440/1366 px 拖放前后、撤销重做及重开、覆盖对象不改绑定、旧字段拖放取数；375px 触屏点击替代。[截图](docs/screenshots/2026-11-17/next/library-drag/README.md)。

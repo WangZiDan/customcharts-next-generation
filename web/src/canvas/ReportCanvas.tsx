@@ -25,7 +25,7 @@ import type {
   Visual,
 } from "../../../shared/types.ts";
 import type { DragPayload } from "../editor/store.ts";
-import { getDrag } from "../editor/store.ts";
+import { getDrag, setDrag } from "../editor/store.ts";
 import { ErrorBoundary, cx } from "../ui.tsx";
 import { VisualView } from "../visuals/VisualView.tsx";
 import type { PointSel, SeriesInfo } from "../visuals/chartOption.ts";
@@ -233,6 +233,11 @@ export function ReportCanvas({
   const [drills, setDrills] = useState<Record<string, DrillState>>({});
   const [dropOn, setDropOn] = useState<string | null>(null);
   const [dragging, setDragging] = useState(false);
+  useEffect(() => {
+    const clear = () => { setDropOn(null); setDrag(null); };
+    window.addEventListener("dragend", clear);
+    return () => window.removeEventListener("dragend", clear);
+  }, []);
   const [guides, setGuides] = useState<{ v: number[]; h: number[] }>({
     v: [],
     h: [],
@@ -830,7 +835,10 @@ export function ReportCanvas({
     const p = getDrag();
     if (!edit || !p || p.kind === "item" || !pageEl.current) return;
     e.preventDefault();
-    edit.onDrop(p, toPage(e.clientX, e.clientY));
+    const at = toPage(e.clientX, e.clientY);
+    if (!Number.isFinite(at.x) || !Number.isFinite(at.y) || at.x < 0 || at.y < 0 || at.x > page.width || at.y > page.height) return;
+    setDrag(null);
+    edit.onDrop(p, at);
     setDropOn(null);
   };
 
@@ -945,7 +953,7 @@ export function ReportCanvas({
               if (e.target === e.currentTarget) setDropOn("page");
             }}
             onDragLeave={(e) => e.target === e.currentTarget && setDropOn(null)}
-            onDrop={(e) => e.target === e.currentTarget && dropOnPage(e)}
+            onDrop={(e) => (e.target === e.currentTarget || getDrag()?.kind === "component") && dropOnPage(e)}
           >
             {ordered.map((v) => {
               const selected = selectedSet.has(v.id);
@@ -991,6 +999,8 @@ export function ReportCanvas({
                     if (!edit || !p || p.kind === "item") return;
                     e.preventDefault();
                     e.stopPropagation();
+                    if (p.kind === "component") { dropOnPage(e); return; }
+                    setDrag(null);
                     edit.onDrop(p, { visualId: v.id, x: 0, y: 0 });
                     setDropOn(null);
                   }}
