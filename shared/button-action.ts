@@ -8,6 +8,7 @@ export function isButtonAction(value: unknown): value is ButtonAction {
     (a.background === undefined || typeof a.background === 'string') && (a.color === undefined || typeof a.color === 'string') &&
     (a.fontSize === undefined || typeof a.fontSize === 'number' && Number.isFinite(a.fontSize));
   if (!appearance) return false;
+  if (a.kind === 'reportLink') return typeof a.reportId === 'string' && /^(?:[a-zA-Z0-9_-]{1,200})?$/.test(a.reportId) && Object.keys(a).every(key => ['kind','reportId','label','icon','background','color','fontSize'].includes(key));
   if (a.kind === 'externalLink') return typeof a.url === 'string' && a.url.length <= 2048 && Object.keys(a).every(key => ['kind','url','label','icon','background','color','fontSize'].includes(key));
   if (a.kind === 'exportPdf') return !['carry','pageId','targetVisualId','body','title','url'].some(key => key in a);
   if (a.kind === 'exportExcel') return typeof a.targetVisualId === 'string' && a.targetVisualId.length <= 200 && !('carry' in a) && !('pageId' in a) && !('body' in a) && !('title' in a);

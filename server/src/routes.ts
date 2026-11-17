@@ -899,11 +899,25 @@ export function registerRoutes(
       throw new HttpError(403, "你没有这项看板操作权限");
     return u;
   };
+  // Inspect only target scope, never recurse through target link actions.
+  const reportLinkAvailable = (u: StoredUser, id: string) => {
+    const target = store.getReport(id);
+    return !!target?.published && !!target.publishedAt && canView(u, target) &&
+      scopedDoc(target.published.doc, target.published.model, accessStore.effective(u, target, "published")).pages.length > 0;
+  };
   const safePublished = (u: StoredUser, r: StoredReport) => {
     const a = accessStore.effective(u, r, "published");
+    const doc = presentationDoc(scopedDoc(r.published!.doc, r.published!.model, a));
+    const allowed = new Map<string, boolean>();
+    for (const page of doc.pages) for (const visual of page.visuals) {
+      const action = visual.buttonAction;
+      if (action?.kind !== "reportLink") continue;
+      if (!allowed.has(action.reportId)) allowed.set(action.reportId, reportLinkAvailable(u, action.reportId));
+      if (action.reportId === r.id || !allowed.get(action.reportId)) delete visual.buttonAction;
+    }
     return {
       access: a,
-      doc: presentationDoc(scopedDoc(r.published!.doc, r.published!.model, a)),
+      doc,
       model: scopedModel(r.published!.model, a),
     };
   };

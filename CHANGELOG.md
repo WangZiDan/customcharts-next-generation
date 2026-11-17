@@ -187,3 +187,10 @@ Validation: `npm run ci` passed (266 tests, 0 failures/skips; ESLint, both TypeS
 - 原生浏览器发现确认框初始焦点可能落到外链；修复为 showModal 后显式聚焦关闭，避免默认连续 Enter 离开看板，保留 Escape/触发按钮焦点恢复。
 
 - 静态外链按钮：[设计器和三视口确认实拍](docs/screenshots/2026-11-17/next/external-link/README.md)。
+
+## UI4-08 授权跨看板按钮（本地候选）
+- 从授权发布目录选择目标，不保存/传递名称、页面、过滤或业务参数；发布来源剔除无权限/不可用目标配置。
+- 点击重查目标权限后走既有Viewer，目标再独立验证；在途防重复和过期结果。
+- [详细边界与验收](docs/ui-stage4-report-link.md)，截图/远端门禁待父任务。
+
+- 跨已授权看板跳转：[源/目标、尺寸和撤权实拍](docs/screenshots/2026-11-17/next/report-link/README.md)。

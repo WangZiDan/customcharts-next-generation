@@ -242,3 +242,10 @@ Actual PDF writer with a valid4×4 synthetic JPEG produced a1-page PDF1.4; local
 - 合成链接卡片移位后：重建fixture API验证通过，两页mobilePageReason均为null；全量CI再跑299通过、0失败/跳过。原生截图复验由父任务执行。
 
 - 外链按钮：299 测试，真实 Chromium 1440/1366/375，取消零请求、继续才浏览器本地拦截保留域新页且无来源/业务参数，ACL 不变。[实拍](docs/screenshots/2026-11-17/next/external-link/README.md)。
+
+## UI4-08 授权跨看板
+- 真实Fastify/SQLite保存重开发布、目标授权裁剪/撤权/取消发布/删除/无可用页面；异步点击再校验及参数/URL输入边界。
+- 合成目标独立订单计数3000，来源筛选不得传入。浏览器与远端门禁待验。
+- 最终 npm run ci：303通过，0失败/跳过；ESLint、前后端类型检查、Vite构建及原生后端/SQLite/HTML冒烟通过。实际组件测试覆盖重复点击、设计/预览禁用及卸载后失效；早期测试夹具误将React不可变host原地变更，已改为真实cleanup生命周期验证。
+
+- 跨看板跳转：303 测试，真实 Chromium 1440/1366/375、编辑重开发布、991→独立3000、预览/无权阻断、合成真实中途撤权留原页。[实拍](docs/screenshots/2026-11-17/next/report-link/README.md)。

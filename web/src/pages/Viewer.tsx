@@ -362,6 +362,7 @@ export function Viewer() {
           compactReading={smallScreen && compactReading && !review} filterBar zoom={zoom} onScale={setScale} key={page.id} mode={review ? "draft" : "published"}
           reportId={report.id} page={page} pageIds={report.doc.pages.map(p => p.id)} model={report.model} themeDef={report.doc.theme}
           reportFilters={[...(report.doc.filters ?? []), ...(pageContext[page.id] ?? []), ...(readerFilters[page.id] ?? [])]} refreshToken={token}
+          onGotoReport={review ? undefined : target => nav(`/view/${encodeURIComponent(target)}`)}
           onGotoPage={(nextId, filters) => {
             if (report.doc.pages.some((p) => p.id === nextId)) {
               setPageContext((old) => ({ ...old, [nextId]: filters ?? [] }));

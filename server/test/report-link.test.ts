@@ -1,0 +1,118 @@
+import assert from 'node:assert/strict';
+import { test } from 'node:test';
+import Fastify from 'fastify';
+import cookie from '@fastify/cookie';
+import { mkdtempSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { isButtonAction, resolveButtonAction } from '../../shared/button-action.ts';
+import type { ButtonAction, ModelDoc, Visual, FilterDef } from '../../shared/types.ts';
+import { SqliteStore } from '../src/store.ts';
+import { AccessStore } from '../src/access.ts';
+import { HttpError, registerRoutes } from '../src/routes.ts';
+import { sha256 } from '../src/crypto.ts';
+import { seedManufacturingDb } from '../../scripts/seed-manufacturing-db.ts';
+import { openDriver } from '../src/db/drivers.ts';
+import { parseConnString } from '../src/db/connstring.ts';
+import { clearQueryCache } from '../src/engine/run.ts';
+const source = { table: 'departments', column: 'id' }, target = { table: 'sales_orders', column: 'department_id' };
+const action: ButtonAction = { kind: 'navigate', pageId: 'detail', label: '部门详情', icon: 'arrow', carry: [{ source, target }] };
+const visual: Visual = { id: 'go', type: 'actionButton', x: 0, y: 0, w: 200, h: 64, z: 1, filters: [], wells: {}, format: {}, buttonAction: action };
+const dialogAction: ButtonAction = { kind: 'reportLink', label: '其他授权看板', reportId: 'destination' };
+const dialogVisual: Visual = { ...visual, id: 'dialog', buttonAction: dialogAction };
+const filter = (values: FilterDef['values'] = [1]): FilterDef => ({ id: 's', field: source, op: 'in', values });
+test('cross-report link real Fastify/SQLite save reopen publish, scoped page and field metadata, destination row isolation', async () => {
+  const root = mkdtempSync(join(tmpdir(), 'cc-button-'));
+  const old = process.env.CC_EXTERNAL_SQLITE_DIR; process.env.CC_EXTERNAL_SQLITE_DIR = root;
+  seedManufacturingDb(join(root, 'fixture.sqlite'));
+  const driver = await openDriver(parseConnString('sqlite', 'fixture.sqlite'));
+  const store = new SqliteStore(':memory:'), acl = new AccessStore(':memory:'), app = Fastify();
+  try {
+    const tables = await driver.listTables(), cols = await driver.listColumns(tables), fks = await driver.listForeignKeys();
+    const full: ModelDoc = { tables: tables.map(t => ({ ...t, id: t.name, x: 0, y: 0, columns: cols['main.' + t.name]! })), relationships: fks.map((fk, i) => ({ id: String(i), fromTable: fk.table, fromColumn: fk.column, fromCard: 'many', toTable: fk.refTable, toColumn: fk.refColumn, toCard: 'one', active: true })), measures: [] };
+    const metric: Visual = { ...visual, id: 'count', type: 'card', positionLocked: true, buttonAction: undefined, wells: { values: [{ id: 'count', kind: 'column', field: { table: 'sales_orders', column: 'id' }, agg: 'countDistinct' }] } };
+    const doc = { theme: { mode: 'light' as const, palette: 'default' }, filters: [], pages: [{ id: 'source', name: 'Source', width: 1000, height: 700, filters: [], visuals: [visual, dialogVisual] }, { id: 'detail', name: 'Detail', width: 1000, height: 700, filters: [], visuals: [metric] }] };
+    const user = store.createUser({ username: 'synthetic', displayName: 'Synthetic', role: 'editor', passwordHash: '' });
+    store.createSession(sha256('button-token'), user.id, new Date(Date.now() + 300000).toISOString());
+    store.saveDataSource({ id: 'ds', name: 'Synthetic', kind: 'sqlite', database: 'fixture.sqlite', secretEnc: null, mode: 'fields', createdAt: '', updatedAt: '' });
+    store.saveReport({ id: 'r', name: 'Button test', datasourceId: 'ds', model: full, doc, rev: 1, updatedAt: '', createdBy: user.id, published: null, publishedRev: null, publishedAt: null, visibility: 'all', viewerIds: [], allowExport: false });
+    store.saveReport({ ...store.getReport('r')!, id: 'destination', name: 'Hidden destination name', published: { name: 'Hidden destination name', model: full, doc: { ...doc, pages: [doc.pages[1]!] } }, publishedAt: new Date().toISOString(), publishedRev: 1, visibility: 'all' });
+    const grant = { id: 'g', subject: 'user' as const, subjectId: user.id, actions: ['view', 'design', 'publish'] as const, pageIds: null, visualIds: null, hiddenBlockIds: [], deniedFields: [], filters: [] };
+    const grantWith = (patch: object = {}) => acl.savePolicy({ reportId: 'r', revision: acl.policy('r')?.revision ?? 0, enabled: true, grants: [{ ...grant, actions: [...grant.actions], ...patch }] });
+    grantWith();
+    await app.register(cookie); app.setErrorHandler((e, _q, r) => r.status(e instanceof HttpError ? e.status : 500).send({ error: e instanceof Error ? e.message : 'error' }));
+    registerRoutes(app, { store, accessStore: acl, driverFor: async () => driver });
+    const request = (method: 'POST'|'GET'|'PUT', url: string, payload?: any) => app.inject({ method, url, cookies: { cc_session: 'button-token' }, payload });
+    const saved = await request('PUT', '/api/reports/r', { model: full, doc }); assert.equal(saved.statusCode, 200, saved.body);
+    const reopen = await request('GET', '/api/reports/r'); assert.deepEqual(reopen.json().doc.pages[0].visuals[0].buttonAction, action); assert.deepEqual(reopen.json().doc.pages[0].visuals[1].buttonAction, dialogAction);
+    assert.equal(reopen.json().doc.pages[1].visuals[0].positionLocked, true, 'position lock survives authenticated save/reopen');
+    const publish = await request('POST', '/api/reports/r/publish', {}); assert.equal(publish.statusCode, 200, publish.body);
+    store.updateUser(user.id, { role: 'viewer' });
+    const published = await request('GET', '/api/reports/r/published'); assert.equal(published.statusCode, 200, published.body);
+    assert.deepEqual(published.json().doc.pages[0].visuals[0].buttonAction, action); assert.deepEqual(published.json().doc.pages[0].visuals[1].buttonAction, dialogAction);
+    assert.equal(published.json().doc.pages[1].visuals[0].positionLocked, true, 'position lock survives publication without changing query access');
+    const resolved = resolveButtonAction(action, full, ['source', 'detail'], [filter()]); assert.ok(resolved.ok);
+    const query = (extra: FilterDef[]) => request('POST', '/api/query', { mode: 'published', reportId: 'r', pageId: 'detail', visualId: 'count', extra });
+    const result = await query(resolved.filters); assert.equal(result.statusCode, 200, result.body); assert.equal(result.json().main.rows[0][0], 991);
+    grantWith({ filters: [{ id: 'acl', field: target, op: 'eq', values: [2] }] });
+    const restricted = await query(resolved.filters); assert.equal(restricted.statusCode, 200, restricted.body); assert.equal(restricted.json().main.rows[0][0], 0);
+    grantWith({ pageIds: ['source'] });
+    const hiddenPage = await request('GET', '/api/reports/r/published'); assert.equal(hiddenPage.json().doc.pages.length, 1); assert.equal(hiddenPage.json().doc.pages[0].visuals[0].buttonAction, undefined);
+    assert.equal((await query(resolved.filters)).statusCode, 404);
+    grantWith({ deniedFields: [source] });
+    const hiddenField = await request('GET', '/api/reports/r/published'); assert.equal(hiddenField.json().doc.pages[0].visuals.length, 1); assert.deepEqual(hiddenField.json().doc.pages[0].visuals[0].buttonAction, dialogAction);
+    grantWith({ visualIds: ['go', 'count'] });
+    const hiddenDialog = await request('GET', '/api/reports/r/published'); assert.deepEqual(hiddenDialog.json().doc.pages[0].visuals.map((v: Visual) => v.id), ['go']);
+    grantWith();
+    const targetReport = store.getReport('destination')!;
+    acl.savePolicy({reportId:'destination',revision:0,enabled:true,grants:[]});
+    const revokedSource=await request('GET','/api/reports/r/published'); assert.equal(revokedSource.json().doc.pages[0].visuals[1].buttonAction,undefined); assert.ok(!revokedSource.body.includes('destination'));
+    assert.equal((await request('GET','/api/reports/destination/published')).statusCode,403);
+    const catalog=await request('GET','/api/publications');assert.ok(!catalog.body.includes('Hidden destination name'));
+    acl.savePolicy({reportId:'destination',revision:1,enabled:false,grants:[]});
+    store.saveReport({...targetReport,published:null,publishedAt:null,publishedRev:null});
+    assert.equal((await request('GET','/api/reports/r/published')).json().doc.pages[0].visuals[1].buttonAction,undefined);
+    assert.equal((await request('GET','/api/reports/destination/published')).statusCode,404);
+    store.saveReport(targetReport);
+    acl.savePolicy({reportId:'destination',revision:2,enabled:true,grants:[{...grant,id:'limited',actions:['view'],pageIds:[]}]});
+    assert.equal((await request('GET','/api/reports/r/published')).json().doc.pages[0].visuals[1].buttonAction,undefined);
+    assert.equal((await request('GET','/api/reports/destination/published')).statusCode,403);
+    store.deleteReport('destination');
+    assert.equal((await request('GET','/api/reports/r/published')).json().doc.pages[0].visuals[1].buttonAction,undefined);
+    assert.equal((await request('GET','/api/reports/destination/published')).statusCode,404);
+    grantWith({ deniedFields: [target] });
+    const blocked = await query(resolved.filters); assert.notEqual(blocked.statusCode, 200); assert.equal(blocked.json().main, undefined);
+  } finally { await app.close(); store.close(); acl.close(); await driver.close(); clearQueryCache(); if (old === undefined) delete process.env.CC_EXTERNAL_SQLITE_DIR; else process.env.CC_EXTERNAL_SQLITE_DIR = old; rmSync(root, { recursive: true, force: true }); }
+});
+
+
+test('cross-report navigation revalidates publication and never forwards context or navigates on stale/denied response', async () => {
+ const {readFileSync}=await import('node:fs'),{transformWithOxc}=await import('vite'),vm=await import('node:vm');
+ const source=await transformWithOxc(readFileSync(new URL('../../web/src/visuals/report-link.ts',import.meta.url),'utf8'),'report-link.ts');
+ const code=source.code.replace(/import \{([\s\S]*?)\} from ["']([^"']+)["'];/g,(_a,b,n)=>`const {${b.replace(/\bas\b/g,':')}}=require(${JSON.stringify(n)});`).replace('export async function','async function')+'\nexports.followReportLink=followReportLink;';
+ let calls=0,deny=false;const nav:unknown[]=[];const exports:any={};
+ vm.runInNewContext(code,{exports,require:()=>({api:{published:async(id:string)=>{calls++;assert.equal(id,'destination');if(deny)throw new Error('sensitive server detail');return {id,publishedAt:'now',doc:{pages:[{id:'same-page'}]}};}}})});
+ const host={reportId:'source',pageId:'same-page',mode:'published',editable:false,gotoReport:(...args:unknown[])=>nav.push(args),reportFilters:[{secret:'not forwarded'}]};
+ await exports.followReportLink(host,'destination',()=>true);assert.deepEqual(nav,[['destination']]);assert.equal(calls,1);
+ await assert.rejects(exports.followReportLink(host,'destination',()=>false),/目标看板当前不可用或没有访问权限/);assert.equal(nav.length,1);
+ deny=true;await assert.rejects(exports.followReportLink(host,'destination',()=>true),/目标看板当前不可用或没有访问权限/);assert.equal(nav.length,1);
+ const before=calls;await assert.rejects(exports.followReportLink({...host,mode:'draft'},'destination',()=>true));await assert.rejects(exports.followReportLink(host,'source',()=>true));assert.equal(calls,before);
+});
+
+test('report link config never accepts URL paths, carry or extra metadata', () => {
+ assert.equal(isButtonAction(dialogAction),true);assert.equal(isButtonAction({...dialogAction,reportId:''}),true);
+ for(const reportId of ['../other','x?token=secret','x/y','https://site.invalid','x#page','x%2Fy'])assert.equal(isButtonAction({...dialogAction,reportId}),false);
+ for(const patch of [{carry:[]},{url:'https://example.invalid'},{targetName:'Private name'},{filters:[]}])assert.equal(isButtonAction({...dialogAction,...patch}),false);
+});
+
+test('report-link control blocks duplicate clicks, ignores design and draft, and checks source lifetime', async () => {
+ const {readFileSync}=await import('node:fs'),{transformWithOxc}=await import('vite'),vm=await import('node:vm');
+ const source=await transformWithOxc(readFileSync(new URL('../../web/src/visuals/ActionButton.tsx',import.meta.url),'utf8'),'ActionButton.tsx',{jsx:{runtime:'automatic'}});
+ const code=source.code.replace(/import\((["'])([^"']+)\1\)/g,(_a,_q,n)=>`Promise.resolve(require(${JSON.stringify(n)}))`).replace(/import \{([\s\S]*?)\} from ["']([^"']+)["'];/g,(_a,b,n)=>`const {${b.replace(/\bas\b/g,':')}}=require(${JSON.stringify(n)});`).replace('export function ActionButton','function ActionButton')+'\nexports.ActionButton=ActionButton;';
+ let calls=0,release=()=>{},cleanup=()=>{},current:()=>boolean=()=>false;const host={reportId:'source',pageId:'same',mode:'published',editable:false,model:{},reportFilters:[],pageFilters:[],extraFor:()=>[],gotoReport:()=>{}};
+ const exports:any={};vm.runInNewContext(code,{exports,require:(n:string)=>n==='react'?{useState:()=>[false,()=>{}],useRef:(value:unknown)=>({current:value}),useEffect:(effect:()=>()=>void)=>{cleanup=effect();}}:n==='react/jsx-runtime'?{jsx:(type:unknown,props:unknown)=>({type,props}),jsxs:(type:unknown,props:unknown)=>({type,props})}:n.includes('button-action')?{isButtonAction,resolveButtonAction}:n==='./host.tsx'?{useHost:()=>host}:n==='../ui.tsx'?{toast:()=>{}}:n==='./report-link.ts'?{followReportLink:async(_h:unknown,_target:string,check:()=>boolean)=>{calls++;current=check;await new Promise<void>(resolve=>{release=resolve;});}}:{}});
+ const render=()=>exports.ActionButton({visual:dialogVisual}).props.children[0],event={stopPropagation(){}};
+ const button=render();button.props.onClick(event);button.props.onClick(event);await new Promise(resolve=>setImmediate(resolve));assert.equal(calls,1);assert.equal(current(),true);
+ cleanup();assert.equal(current(),false);release();await new Promise(resolve=>setImmediate(resolve));
+ host.editable=true;render().props.onClick(event);host.editable=false;host.mode='draft';render().props.onClick(event);await new Promise(resolve=>setImmediate(resolve));assert.equal(calls,1);
+});

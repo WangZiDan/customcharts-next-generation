@@ -284,7 +284,8 @@ export interface ExcelButtonAction extends ButtonAppearance {
 }
 export interface PdfButtonAction extends ButtonAppearance { kind: "exportPdf" }
 export interface LinkButtonAction extends ButtonAppearance { kind: "externalLink"; url: string }
-export type ButtonAction = NavigateButtonAction | DialogButtonAction | ExcelButtonAction | PdfButtonAction | LinkButtonAction;
+export interface ReportButtonAction extends ButtonAppearance { kind: "reportLink"; reportId: string }
+export type ButtonAction = NavigateButtonAction | DialogButtonAction | ExcelButtonAction | PdfButtonAction | LinkButtonAction | ReportButtonAction;
 
 export interface Visual {
   /** Designer-only position/size guard; not an access permission. Missing means unlocked. */

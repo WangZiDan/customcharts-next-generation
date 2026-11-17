@@ -109,6 +109,7 @@ interface Props {
   zoom?: number | "fit" | "page";
   onScale?: (scale: number) => void;
   /** 点带跳转的流程卡片时 */
+  onGotoReport?: (reportId: string) => void;
   onGotoPage?: (pageId: string, filters?: FilterDef[]) => void;
   /** 能不能导出表格里的数据 */
   canExport?: boolean;
@@ -222,6 +223,7 @@ export function ReportCanvas({
   zoom = "fit",
   onScale,
   onGotoPage,
+  onGotoReport,
   canExport = false,
   bare = false,
   filterBar = false,
@@ -336,6 +338,8 @@ export function ReportCanvas({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [slicerKey, selections]);
 
+  const latestReportGoto = useRef(onGotoReport); latestReportGoto.current = onGotoReport;
+  const hasReportGoto = !!onGotoReport;
   const hasGoto = !!onGotoPage;
   const barSource = useRef<{
     interactive: () => ActiveFilter[];
@@ -421,6 +425,7 @@ export function ReportCanvas({
           return rest;
         });
       },
+      gotoReport: hasReportGoto ? id => latestReportGoto.current?.(id) : undefined,
       gotoPage: hasGoto
         ? (id, filters) => latestGoto.current?.(id, filters)
         : undefined,
@@ -522,6 +527,7 @@ export function ReportCanvas({
     slicerKey,
     drills,
     hasGoto,
+    hasReportGoto,
     exportContext,
   ]);
 

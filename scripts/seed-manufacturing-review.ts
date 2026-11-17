@@ -10,11 +10,12 @@ import { seedManufacturingDb } from './seed-manufacturing-db.ts';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const [fixtureArg, ...extraArgs] = process.argv.slice(2);
-assert.equal(extraArgs.length, 0, 'Use --drillthrough, --heatmap, --trend, --buttons, --dialogs, --excel, --library-drag, --mobile-reader, --library-prefs, --visual-lock, --style-templates, --bubble, --pdf, --progress, --links, or one empty fixture directory');
+assert.equal(extraArgs.length, 0, 'Use --drillthrough, --heatmap, --trend, --buttons, --dialogs, --excel, --library-drag, --mobile-reader, --library-prefs, --visual-lock, --style-templates, --bubble, --pdf, --progress, --links, --report-links, or one empty fixture directory');
 const drillthrough = fixtureArg === '--drillthrough';
 const trend = fixtureArg === '--trend';
 const progress = fixtureArg === '--progress';
 const bubble = fixtureArg === '--bubble';
+const reportLinks = fixtureArg === '--report-links';
 const links = fixtureArg === '--links';
 const pdf = fixtureArg === '--pdf';
 const styleTemplates = fixtureArg === '--style-templates';
@@ -22,13 +23,13 @@ const visualLock = fixtureArg === '--visual-lock';
 const libraryPrefs = fixtureArg === '--library-prefs' || styleTemplates;
 const mobileReader = fixtureArg === '--mobile-reader';
 const libraryDrag = fixtureArg === '--library-drag';
-const excel = fixtureArg === '--excel' || libraryDrag || mobileReader || libraryPrefs || visualLock || pdf || links;
+const excel = fixtureArg === '--excel' || libraryDrag || mobileReader || libraryPrefs || visualLock || pdf || links || reportLinks;
 const dialogs = fixtureArg === '--dialogs';
 const buttons = fixtureArg === '--buttons' || dialogs || excel;
 const heatmap = fixtureArg === '--heatmap';
 assert.ok(!fixtureArg?.startsWith('--') || drillthrough || heatmap || trend || bubble || progress || buttons, 'Unknown synthetic review option');
 const explicit = !drillthrough && !heatmap && !trend && !bubble && !progress && !buttons && fixtureArg ? resolve(fixtureArg) : null;
-const fixture = explicit ?? join(root, '.tmp', links ? 'link-review' : progress ? 'progress-review' : pdf ? 'pdf-review' : bubble ? 'bubble-review' : styleTemplates ? 'style-templates-review' : visualLock ? 'visual-lock-review' : libraryPrefs ? 'library-prefs-review' : mobileReader ? 'mobile-reader-review' : libraryDrag ? 'library-drag-review' : excel ? 'excel-review' : dialogs ? 'dialog-review' : buttons ? 'button-review' : trend ? 'trend-review' : heatmap ? 'heatmap-review' : drillthrough ? 'drillthrough-review' : 'manufacturing-review');
+const fixture = explicit ?? join(root, '.tmp', reportLinks ? 'report-link-review' : links ? 'link-review' : progress ? 'progress-review' : pdf ? 'pdf-review' : bubble ? 'bubble-review' : styleTemplates ? 'style-templates-review' : visualLock ? 'visual-lock-review' : libraryPrefs ? 'library-prefs-review' : mobileReader ? 'mobile-reader-review' : libraryDrag ? 'library-drag-review' : excel ? 'excel-review' : dialogs ? 'dialog-review' : buttons ? 'button-review' : trend ? 'trend-review' : heatmap ? 'heatmap-review' : drillthrough ? 'drillthrough-review' : 'manufacturing-review');
 if (explicit) {
   assert.ok(existsSync(explicit) && lstatSync(explicit).isDirectory() && !lstatSync(explicit).isSymbolicLink(), 'Explicit fixture must be an existing real directory');
   assert.equal(readdirSync(explicit).length, 0, 'Explicit fixture must be empty');
@@ -55,7 +56,7 @@ for (const dir of [data,external]) {
 const database = join(external,'manufacturing-v2.sqlite');
 if (!existsSync(database)) seedManufacturingDb(database);
 const edition = root.endsWith('customcharts-next-generation') ? 'b' : 'a';
-const port = links ? 8821 : progress ? 8820 : pdf ? 8818 : bubble ? 8817 : styleTemplates ? 8815 : visualLock ? 8813 : libraryPrefs ? 8811 : mobileReader ? 8809 : libraryDrag ? 8807 : excel ? 8806 : dialogs ? 8805 : buttons ? 8804 : trend ? 8803 : heatmap ? 8802 : drillthrough ? 8801 : edition === 'b' ? 8800 : 8799;
+const port = reportLinks ? 8832 : links ? 8821 : progress ? 8820 : pdf ? 8818 : bubble ? 8817 : styleTemplates ? 8815 : visualLock ? 8813 : libraryPrefs ? 8811 : mobileReader ? 8809 : libraryDrag ? 8807 : excel ? 8806 : dialogs ? 8805 : buttons ? 8804 : trend ? 8803 : heatmap ? 8802 : drillthrough ? 8801 : edition === 'b' ? 8800 : 8799;
 process.env.CC_DATA_DIR=data; process.env.CC_EXTERNAL_SQLITE_DIR=external; process.env.CC_PORT=String(port); process.env.CC_HOST='127.0.0.1';
 const env = join(fixture,'.env');
 assert.ok(!existsSync(env)||!lstatSync(env).isSymbolicLink());
@@ -187,6 +188,9 @@ if (buttons) {
     visual('button_back', 'actionButton', '', 24, 280, 260, 64, {}, { buttonAction: { ...navigation, pageId: 'button_source', label: '返回参数选择', carry: [] } }),
   ]));
 }
+if (reportLinks) {
+  for (const pageId of ['button_source', 'button_target']) doc.pages.find(p => p.id === pageId)!.visuals.push(visual('report_' + pageId, 'actionButton', '', 640, 205, 540, 72, {}, { buttonAction: { kind: 'reportLink', label: '打开其他授权看板', reportId: 'r_synthetic_destination' } }));
+}
 if (links) {
   for (const pageId of ['button_source', 'button_target']) doc.pages.find(p => p.id === pageId)!.visuals.push(visual('link_' + pageId, 'actionButton', '', 640, 205, 540, 72, {}, { buttonAction: { kind: 'externalLink', label: '查看合成帮助', url: 'https://docs.example.invalid/guide' } }));
 }
@@ -225,6 +229,11 @@ access.savePolicy({reportId,revision:access.policy(reportId)?.revision??0,enable
 {id:'grant_all',subject:'group',subjectId:'g_manufacturing_all',actions:['view','export'],pageIds:null,visualIds:null,hiddenBlockIds:[],deniedFields:[],filters:[]},
 {id:'grant_dept',subject:'group',subjectId:'g_manufacturing_dept',actions:['view'],pageIds:progress ? ['sales','progress_review'] : bubble ? ['sales','bubble_review'] : buttons ? ['sales','button_source'] : ['sales'],visualIds:null,hiddenBlockIds:[],deniedFields:[],filters:[{id:'department_scope',field:{table:progress ? 'production_orders' : 'sales_orders',column:'department_id'},op:'in',values:[progress ? 4 : 1]}]},
 ]});
+if (reportLinks) {
+  const targetDoc: ReportDoc = { theme: doc.theme, filters: [], pages: [page('button_source', '独立目标页', [visual('destination_count', 'card', '独立看板全量订单（不接收来源筛选）', 24, 100, 800, 200, { values: [val('sales_orders','id','countDistinct','订单数')] })])] };
+  store.saveReport({id:'r_synthetic_destination',name:'合成独立目标看板',datasourceId:ds.id,model,doc:targetDoc,rev:1,updatedAt:at,createdBy:users[0]!.id,published:{name:'合成独立目标看板',model,doc:targetDoc},publishedRev:1,publishedAt:at,visibility:'users',viewerIds:[users[1]!.id],allowExport:false});
+  access.savePolicy({reportId:'r_synthetic_destination',revision:0,enabled:true,grants:[{id:'destination_view',subject:'user',subjectId:users[1]!.id,actions:['view'],pageIds:null,visualIds:null,hiddenBlockIds:[],deniedFields:[],filters:[]}]});
+}
 for(const u of users) access.setHome(u.id,reportId);
 // Real HTTP handlers + real external SQLite driver: no mocked rows or bypassed access policy.
 const {default:Fastify}=await import('fastify'); const {default:cookie}=await import('@fastify/cookie');
@@ -241,6 +250,12 @@ for(const [i,credential] of credentials.entries()){
  const publication=await app.inject({method:'GET',url:`/api/reports/${reportId}/published`,cookies});assert.equal(publication.statusCode,200,publication.body);
  if (i===3 && libraryPrefs) { const design=await app.inject({method:'GET',url:`/api/reports/${reportId}`,cookies}); assert.equal(design.statusCode,200,design.body); }
  const query=async(pageId:string,visualId:string,more:object={})=>{const r=await app.inject({method:'POST',url:'/api/query',cookies,payload:{reportId,mode:'published',pageId,visualId,...more}});assert.equal(r.statusCode,200,`${visualId}: ${r.body}`);return r.json().main.rows as unknown[][];};
+ if (reportLinks) {
+   const sourceAction = publication.json().doc.pages.find((p: {id:string}) => p.id === 'button_source').visuals.find((v: {id:string})=>v.id==='report_button_source').buttonAction;
+   const destination = await app.inject({method:'GET',url:'/api/reports/r_synthetic_destination/published',cookies});
+   if(i===2) { assert.equal(sourceAction,undefined); assert.equal(destination.statusCode,403); }
+   else { assert.equal(sourceAction.reportId,'r_synthetic_destination'); assert.equal(destination.statusCode,200); const count=await app.inject({method:'POST',url:'/api/query',cookies,payload:{reportId:'r_synthetic_destination',mode:'published',pageId:'button_source',visualId:'destination_count'}}); assert.deepEqual(count.json().main.rows,[[3000]]); }
+ }
  if (pdf && i===3) { assert.equal(publication.json().doc.pages.length,1); assert.ok(publication.json().exportContext); assert.equal((await query('button_source','excel_source_table')).length,991); continue; }
  if (progress) {
    const rows = await query('progress_review', 'production_progress');
