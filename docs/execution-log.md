@@ -186,3 +186,7 @@ UI4-10组合：从独立341测试候选rebase到ce7c32b设备预览证据，保�
 ## 2026-11-17 · 桑基图真实指针联动与窄屏重绘
 
 - Dot 云端与原生子代理，未调用另行 Work/Codex 任务或购买 Credits。以真实图形复现并修复生命周期错误，组合 CI 358、组合 Chromium 13过2预期跳过；实际合成 SQLite SUM 和绘图状态测试。见 [浏览器证据](screenshots/2026-11-17/chart-linkage-fixed/README.md)。
+
+## 2026-11-17 · UI-F05 导航文字对比度
+
+- Dot 原生云端执行与原生子代理，未另行启动 Work/Codex 任务或购买 Credits。合入桑基修复后组合 CI 360、真实 Chromium 16通过2预期跳过，含浅深色三尺寸稳定对比度；仅修导航语义色，不改报表文档。

@@ -1,0 +1,747 @@
+{
+  "sourceCommit": "8a306d84bbdfa8026cf03ee001f74783aa55a395",
+  "synthetic": true,
+  "runtime": {
+    "node": "v24.22.1",
+    "browser": "156.0.8078.79",
+    "browserSource": "explicit system executable",
+    "synthetic": true
+  },
+  "ciTests": 360,
+  "uiTests": {
+    "startTime": "2026-11-17T14:59:02.941Z",
+    "duration": 158504.764,
+    "expected": 16,
+    "skipped": 2,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "shell": [
+    {
+      "project": "chromium-1440",
+      "theme": "light",
+      "stableSampleCount": 3,
+      "samplesIdentical": true,
+      "measurements": [
+        {
+          "text": "授权协作空间",
+          "foreground": "rgb(71, 83, 76)",
+          "background": [
+            255,
+            255,
+            255
+          ],
+          "contrast": 8.047266558465905
+        },
+        {
+          "text": "探索",
+          "foreground": "rgb(71, 83, 76)",
+          "background": [
+            255,
+            255,
+            255
+          ],
+          "contrast": 8.047266558465905
+        },
+        {
+          "text": "最近打开",
+          "foreground": "rgb(71, 83, 76)",
+          "background": [
+            255,
+            255,
+            255
+          ],
+          "contrast": 8.047266558465905
+        },
+        {
+          "text": "已发布视图 1",
+          "foreground": "rgb(71, 83, 76)",
+          "background": [
+            255,
+            255,
+            255
+          ],
+          "contrast": 8.047266558465905
+        },
+        {
+          "text": "制造企业经营分析 · 合成验收",
+          "foreground": "rgb(35, 94, 184)",
+          "background": [
+            237,
+            243,
+            255
+          ],
+          "contrast": 5.606808123495789
+        },
+        {
+          "text": "收藏、最近打开和显示偏好仅保存在此账号、此浏览器。",
+          "foreground": "rgb(71, 83, 76)",
+          "background": [
+            255,
+            255,
+            255
+          ],
+          "contrast": 8.047266558465905
+        },
+        {
+          "text": "界面外观",
+          "foreground": "rgb(71, 83, 76)",
+          "background": [
+            255,
+            255,
+            255
+          ],
+          "contrast": 8.047266558465905
+        },
+        {
+          "text": "普通账号",
+          "foreground": "rgb(71, 83, 76)",
+          "background": [
+            255,
+            255,
+            255
+          ],
+          "contrast": 8.047266558465905
+        }
+      ],
+      "breadcrumb": [
+        {
+          "text": "工作空间 分析视图",
+          "foreground": "rgb(71, 83, 76)",
+          "background": [
+            245,
+            247,
+            250
+          ],
+          "contrast": 7.498223291759678
+        }
+      ],
+      "rail": {
+        "violations": [],
+        "incomplete": []
+      },
+      "topbar": {
+        "violations": [],
+        "incomplete": []
+      }
+    },
+    {
+      "project": "chromium-1440",
+      "theme": "dark",
+      "stableSampleCount": 3,
+      "samplesIdentical": true,
+      "measurements": [
+        {
+          "text": "授权协作空间",
+          "foreground": "rgb(198, 208, 203)",
+          "background": [
+            32,
+            44,
+            61
+          ],
+          "contrast": 8.922240689509524
+        },
+        {
+          "text": "探索",
+          "foreground": "rgb(198, 208, 203)",
+          "background": [
+            32,
+            44,
+            61
+          ],
+          "contrast": 8.922240689509524
+        },
+        {
+          "text": "最近打开",
+          "foreground": "rgb(198, 208, 203)",
+          "background": [
+            32,
+            44,
+            61
+          ],
+          "contrast": 8.922240689509524
+        },
+        {
+          "text": "已发布视图 1",
+          "foreground": "rgb(198, 208, 203)",
+          "background": [
+            32,
+            44,
+            61
+          ],
+          "contrast": 8.922240689509524
+        },
+        {
+          "text": "制造企业经营分析 · 合成验收",
+          "foreground": "rgb(161, 194, 255)",
+          "background": [
+            35,
+            58,
+            92
+          ],
+          "contrast": 6.376116630976064
+        },
+        {
+          "text": "收藏、最近打开和显示偏好仅保存在此账号、此浏览器。",
+          "foreground": "rgb(198, 208, 203)",
+          "background": [
+            32,
+            44,
+            61
+          ],
+          "contrast": 8.922240689509524
+        },
+        {
+          "text": "界面外观",
+          "foreground": "rgb(198, 208, 203)",
+          "background": [
+            32,
+            44,
+            61
+          ],
+          "contrast": 8.922240689509524
+        },
+        {
+          "text": "普通账号",
+          "foreground": "rgb(198, 208, 203)",
+          "background": [
+            32,
+            44,
+            61
+          ],
+          "contrast": 8.922240689509524
+        }
+      ],
+      "breadcrumb": [
+        {
+          "text": "工作空间 分析视图",
+          "foreground": "rgb(198, 208, 203)",
+          "background": [
+            23,
+            32,
+            45
+          ],
+          "contrast": 10.372054617183297
+        }
+      ],
+      "rail": {
+        "violations": [],
+        "incomplete": []
+      },
+      "topbar": {
+        "violations": [],
+        "incomplete": []
+      }
+    },
+    {
+      "project": "chromium-1366",
+      "theme": "light",
+      "stableSampleCount": 3,
+      "samplesIdentical": true,
+      "measurements": [
+        {
+          "text": "授权协作空间",
+          "foreground": "rgb(71, 83, 76)",
+          "background": [
+            255,
+            255,
+            255
+          ],
+          "contrast": 8.047266558465905
+        },
+        {
+          "text": "探索",
+          "foreground": "rgb(71, 83, 76)",
+          "background": [
+            255,
+            255,
+            255
+          ],
+          "contrast": 8.047266558465905
+        },
+        {
+          "text": "最近打开",
+          "foreground": "rgb(71, 83, 76)",
+          "background": [
+            255,
+            255,
+            255
+          ],
+          "contrast": 8.047266558465905
+        },
+        {
+          "text": "已发布视图 1",
+          "foreground": "rgb(71, 83, 76)",
+          "background": [
+            255,
+            255,
+            255
+          ],
+          "contrast": 8.047266558465905
+        },
+        {
+          "text": "制造企业经营分析 · 合成验收",
+          "foreground": "rgb(35, 94, 184)",
+          "background": [
+            237,
+            243,
+            255
+          ],
+          "contrast": 5.606808123495789
+        },
+        {
+          "text": "收藏、最近打开和显示偏好仅保存在此账号、此浏览器。",
+          "foreground": "rgb(71, 83, 76)",
+          "background": [
+            255,
+            255,
+            255
+          ],
+          "contrast": 8.047266558465905
+        },
+        {
+          "text": "界面外观",
+          "foreground": "rgb(71, 83, 76)",
+          "background": [
+            255,
+            255,
+            255
+          ],
+          "contrast": 8.047266558465905
+        },
+        {
+          "text": "普通账号",
+          "foreground": "rgb(71, 83, 76)",
+          "background": [
+            255,
+            255,
+            255
+          ],
+          "contrast": 8.047266558465905
+        }
+      ],
+      "breadcrumb": [
+        {
+          "text": "工作空间 分析视图",
+          "foreground": "rgb(71, 83, 76)",
+          "background": [
+            245,
+            247,
+            250
+          ],
+          "contrast": 7.498223291759678
+        }
+      ],
+      "rail": {
+        "violations": [],
+        "incomplete": []
+      },
+      "topbar": {
+        "violations": [],
+        "incomplete": []
+      }
+    },
+    {
+      "project": "chromium-1366",
+      "theme": "dark",
+      "stableSampleCount": 3,
+      "samplesIdentical": true,
+      "measurements": [
+        {
+          "text": "授权协作空间",
+          "foreground": "rgb(198, 208, 203)",
+          "background": [
+            32,
+            44,
+            61
+          ],
+          "contrast": 8.922240689509524
+        },
+        {
+          "text": "探索",
+          "foreground": "rgb(198, 208, 203)",
+          "background": [
+            32,
+            44,
+            61
+          ],
+          "contrast": 8.922240689509524
+        },
+        {
+          "text": "最近打开",
+          "foreground": "rgb(198, 208, 203)",
+          "background": [
+            32,
+            44,
+            61
+          ],
+          "contrast": 8.922240689509524
+        },
+        {
+          "text": "已发布视图 1",
+          "foreground": "rgb(198, 208, 203)",
+          "background": [
+            32,
+            44,
+            61
+          ],
+          "contrast": 8.922240689509524
+        },
+        {
+          "text": "制造企业经营分析 · 合成验收",
+          "foreground": "rgb(161, 194, 255)",
+          "background": [
+            35,
+            58,
+            92
+          ],
+          "contrast": 6.376116630976064
+        },
+        {
+          "text": "收藏、最近打开和显示偏好仅保存在此账号、此浏览器。",
+          "foreground": "rgb(198, 208, 203)",
+          "background": [
+            32,
+            44,
+            61
+          ],
+          "contrast": 8.922240689509524
+        },
+        {
+          "text": "界面外观",
+          "foreground": "rgb(198, 208, 203)",
+          "background": [
+            32,
+            44,
+            61
+          ],
+          "contrast": 8.922240689509524
+        },
+        {
+          "text": "普通账号",
+          "foreground": "rgb(198, 208, 203)",
+          "background": [
+            32,
+            44,
+            61
+          ],
+          "contrast": 8.922240689509524
+        }
+      ],
+      "breadcrumb": [
+        {
+          "text": "工作空间 分析视图",
+          "foreground": "rgb(198, 208, 203)",
+          "background": [
+            23,
+            32,
+            45
+          ],
+          "contrast": 10.372054617183297
+        }
+      ],
+      "rail": {
+        "violations": [],
+        "incomplete": []
+      },
+      "topbar": {
+        "violations": [],
+        "incomplete": []
+      }
+    },
+    {
+      "project": "chromium-375",
+      "theme": "light",
+      "stableSampleCount": 3,
+      "samplesIdentical": true,
+      "measurements": [
+        {
+          "text": "授权协作空间",
+          "foreground": "rgb(71, 83, 76)",
+          "background": [
+            255,
+            255,
+            255
+          ],
+          "contrast": 8.047266558465905
+        },
+        {
+          "text": "探索",
+          "foreground": "rgb(71, 83, 76)",
+          "background": [
+            255,
+            255,
+            255
+          ],
+          "contrast": 8.047266558465905
+        },
+        {
+          "text": "最近打开",
+          "foreground": "rgb(71, 83, 76)",
+          "background": [
+            255,
+            255,
+            255
+          ],
+          "contrast": 8.047266558465905
+        },
+        {
+          "text": "已发布视图 1",
+          "foreground": "rgb(71, 83, 76)",
+          "background": [
+            255,
+            255,
+            255
+          ],
+          "contrast": 8.047266558465905
+        },
+        {
+          "text": "制造企业经营分析 · 合成验收",
+          "foreground": "rgb(35, 94, 184)",
+          "background": [
+            237,
+            243,
+            255
+          ],
+          "contrast": 5.606808123495789
+        },
+        {
+          "text": "收藏、最近打开和显示偏好仅保存在此账号、此浏览器。",
+          "foreground": "rgb(71, 83, 76)",
+          "background": [
+            255,
+            255,
+            255
+          ],
+          "contrast": 8.047266558465905
+        },
+        {
+          "text": "界面外观",
+          "foreground": "rgb(71, 83, 76)",
+          "background": [
+            255,
+            255,
+            255
+          ],
+          "contrast": 8.047266558465905
+        },
+        {
+          "text": "普通账号",
+          "foreground": "rgb(71, 83, 76)",
+          "background": [
+            255,
+            255,
+            255
+          ],
+          "contrast": 8.047266558465905
+        }
+      ],
+      "breadcrumb": [],
+      "rail": {
+        "violations": [],
+        "incomplete": []
+      },
+      "topbar": {
+        "violations": [],
+        "incomplete": []
+      }
+    },
+    {
+      "project": "chromium-375",
+      "theme": "dark",
+      "stableSampleCount": 3,
+      "samplesIdentical": true,
+      "measurements": [
+        {
+          "text": "授权协作空间",
+          "foreground": "rgb(198, 208, 203)",
+          "background": [
+            32,
+            44,
+            61
+          ],
+          "contrast": 8.922240689509524
+        },
+        {
+          "text": "探索",
+          "foreground": "rgb(198, 208, 203)",
+          "background": [
+            32,
+            44,
+            61
+          ],
+          "contrast": 8.922240689509524
+        },
+        {
+          "text": "最近打开",
+          "foreground": "rgb(198, 208, 203)",
+          "background": [
+            32,
+            44,
+            61
+          ],
+          "contrast": 8.922240689509524
+        },
+        {
+          "text": "已发布视图 1",
+          "foreground": "rgb(198, 208, 203)",
+          "background": [
+            32,
+            44,
+            61
+          ],
+          "contrast": 8.922240689509524
+        },
+        {
+          "text": "制造企业经营分析 · 合成验收",
+          "foreground": "rgb(161, 194, 255)",
+          "background": [
+            35,
+            58,
+            92
+          ],
+          "contrast": 6.376116630976064
+        },
+        {
+          "text": "收藏、最近打开和显示偏好仅保存在此账号、此浏览器。",
+          "foreground": "rgb(198, 208, 203)",
+          "background": [
+            32,
+            44,
+            61
+          ],
+          "contrast": 8.922240689509524
+        },
+        {
+          "text": "界面外观",
+          "foreground": "rgb(198, 208, 203)",
+          "background": [
+            32,
+            44,
+            61
+          ],
+          "contrast": 8.922240689509524
+        },
+        {
+          "text": "普通账号",
+          "foreground": "rgb(198, 208, 203)",
+          "background": [
+            32,
+            44,
+            61
+          ],
+          "contrast": 8.922240689509524
+        }
+      ],
+      "breadcrumb": [],
+      "rail": {
+        "violations": [],
+        "incomplete": []
+      },
+      "topbar": {
+        "violations": [],
+        "incomplete": []
+      }
+    }
+  ],
+  "wholePageSamples": [
+    {
+      "project": "chromium-1440",
+      "state": "axe-login",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "selectors": [
+            ".login-art-title",
+            ".login-art-sub"
+          ]
+        }
+      ]
+    },
+    {
+      "project": "chromium-1440",
+      "state": "axe-viewer",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "aria-prohibited-attr",
+          "impact": "serious",
+          "selectors": [
+            ".viewer-toolbar"
+          ]
+        }
+      ]
+    },
+    {
+      "project": "chromium-1366",
+      "state": "axe-login",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "selectors": [
+            ".login-art-title",
+            ".login-art-sub"
+          ]
+        }
+      ]
+    },
+    {
+      "project": "chromium-1366",
+      "state": "axe-viewer",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "aria-prohibited-attr",
+          "impact": "serious",
+          "selectors": [
+            ".viewer-toolbar"
+          ]
+        },
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "selectors": [
+            "tr:nth-child(8) > .num:nth-child(1)",
+            "tr:nth-child(8) > td:nth-child(2)",
+            "tr:nth-child(8) > .num:nth-child(3)",
+            "tr:nth-child(8) > .num:nth-child(4)"
+          ]
+        }
+      ]
+    },
+    {
+      "project": "chromium-375",
+      "state": "axe-login",
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "project": "chromium-375",
+      "state": "axe-viewer",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "aria-prohibited-attr",
+          "impact": "serious",
+          "selectors": [
+            ".viewer-toolbar"
+          ]
+        },
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "selectors": [
+            "tr:nth-child(8) > .num:nth-child(1)",
+            "tr:nth-child(8) > td:nth-child(2)",
+            "tr:nth-child(8) > .num:nth-child(3)",
+            "tr:nth-child(8) > .num:nth-child(4)"
+          ]
+        }
+      ]
+    }
+  ]
+}

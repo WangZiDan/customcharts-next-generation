@@ -42,3 +42,5 @@
 }
 /* Center the real search disclosure within density-sized/touch-sized controls. */
 .next-global-search .next-search > button { align-items: center; justify-content: center; min-width: var(--ui-control-height); flex: none; }
+/* Shell text must use readable semantic workspace colors, never chart/canvas colors. */
+.next-rail, .next-topbar { --next-muted: var(--text-2); --next-violet: var(--accent); }

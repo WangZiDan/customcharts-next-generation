@@ -312,3 +312,10 @@ CH-07原生门禁纠错：修复草稿排名查询参数被省略与即时查询
 - Made entering/updating/leaving Sankey synchronous while retaining lazy updates for other charts; no query/configuration or dependency replacement.
 - Real pointer A→B/A→A/clear now yields SUM(weight)69→20→15→69 at1440/1366/375. Final3/3 browser checks passed with painted-right-stage screenshot readiness;355Node tests/lint/build passed.
 - [Before/after evidence and limitations](UI_TEST_REPORT.md), [actual captures](docs/screenshots/2026-11-17/chart-linkage-fixed/).375 single-column Sankey and touch behavior remain unsupported/unverified respectively. No main merge or production operation.
+
+## 未发布 · UI-F05 导航文字对比度（本地验证候选）
+
+- 修复真实 axe 发现的桌面导航/顶栏九处文字对比度问题：仅在导航与顶栏复用现有语义文字色、强调色，不改变报表配色与配置。
+- 新增两主题、三视口、连续三次计算颜色稳定性测试，局部 axe 与完整 UI 回归均保留。358 自动化通过；真实 Chromium UI 7 通过、2 项计划内跳过。
+- 已测试状态未报告 axe violations，但登录插图、工具栏及动态表格仍有 incomplete 人工检查项，不宣称全产品合规。
+- [真实截图与测试证据](docs/screenshots/2026-11-17/ui-shell-contrast/README.md)。尚未推送或合并 dev/main；无生产操作。

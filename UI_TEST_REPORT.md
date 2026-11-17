@@ -85,3 +85,13 @@ The same production fix also passed three repeated375 runs (41.6s); that earlier
 Lint/typecheck/build passed; **355 Node tests passed**, including two update-policy tests. No dependency changes. This is not mobile touch certification:375 uses desktop Chromium pointer and fit-width layout, and Sankey single-column remains disabled. Narrow-screen readability remains a product limitation. Full combined/post-integration CI and unrelated chart regression remain parent release gates.
 
 Exact integrated run (released business-regression baseline): **13 Playwright passes, 2 intentional desktop-only skips, 0 failures**, with **358** complete Node tests. The linked JSON now represents that integrated run, not the previous focused pilot. No chart-related runtime errors found in the tested states.
+
+## UI-F05: scoped desktop shell contrast correction (local verified candidate)
+
+- Exact source `13fe6a0`: only rail/topbar secondary and active-link tokens now reuse semantic workspace text/accent. Authored report colors and viewer toolbar remain unchanged.
+- Full CI: 358 passed, zero failed/skipped. Native Chromium 156.0.8078.79 UI suite: 7 passed, 2 planned non-desktop authoring skips. Both themes were measured at 1440/1366/375 with three identical samples per rail state; published report response remained unchanged.
+- Secondary rail ratios light/dark 8.047/8.922; selected publication link 5.607/6.376; desktop breadcrumb 7.498/10.372. All exceed 4.5:1.
+- Actual sampled shell and full login/viewer axe scans report zero violations. Incomplete findings remain: desktop login artwork contrast, viewer-toolbar ARIA, dynamic table-row contrast. No whole-product compliance claim.
+- [Before/after screenshots, exact scope and sanitized machine evidence](docs/screenshots/2026-11-17/ui-shell-contrast/README.md). These current observations supersede the UI-F04 nine-node contrast defect list above, not its preserved historical evidence. Local validation does not claim GitHub/dev promotion.
+
+The exact combined post-Sankey run passed all **360** application checks and **16** real browser checks, with 2 expected non-desktop authoring skips. Evidence refreshed from that Chromium. No broader manual WCAG verification is claimed.
