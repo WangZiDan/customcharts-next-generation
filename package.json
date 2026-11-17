@@ -26,7 +26,8 @@
     "storybook": "npm run storybook -w web",
     "build:storybook": "npm run test:storybook-dependencies && npm run build:storybook -w web",
     "typecheck:storybook": "npm run typecheck:storybook -w web",
-    "test:storybook-dependencies": "node --test scripts/storybook-dependencies.test.mjs"
+    "test:storybook-dependencies": "node --test scripts/storybook-dependencies.test.mjs",
+    "test:storybook": "node --test scripts/catalog-tests/static-server.test.mjs && playwright test --config scripts/catalog-tests/playwright.config.mjs"
   },
   "engines": {
     "node": ">=24.10"

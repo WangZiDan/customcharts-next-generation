@@ -1,0 +1,10 @@
+{
+  "worktreeRevisionBeforeArchiving": "29c2e7bb265a1baf4ac3a0fefcfd727165741841",
+  "browser": "Chromium 156.0.8078.79 (local system executable, not hosted browser)",
+  "appCI": {"passed": 360, "failed": 0, "skipped": 0},
+  "storybookCompatibilityTests": {"passed": 2, "failed": 0},
+  "staticConfinementUnitTests": {"passed": 1, "failed": 0},
+  "storybookPlaywright": {"passed": 4, "failed": 0, "skipped": 0, "seconds": 3.0},
+  "evidence": ["dialog-open.jpg","library-light-375.jpg","library-dark-375.jpg"],
+  "scope": "Real built Storybook with synthetic component fixtures; not authenticated BI or pixel baseline policy."
+}

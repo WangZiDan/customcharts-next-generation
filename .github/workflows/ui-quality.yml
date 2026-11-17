@@ -26,5 +26,7 @@ jobs:
         run: npm run typecheck:storybook && npm run build:storybook
       - name: Install matching Chromium and system dependencies
         run: npx --no-install playwright install --with-deps chromium
+      - name: Exercise built catalog interactions and confined static serving
+        run: npm run test:storybook
       - name: Run owned synthetic SQLite UI checks
         run: npm run test:ui

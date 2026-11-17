@@ -16,6 +16,8 @@ npm run storybook
 # Local-only development URL: http://127.0.0.1:6006
 npm run typecheck:storybook
 npm run build:storybook
+# After installing the existing Playwright Chromium binary:
+npm run test:storybook
 ```
 
 `web/storybook-static/` is disposable generated output and is ignored by Git. Do not deploy it with the application or expose it as a public route. Telemetry is disabled in the config and command flags. The catalog removes the inherited Vite API proxy.
@@ -51,3 +53,7 @@ This first catalog covers representative states of the eight requested component
 ## Dependency guard
 
 `npm run build:storybook` first runs `test:storybook-dependencies`, which validates the narrowly pinned, patched docgen/glob API. The full audit includes development tooling. See [security remediation](docs/security/STORYBOOK_DEPENDENCY_REMEDIATION.md); do not remove the scoped override without a compatible upstream replacement and repeat validation.
+
+## Hosted runtime smoke
+
+The UI quality workflow now builds and then executes the Node catalog smoke on its existing Chromium installation: dialog Escape/focus/reopen, 375px library search and overflow in both themes, and read-only static-server boundary checks. It keeps the broader local Python suite unchanged. See [hosted gate scope and future visual baseline plan](docs/STORYBOOK_HOSTED_GATE.md); screenshots alone are not pixel-diff assertions.

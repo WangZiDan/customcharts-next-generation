@@ -319,3 +319,10 @@ CH-07原生门禁纠错：修复草稿排名查询参数被省略与即时查询
 - 新增两主题、三视口、连续三次计算颜色稳定性测试，局部 axe 与完整 UI 回归均保留。358 自动化通过；真实 Chromium UI 7 通过、2 项计划内跳过。
 - 已测试状态未报告 axe violations，但登录插图、工具栏及动态表格仍有 incomplete 人工检查项，不宣称全产品合规。
 - [真实截图与测试证据](docs/screenshots/2026-11-17/ui-shell-contrast/README.md)。尚未推送或合并 dev/main；无生产操作。
+
+## 未发布 · 2026-11-17 组件中心实际浏览器 CI 门禁
+
+- 原 UI quality 仅构建 Storybook；现增加 `npm run test:storybook`，复用已有 Playwright Chromium，在 loopback 静态目录实际检查弹窗 Escape/焦点恢复、375px 浅深主题搜索/溢出与只读 HTTP 路径边界。
+- 新增文件路径/符号链接隔离单测，服务只读取已构建组件目录，不启动业务 API，不产生费用。原 Python 28 项组件套件保持不变。
+- 本地原生运行：应用 CI 356/356、运行时验证、组件构建/依赖契约、路径隔离 1/1、Node 浏览器 4/4 通过，全量依赖审计 0。远程 Actions 仍须推送后核验，未声称已运行。
+- [实际弹窗](docs/screenshots/2026-11-17/catalog-hosted-gate/dialog-open.jpg) · [375px 深色搜索](docs/screenshots/2026-11-17/catalog-hosted-gate/library-dark-375.jpg) · [测试范围及可复现视觉基线建议](docs/STORYBOOK_HOSTED_GATE.md)。截图差异门禁仅有建议，未标为已实现。
