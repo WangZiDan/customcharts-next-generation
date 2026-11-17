@@ -1,0 +1,8 @@
+/* Header controls inherit authored table styling; sorting semantics stay in Grid. */
+.grid-table th.grid-sort-header { padding: 0; }
+.grid-sort-button {
+  display: block; width: 100%; min-height: var(--g-rh); max-width: 340px;
+  border: 0; border-radius: 0; padding: 0 10px; background: transparent;
+  color: inherit; font: inherit; text-align: inherit; cursor: pointer;
+}
+.grid-table .grid-sort-button:focus-visible { outline: 2px solid currentColor; outline-offset: -3px; }

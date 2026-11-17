@@ -1,0 +1,28 @@
+import {test, expect} from './fixture.mjs';
+test.use({randomEditorCredential:true});
+test('detail table native keyboard sorting retains rows totals and publication', async ({auditedPage:page,app,editorPassword}) => {
+  await page.goto(app+'/view/r_manufacturing_review');
+  await page.locator('input[name=username]').fill('manufacturing_admin');
+  await page.locator('input[name=password]').fill(editorPassword);
+  await page.getByRole('button',{name:'登录',exact:true}).click();
+  const table=page.locator('[data-visual="sales_detail"] table');
+  await expect(table.locator('tbody tr').first()).toBeVisible();
+  if(page.viewportSize().width===375)await page.getByRole('button',{name:'手机单列阅读',exact:true}).click();
+  const read=()=>table.locator('tbody tr').evaluateAll(rows=>rows.map(r=>Array.from(r.cells,c=>c.textContent)));
+  const original=await read(), totals=await table.locator('tfoot').innerText();
+  const published=await(await page.request.get(app+'/api/reports/r_manufacturing_review/published')).json();
+  const order=table.getByRole('button',{name:'订单，排序',exact:true});
+  await order.focus();await order.press('Enter');await expect(order).toBeFocused();
+  await expect(table.locator('th[aria-sort]')).toHaveAttribute('aria-sort','ascending');
+  let rows=await read();expect(rows.map(r=>Number(r[0]))).toEqual(rows.map(r=>Number(r[0])).sort((a,b)=>a-b));
+  await order.press('Space');await expect(order).toBeFocused();
+  expect(await order.evaluate(el=>el.matches(':focus-visible') && parseFloat(getComputedStyle(el).outlineWidth)>=2 && parseFloat(getComputedStyle(el).outlineOffset)<0)).toBe(true);
+  await expect(table.locator('th[aria-sort]')).toHaveAttribute('aria-sort','descending');
+  rows=await read();expect(rows.map(r=>Number(r[0]))).toEqual(rows.map(r=>Number(r[0])).sort((a,b)=>b-a));
+  await order.click();await expect(table.locator('th[aria-sort]')).toHaveCount(0);expect(await read()).toEqual(original);
+  const quantity=table.getByRole('button',{name:'数量，排序',exact:true});await quantity.click();await expect(table.locator('th[aria-sort]')).toHaveAttribute('aria-sort','descending');
+  await quantity.press('Enter');await expect(table.locator('th[aria-sort]')).toHaveCount(0);expect(await read()).toEqual(original);
+  expect(await table.locator('tfoot').innerText()).toBe(totals);
+  const current=await(await page.request.get(app+'/api/reports/r_manufacturing_review/published')).json();
+  for(const key of ['model','doc','publishedAt'])expect(current[key]).toEqual(published[key]);
+});

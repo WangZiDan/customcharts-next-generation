@@ -1,0 +1,23 @@
+{
+  "stage": "before",
+  "status": "passed",
+  "synthetic": true,
+  "chromium": "156.0.8078.79",
+  "checks": [
+    {
+      "width": 1440,
+      "noFocusableHeaderButtons": true
+    },
+    {
+      "width": 1366,
+      "noFocusableHeaderButtons": true
+    },
+    {
+      "width": 375,
+      "noFocusableHeaderButtons": true
+    }
+  ],
+  "pageErrors": [],
+  "role": "synthetic editor using published viewer, per-run rekeyed credential",
+  "database": "owned synthetic SQLite; actual returned rows, not new database compatibility claim"
+}

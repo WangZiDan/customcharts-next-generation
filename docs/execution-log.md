@@ -238,3 +238,8 @@ UI4-10组合：从独立341测试候选rebase到ce7c32b设备预览证据，保�
 
 ### 2026-11-17 dataset keyboard test credential hardening
 Dot native only. Isolated per-test crypto credential rekeys the existing synthetic editor hash; original seeder unchanged and its output discarded. Server environment does not receive plaintext. A real seed/helper test validates hash, plaintext absence and session revocation. CI381 pass; real Chromium3/3 pass16.541s at17:08:24.177Z. Final same-size screenshots/provenance refreshed. No separately launched Work/Codex, purchase, push, dev/main merge or deployment.
+
+## 2026-11-17 · UI-F07 明细表键盘排序
+
+- Dot自身云端及内部工程代理，未另发Work/Codex任务或购买Credits。以已清理凭据的本地数据集候选f0d983b为基线；新浏览器测试复用受路径/标记约束的临时编辑员重置工具，运行时随机凭据不落盘/日志。
+- 实际CI381通过；先纠正NULL维度显示文本的测试预期，再通过截图发现并修复局部焦点轮廓被裁切，精确63164e7全量重跑后三尺寸及3项Playwright通过。仅归档真实最终JPG、脱敏结果和范围说明；无自行推送/生产操作。[证据](screenshots/2026-11-17/table-sort/README.md)。

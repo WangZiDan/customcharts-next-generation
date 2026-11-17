@@ -181,3 +181,9 @@ Login artwork was already hidden from accessibility APIs; reduced-motion and ale
 - Build/typecheck、ESLint 通过；`test:ci` **381/381 通过**。最终真实 Chromium 三尺寸 **3/3通过，16.541秒**，开始 `2026-11-17T17:08:24.177Z`，保存/重开/发布不变断言全部重新运行。
 - 原始 PNG 重新采集，六张最终 JPEG 同像素尺寸编码，文件名+原 PNG 哈希归档，不含临时路径或凭据。截图为登录后的合成业务页；见原数据集证据目录。
 - 历史其他测试仍使用原合成默认账号；本次不宣称全仓库凭据治理完成。未上传、推送或合并，尚待整合远端门禁。
+
+## Detail-table keyboard sort · 2026-11-17
+
+Exact source `63164e7` on local dataset remediation `f0d983b`: CI **381 passed**, lint/types/build/runtime passed. Native Chromium 156 before/after at 1440/1366/375 and focused Node Playwright **3 passed**. Native buttons, active-header aria-sort, Enter/Space/pointer parity, visible inset outline, dimension/measure original cycles, totals/reset and 79 rendered NULL-region rows last in both directions verified. Published model/doc/time unchanged; no PUT/PATCH/DELETE during actions. Synthetic editor used published viewer with fresh owned-fixture credentials. Authoring persistence and independent SQL NULL-count reconciliation are not claimed. [Images, results and limits](docs/screenshots/2026-11-17/table-sort/README.md). Remote release gates pending parent coordination.
+
+系统数据集键盘表选择与随机测试凭据改造已实际同步 AI/dev：[提交 b3b909f](https://github.com/WangZiDan/customcharts-next-generation/commit/b3b909fe1bf12933a06a9f9f24583060a1a7237f)，[托管 UI/视觉门禁](https://github.com/WangZiDan/customcharts-next-generation/actions/runs/44134404418) 与构建、安全通过。

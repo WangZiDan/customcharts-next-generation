@@ -1,3 +1,4 @@
+import "../styles/table-sort.css";
 import { ScrollableGrid } from "./ScrollableGrid.tsx";
 // 表格和矩阵（透视表）。都是普通的 HTML 表格，样式由格式设置控制。
 import { useMemo, useState } from "react";
@@ -198,19 +199,21 @@ export function TableVisual({
               return (
                 <th
                   key={f.key}
-                  className={numeric(f) ? "num" : ""}
-                  onClick={() => clickHeader(f)}
-                  title="点击排序"
+                  className={`grid-sort-header ${numeric(f) ? "num" : ""}`}
+                  scope="col"
+                  aria-sort={sort?.itemId === f.itemId ? sort.dir === "asc" ? "ascending" : "descending" : undefined}
                 >
+                  <button type="button" className="grid-sort-button" onClick={() => clickHeader(f)} aria-label={`${f.label}，排序`} title="点击或按 Enter / 空格排序">
                   <span className="th-inner">
                     <span className="th-text">{f.label}</span>
                     {sort?.itemId === f.itemId &&
                       (sort.dir === "asc" ? (
-                        <ArrowUp size={11} />
+                        <ArrowUp size={11} aria-hidden="true" />
                       ) : (
-                        <ArrowDown size={11} />
+                        <ArrowDown size={11} aria-hidden="true" />
                       ))}
                   </span>
+                  </button>
                 </th>
               );
             })}

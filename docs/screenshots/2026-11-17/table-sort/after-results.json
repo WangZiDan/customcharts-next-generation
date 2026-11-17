@@ -1,0 +1,47 @@
+{
+  "stage": "after",
+  "status": "passed",
+  "synthetic": true,
+  "chromium": "156.0.8078.79",
+  "checks": [
+    {
+      "width": 1440,
+      "keyboardEnterSpaceAndPointer": true,
+      "focusRetained": true,
+      "visibleInsetFocusRing": true,
+      "dimensionAscDescReset": true,
+      "existingMeasureDescReset": true,
+      "nullRowsLastBothDirections": 79,
+      "totalsUnchanged": true,
+      "publishedModelDocTimeUnchanged": true,
+      "noWriteRequests": true
+    },
+    {
+      "width": 1366,
+      "keyboardEnterSpaceAndPointer": true,
+      "focusRetained": true,
+      "visibleInsetFocusRing": true,
+      "dimensionAscDescReset": true,
+      "existingMeasureDescReset": true,
+      "nullRowsLastBothDirections": 79,
+      "totalsUnchanged": true,
+      "publishedModelDocTimeUnchanged": true,
+      "noWriteRequests": true
+    },
+    {
+      "width": 375,
+      "keyboardEnterSpaceAndPointer": true,
+      "focusRetained": true,
+      "visibleInsetFocusRing": true,
+      "dimensionAscDescReset": true,
+      "existingMeasureDescReset": true,
+      "nullRowsLastBothDirections": 79,
+      "totalsUnchanged": true,
+      "publishedModelDocTimeUnchanged": true,
+      "noWriteRequests": true
+    }
+  ],
+  "pageErrors": [],
+  "role": "synthetic editor using published viewer, per-run rekeyed credential",
+  "database": "owned synthetic SQLite; actual returned rows, not new database compatibility claim"
+}
