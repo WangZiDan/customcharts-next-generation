@@ -1,3 +1,4 @@
+import { waterfallSteps } from './waterfall.ts';
 // 一个视觉对象的完整呈现：外框、标题、取数状态，以及按类型分发到图表 / 表格 / 卡片 / 切片器。
 import {
   memo,
@@ -726,6 +727,7 @@ export const VisualView = memo(function VisualView({
   }
 
   const warnings = data?.warnings ?? [];
+  const waterfallState = visual.type === "waterfall" && data ? waterfallSteps(data.main.rows.map(row => row[data.main.fields.findIndex(field => field.role === "measure")]), data.main.truncated) : null;
   const radarIncomplete = visual.type === "radar" && data ? data.main.rows.filter(row => data.main.fields.some((field, index) => field.role === "measure" && (typeof row[index] !== "number" || !Number.isFinite(row[index])))).length : 0;
   return (
     <div className="vz" style={frame} data-export-state={loading ? "loading" : error ? "error" : "ready"}>
@@ -772,6 +774,9 @@ export const VisualView = memo(function VisualView({
       <div className="vz-body" ref={bodyRef}>
         {body}
       </div>
+      {visual.type === "waterfall" && data && <div role="status" style={{ flexShrink: 0, fontSize: 11, color: theme.text2, paddingTop: 3 }}>
+        从0累计 · 类别升序{waterfallState?.stopped ? " · 当前结果存在缺失/溢出：已停止累计，无完整总计" : ""}{data.main.truncated ? " · 仅前100类，不显示完整总计" : ""} · 缺失/溢出后停止累计，不补零
+      </div>}
       {visual.type === "radar" && data && <div role="status" style={{ flexShrink: 0, fontSize: 11, color: theme.text2, paddingTop: 3 }}>
         各轴独立范围，勿比较面积{radarIncomplete > 0 ? ` · ${radarIncomplete} 类指标缺失，未绘制（不补零）` : ""}{data.main.truncated ? " · 仅前12类（按类别顺序）" : ""}
       </div>}

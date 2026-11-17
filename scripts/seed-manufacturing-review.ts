@@ -10,10 +10,11 @@ import { seedManufacturingDb } from './seed-manufacturing-db.ts';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const [fixtureArg, ...extraArgs] = process.argv.slice(2);
-assert.equal(extraArgs.length, 0, 'Use --drillthrough, --heatmap, --trend, --buttons, --dialogs, --excel, --library-drag, --mobile-reader, --library-prefs, --visual-lock, --style-templates, --bubble, --pdf, --progress, --links, --report-links, --groups, --reset-filters, --radar, --fresh-data, or one empty fixture directory');
+assert.equal(extraArgs.length, 0, 'Use --drillthrough, --heatmap, --trend, --buttons, --dialogs, --excel, --library-drag, --mobile-reader, --library-prefs, --visual-lock, --style-templates, --bubble, --pdf, --progress, --links, --report-links, --groups, --waterfall, --reset-filters, --radar, --fresh-data, or one empty fixture directory');
 const drillthrough = fixtureArg === '--drillthrough';
 const trend = fixtureArg === '--trend';
 const groups = fixtureArg === '--groups';
+const waterfall = fixtureArg === '--waterfall';
 const radar = fixtureArg === '--radar';
 const progress = fixtureArg === '--progress';
 const bubble = fixtureArg === '--bubble';
@@ -31,15 +32,15 @@ const excel = fixtureArg === '--excel' || libraryDrag || mobileReader || library
 const dialogs = fixtureArg === '--dialogs';
 const buttons = groups || fixtureArg === '--buttons' || dialogs || excel;
 const heatmap = fixtureArg === '--heatmap';
-assert.ok(!fixtureArg?.startsWith('--') || drillthrough || heatmap || trend || bubble || radar || progress || buttons, 'Unknown synthetic review option');
-const explicit = !drillthrough && !heatmap && !trend && !bubble && !radar && !progress && !buttons && fixtureArg ? resolve(fixtureArg) : null;
-const fixture = explicit ?? join(root, '.tmp', groups ? 'groups-review' : freshData ? 'fresh-data-review' : radar ? 'radar-review' : resetFilters ? 'reset-filters-review' : reportLinks ? 'report-link-review' : links ? 'link-review' : progress ? 'progress-review' : pdf ? 'pdf-review' : bubble ? 'bubble-review' : styleTemplates ? 'style-templates-review' : visualLock ? 'visual-lock-review' : libraryPrefs ? 'library-prefs-review' : mobileReader ? 'mobile-reader-review' : libraryDrag ? 'library-drag-review' : excel ? 'excel-review' : dialogs ? 'dialog-review' : buttons ? 'button-review' : trend ? 'trend-review' : heatmap ? 'heatmap-review' : drillthrough ? 'drillthrough-review' : 'manufacturing-review');
+assert.ok(!fixtureArg?.startsWith('--') || drillthrough || heatmap || trend || bubble || radar || waterfall || progress || buttons, 'Unknown synthetic review option');
+const explicit = !drillthrough && !heatmap && !trend && !bubble && !radar && !waterfall && !progress && !buttons && fixtureArg ? resolve(fixtureArg) : null;
+const fixture = explicit ?? join(root, '.tmp', groups ? 'groups-review' : waterfall ? 'waterfall-review' : freshData ? 'fresh-data-review' : radar ? 'radar-review' : resetFilters ? 'reset-filters-review' : reportLinks ? 'report-link-review' : links ? 'link-review' : progress ? 'progress-review' : pdf ? 'pdf-review' : bubble ? 'bubble-review' : styleTemplates ? 'style-templates-review' : visualLock ? 'visual-lock-review' : libraryPrefs ? 'library-prefs-review' : mobileReader ? 'mobile-reader-review' : libraryDrag ? 'library-drag-review' : excel ? 'excel-review' : dialogs ? 'dialog-review' : buttons ? 'button-review' : trend ? 'trend-review' : heatmap ? 'heatmap-review' : drillthrough ? 'drillthrough-review' : 'manufacturing-review');
 if (explicit) {
   assert.ok(existsSync(explicit) && lstatSync(explicit).isDirectory() && !lstatSync(explicit).isSymbolicLink(), 'Explicit fixture must be an existing real directory');
   assert.equal(readdirSync(explicit).length, 0, 'Explicit fixture must be empty');
 }
 // This opt-in run never replaces an earlier fixture or the user's original files.
-if (drillthrough || heatmap || trend || bubble || radar || progress || buttons) assert.ok(!existsSync(fixture), 'Opt-in fixture already exists; preserve it and use the printed start command.');
+if (drillthrough || heatmap || trend || bubble || radar || waterfall || progress || buttons) assert.ok(!existsSync(fixture), 'Opt-in fixture already exists; preserve it and use the printed start command.');
 const data = join(fixture, 'data'), external = join(fixture, 'external');
 const signature = 'CustomCharts synthetic manufacturing acceptance fixture v1\n';
 for (const path of [join(root,'.tmp'),fixture,data,external]) {
@@ -59,13 +60,17 @@ for (const dir of [data,external]) {
 }
 const database = join(external,'manufacturing-v2.sqlite');
 if (!existsSync(database)) seedManufacturingDb(database);
+if (waterfall) {
+ const { DatabaseSync } = await import('node:sqlite'); const edgeDb = new DatabaseSync(database);
+ try { edgeDb.exec("CREATE TABLE waterfall_cases(category TEXT,delta REAL); INSERT INTO waterfall_cases VALUES('01 · 期初增长',100),('02 · 大额回落',-150),('03 · 回升',20),('04 · 持平',0),('05 · 转正',80),('06 · 缺失',NULL),('07 · 未知累计',40);"); } finally { edgeDb.close(); }
+}
 if (radar) {
   const { DatabaseSync } = await import('node:sqlite'); const edgeDb = new DatabaseSync(database);
   try { edgeDb.exec("CREATE TABLE radar_cases(category TEXT,a REAL,b REAL,c REAL); INSERT INTO radar_cases VALUES('正常',10,30,20),('负值',-4,-8,-2),('零值',0,0,0),('缺失',NULL,2,3);"); } finally { edgeDb.close(); }
 }
 
 const edition = root.endsWith('customcharts-next-generation') ? 'b' : 'a';
-const port = groups ? 8841 : freshData ? 8839 : radar ? 8837 : resetFilters ? 8835 : reportLinks ? 8832 : links ? 8821 : progress ? 8820 : pdf ? 8818 : bubble ? 8817 : styleTemplates ? 8815 : visualLock ? 8813 : libraryPrefs ? 8811 : mobileReader ? 8809 : libraryDrag ? 8807 : excel ? 8806 : dialogs ? 8805 : buttons ? 8804 : trend ? 8803 : heatmap ? 8802 : drillthrough ? 8801 : edition === 'b' ? 8800 : 8799;
+const port = groups ? 8841 : waterfall ? 8842 : freshData ? 8839 : radar ? 8837 : resetFilters ? 8835 : reportLinks ? 8832 : links ? 8821 : progress ? 8820 : pdf ? 8818 : bubble ? 8817 : styleTemplates ? 8815 : visualLock ? 8813 : libraryPrefs ? 8811 : mobileReader ? 8809 : libraryDrag ? 8807 : excel ? 8806 : dialogs ? 8805 : buttons ? 8804 : trend ? 8803 : heatmap ? 8802 : drillthrough ? 8801 : edition === 'b' ? 8800 : 8799;
 process.env.CC_DATA_DIR=data; process.env.CC_EXTERNAL_SQLITE_DIR=external; process.env.CC_PORT=String(port); process.env.CC_HOST='127.0.0.1';
 const env = join(fixture,'.env');
 assert.ok(!existsSync(env)||!lstatSync(env).isSymbolicLink());
@@ -183,6 +188,11 @@ if (groups) {
     visual('group_control','card','独立对照 · 订单数',856,100,360,180,{values:[val('sales_orders','id','countDistinct','订单数')]}),
   ]));
 }
+if (waterfall) {
+ const wf = (id:string,title:string,complete:boolean) => ({...visual(id,'waterfall',title,24,100,900,550,{axis:[dim('waterfall_cases','category','步骤')],values:[val('waterfall_cases','delta','sum','变化金额')]}),filters:complete?[{id:'complete',field:{table:'waterfall_cases',column:'category'},op:'in' as const,values:['01 · 期初增长','02 · 大额回落','03 · 回升','04 · 持平','05 · 转正']}]:[]});
+ doc.pages.push(page('waterfall_review','瀑布图 · 明确合成经营变动',[wf('waterfall_complete','正负变化 · 跨零 · 完整总计50',true),visual('waterfall_selected','card','点选变化值',960,100,280,170,{values:[val('waterfall_cases','delta','sum','变化值')]})]));
+ doc.pages.push(page('waterfall_missing','瀑布缺失 · 不补零',[wf('waterfall_incomplete','缺失后停止 · 不显示完整总计',false)]));
+}
 if (radar) {
   doc.pages.push(page('radar_edges','雷达边界 · 明确合成数据', [visual('radar_edge_chart','radar','正常/负值/零值/缺失（不补零）',24,100,1100,600,{axis:[dim('radar_cases','category','类别')],values:['a','b','c'].map(column=>val('radar_cases',column,'sum',column))})]));
   doc.pages.push(page('radar_review', '事业部经营雷达 · 合成数据', [
@@ -293,6 +303,7 @@ for(const [i,credential] of credentials.entries()){
    assert.deepEqual(rows,await query('groups_review','group_control'));
    assert.equal(rows[0]?.[0],i===2 ? 991 : 3000);
  }
+ if (waterfall && i < 2) { const rows=await query('waterfall_review','waterfall_complete'); assert.deepEqual(rows.map(r=>r[1]),[100,-150,20,0,80]); console.log(JSON.stringify({waterfall:rows,scope:i})); }
  if (radar) {
    const rows=await query('radar_review','sales_radar');
    const control=await driver.query(`SELECT d.name,COUNT(DISTINCT s.id),SUM(i.net_cents),SUM(i.quantity) FROM sales_orders s JOIN sales_order_items i ON i.order_id=s.id LEFT JOIN departments d ON d.id=s.department_id ${i===2 ? 'WHERE s.department_id=1' : ''} GROUP BY d.name ORDER BY d.name IS NULL,d.name`);
@@ -380,6 +391,6 @@ const evidenceFile=join(fixture,'verification.json');assert.ok(!existsSync(evide
 console.log(JSON.stringify(evidence,null,2));
 for(const c of credentials)console.log(`Synthetic account: ${c.username} / ${c.password}`);
 console.log(`Start: node --env-file=${env} server/src/index.ts`);
-console.log(`Open: http://127.0.0.1:${port}/view/${reportId}?page=${groups ? 'groups_review' : radar ? 'radar_review' : progress ? 'progress_review' : bubble ? 'bubble_review' : buttons ? 'button_source' : drillthrough ? 'jump_source' : 'sales'}`);
+console.log(`Open: http://127.0.0.1:${port}/view/${reportId}?page=${groups ? 'groups_review' : waterfall ? 'waterfall_review' : radar ? 'radar_review' : progress ? 'progress_review' : bubble ? 'bubble_review' : buttons ? 'button_source' : drillthrough ? 'jump_source' : 'sales'}`);
 }finally{await app.close();}
 }finally{await closeAllDrivers();access.close();textile.close();store.close();}

@@ -201,6 +201,7 @@ export type VisualType =
   | "heatmap"
   | "scatter"
   | "bubble"
+  | "waterfall"
   | "radar"
   | "funnel"
   | "treemap"

@@ -140,3 +140,8 @@ Dot内部子任务独立worktree实现；没有新Work/Codex委派、额外Credi
 
 ## UI5-05 持久化组件组合
 Dot内部子任务在独立工作区编码与测试；没有Work/Codex新委派、依赖或额外Credits，没有生产/数据库迁移。记录中历史Radar与手机任务已按根任务核实的SHA同步，当前任务仍为待浏览器与远端门禁。
+
+### CH-06 瀑布图候选
+Dot内部原生代理执行代码、真实Fastify/SQLite与ECharts SVG测试；未新委派Work/Codex，未购额度。隔离worktree，自原始类型检查确认无重复实现；父任务负责浏览器与GitHub门禁，未自行推送。
+
+CH-06合并复验：隔离rebase到分组证据989a0af，保留两套脚本开关与双方文档，真实生成groups/waterfall夹具并全量CI326通过。无远端操作，无新增Work/Codex或购买。原8842服务当前不运行。

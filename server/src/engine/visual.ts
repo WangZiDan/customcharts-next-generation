@@ -454,6 +454,17 @@ export async function queryVisual(
       break;
     }
 
+    case "waterfall": {
+      const ds = dimsOf("axis"), ms = measuresOf("values");
+      if (ds.length !== 1 || dims.length !== 1 || ms.length !== 1 || measures.length !== 1 || visual.wells.axis?.length !== 1 || visual.wells.values?.length !== 1 || ms[0]!.dataType !== "number")
+        throw new QueryError("瀑布图需要1个有序类别和1个数值变化度量");
+      const res = await runSpec(ctx, specOf(ds, ms, filters, allDimsAsc(1), 100));
+      if (res.rows.some(row => typeof row[1] !== "number" || !Number.isFinite(row[1]))) ctx.warnings.add("瀑布图存在缺失值：累计在首个缺失处停止，不补零，不显示完整总计");
+      if (res.truncated) ctx.warnings.add("瀑布图仅前100类（类别升序），不是完整范围，不显示完整总计");
+      out.main = { fields: fieldsOf(ds, ms), rows: res.rows, truncated: res.truncated };
+      break;
+    }
+
     case "radar": {
       const ds = dimsOf("axis"), ms = measuresOf("values");
       if (ds.length > 1 || dims.length !== ds.length || (visual.wells.axis?.length ?? 0) > 1 || ms.length < 3 || ms.length > 8 || measures.length !== ms.length || visual.wells.values?.length !== ms.length || ms.some(m => m.dataType !== "number"))

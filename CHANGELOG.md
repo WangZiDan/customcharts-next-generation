@@ -231,3 +231,8 @@ Validation: `npm run ci` passed (266 tests, 0 failures/skips; ESLint, both TypeS
 - 不改变查询/ACL/发布原几何；首版无嵌套或组缩放，对齐/自动整理先解组。[验收与边界](docs/ui-visual-groups.md)。
 
 - 持久化组件组合：[真实 Chromium 1440/1366/375、拖动复测、独立副本与发布权限](docs/screenshots/2026-11-17/next/visual-groups/README.md)；全量 CI 323 项通过。
+
+## CH-06 瀑布图候选
+新增有序类别+正负变化聚合、准确跨零矩形、完整范围总计与缺失停止说明；绑定/格式/颜色/柱宽/保存发布/类别联动。新增SQLite/SVG回归与8842合成夹具。实际浏览器与dev门禁待验，见docs/ui-waterfall-chart.md。
+
+- 瀑布图：[真实 Chromium 1440/1366/375、实际跨零、联动、总计、缺失与授权遮蔽](docs/screenshots/2026-11-17/next/waterfall/README.md)；组合CI 326 项通过。

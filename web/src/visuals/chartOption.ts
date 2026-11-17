@@ -1,3 +1,4 @@
+import { waterfallSteps } from './waterfall.ts';
 import { bubbleDiameter, bubbleRoom } from './bubble-size.ts';
 // 把查询结果 + 格式设置 变成 ECharts 的配置。所有图表类型都在这里。
 import type { Cell, FilterDef, ResultField, Visual, VisualData } from '../../../shared/types.ts';
@@ -150,6 +151,8 @@ export function buildChart(visual: Visual, fmt: VisualFormat, data: VisualData, 
       return treemap();
     case 'heatmap':
       return heatmap();
+    case 'waterfall':
+      return waterfall();
     case 'radar':
       return radar();
     case 'bubble':
@@ -160,6 +163,34 @@ export function buildChart(visual: Visual, fmt: VisualFormat, data: VisualData, 
       return gauge();
     default:
       return cartesian();
+  }
+
+  function waterfall(): ChartBuild {
+    const di = idx('dim', 'axis'), mi = idx('measure', 'values');
+    if (di.length !== 1 || mi.length !== 1) return { option: null, series: [], hint: '瀑布图需要1个有序类别和1个数值变化度量' };
+    const calc = waterfallSteps(rows.map(row => row[mi[0]!]), data.main.truncated);
+    if (!calc.steps.some(Boolean)) return { option: null, series: [], hint: rows.length ? '首个变化值缺失或超出范围，无法从0累计（不补零）' : '没有符合条件的数据' };
+    const names = rows.map(row => dimText(row[di[0]!] ?? null));
+    const colors = ['增加', '减少', '总计'].map((name,i) => custom[name] ?? colorAt(theme.colors,i));
+    const items: any[] = calc.steps.flatMap((step,i) => step ? [{ name: names[i], value: [i, step.start, step.end, step.delta], total: false, sel: { key: JSON.stringify([rows[i]![di[0]!] ?? null]), filters: [dimFilter(fields[di[0]!]!, rows[i]![di[0]!] ?? null)] }, itemStyle: {color: colors[step.delta < 0 ? 1 : 0], opacity: fade(JSON.stringify([rows[i]![di[0]!] ?? null]))} }] : []);
+    if (calc.complete) { names.push('总计'); items.push({ name: '总计', total: true, value: [names.length-1,0,calc.total,calc.total], itemStyle: { color: colors[2] } }); }
+    const spanValues = items.flatMap(item => [item.value[1],item.value[2]]);
+    if (!Number.isFinite(Math.max(...spanValues)-Math.min(...spanValues))) return {option:null,series:[],hint:'累计范围超出数值范围，无法绘制'};
+    const fraction = Number.isFinite(fmt.waterfall.barWidth) ? Math.min(.9,Math.max(.2,fmt.waterfall.barWidth)) : .6;
+    return { series: ['增加','减少','总计'].map((name,i)=>({name,color:colors[i]!})), option: {
+      ...base,
+      grid: { left: 20, right: 24, top: 20, bottom: 30, outerBoundsMode: 'same', outerBoundsContain: 'all' },
+      xAxis: { type:'category', data:names, axisLabel:{color:theme.text2, width:90, overflow:'truncate'}, axisLine:{lineStyle:{color:theme.border}} },
+      yAxis: { type:'value', axisLabel:{color:theme.text2,formatter:valueFmt(fields[mi[0]!])}, splitLine:{lineStyle:{color:theme.border}} },
+      tooltip: { ...tooltipBase, trigger:'item', formatter:(p:any) => tipHead(p.name ?? '') + tipRow(null,p.data?.total ? '总计' : fields[mi[0]!]!.label,valueFmt(fields[mi[0]!])(p.data?.value?.[3] ?? null)) + (p.data?.total ? '' : tipRow(null,'起点 → 终点',valueFmt(fields[mi[0]!])(p.data?.value?.[1] ?? null)+' → '+valueFmt(fields[mi[0]!])(p.data?.value?.[2] ?? null))) },
+      series:[{type:'custom',coordinateSystem:'cartesian2d',clip:true,encode:{x:0,y:[1,2]},data:items,
+        renderItem:(_params:any,api:any) => {
+          const from=api.coord([api.value(0),api.value(1)]), to=api.coord([api.value(0),api.value(2)]);
+          const width=Math.max(1,Math.abs(api.size([1,0])[0])*fraction);
+          // Real interval geometry works across zero; a zero delta is a one-pixel line.
+          return {type:'rect',shape:{x:from[0]-width/2,y:Math.min(from[1],to[1]),width,height:Math.max(1,Math.abs(from[1]-to[1]))},style:{fill:api.visual('color'),opacity:api.visual('opacity')}};
+        }}],
+    } };
   }
 
   function radar(): ChartBuild {

@@ -296,3 +296,10 @@ Actual PDF writer with a valid4×4 synthetic JPEG produced a1-page PDF1.4; local
 - 最终完整npm run ci：323通过，0失败/跳过；ESLint、前后端TypeScript、Vite构建和实际后端/SQLite/HTML启动通过。首轮测试夹具修复（注入实际分组helper与使用viewer身份验证权限）后重新全量通过；未放宽权限代码。
 
 - 持久化组件组合：[真实 Chromium 1440/1366/375、拖动复测、独立副本与发布权限](docs/screenshots/2026-11-17/next/visual-groups/README.md)；全量 CI 323 项通过。
+
+## CH-06 瀑布图本地候选
+`npm run ci`：ESLint、前后端类型检查、Vite构建、320测试全部通过（0失败/跳过）、真实后端SQLite和构建资产启动检查通过。新增3个测试覆盖真实SQLite/Fastify保存发布、必选绑定、强制行过滤/字段拒绝、100类截断；累计正负跨零/零/缺失/溢出；真实ECharts SVG、区间像素几何、格式及转义、点选和完整总计边界。`--waterfall`合成夹具成功，8842。浏览器截图、远端CI及dev尚待父任务门禁；不宣称其他三种数据库实例验证。
+
+CH-06组合复验：rebase onto `989a0af` 成组真实证据基线后，`npm run ci` 实际326通过、0失败/跳过，lint/双端类型/Vite/SQLite启动全部通过。两套全新 `--groups` / `--waterfall` 夹具均独立生成并通过各自真实API断言；原瀑布夹具保留为before-groups-rebase。未推送远端；8842服务未运行，待父任务启动浏览器验收。
+
+- 瀑布图：[真实 Chromium 1440/1366/375、实际跨零、联动、总计、缺失与授权遮蔽](docs/screenshots/2026-11-17/next/waterfall/README.md)；组合CI 326 项通过。
