@@ -175,10 +175,12 @@ export function scopedVisual(
     for (const key of Object.keys(v.wells))
       v.wells[key] = v.wells[key]!.filter((i) => used.has(i.id));
   }
-  if (v.rowLink)
-    v.rowLink.carry = v.rowLink.carry.filter(
-      (c) => allowedIds.has(c.itemId) && !deniedField(access, c.target),
-    );
+  // Permission-hidden mappings are atomic: pruning one must not broaden a row jump.
+  // Preserve malformed authored mappings for repair; the reader fails closed.
+  // Intentionally empty carry lists remain ordinary page navigation.
+  if (v.rowLink?.carry.some(
+    (c) => badItems.has(c.itemId) || deniedField(access, c.target),
+  )) delete v.rowLink;
   if (badItems.size && !Object.values(v.wells).some((a) => a.length))
     return null;
   return v;

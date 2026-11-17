@@ -41,9 +41,9 @@
 - `npm run audit:dependencies`：退出 0，0 vulnerabilities。npm 提示现有 `http-proxy` 环境配置将不再受未来主版本支持，不影响本次结果。
 - 原始 `git diff --cached --check` 把既有 CRLF 行尾报告为 trailing whitespace；保留上游文件格式，以 `git -c core.whitespace=cr-at-eol diff --cached --check` 复核通过，未修改 Git 配置。
 - 验证边界：使用合成夹具、临时 SQLite 和受控驱动。CI 明确排除 `integration.test.ts` 的专用外库门禁；未另跑 `npm test`，未配置或访问外部数据库，也不把它们记为通过。无生产操作。
-- 真实浏览器、截图及远端 Actions **待父任务**。按委派分工，本任务未尝试浏览器启动，不声称本环境 Chromium 失败或通过。UI/截图未验收，不能推广 dev。执行渠道为现有 Pro 下的实际 Codex 委派，非 Work；未购买额外 Credits，具体额度无法核实。
+- 本节 Codex 自动化之后，父任务已捕获 P0 本地真实浏览器证据，见下方「父任务实际浏览器证据」及其覆盖边界；不再标记该 P0 页面证据待验。远端发布状态不由本地证据推断。执行渠道为现有 Pro 下的实际 Codex 委派，非 Work；未购买额外 Credits，具体额度无法核实。
 
-### 父任务真实浏览器验收清单（尚未执行）
+### 父任务原计划浏览器清单（实际覆盖以下方证据为准）
 
 在隔离合成平台库、合成数据源及独立管理员/读者会话运行本次精确提交；记录浏览器版本、运行命令、夹具和提交。建议证据目录 `docs/screenshots/2026-11-17/next/authorization-bundle/`，只有实际捕获后才添加链接。
 
@@ -57,3 +57,15 @@
 ### 父任务实际浏览器证据 · 2026-11-17
 
 以上清单为规划，不是通过清单。实际手动验收：合成部门读者登录、发布查询、刷新与退出；再以全量授权合成账号访问四页目录并下载真实 XLSX。部门账号仅一页、991 单、无 Excel 导出；全量账号 3,000 单并成功导出。见 [真实 Chromium 证据](docs/screenshots/2026-11-17/next/authorization-bundle/README.md)。并发撤权、版本及纺织字段已由该候选的合成单元/集成回归覆盖，未另做受控浏览器时序或窄屏测试（无相应 UI 变化）。未访问生产或外库。
+
+## P1-01 · 2026-11-17 · 本地候选，浏览器待验
+
+- 从干净 `197738a`（tree `0a681affd6a84a2f49eb43a270ac8612aa996a00`）以 merge `6ee3ed1` 合入本地 #3 `4828986`，保留 P0 与 #3 两条祖先；四个功能/回归文件，无冲突。父任务提供此前同 tree 已推 AI 为 `e092b19`；本任务没有远端操作，不据此声称 dev 状态。
+- 本轮 `npm run ci` 退出 0：lint、双工作区类型检查、Vite build、243 测试通过（0 失败/跳过）、真实后端启动与 SQLite/静态资源/API 404 检查。日志 `/tmp/customcharts-p1-ci.log` 不入库。复用 Node 24.22.1/npm 11.9.0 和现有依赖。
+- 实跑 opt-in `scripts/seed-manufacturing-review.ts --drillthrough` 退出 0；真实合成 SQLite + 发布 API 查询验证 991 订单及单一事业部结果，缺字段映射拒绝。它不是浏览器测试；见 [具体操作与期望](docs/drillthrough-review.md)。生成文件仅在忽略目录，无原始文件覆盖。
+- P1 实际 browser/screenshots 尚待父任务执行；没有重建 #5、没有假截图。NULL/撤销/权限裁剪由回归覆盖，不宣称已做对应浏览器操作。专用外库门禁未运行；不使用真实数据、不部署、不推广 dev。
+- 跟踪文件策略通过（267 文件），暂存 diff 在保留既有 CRLF 的 `core.whitespace=cr-at-eol` 检查下通过；`npm run audit:dependencies` 退出 0，0 vulnerabilities。npm 的既有 http-proxy 配置警告未影响结果。
+
+### P1-01 · 父任务真实浏览器复核
+
+合成夹具运行于真实 Chromium：从左表事业部 1 跳往过滤结果 991，刷新后仍为 991；清除跳转筛选恢复 3,000；从缺失携带字段的右表点击行，显示错误并停留原页。[真实截图](docs/screenshots/2026-11-17/next/drillthrough-integrity/README.md)。未声称浏览器覆盖 NULL／撤销边界、移动尺寸或外库；相关逻辑有独立合成回归。

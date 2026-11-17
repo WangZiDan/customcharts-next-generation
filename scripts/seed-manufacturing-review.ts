@@ -4,10 +4,14 @@ import { existsSync, lstatSync, mkdirSync, readFileSync, readdirSync, writeFileS
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import type { ModelDoc, ReportDoc, Visual, VisualType, WellItem } from '../shared/types.ts';
+import { resolveRowDrillthrough } from '../shared/drillthrough.ts';
 import { seedManufacturingDb } from './seed-manufacturing-db.ts';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-const fixture = join(root, '.tmp', 'manufacturing-review');
+const drillthrough = process.argv.includes('--drillthrough');
+const fixture = join(root, '.tmp', drillthrough ? 'drillthrough-review' : 'manufacturing-review');
+// This opt-in run never replaces an earlier fixture or the user's original files.
+if (drillthrough) assert.ok(!existsSync(fixture), 'Drillthrough fixture already exists; preserve it and use the printed start command.');
 const data = join(fixture, 'data'), external = join(fixture, 'external');
 const signature = 'CustomCharts synthetic manufacturing acceptance fixture v1\n';
 for (const path of [join(root,'.tmp'),fixture,data,external]) {
@@ -28,7 +32,7 @@ for (const dir of [data,external]) {
 const database = join(external,'manufacturing-v2.sqlite');
 if (!existsSync(database)) seedManufacturingDb(database);
 const edition = root.endsWith('customcharts-next-generation') ? 'b' : 'a';
-const port = edition === 'b' ? 8800 : 8799;
+const port = drillthrough ? 8801 : edition === 'b' ? 8800 : 8799;
 process.env.CC_DATA_DIR=data; process.env.CC_EXTERNAL_SQLITE_DIR=external; process.env.CC_PORT=String(port); process.env.CC_HOST='127.0.0.1';
 const env = join(fixture,'.env');
 assert.ok(!existsSync(env)||!lstatSync(env).isSymbolicLink());
@@ -98,6 +102,25 @@ visual('finance_trend','line','每月财务流水（元）',24,294,760,280,{axis
 visual('finance_types','donut','流水类型构成',800,294,456,280,{axis:[dim('finance_entries','entry_type','类型')],values:[val('finance_entries','id','countDistinct','记录数')]}),
 visual('finance_detail','table','财务明细',24,590,1232,340,{columns:[dim('finance_entries','entry_date','日期'),dim('finance_entries','entry_type','类型'),dim('finance_entries','settled','结算状态'),measure('finance_yuan')]}),
 ]) ]};
+// Both tables render real query results. The second retains a stale mapping after
+// removal of its source well, exercising the same guard as an edited report.
+if (drillthrough) {
+  const key = dim('departments', 'id', '事业部编号');
+  const source = visual('jump_ok', 'table', '正常跳转 · 点击事业部 1', 24, 90, 600, 300,
+    { columns: [key, dim('departments', 'name', '事业部')] },
+    { rowLink: { pageId: 'jump_target', carry: [{ itemId: key.id, target: { table: 'sales_orders', column: 'department_id' } }] } });
+  const broken = structuredClone(source);
+  broken.id = 'jump_missing'; broken.x = 656;
+  broken.format.title = { show: true, text: '字段已移除 · 点击任意行应报错' };
+  broken.wells.columns = broken.wells.columns!.filter(item => item.id !== key.id);
+  doc.pages.push(page('jump_source', '行跳转合成验收', [source, broken]),
+    page('jump_target', '行跳转目标', [
+      visual('jump_count', 'card', '目标订单数 · 事业部 1 应为 991', 24, 90, 600, 120,
+        { values: [val('sales_orders', 'id', 'countDistinct', '订单数')] }),
+      visual('jump_departments', 'table', '目标事业部 · 只能出现 1', 24, 230, 600, 300,
+        { columns: [dim('sales_orders', 'department_id', '事业部编号'), val('sales_orders', 'id', 'countDistinct', '订单数')] }),
+    ]));
+}
 const credentials=[{username:'manufacturing_admin',password:'SyntheticAdmin2026!',displayName:'合成验收管理员',role:'editor' as const},{username:'manufacturing_viewer',password:'SyntheticViewer2026!',displayName:'合成验收查看者',role:'viewer' as const},{username:'manufacturing_department',password:'SyntheticDept2026!',displayName:'事业部 1 验收查看者',role:'viewer' as const}];
 const users=credentials.map(({password,...u})=>{const old=store.getUserByName(u.username); if(old){store.updateUser(old.id,{...u,disabled:false,passwordHash:hashPassword(password)});store.deleteUserSessions(old.id);return store.getUser(old.id)!;}return store.createUser({...u,passwordHash:hashPassword(password)});});
 const menu={name:'制造企业经营分析 · 合成验收',startPageId:'sales',order:0};
@@ -128,6 +151,20 @@ for(const [i,credential] of credentials.entries()){
  if(i===0)fullCount=actual; else if(i===1)assert.equal(actual,fullCount);else assert.ok(actual>0&&actual<fullCount,'Department policy must restrict sales');
  if(i===1){
   for(const p of doc.pages) for(const v of p.visuals) if(Object.values(v.wells).some(w=>w.length)){const rows=await query(p.id,v.id);assert.ok(rows.length>0,`${v.id} empty`);results.push({id:v.id,rows:rows.length});}
+  if (drillthrough) {
+    const source = doc.pages.find(p => p.id === 'jump_source')!;
+    const response = await app.inject({method:'POST',url:'/api/query',cookies,payload:{reportId,mode:'published',pageId:source.id,visualId:'jump_ok'}});
+    assert.equal(response.statusCode, 200, response.body);
+    const main = response.json().main;
+    const keyIndex = main.fields.findIndex((f: {itemId:string}) => f.itemId === source.visuals[1]!.rowLink!.carry[0]!.itemId);
+    const row = main.rows.find((r: unknown[]) => r[keyIndex] === 1);
+    assert.ok(row, 'Expected deterministic department 1');
+    const resolved = resolveRowDrillthrough(source.visuals[1]!, model, main.fields, row);
+    assert.ok(resolved.ok);
+    assert.deepEqual(await query('jump_target','jump_count',{extra:resolved.filters}), [[991]]);
+    assert.deepEqual(await query('jump_target','jump_departments',{extra:resolved.filters}), [[1,991]]);
+    assert.equal(resolveRowDrillthrough(source.visuals[2]!, model, main.fields, row).ok, false);
+  }
   const filtered=await query('sales','sales_orders',{extra:[{id:'filter',field:{table:'sales_orders',column:'department_id'},op:'in',values:[1]}]});assert.ok(Number(filtered[0]![0])<fullCount);
   const drilled=await query('sales','sales_products',{drill:1}); assert.ok(drilled.length>0);
   const trend=await query('sales','sales_trend');assert.ok(trend.length<=24,'Date-grain month grouping must not return daily strings');
@@ -145,6 +182,6 @@ const evidenceFile=join(fixture,'verification.json');assert.ok(!existsSync(evide
 console.log(JSON.stringify(evidence,null,2));
 for(const c of credentials)console.log(`Synthetic account: ${c.username} / ${c.password}`);
 console.log(`Start: node --env-file=${env} server/src/index.ts`);
-console.log(`Open: http://127.0.0.1:${port}/view/${reportId}?page=sales`);
+console.log(`Open: http://127.0.0.1:${port}/view/${reportId}?page=${drillthrough ? 'jump_source' : 'sales'}`);
 }finally{await app.close();}
 }finally{await closeAllDrivers();access.close();textile.close();store.close();}

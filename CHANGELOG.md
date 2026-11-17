@@ -20,11 +20,19 @@
 
 - P0-02：已发布查询、导出和内置业务记录根据发布快照的数据源和模型应用权限；未发布的切源不改变已发布结果的访问范围。无数据库结构变更。
 
-## 未发布 · 2026-11-17 授权防护整合（浏览器门禁待验）
+## 未发布 · 2026-11-17 授权防护整合（已有本地浏览器证据）
 
 - 从已核对的本地 `ec364a0`（tree `430e05314d955a5b3331c4fb2de076a2c9962a37`）整合 PR #2 `d3c7e23` 及其子 PR #4 `06baea1`，保留两条父系。复用已验证的查询响应边界与发布快照权限实现，不重建系统、不改数据库结构。
 - 合并后的代码自动化通过：235 项本地测试、lint、双工作区类型检查、构建、真实 HTTP 启动、文件策略与依赖审计；详情见 TEST_REPORT.md。
-- 本轮实际截图尚未添加：由父任务在可工作的 headed Chromium 中捕获本次提交；首批迁移截图只属于历史证据，不能代替本轮验收。未推送、未推广 dev、未修改 main 或生产。
+- P0 本地实际截图已由父任务捕获，见本节下方授权防护链接；具体覆盖以 TEST_REPORT 为准。历史记录不推断当前远端发布状态。
 - 文档沿用现行三分支与截图门禁，新增每项独立任务结束立即主动通知的完整字段。
 
 - P0-01/P0-02 实际运行：[部门读者](docs/screenshots/2026-11-17/next/authorization-bundle/department.jpg) · [全量授权读者](docs/screenshots/2026-11-17/next/authorization-bundle/authorized.jpg)；详细测试见 [验收记录](TEST_REPORT.md)。
+
+## 未发布 · P1-01 行级跳转字段完整性
+
+- 本地 merge 纳入 #3 的共享字段解析器、表格错误提示及权限裁剪修复：缺失映射拒绝跳转，真实 NULL 保留 isNull，禁止部分映射退化为更宽查询；保留 P0 整合祖先。
+- 扩展既有合成夹具，显式 `--drillthrough` 在新目录提供正常与缺字段双表及过滤目标；[浏览器操作清单](docs/drillthrough-review.md)。243 本地测试及 fixture API 自检通过，详见 TEST_REPORT。
+- P1 截图未捕获，待父任务实际 Chromium 验收；已有 P0 图片不能替代。仅本地 AI 提交，未推送、未改 dev/main、未部署。
+
+- 表格跳转：[有效行携带条件](docs/screenshots/2026-11-17/next/drillthrough-integrity/interaction.jpg) · [字段缺失留在原页](docs/screenshots/2026-11-17/next/drillthrough-integrity/blocked.jpg)。
