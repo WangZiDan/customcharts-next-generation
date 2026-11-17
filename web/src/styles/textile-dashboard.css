@@ -1,0 +1,27 @@
+/* Opt-in report styling: saved reports and the application shell keep their own theme. */
+.canvas-page.textile-dashboard {
+  font-family: "Microsoft YaHei UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+.canvas-page.textile-weave {
+  background-image:
+    repeating-linear-gradient(0deg, transparent 0 39px, rgba(130, 171, 203, .035) 39px 40px),
+    repeating-linear-gradient(90deg, transparent 0 39px, rgba(130, 171, 203, .035) 39px 40px) !important;
+}
+.textile-dashboard .flow-body { gap: 8px; }
+.textile-dashboard .flow-body > * { font-variant-numeric: tabular-nums; }
+.textile-dashboard .vz-title { letter-spacing: .02em; }
+.textile-dashboard .template-field {
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  line-height: 1.2;
+}
+.textile-dashboard .template-field > span { font-size: inherit; opacity: 1; color: #536376; }
+.textile-dashboard .template-swatch small { font-size: .9em; }
+.textile-dashboard .template-no-data { color: inherit; }
+.textile-dashboard .flow-card.linked:focus-visible {
+  outline: 2px solid #53c7e8;
+  outline-offset: 3px;
+}

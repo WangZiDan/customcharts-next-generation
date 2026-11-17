@@ -1,0 +1,23 @@
+{
+  "name": "customcharts",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "workspaces": [
+    "server",
+    "web"
+  ],
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "build": "npm run typecheck && npm run build -w web",
+    "start": "node --disable-warning=ExperimentalWarning server/src/index.ts",
+    "typecheck": "npm run typecheck -w server && npm run typecheck -w web",
+    "test": "node --disable-warning=ExperimentalWarning --test \"server/test/**/*.test.ts\"",
+    "users": "node --disable-warning=ExperimentalWarning scripts/users.ts",
+    "testdb": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/setup-test-dbs.ps1",
+    "seed": "node --disable-warning=ExperimentalWarning scripts/seed-datasources.ts && node --disable-warning=ExperimentalWarning scripts/seed-sample-report.ts"
+  },
+  "engines": {
+    "node": ">=24.10"
+  }
+}

@@ -1,0 +1,25 @@
+node_modules/
+dist/
+data/
+.codegraph/
+*.log
+.env
+.env.*
+.DS_Store
+Thumbs.db
+.playwright-cli/
+.playwright-mcp/
+output/playwright/
+.tmp/viewer-review/
+.tmp/textile-dashboard/
+.tmp/typography-layout/
+# 走查截图可能带真实业务数据，一律不进仓库
+screenshots/
+*.png
+*.jpg
+
+# Generated synthetic acceptance stores and runtime evidence are never shipped as database files
+.tmp/manufacturing-review/
+
+# Ignore a temporary local dependency symlink as well as real dependency directories
+/node_modules

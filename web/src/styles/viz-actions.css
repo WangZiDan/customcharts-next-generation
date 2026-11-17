@@ -1,0 +1,6 @@
+.viz-gallery-actions { display: flex; gap: 4px; padding: 10px 10px 0; }
+.viz-gallery-actions button { flex: 1; min-width: 0; padding: 6px 4px; font-size: 12px; line-height: 1.4; border: 1px solid #cbd5e1; border-radius: 4px; color: #334155; background: #fff; cursor: pointer; }
+.viz-gallery-actions button[aria-pressed="true"] { color: #1746a2; background: #eaf1ff; border-color: #6b94dc; font-weight: 600; }
+.viz-gallery-actions button:disabled { color: #64748b; background: #f1f5f9; cursor: not-allowed; }
+.viz-gallery-hint { margin: 6px 12px 0; font-size: 11px; line-height: 1.5; color: #475569; }
+.viz-gallery-actions button:focus-visible, .viz-pane .gallery-item:focus-visible { outline: 2px solid #2563eb; outline-offset: 2px; }

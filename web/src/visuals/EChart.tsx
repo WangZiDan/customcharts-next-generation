@@ -1,0 +1,57 @@
+import { useEffect, useRef } from 'react';
+// 只装用到的图表类型和组件，整个图表库不必都打进来
+import { BarChart, FunnelChart, GaugeChart, LineChart, PieChart, ScatterChart, TreemapChart } from 'echarts/charts';
+import { DataZoomComponent, GridComponent, LegendComponent, TooltipComponent } from 'echarts/components';
+import * as echarts from 'echarts/core';
+import { LabelLayout } from 'echarts/features';
+import { CanvasRenderer } from 'echarts/renderers';
+import type { PointSel } from './chartOption.ts';
+
+echarts.use([BarChart, LineChart, PieChart, ScatterChart, FunnelChart, TreemapChart, GaugeChart, GridComponent, TooltipComponent, LegendComponent, DataZoomComponent, LabelLayout, CanvasRenderer]);
+
+interface Props {
+  option: any;
+  /** 画布缩放后的像素比，保证放大后仍然清晰 */
+  dpr: number;
+  onPoint?: (sel: PointSel, additive: boolean) => void;
+  onBlank?: () => void;
+}
+
+export function EChart({ option, dpr, onPoint, onBlank }: Props) {
+  const el = useRef<HTMLDivElement>(null);
+  const chart = useRef<ReturnType<typeof echarts.init> | null>(null);
+  const handlers = useRef({ onPoint, onBlank });
+  handlers.current = { onPoint, onBlank };
+  const latestOption = useRef(option);
+  latestOption.current = option;
+  // 像素比按 0.25 一档取整，窗口大小微调时不必反复重建
+  const bucket = Math.max(1, Math.min(3, Math.round(dpr * 4) / 4));
+
+  useEffect(() => {
+    if (!el.current) return;
+    const c = echarts.init(el.current, null, { renderer: 'canvas', devicePixelRatio: bucket });
+    chart.current = c;
+    c.setOption(latestOption.current, { notMerge: true });
+    c.on('click', (p: any) => {
+      const sel = p?.data?.sel as PointSel | null | undefined;
+      const ev = p?.event?.event as MouseEvent | undefined;
+      if (sel) handlers.current.onPoint?.(sel, !!(ev?.ctrlKey || ev?.metaKey));
+    });
+    c.getZr().on('click', (e: any) => {
+      if (!e.target) handlers.current.onBlank?.();
+    });
+    const ro = new ResizeObserver(() => c.resize());
+    ro.observe(el.current);
+    return () => {
+      ro.disconnect();
+      c.dispose();
+      chart.current = null;
+    };
+  }, [bucket]);
+
+  useEffect(() => {
+    chart.current?.setOption(option, { replaceMerge: ['series', 'xAxis', 'yAxis', 'grid', 'legend', 'dataZoom'], lazyUpdate: true });
+  }, [option]);
+
+  return <div ref={el} className="echart" />;
+}

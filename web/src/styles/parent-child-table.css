@@ -1,0 +1,18 @@
+.parent-child-config { padding: 12px; display: grid; gap: 8px; }
+.parent-child-config > label { font-weight: 600; display: grid; gap: 8px; }
+.parent-child-config p { margin: 0; font-size: 12px; line-height: 1.6; }
+.parent-child-table { height: 100%; }
+.parent-child-table .parent-child-parent-row { cursor: pointer; }
+.parent-child-table .parent-child-parent-row:hover { background: var(--g-hover); }
+.parent-child-table .parent-child-toggle-head { width: 38px; min-width: 38px; }
+.parent-child-table .parent-child-toggle-cell { width: 38px; padding: 2px 4px; }
+.parent-child-toggle { display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px; border: 0; border-radius: 4px; background: transparent; color: inherit; cursor: pointer; }
+.parent-child-toggle:hover { background: var(--g-hover); }
+.parent-child-toggle:focus-visible { outline: 2px solid currentColor; outline-offset: -2px; }
+.parent-child-toggle:disabled { opacity: .35; cursor: default; }
+.parent-child-table .parent-child-detail > td { padding: 8px 12px 12px 38px; background: var(--g-surface); }
+.parent-child-detail-body { border: 1px solid var(--g-line); border-radius: 4px; overflow: hidden; min-width: 0; }
+.parent-child-detail-body > .grid-wrap { max-height: 360px; }
+.parent-child-message { padding: 16px; font-size: 12px; line-height: 1.6; color: inherit; }
+.grid-table .grid-empty { padding: 24px 16px; text-align: center; white-space: normal; }
+.grid-empty > b, .grid-empty > span { display: block; margin: 4px 0; }

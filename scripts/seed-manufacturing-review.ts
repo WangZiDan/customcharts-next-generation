@@ -1,0 +1,150 @@
+/** Synthetic acceptance fixture only. Never reads or writes an inherited production data directory. */
+import assert from 'node:assert/strict';
+import { existsSync, lstatSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { dirname, join, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import type { ModelDoc, ReportDoc, Visual, VisualType, WellItem } from '../shared/types.ts';
+import { seedManufacturingDb } from './seed-manufacturing-db.ts';
+
+const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+const fixture = join(root, '.tmp', 'manufacturing-review');
+const data = join(fixture, 'data'), external = join(fixture, 'external');
+const signature = 'CustomCharts synthetic manufacturing acceptance fixture v1\n';
+for (const path of [join(root,'.tmp'),fixture,data,external]) {
+  if (existsSync(path)) assert.ok(lstatSync(path).isDirectory() && !lstatSync(path).isSymbolicLink(), `Unsafe fixture path ${path}`);
+}
+const marker = join(fixture,'.fixture-owner');
+if (existsSync(marker)) {
+  assert.ok(!lstatSync(marker).isSymbolicLink());
+  assert.equal(readFileSync(marker,'utf8'),signature);
+} else {
+  assert.ok(!existsSync(fixture) || readdirSync(fixture).length === 0, 'Refusing nonempty unowned fixture');
+  mkdirSync(fixture,{recursive:true}); writeFileSync(marker,signature,{flag:'wx'});
+}
+for (const dir of [data,external]) {
+  mkdirSync(dir,{recursive:true});
+  for(const name of readdirSync(dir)) assert.ok(!lstatSync(join(dir,name)).isSymbolicLink(), 'Linked fixture file');
+}
+const database = join(external,'manufacturing-v2.sqlite');
+if (!existsSync(database)) seedManufacturingDb(database);
+const edition = root.endsWith('customcharts-next-generation') ? 'b' : 'a';
+const port = edition === 'b' ? 8800 : 8799;
+process.env.CC_DATA_DIR=data; process.env.CC_EXTERNAL_SQLITE_DIR=external; process.env.CC_PORT=String(port); process.env.CC_HOST='127.0.0.1';
+const env = join(fixture,'.env');
+assert.ok(!existsSync(env)||!lstatSync(env).isSymbolicLink());
+writeFileSync(env,`CC_DATA_DIR="${data}"\nCC_EXTERNAL_SQLITE_DIR="${external}"\nCC_PORT=${port}\nCC_HOST=127.0.0.1\nCC_SESSION_COOKIE_NAME=cc_session_${edition}\n`);
+const {SqliteStore}=await import('../server/src/store.ts');
+const {AccessStore}=await import('../server/src/access.ts');
+const {TextileStore}=await import('../server/src/textile/store.ts');
+const {hashPassword}=await import('../server/src/crypto.ts');
+const {driverFor,closeAllDrivers,tableKey}=await import('../server/src/db/drivers.ts');
+const store=new SqliteStore(join(data,'app.db')), access=new AccessStore(join(data,'access.db')), textile=new TextileStore(join(data,'textile.db'));
+const at=new Date().toISOString();
+const ds={id:'ds_manufacturing_review',name:'制造企业 · 合成验收数据库',kind:'sqlite' as const,mode:'fields' as const,database:'manufacturing-v2.sqlite',secretEnc:null,createdAt:at,updatedAt:at};
+const reportId='r_manufacturing_review';
+try {
+store.saveDataSource(ds);
+const driver=await driverFor(ds), tables=await driver.listTables(), cols=await driver.listColumns(tables), fks=await driver.listForeignKeys();
+const labels:Record<string,string>={departments:'事业部',calendar:'日期维度',customers:'客户',products:'产品',sales_orders:'销售订单',sales_order_items:'销售明细',production_orders:'生产订单',production_lots:'生产批次',inventory:'库存快照',procurement_orders:'采购订单',procurement_items:'采购明细',finance_entries:'财务流水',sales_daily:'销售日汇总',production_daily:'生产日汇总'};
+const model:ModelDoc={tables:tables.map((t,i)=>({...t,id:t.name,label:labels[t.name]??t.name,x:(i%4)*310,y:Math.floor(i/4)*280,columns:cols[tableKey(t)]??[]})),relationships:fks.map((fk,i)=>({id:`rel_${i}`,fromTable:fk.table,fromColumn:fk.column,fromCard:'many',toTable:fk.refTable,toColumn:fk.refColumn,toCard:'one',active:true})),measures:[]};
+const agg=(table:string,column:string,fn:'sum'|'countDistinct'='sum')=>({t:'agg' as const,agg:fn,field:{table,column}});
+model.measures=[
+{id:'sales_yuan',name:'销售净额（元）',table:'sales_order_items',expr:{t:'op',op:'/',a:agg('sales_order_items','net_cents'),b:{t:'num',v:100}},format:{prefix:'¥',decimals:0}},
+{id:'completion',name:'生产完成率',table:'production_orders',expr:{t:'op',op:'/',a:agg('production_orders','completed_quantity'),b:agg('production_orders','planned_quantity')},format:{percent:true,decimals:1}},
+{id:'defect_rate',name:'不良率',table:'production_orders',expr:{t:'op',op:'/',a:agg('production_orders','defect_quantity'),b:agg('production_orders','completed_quantity')},format:{percent:true,decimals:2}},
+{id:'finance_yuan',name:'财务流水（元）',table:'finance_entries',expr:{t:'op',op:'/',a:agg('finance_entries','amount_cents'),b:{t:'num',v:100}},format:{prefix:'¥',decimals:0}},
+];
+let seq=0;
+const dim=(table:string,column:string,label?:string):WellItem=>({id:`w${++seq}`,kind:'column',field:{table,column},agg:'none',label});
+const val=(table:string,column:string,fn:'sum'|'countDistinct'='sum',label?:string):WellItem=>({...dim(table,column,label),agg:fn});
+const measure=(id:string):WellItem=>({id:`w${++seq}`,kind:'measure',measureId:id});
+const visual=(id:string,type:VisualType,title:string,x:number,y:number,w:number,h:number,wells:Record<string,WellItem[]>,extra:Partial<Visual>={}):Visual=>({id,type,x,y,w,h,z:++seq,wells,filters:[],format:{title:{show:true,text:title,fontSize:14},background:'#ffffff',border:{show:true,color:'#e2e8f0'},padding:16},...extra});
+const heading=(id:string,title:string)=>visual(`${id}_title`,'text',title,24,16,1232,56,{}, {format:{text:{content:`${title}  |  合成数据 · 非真实经营数据`,fontSize:24,color:'#0f172a'}}});
+const slicer=(id:string,table:string)=>visual(`${id}_filter`,'slicer','事业部筛选 · 联动本页图表',24,80,1232,70,{axis:[dim(table,'department_id','事业部编号')]},{format:{title:{show:true,text:'事业部筛选 · 联动本页图表'},slicer:{orientation:'horizontal',style:'list',search:false,selectAll:true}}});
+const page=(id:string,name:string,visuals:Visual[])=>({id,name,width:1280,height:960,background:'#f1f5f9',filters:[],visuals:[heading(id,name),...visuals]});
+const doc:ReportDoc={theme:{mode:'light',palette:'office'},filters:[],pages:[
+page('sales','销售经营总览',[
+slicer('sales','sales_orders'),
+visual('sales_amount','card','销售净额（元）',24,166,400,112,{values:[measure('sales_yuan')]}),
+visual('sales_orders','card','销售订单数',440,166,400,112,{values:[val('sales_orders','id','countDistinct','订单数')]}),
+visual('sales_units','card','销售数量',856,166,400,112,{values:[val('sales_order_items','quantity','sum','销售数量')]}),
+visual('sales_trend','line','销售趋势 · 月份',24,294,760,280,{axis:[{...dim('sales_orders','order_date','月份'),grain:'month'}],values:[measure('sales_yuan')]}),
+visual('sales_region','donut','客户地区销售构成',800,294,456,280,{axis:[dim('customers','region','地区')],values:[measure('sales_yuan')]}),
+visual('sales_products','barClustered','产品层级 · 品类 → 产品（可钻取）',24,590,600,340,{axis:[dim('products','category','品类'),dim('products','name','产品')],values:[measure('sales_yuan')]}),
+visual('sales_detail','table','销售明细 · 实时查询',640,590,616,340,{columns:[dim('sales_orders','id','订单'),dim('customers','name','客户'),val('sales_order_items','quantity','sum','数量'),measure('sales_yuan')]}),
+]),
+page('production','生产与质量',[
+slicer('production','production_orders'),
+visual('planned','card','计划产量',24,166,400,112,{values:[val('production_orders','planned_quantity','sum','计划产量')]}),
+visual('completed_rate','card','生产完成率',440,166,400,112,{values:[measure('completion')]}),
+visual('defect_rate','card','生产不良率',856,166,400,112,{values:[measure('defect_rate')]}),
+visual('production_trend','columnClustered','每月计划与完成量',24,294,760,280,{axis:[{...dim('production_orders','order_date','月份'),grain:'month'}],values:[val('production_orders','planned_quantity','sum','计划'),val('production_orders','completed_quantity','sum','完成')]}),
+visual('production_status','donut','生产订单状态',800,294,456,280,{axis:[dim('production_orders','status','状态')],values:[val('production_orders','id','countDistinct','订单数')]}),
+visual('production_detail','table','产品生产与品质',24,590,1232,340,{columns:[dim('products','name','产品'),val('production_orders','completed_quantity','sum','完成量'),val('production_orders','defect_quantity','sum','不良量'),measure('completion'),measure('defect_rate')]}),
+]),
+page('inventory','库存与采购',[
+slicer('inventory','inventory'),
+visual('stock','card','当前库存数量',24,166,600,112,{values:[val('inventory','on_hand','sum','库存数量')]}),
+visual('reorder','card','补货阈值合计',640,166,616,112,{values:[val('inventory','reorder_point','sum','补货阈值')]}),
+visual('stock_category','barClustered','品类库存',24,294,600,280,{axis:[dim('products','category','品类')],values:[val('inventory','on_hand','sum','库存')]}),
+visual('procurement','columnClustered','采购月度金额（分）',640,294,616,280,{axis:[{...dim('procurement_orders','order_date','月份'),grain:'month'}],values:[val('procurement_orders','total_cents','sum','采购金额（分）')]}),
+visual('stock_detail','table','库存清单',24,590,1232,340,{columns:[dim('products','sku','SKU'),dim('products','name','产品'),dim('inventory','department_id','事业部'),val('inventory','on_hand','sum','库存'),val('inventory','reorder_point','sum','补货阈值')]}),
+]),
+page('finance','财务收支',[
+slicer('finance','finance_entries'),
+visual('finance_total','card','财务流水合计（元）',24,166,600,112,{values:[measure('finance_yuan')]}),
+visual('finance_count','card','流水记录数',640,166,616,112,{values:[val('finance_entries','id','countDistinct','记录数')]}),
+visual('finance_trend','line','每月财务流水（元）',24,294,760,280,{axis:[{...dim('finance_entries','entry_date','月份'),grain:'month'}],values:[measure('finance_yuan')]}),
+visual('finance_types','donut','流水类型构成',800,294,456,280,{axis:[dim('finance_entries','entry_type','类型')],values:[val('finance_entries','id','countDistinct','记录数')]}),
+visual('finance_detail','table','财务明细',24,590,1232,340,{columns:[dim('finance_entries','entry_date','日期'),dim('finance_entries','entry_type','类型'),dim('finance_entries','settled','结算状态'),measure('finance_yuan')]}),
+]) ]};
+const credentials=[{username:'manufacturing_admin',password:'SyntheticAdmin2026!',displayName:'合成验收管理员',role:'editor' as const},{username:'manufacturing_viewer',password:'SyntheticViewer2026!',displayName:'合成验收查看者',role:'viewer' as const},{username:'manufacturing_department',password:'SyntheticDept2026!',displayName:'事业部 1 验收查看者',role:'viewer' as const}];
+const users=credentials.map(({password,...u})=>{const old=store.getUserByName(u.username); if(old){store.updateUser(old.id,{...u,disabled:false,passwordHash:hashPassword(password)});store.deleteUserSessions(old.id);return store.getUser(old.id)!;}return store.createUser({...u,passwordHash:hashPassword(password)});});
+const menu={name:'制造企业经营分析 · 合成验收',startPageId:'sales',order:0};
+const rev=(store.getReport(reportId)?.rev??0)+1;
+store.saveReport({id:reportId,name:menu.name,datasourceId:ds.id,model,doc,rev,updatedAt:at,createdBy:users[0]!.id,navigation:menu,published:{name:menu.name,model:structuredClone(model),doc:structuredClone(doc),menu},publishedRev:rev,publishedAt:at,visibility:'users',viewerIds:[users[1]!.id,users[2]!.id],allowExport:true});
+access.saveGroup({id:'g_manufacturing_all',name:'合成验收 · 全部经营数据',userIds:[users[1]!.id],homeReportId:reportId});
+access.saveGroup({id:'g_manufacturing_dept',name:'合成验收 · 事业部 1',userIds:[users[2]!.id],homeReportId:reportId});
+access.savePolicy({reportId,revision:access.policy(reportId)?.revision??0,enabled:true,grants:[
+{id:'grant_all',subject:'group',subjectId:'g_manufacturing_all',actions:['view','export'],pageIds:null,visualIds:null,hiddenBlockIds:[],deniedFields:[],filters:[]},
+{id:'grant_dept',subject:'group',subjectId:'g_manufacturing_dept',actions:['view'],pageIds:['sales'],visualIds:null,hiddenBlockIds:[],deniedFields:[],filters:[{id:'department_scope',field:{table:'sales_orders',column:'department_id'},op:'in',values:[1]}]},
+]});
+for(const u of users) access.setHome(u.id,reportId);
+// Real HTTP handlers + real external SQLite driver: no mocked rows or bypassed access policy.
+const {default:Fastify}=await import('fastify'); const {default:cookie}=await import('@fastify/cookie');
+const {registerRoutes,HttpError}=await import('../server/src/routes.ts');
+const app=Fastify(); await app.register(cookie);
+app.setErrorHandler((e,_q,r)=>r.status(e instanceof HttpError?e.status:500).send({error:e instanceof Error?e.message:String(e)}));
+registerRoutes(app,{store,accessStore:access,textileStore:textile});
+const results:{id:string;rows:number}[]=[];
+try {
+let fullCount=0;
+for(const [i,credential] of credentials.entries()){
+ const login=await app.inject({method:'POST',url:'/api/auth/login',payload:credential}); assert.equal(login.statusCode,200,login.body);
+ const token=login.cookies.find(c=>c.name==='cc_session')!; assert.ok(token); const cookies={cc_session:token.value};
+ const publication=await app.inject({method:'GET',url:`/api/reports/${reportId}/published`,cookies});assert.equal(publication.statusCode,200,publication.body);
+ const query=async(pageId:string,visualId:string,more:object={})=>{const r=await app.inject({method:'POST',url:'/api/query',cookies,payload:{reportId,mode:'published',pageId,visualId,...more}});assert.equal(r.statusCode,200,`${visualId}: ${r.body}`);return r.json().main.rows as unknown[][];};
+ const count=await query('sales','sales_orders'); const actual=Number(count[0]![0]);
+ if(i===0)fullCount=actual; else if(i===1)assert.equal(actual,fullCount);else assert.ok(actual>0&&actual<fullCount,'Department policy must restrict sales');
+ if(i===1){
+  for(const p of doc.pages) for(const v of p.visuals) if(Object.values(v.wells).some(w=>w.length)){const rows=await query(p.id,v.id);assert.ok(rows.length>0,`${v.id} empty`);results.push({id:v.id,rows:rows.length});}
+  const filtered=await query('sales','sales_orders',{extra:[{id:'filter',field:{table:'sales_orders',column:'department_id'},op:'in',values:[1]}]});assert.ok(Number(filtered[0]![0])<fullCount);
+  const drilled=await query('sales','sales_products',{drill:1}); assert.ok(drilled.length>0);
+  const trend=await query('sales','sales_trend');assert.ok(trend.length<=24,'Date-grain month grouping must not return daily strings');
+  const rawSales=await driver.query('SELECT SUM(net_cents) AS total FROM sales_order_items');
+  const salesCard=await query('sales','sales_amount'); assert.ok(Math.abs(Number(salesCard[0]![0])-Number(rawSales.rows[0]![0])/100)<0.01,'Calculated currency metric must match source SQL');
+  const rawProduction=await driver.query('SELECT SUM(completed_quantity)*1.0/SUM(planned_quantity) AS rate FROM production_orders');
+  const completionCard=await query('production','completed_rate');assert.ok(Math.abs(Number(completionCard[0]![0])-Number(rawProduction.rows[0]![0]))<0.000001,'Calculated completion rate must match source SQL');
+  const index=await app.inject({method:'GET',url:'/api/publications',cookies});assert.equal(index.statusCode,200);assert.ok(index.json().menus.some((m:{reportId:string})=>m.reportId===reportId));
+  assert.equal(access.home(users[i]!),reportId);
+ }
+ if(i===2){const denied=await app.inject({method:'POST',url:'/api/query',cookies,payload:{reportId,mode:'published',pageId:'finance',visualId:'finance_total'}});assert.ok([403,404].includes(denied.statusCode),denied.body);}
+}
+const evidence={synthetic:true,reportId,tables:tables.length,relationships:fks.length,pages:doc.pages.length,verifiedVisuals:results,checks:['login','published snapshot','external SQLite queries','calculated metrics','filter','drill','group row restriction','page denial'],verifiedAt:new Date().toISOString()};
+const evidenceFile=join(fixture,'verification.json');assert.ok(!existsSync(evidenceFile)||!lstatSync(evidenceFile).isSymbolicLink());writeFileSync(evidenceFile,JSON.stringify(evidence,null,2));
+console.log(JSON.stringify(evidence,null,2));
+for(const c of credentials)console.log(`Synthetic account: ${c.username} / ${c.password}`);
+console.log(`Start: node --env-file=${env} server/src/index.ts`);
+console.log(`Open: http://127.0.0.1:${port}/view/${reportId}?page=sales`);
+}finally{await app.close();}
+}finally{await closeAllDrivers();access.close();textile.close();store.close();}

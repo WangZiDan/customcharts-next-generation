@@ -1,0 +1,74 @@
+/* Workspace chrome only. Saved document colors are isolated below, never migrated. */
+:root[data-workspace-theme="light"], :root[data-workspace-theme="light"] .portal {
+  color-scheme: light;
+  --bg: #f3f4f3;
+  --panel: #ffffff;
+  --panel-2: #f7f8f7;
+  --panel-3: #e9edea;
+  --border: #d8ded9;
+  --border-strong: #a5b1a9;
+  --text: #202522;
+  --text-2: #47534c;
+  --text-3: #5d6a62;
+  --ink: #202522;
+  --accent: #235eb8;
+  --accent-hover: #1c4e9c;
+  --accent-soft: #e8f0fd;
+  --accent-ring: rgb(35 94 184 / 25%);
+}
+:root[data-workspace-theme="dark"], :root[data-workspace-theme="dark"] .portal {
+  color-scheme: dark;
+  --bg: #181c1e;
+  --panel: #22282b;
+  --panel-2: #282f32;
+  --panel-3: #333c3f;
+  --border: #485458;
+  --border-strong: #748488;
+  --text: #e8ecea;
+  --text-2: #c6d0cb;
+  --text-3: #aab9b1;
+  --ink: #e8ecea;
+  --accent: #a1c2ff;
+  --accent-hover: #c0d7ff;
+  --accent-soft: #243b60;
+  --accent-ring: rgb(161 194 255 / 35%);
+  --danger: #ff9e9e;
+  --danger-soft: #482d30;
+  --good: #93d1a5;
+  --warn: #edc77d;
+  --shadow-1: 0 1px 3px rgb(0 0 0 / 20%);
+  --shadow-2: 0 8px 24px rgb(0 0 0 / 30%);
+  --shadow-3: 0 20px 64px rgb(0 0 0 / 40%);
+}
+/* Native controls inside legacy documents retain their original browser appearance.
+   Actual visual colors continue to come from ReportDoc / ECharts theme / card styles. */
+:root[data-workspace-theme] .canvas-page {
+  color-scheme: light;
+  --bg: #f4f6f9;
+  --panel: #ffffff;
+  --panel-2: #f8fafc;
+  --panel-3: #edf1f6;
+  --border: #e0e6ee;
+  --border-strong: #bac6d6;
+  --text: #18263a;
+  --text-2: #506078;
+  --text-3: #65758b;
+  --ink: #18263a;
+  --accent: #2563c5;
+  --accent-hover: #1b50a4;
+  --accent-soft: #eaf1fd;
+  --accent-ring: rgba(37, 99, 197, 0.24);
+  --danger: #cf3b3b;
+  --danger-soft: #fdecec;
+  --good: #0c8a0c;
+  --warn: #b77400;
+}
+.workspace-theme-control { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 10px; margin-top: 10px; border-top: 1px solid var(--border); color: var(--text-2); font-size: 12px; }
+.workspace-theme-control > svg { flex: none; }
+.workspace-theme-control select { flex: 1; min-width: 90px; max-width: 100%; height: 32px; padding: 0 4px; border: 1px solid var(--border-strong); border-radius: 5px; background: var(--panel); color: var(--text); }
+.workspace-theme-control select:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.portal-collapsed .workspace-theme-control { justify-content: center; padding: 8px 0; gap: 6px; }
+.portal-collapsed .workspace-theme-label { display: none; }
+.portal-collapsed .workspace-theme-control select { min-width: 0; width: 48px; font-size: 11px; }
+:root[data-workspace-theme="dark"] .editor .canvas-wrap:not(.readonly) { background: #181c1e; }
+:root[data-workspace-theme="dark"] .btn-primary:not(.canvas-page *) { color: #132440; }

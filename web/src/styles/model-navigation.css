@@ -1,0 +1,95 @@
+.model-navigation-view {
+  --model-blue: #2563c5;
+  background: #f4f6f9;
+}
+.model-navigation-view .model-canvas { background: #f4f6f9; }
+.model-navigator {
+  display: flex;
+  flex-direction: column;
+  flex: 0 0 220px;
+  min-height: 0;
+  min-width: 0;
+  border-right: 1px solid #dce2eb;
+  background: #fff;
+  color: #334155;
+  font-size: 12px;
+}
+.model-nav-heading { display: flex; align-items: center; justify-content: space-between; padding: 16px 14px 12px; }
+.model-nav-heading strong { font-size: 13px; color: #1e293b; }
+.model-nav-heading > span { padding: 2px 7px; border-radius: 5px; background: #f4f6f9; color: #526176; font-variant-numeric: tabular-nums; }
+.model-nav-search { display: grid; gap: 6px; padding: 0 12px; font-weight: 500; }
+.model-nav-search input {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  padding: 8px 9px;
+  border: 1px solid #d5dde8;
+  border-radius: 6px;
+  background: #f4f6f9;
+  color: #1e293b;
+  font: inherit;
+}
+.model-nav-search input::placeholder { color: #64748b; }
+.model-nav-count { padding: 10px 14px; color: #64748b; font-size: 11px; }
+.model-nav-results { flex: 1; min-height: 70px; overflow-y: auto; padding: 0 7px 8px; }
+.model-nav-table {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  padding: 9px 7px;
+  margin-bottom: 3px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: transparent;
+  color: #526176;
+  text-align: left;
+  cursor: pointer;
+  font: inherit;
+}
+.model-nav-table > svg { flex-shrink: 0; }
+.model-nav-table > span { min-width: 0; }
+.model-nav-table strong, .model-nav-table small { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.model-nav-table strong { color: #25354a; font-weight: 600; }
+.model-nav-table small { margin-top: 3px; color: #64748b; font-size: 11px; }
+.model-nav-table:hover { background: #f4f6f9; }
+.model-nav-table.is-selected { background: #edf4ff; border-color: #c6dafa; color: var(--model-blue); }
+.model-nav-table.is-selected strong { color: var(--model-blue); }
+.model-nav-no-results { padding: 10px 7px; color: #64748b; line-height: 1.6; }
+.model-nav-focus { padding: 12px; border-top: 1px solid #e2e8f0; background: #fafbfd; }
+.model-focus-toggle {
+  width: 100%;
+  padding: 8px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  background: #fff;
+  color: #334155;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.model-focus-toggle[aria-pressed="true"] { background: #edf4ff; color: var(--model-blue); border-color: #a9c6f2; }
+.model-focus-toggle:disabled { opacity: .5; cursor: default; }
+.model-nav-focus p { margin: 8px 0 0; color: #64748b; line-height: 1.6; overflow-wrap: anywhere; }
+.model-nav-focus > span { display: block; margin-top: 4px; color: #526176; font-size: 11px; }
+.model-focus-clear { margin-top: 8px; padding: 0; border: 0; background: transparent; color: var(--model-blue); font: inherit; cursor: pointer; }
+.model-navigator :is(button, input):focus-visible { outline: 2px solid var(--model-blue); outline-offset: 2px; }
+.model-navigation-view .react-flow__node.model-table-dimmed { opacity: .25; }
+.model-navigation-view .model-relation-dimmed { opacity: .18; }
+.model-navigation-view .react-flow__node { transition: opacity 160ms ease; }
+@media (max-width: 1000px) { .model-navigator { flex-basis: 184px; } }
+@media (max-width: 720px) {
+  .model-navigation-view { flex-direction: column; overflow-y: auto; }
+  .model-navigation-view .model-navigator { flex: 0 0 210px; width: 100%; border-right: 0; border-bottom: 1px solid #dce2eb; }
+  .model-nav-heading { padding: 8px 12px; }
+  .model-nav-search { gap: 3px; }
+  .model-nav-count { padding: 5px 12px; }
+  .model-nav-results { min-height: 45px; }
+  .model-nav-focus { padding: 6px 12px; }
+  .model-nav-focus p, .model-nav-focus > span { display: none; }
+  .model-navigation-view .model-canvas { flex: 1 0 340px; width: 100%; }
+  .model-navigation-view .model-toolbar { right: 8px; left: 8px; flex-wrap: wrap; }
+  .model-navigation-view .model-panel { width: 100%; max-height: 280px; flex-shrink: 0; border-left: 0; border-top: 1px solid #dce2eb; }
+  .model-navigation-view .model-tip { max-width: calc(100% - 20px); white-space: normal; }
+}
+@media (prefers-reduced-motion: reduce) { .model-navigation-view .react-flow__node { transition: none; } }

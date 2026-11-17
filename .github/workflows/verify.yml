@@ -1,0 +1,37 @@
+name: Verify source
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: verify-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  unit-and-build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      CC_HOST: 127.0.0.1
+      CC_DATA_DIR: ${{ runner.temp }}/customcharts-test-data
+      CUSTOMCHARTS_TEST_DEDICATED: '0'
+      CUSTOMCHARTS_TEST_STRICT: '0'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24.10.0'
+          cache: npm
+      - name: Install locked dependencies
+        run: npm ci
+      - name: Unit and local synthetic SQLite tests (no external database suite)
+        shell: bash
+        run: |
+          mapfile -d '' tests < <(find server/test -type f -name '*.test.ts' ! -name 'integration.test.ts' -print0 | sort -z)
+          test "${#tests[@]}" -gt 0
+          node --disable-warning=ExperimentalWarning --test "${tests[@]}"
+      - name: Typecheck and production frontend build
+        run: npm run build

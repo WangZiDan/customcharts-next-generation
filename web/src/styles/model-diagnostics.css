@@ -1,0 +1,10 @@
+.model-diagnostics { flex-shrink: 0; margin: 12px; border: 1px solid #d8e0eb; border-radius: 8px; background: #fff; font-size: 12px; }
+.model-diagnostics summary { cursor: pointer; padding: 10px; font-weight: 600; }
+.model-diagnostics[open] { max-height: 45%; overflow: auto; }
+.model-diagnostics p { margin: 8px 10px; color: #475569; line-height: 1.5; }
+.model-diagnostics ul { margin: 0; padding: 0 10px 10px; list-style: none; }
+.model-diagnostics li { border-top: 1px solid #e2e8f0; padding: 9px 0; display: grid; gap: 5px; line-height: 1.5; overflow-wrap: anywhere; }
+.model-diagnostic-level { font-weight: 600; color: #854d0e; }
+.model-diagnostics li[data-severity="error"] .model-diagnostic-level { color: #b91c1c; }
+.model-diagnostics button { justify-self: start; color: #1d4ed8; background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 4px; padding: 4px 8px; cursor: pointer; }
+.model-diagnostics summary:focus-visible, .model-diagnostics button:focus-visible { outline: 2px solid #2563eb; outline-offset: 2px; }
