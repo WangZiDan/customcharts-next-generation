@@ -281,3 +281,8 @@ CH-07原生门禁纠错：修复草稿排名查询参数被省略与即时查询
 - Added 1440/1366/375 viewer checks and desktop chart create/bind/save/reopen checks. Fixed missing accessible labels on auth inputs, found by the real axe scan.
 - Local: lint/typecheck/build, 353 Node tests, dependency audit passed; real Chromium: 4 passed and 2 intentional desktop-authoring skips. Full accessibility does **not** pass: remaining viewer findings are documented.
 - [Test report](UI_TEST_REPORT.md), [real screenshots and machine-readable findings](docs/screenshots/2026-11-17/ui-quality/). Remote CI not yet verified; no main merge or production deployment.
+
+## UI-F04 · 阅读器无障碍三项重点修复
+
+- 全局搜索展开状态移到真实按钮，保留键盘/原生链接；阅读操作文字对比度达标；表格仅在溢出时提供具名可聚焦滚动区。
+- 真实 Chromium 浅深三尺寸检验和实际 axe 复测；测试不改动已有报表和 revision。桌面仍有 9 个对比度节点，继续单独处理。 [实拍与记录](docs/screenshots/2026-11-17/ui-a11y/README.md)。

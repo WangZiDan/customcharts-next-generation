@@ -40,3 +40,5 @@
 @media (prefers-reduced-motion: reduce) {
   .next-shell :is(.next-rail, .next-topbar, .next-explore) *, .workspace-skip-link { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }
+/* Center the real search disclosure within density-sized/touch-sized controls. */
+.next-global-search .next-search > button { align-items: center; justify-content: center; min-width: var(--ui-control-height); flex: none; }

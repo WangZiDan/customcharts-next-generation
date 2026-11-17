@@ -1,3 +1,4 @@
+import { ScrollableGrid } from "./ScrollableGrid.tsx";
 import { Fragment, useEffect, useRef, useState } from "react";
 import { ChevronDown, ChevronRight } from "lucide-react";
 import type { Cell, Visual, VisualData } from "../../../shared/types.ts";
@@ -78,7 +79,7 @@ function ParentRowsScope({ visual, data, fmt, theme, request }: Omit<Props, "loa
       setChildren((s) => ({ ...s, [key]: state }));
     });
   };
-  return <div className="grid-wrap parent-child-table" style={gridVars(fmt, theme)} data-nodrag>
+  return <ScrollableGrid label={`${fmt.title.text || "数据表"}，可滚动数据区域`} className="grid-wrap parent-child-table" style={gridVars(fmt, theme)} data-nodrag>
     {!validKeys && data.main.rows.length > 0 && <div className="parent-child-message" role="alert">父表未返回有效的关联键，暂时无法展开。请刷新，或联系管理员检查查询服务。</div>}
     <table className="grid-table">
       <thead><tr><th className="parent-child-toggle-head"><span className="sr-only">展开子表</span></th>
@@ -121,5 +122,5 @@ function ParentRowsScope({ visual, data, fmt, theme, request }: Omit<Props, "loa
       </tbody>
     </table>
     {data.main.truncated && <div className="grid-note">行数较多，只显示了前 {data.main.rows.length} 行</div>}
-  </div>;
+  </ScrollableGrid>;
 }

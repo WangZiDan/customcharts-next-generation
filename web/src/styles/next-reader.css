@@ -1,5 +1,5 @@
 /* The reading shell never overrides author-defined visual colors or permissions. */
-.next-reader { --reader-blue: #356bd6; --reader-blue-soft: #edf3ff; --reader-line: #e1e6ef; --reader-ink: #202c3e; --reader-muted: #718096; --reader-panel: #fff; --reader-bg: #f5f7fa; color: var(--reader-ink); background: var(--reader-bg); }
+.next-reader { --reader-blue: #2859bd; --reader-blue-soft: #edf3ff; --reader-line: #e1e6ef; --reader-ink: #202c3e; --reader-muted: #718096; --reader-panel: #fff; --reader-bg: #f5f7fa; color: var(--reader-ink); background: var(--reader-bg); }
 .next-reader .viewer-header { min-height: 82px; background: var(--reader-panel); padding: 16px 25px; }
 .next-reader .viewer-title-row h1 { font-size: 21px; letter-spacing: -.5px; }
 .next-reader .viewer-status { color: var(--reader-blue); background: var(--reader-blue-soft); padding: 4px 8px; border-radius: 20px; }

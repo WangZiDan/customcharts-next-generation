@@ -1,6 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from "react";
 import { Link, Navigate, Outlet, useLocation, useSearchParams } from "react-router-dom";
-import { ArrowUpRight, BookOpen, ChartNoAxesCombined, ChevronRight, Compass, Database, LayoutDashboard, Menu, Plus, RefreshCw, Search, ShieldCheck, Star, X } from "lucide-react";
+import { ArrowUpRight, BookOpen, ChartNoAxesCombined, ChevronDown, ChevronRight, Compass, Database, LayoutDashboard, Menu, Plus, RefreshCw, Search, ShieldCheck, Star, X } from "lucide-react";
 import type { PublicationIndex } from "../../../shared/publications.ts";
 import { publishedHref } from "../../../shared/publications.ts";
 import { api } from "../api.ts";
@@ -130,7 +130,8 @@ function AccountPortal() {
             const next = searchFocusIndex(e.key, current, targets.length);
             if (next !== null) { e.preventDefault(); (next === -1 ? searchInput.current : targets[next])?.focus(); }
           }}>
-            <div className="next-search"><Search size={16}/><input ref={searchInput} aria-label="全局搜索已发布看板" aria-controls="global-search-results" aria-expanded={searchOpen} placeholder="搜索看板 / 页面 · Ctrl K" value={query} onFocus={() => setSearchOpen(true)} onChange={e => { setQuery(e.target.value); setSearchOpen(true); }}/></div>
+            <div className="next-search"><Search size={16}/><input ref={searchInput} aria-label="全局搜索已发布看板" aria-describedby="global-search-help" placeholder="搜索看板 / 页面 · Ctrl K" value={query} onFocus={() => setSearchOpen(true)} onChange={e => { setQuery(e.target.value); setSearchOpen(true); }}/><button type="button" aria-label={searchOpen ? "收起搜索结果" : "显示搜索结果"} aria-expanded={searchOpen} aria-controls={searchOpen ? "global-search-results" : undefined} onClick={() => setSearchOpen(open => !open)}><ChevronDown size={16} aria-hidden="true"/></button></div>
+            <span id="global-search-help" className="sr-only">输入看板或页面名称。上下方向键浏览结果，Enter 打开，Escape 关闭。Ctrl 或 Command 加 K 聚焦搜索。</span>
             {searchOpen && <nav id="global-search-results" className="next-search-results" aria-label="搜索结果">
               {!index ? <p>{error ? '目录暂时不可用，请重试。' : '正在加载授权目录…'}</p> : <>{results.slice(0, 20).map(m => <Link key={m.reportId} to={publishedHref(m.reportId, m.startPageId)}>{m.name}<small>{m.pages.length} 页</small></Link>)}{results.length === 0 && <p>没有匹配的已发布看板</p>}</>}
               {results.length > 20 && <p>显示前 20 个结果，请输入更多关键词。</p>}

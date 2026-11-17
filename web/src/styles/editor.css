@@ -2105,3 +2105,6 @@
   border-radius: 50%;
   animation: spin 0.8s linear infinite;
 }
+
+/* Keyboard scroll affordance uses the authored table text color, not workspace palette. */
+.grid-wrap[role="region"]:focus-visible { outline: 2px solid var(--g-text, currentColor); outline-offset: -2px; }

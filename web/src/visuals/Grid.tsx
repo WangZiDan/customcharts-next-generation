@@ -1,3 +1,4 @@
+import { ScrollableGrid } from "./ScrollableGrid.tsx";
 // 表格和矩阵（透视表）。都是普通的 HTML 表格，样式由格式设置控制。
 import { useMemo, useState } from "react";
 import type { CSSProperties } from "react";
@@ -184,7 +185,7 @@ export function TableVisual({
   const dimCount = dimIdx.length;
 
   return (
-    <div
+    <ScrollableGrid label={`${fmt.title.text || "数据表"}，可滚动数据区域`}
       className="grid-wrap"
       style={gridVars(fmt, theme)}
       onClick={(e) => e.target === e.currentTarget && onBlank()}
@@ -287,7 +288,7 @@ export function TableVisual({
       {data.main.truncated && (
         <div className="grid-note">行数较多，只显示了前 {rows.length} 行</div>
       )}
-    </div>
+    </ScrollableGrid>
   );
 }
 
@@ -561,7 +562,7 @@ export function MatrixVisual({
     });
 
   return (
-    <div
+    <ScrollableGrid label={`${fmt.title.text || "数据表"}，可滚动数据区域`}
       className="grid-wrap"
       style={gridVars(fmt, theme)}
       onClick={(e) => e.target === e.currentTarget && onBlank()}
@@ -690,6 +691,6 @@ export function MatrixVisual({
           数据较多，只显示了一部分；可以加筛选或减少行列字段
         </div>
       )}
-    </div>
+    </ScrollableGrid>
   );
 }

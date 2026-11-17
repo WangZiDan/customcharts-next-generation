@@ -1,0 +1,90 @@
+{
+  "status": "passed",
+  "checks": [
+    "native search instructions, button disclosure, arrow/Escape behavior",
+    {
+      "theme": "light",
+      "width": 1440,
+      "contrast": 5.798,
+      "grids": [
+        {
+          "overflow": true,
+          "tab": "0",
+          "role": "region",
+          "label": "销售明细 · 实时查询，可滚动数据区域"
+        }
+      ]
+    },
+    {
+      "theme": "light",
+      "width": 1366,
+      "contrast": 5.798,
+      "grids": [
+        {
+          "overflow": true,
+          "tab": "0",
+          "role": "region",
+          "label": "销售明细 · 实时查询，可滚动数据区域"
+        }
+      ]
+    },
+    {
+      "theme": "light",
+      "width": 375,
+      "contrast": 5.798,
+      "grids": [
+        {
+          "overflow": true,
+          "tab": "0",
+          "role": "region",
+          "label": "销售明细 · 实时查询，可滚动数据区域"
+        }
+      ]
+    },
+    {
+      "theme": "dark",
+      "width": 1440,
+      "contrast": 6.014,
+      "grids": [
+        {
+          "overflow": true,
+          "tab": "0",
+          "role": "region",
+          "label": "销售明细 · 实时查询，可滚动数据区域"
+        }
+      ]
+    },
+    {
+      "theme": "dark",
+      "width": 1366,
+      "contrast": 6.014,
+      "grids": [
+        {
+          "overflow": true,
+          "tab": "0",
+          "role": "region",
+          "label": "销售明细 · 实时查询，可滚动数据区域"
+        }
+      ]
+    },
+    {
+      "theme": "dark",
+      "width": 375,
+      "contrast": 6.014,
+      "grids": [
+        {
+          "overflow": true,
+          "tab": "0",
+          "role": "region",
+          "label": "销售明细 · 实时查询，可滚动数据区域"
+        }
+      ]
+    }
+  ],
+  "pageErrors": [],
+  "chromium": "156.0.8078.79",
+  "synthetic": true,
+  "unchangedReportResponse": true,
+  "revision": 1,
+  "scope": "three targeted findings, not an axe or WCAG compliance certification"
+}

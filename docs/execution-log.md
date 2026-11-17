@@ -170,3 +170,7 @@ UI4-10组合：从独立341测试候选rebase到ce7c32b设备预览证据，保�
 ## 2026-11-17 · UI-F02 真浏览器回归体系
 
 - Dot 自身云端、含原生子代理实现，未调用 Work/Codex 任务、未购买额外 Credits。真实本地 Chromium 与 Fastify/SQLite、合成夹具，4 通过 / 2 有意跳过 / 0 失败；组合构建和 353 单元/本地集成通过。见 [UI 测试报告](../UI_TEST_REPORT.md)。托管浏览器运行以 GitHub 门禁为准。
+
+## 2026-11-17 · UI-F04 阅读器键盘和对比度修复
+
+- Dot 自身及原生子代理，未另发 Work/Codex 或购买 Credits；完整 CI 356、真 Chromium 双主题三尺寸、Playwright/axe 复测、报表副本不变。见 [UI-F04](screenshots/2026-11-17/ui-a11y/README.md)；桌面其他对比度节点留待后续。

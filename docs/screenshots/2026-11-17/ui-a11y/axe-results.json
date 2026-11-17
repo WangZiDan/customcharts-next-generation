@@ -1,0 +1,232 @@
+{
+  "sourceCommit": "98e54933c851215a2471ad8e4c189be23bd2b312",
+  "synthetic": true,
+  "uiTests": {
+    "passed": 4,
+    "skipped": 2,
+    "failed": 0,
+    "flaky": 0
+  },
+  "audits": [
+    {
+      "project": "chromium-1440",
+      "state": "login",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "selectors": [
+            [
+              ".login-art-title"
+            ],
+            [
+              ".login-art-sub"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "project": "chromium-1440",
+      "state": "viewer",
+      "violations": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "selectors": [
+            [
+              ".next-space > span:nth-child(2) > small"
+            ],
+            [
+              ".next-primary-nav > a[href=\"/\"][data-discover=\"true\"] > span"
+            ],
+            [
+              "h2"
+            ],
+            [
+              ".next-rail-label"
+            ],
+            [
+              "a[aria-current=\"page\"][data-discover=\"true\"] > span"
+            ],
+            [
+              "small[role=\"status\"]"
+            ],
+            [
+              ".workspace-theme-label"
+            ],
+            [
+              ".home-user-role"
+            ],
+            [
+              ".next-breadcrumb"
+            ]
+          ]
+        }
+      ],
+      "incomplete": [
+        {
+          "id": "aria-prohibited-attr",
+          "impact": "serious",
+          "selectors": [
+            [
+              ".viewer-toolbar"
+            ]
+          ]
+        },
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "selectors": [
+            [
+              ".next-space-avatar"
+            ],
+            [
+              ".next-rail-label > span"
+            ],
+            [
+              ".avatar"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "project": "chromium-1366",
+      "state": "login",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "selectors": [
+            [
+              ".login-art-title"
+            ],
+            [
+              ".login-art-sub"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "project": "chromium-1366",
+      "state": "viewer",
+      "violations": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "selectors": [
+            [
+              ".next-space > span:nth-child(2) > small"
+            ],
+            [
+              ".next-primary-nav > a[href=\"/\"][data-discover=\"true\"] > span"
+            ],
+            [
+              "h2"
+            ],
+            [
+              ".next-rail-label"
+            ],
+            [
+              "a[aria-current=\"page\"][data-discover=\"true\"] > span"
+            ],
+            [
+              "small[role=\"status\"]"
+            ],
+            [
+              ".workspace-theme-label"
+            ],
+            [
+              ".home-user-role"
+            ],
+            [
+              ".next-breadcrumb"
+            ]
+          ]
+        }
+      ],
+      "incomplete": [
+        {
+          "id": "aria-prohibited-attr",
+          "impact": "serious",
+          "selectors": [
+            [
+              ".viewer-toolbar"
+            ]
+          ]
+        },
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "selectors": [
+            [
+              ".next-space-avatar"
+            ],
+            [
+              ".next-rail-label > span"
+            ],
+            [
+              ".avatar"
+            ],
+            [
+              "tr:nth-child(8) > .num:nth-child(1)"
+            ],
+            [
+              "tr:nth-child(8) > td:nth-child(2)"
+            ],
+            [
+              "tr:nth-child(8) > .num:nth-child(3)"
+            ],
+            [
+              "tr:nth-child(8) > .num:nth-child(4)"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "project": "chromium-375",
+      "state": "login",
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "project": "chromium-375",
+      "state": "viewer",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "aria-prohibited-attr",
+          "impact": "serious",
+          "selectors": [
+            [
+              ".viewer-toolbar"
+            ]
+          ]
+        },
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "selectors": [
+            [
+              "tr:nth-child(8) > .num:nth-child(1)"
+            ],
+            [
+              "tr:nth-child(8) > td:nth-child(2)"
+            ],
+            [
+              "tr:nth-child(8) > .num:nth-child(3)"
+            ],
+            [
+              "tr:nth-child(8) > .num:nth-child(4)"
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}
