@@ -6,3 +6,9 @@
 - SQL 缓存包含访问／读者条件；SQLite 四 Worker 队列可处理整页初始请求；并行运行可分离会话。
 - 打包所有源文件、锁文件、说明和生成脚本；排除 `node_modules`、缓存、工作数据、密钥和生成数据库。
 - 未部署生产。旧基线记录见 [历史变更](docs/enterprise-changelog.md)。
+
+## 未发布 · 分支迁移
+
+- 采用 main／dev／ai 三条长期分支；第一批仅纳入既有 CI 与仓库安全检查。权限、钻取及浏览器工具的旧分支保留等待逐项验证。
+
+- 实际运行：[合成销售看板](docs/screenshots/2026-11-17/next/branch-migration/after.jpg) · [事业部切片器交互](docs/screenshots/2026-11-17/next/branch-migration/interaction.jpg)。

@@ -39,4 +39,4 @@ npm run audit:dependencies
 - `npm run audit:dependencies`：0 vulnerabilities，退出码 0。此结论只对应当时 npm 公告数据库。
 - 工作流 YAML 解析、三种触发、只读权限及完整 SHA 固定检查通过。
 
-这些是本地检查，不是 GitHub 已运行记录。首次推送后仍须确认这两个远程检查在对应提交上实际通过；目前未推送或部署。
+这些是本地检查，不是 GitHub 已运行记录。[PR #1](https://github.com/WangZiDan/customcharts-next-generation/pull/1) 的精确提交已通过远端检查，未部署。CI 不代替真实浏览器证据。
