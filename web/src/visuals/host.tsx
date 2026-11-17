@@ -56,6 +56,11 @@ export interface ActiveFilter {
 
 export interface VisualHost {
   exportContext?: string;
+  refreshContext?: string;
+  refreshPageData?(visualId: string): Promise<void>;
+  refreshBusy?: boolean;
+  refreshExpired?: boolean;
+  refreshCooldown?: number;
   mode: "draft" | "published";
   reportId: string;
   pageId: string;
@@ -244,6 +249,7 @@ export function queryRequest(
   const common = {
     reportId: h.reportId,
     exportContext: h.exportContext,
+    refreshContext: h.refreshContext,
     pageId: h.pageId,
     visualId: v.id,
     extra: h.mode === "published" ? [...h.reportFilters, ...extra] : extra,
@@ -345,6 +351,7 @@ export function useVisualData(
         host.pageId,
         visual.id,
         host.refreshToken,
+        host.refreshContext ?? "",
         nonce,
         visualPart,
         rest,

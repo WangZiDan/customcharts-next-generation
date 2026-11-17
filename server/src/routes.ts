@@ -1,3 +1,4 @@
+import { createPageRefresh } from "./page-refresh.ts";
 import { planLocalAnalysis } from "./engine/local-analysis.ts";
 import { summarizeAnalysis } from "../../shared/analysis.ts";
 import type { FastifyInstance, FastifyReply, FastifyRequest } from "fastify";
@@ -1485,10 +1486,24 @@ export function registerRoutes(
     };
   };
   const queryBudget = createQueryBudget();
+  const refreshGenerations = createPageRefresh();
+  const refreshBinding = (req: FastifyRequest, u: StoredUser, r: StoredReport, pageId: string, a: EffectiveAccess) =>
+    JSON.stringify([sha256(req.cookies[COOKIE]!),u.id,u.role,r.id,pageId,r.publishedRev,r.publishedAt,publishedDatasource(r),a]);
+  app.post("/api/reports/:id/refresh-page", async (req) => {
+    const u = requireUser(req), r = getReport((req.params as {id:string}).id);
+    const body = req.body as {pageId?: unknown; visualId?: unknown};
+    if (!r.published || !r.publishedAt || !canView(u,r)) throw new HttpError(403,"页面当前不可刷新");
+    const safe = safePublished(u,r), pageId = str(body?.pageId,200), visualId = str(body?.visualId,200);
+    const page = safe.doc.pages.find(p=>p.id===pageId);
+    if (!page?.visuals.some(v=>v.id===visualId && v.type==="actionButton" && v.buttonAction?.kind==="refreshPageData")) throw new HttpError(403,"页面当前不可刷新");
+    const lease = refreshGenerations.issue(u.id,refreshBinding(req,u,r,pageId,safe.access));
+    if (!lease) throw new HttpError(429,"刷新过于频繁或服务繁忙，请至少10秒后重试","refresh_busy");
+    return lease;
+  });
   const executeReportQuery = async (
     req: FastifyRequest, u: StoredUser, r: StoredReport, datasourceId: string,
     effective: EffectiveAccess, model: ModelDoc, visual: Visual, filters: FilterDef[],
-    verifyResponse: () => void, search?: string, opts?: QueryOpts,
+    verifyResponse: () => void, search?: string, opts?: QueryOpts, refreshPartition?: string,
   ) => {
     const ds = datasourceId === TEXTILE_SOURCE.id ? systemSource() : store.getDataSource(datasourceId);
     if (!ds) throw new HttpError(400, "这个报表的数据源已被删除");
@@ -1514,6 +1529,7 @@ export function registerRoutes(
         (accessStore.policy(r.id)?.revision ?? 0) +
         ":" +
         (ctx.driver.cacheKey ?? "");
+      if (refreshPartition) ctx.dsId += ":page-refresh:" + refreshPartition;
       data = await queryBudget.execute(ds.id, () => queryVisual(
         ctx, visual, filters, search, opts,
       ));
@@ -1640,6 +1656,13 @@ export function registerRoutes(
       if (typeof b.exportContext !== "string" || b.exportContext !== exportFingerprint(req,u,r,effective))
         throw new HttpError(409, "PDF 发布版本或权限已变化，请重新导出", "query_context_changed");
     }
+    const verifyBase = queryResponseGuard(req,u,r,mode,effective);
+    const verifyRefresh = () => {
+      verifyBase();
+      if (b.refreshContext !== undefined && (mode !== "published" || !refreshGenerations.valid(b.refreshContext,refreshBinding(req,u,r,b.pageId,effective))))
+        throw new HttpError(409,"回源刷新已过期或不属于当前页面/会话，请重新点击回源刷新","refresh_context_expired");
+    };
+    verifyRefresh();
     const exportRows = b.exportRows === true;
     if (exportRows && !effective.actions.includes("export"))
       throw new HttpError(403, "这个看板不允许导出");
@@ -1656,9 +1679,10 @@ export function registerRoutes(
     return executeReportQuery(req, u, r,
       mode === "draft" ? r.datasourceId : publishedDatasource(r),
       effective, model, visual, [...base, ...extra],
-      queryResponseGuard(req, u, r, mode, effective),
+      verifyRefresh,
       typeof b.search === "string" ? b.search.slice(0, 200) : undefined,
       { drill, exportRows, childParent: b.childParent },
+      b.refreshContext,
     );
   });
 }

@@ -14,6 +14,7 @@ import type {
   MouseEvent as ReactMouseEvent,
   PointerEvent as ReactPointerEvent,
 } from "react";
+import { api } from "../api.ts";
 import { resetTemporaryPage } from "./reset-page.ts";
 import { FilterBar } from "./FilterBar.tsx";
 import type {
@@ -233,6 +234,26 @@ export function ReportCanvas({
   compactReading = false,
   exportContext,
 }: Props) {
+  const [fresh, setFresh] = useState<{token:string;expiresAt:number} | null>(null);
+  const [refreshExpired, setRefreshExpired] = useState(false);
+  const [refreshBusy, setRefreshBusy] = useState(false), [refreshCooldown, setRefreshCooldown] = useState(0);
+  const refreshPending = useRef(false), refreshAlive = useRef(true);
+  const freshScope = useRef({mode,reportId,pageId:page.id}); freshScope.current = {mode,reportId,pageId:page.id};
+  useEffect(()=>{refreshAlive.current=true;return()=>{refreshAlive.current=false;};},[]);
+  useEffect(()=>{if(!fresh)return;const timer=setTimeout(()=>setRefreshExpired(true),Math.max(0,fresh.expiresAt-Date.now()));return()=>clearTimeout(timer);},[fresh]);
+  useEffect(()=>{if(!refreshCooldown)return;const timer=setInterval(()=>setRefreshCooldown(value=>Math.max(0,value-1)),1000);return()=>clearInterval(timer);},[refreshCooldown]);
+  const requestFresh = async (visualId: string) => {
+    if(mode!=="published" || edit || bare || refreshPending.current || refreshCooldown>0)return;
+    const scope = JSON.stringify(freshScope.current);
+    refreshPending.current=true;setRefreshBusy(true);
+    try {
+      const next=await api.refreshPage(reportId,page.id,visualId);
+      if(!refreshAlive.current || JSON.stringify(freshScope.current)!==scope)return;
+      setRefreshExpired(false);setFresh({token:next.token,expiresAt:next.expiresAt});setRefreshCooldown(Math.ceil(next.cooldownMs/1000));
+    } catch(error) { if(refreshAlive.current) setRefreshCooldown(10); throw error; }
+    finally {refreshPending.current=false;if(refreshAlive.current)setRefreshBusy(false);}
+  };
+  const latestFresh=useRef(requestFresh);latestFresh.current=requestFresh;
   const theme = useMemo(() => themeOf(themeDef), [themeDef]);
   const wrap = useRef<HTMLDivElement>(null);
   const pageEl = useRef<HTMLDivElement>(null);
@@ -356,6 +377,9 @@ export function ReportCanvas({
       mode,
       reportId,
       exportContext,
+      refreshContext: fresh?.token,
+      refreshPageData: mode === "published" && !edit && !bare ? id => latestFresh.current(id) : undefined,
+      refreshBusy, refreshCooldown, refreshExpired,
       pageId: page.id,
       pageIds,
       exportTable: (id) => latestVisuals.current.find(v => v.id === id && v.type === "table"),
@@ -540,7 +564,7 @@ export function ReportCanvas({
     hasGoto,
     hasReportGoto,
     canResetPage,
-    exportContext,
+    exportContext, fresh, refreshBusy, refreshCooldown, refreshExpired,
   ]);
 
   const toPage = (clientX: number, clientY: number) => {

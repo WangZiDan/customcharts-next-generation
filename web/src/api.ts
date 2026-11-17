@@ -78,6 +78,7 @@ const del = <T>(url: string) => call<T>("DELETE", url);
 export const api = {
   analyzeReport: (id: string, body: { prompt: string; pageId: string }) =>
     post<import("../../shared/analysis.ts").AnalysisResponse>(`/api/reports/${encodeURIComponent(id)}/analysis`, body),
+  refreshPage: (id: string, pageId: string, visualId: string) => post<{token:string;expiresAt:number;cooldownMs:number}>(`/api/reports/${encodeURIComponent(id)}/refresh-page`, {pageId,visualId}),
   publications: () =>
     get<import("../../shared/publications.ts").PublicationIndex>(
       "/api/publications",

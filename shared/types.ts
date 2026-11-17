@@ -287,7 +287,8 @@ export interface PdfButtonAction extends ButtonAppearance { kind: "exportPdf" }
 export interface LinkButtonAction extends ButtonAppearance { kind: "externalLink"; url: string }
 export interface ReportButtonAction extends ButtonAppearance { kind: "reportLink"; reportId: string }
 export interface ResetButtonAction extends ButtonAppearance { kind: "resetPageFilters" }
-export type ButtonAction = NavigateButtonAction | DialogButtonAction | ExcelButtonAction | PdfButtonAction | LinkButtonAction | ReportButtonAction | ResetButtonAction;
+export interface RefreshButtonAction extends ButtonAppearance { kind: "refreshPageData" }
+export type ButtonAction = NavigateButtonAction | DialogButtonAction | ExcelButtonAction | PdfButtonAction | LinkButtonAction | ReportButtonAction | ResetButtonAction | RefreshButtonAction;
 
 export interface Visual {
   /** Designer-only position/size guard; not an access permission. Missing means unlocked. */
@@ -466,6 +467,7 @@ export interface VisualData {
 }
 
 export interface QueryRequest {
+  refreshContext?: string;
   /** Optional opaque authority binding for guarded PDF queries; never grants access. */
   exportContext?: string;
   reportId: string;

@@ -218,3 +218,10 @@ Validation: `npm run ci` passed (266 tests, 0 failures/skips; ESLint, both TypeS
 - [实现与验收](docs/ui-mobile-plain-text.md)，真实浏览器与远端待根任务。
 
 - 手机单列文字：[真实 Chromium 320/375/1366/1440 与原尺寸 PNG](docs/screenshots/2026-11-17/next/mobile-plain-text/README.md)；314项自动化通过，保存快照不变。
+
+## UI4-04 真实回源刷新（本地候选）
+- 新增授权已发布页刷新按钮与有界、限频、会话/页/发布/ACL绑定的缓存代次，真正读取源而非清客户端假刷新。
+- 保持筛选/权限与其他页/用户缓存；过期/旧代次不自动退旧缓存，UI显示pending/cooldown/过期。
+- [单实例范围与验收](docs/ui-stage4-data-refresh.md)。旧顶栏软刷新、PDF保存筛选语义不变；截图/远端门禁待验。
+
+- 回源刷新：[真实 Chromium 1440/1366/375、普通缓存不变、受限范围和 Excel](docs/screenshots/2026-11-17/next/source-refresh/README.md)；组合 CI 317通过。

@@ -10,13 +10,14 @@ import { seedManufacturingDb } from './seed-manufacturing-db.ts';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const [fixtureArg, ...extraArgs] = process.argv.slice(2);
-assert.equal(extraArgs.length, 0, 'Use --drillthrough, --heatmap, --trend, --buttons, --dialogs, --excel, --library-drag, --mobile-reader, --library-prefs, --visual-lock, --style-templates, --bubble, --pdf, --progress, --links, --report-links, --reset-filters, --radar, or one empty fixture directory');
+assert.equal(extraArgs.length, 0, 'Use --drillthrough, --heatmap, --trend, --buttons, --dialogs, --excel, --library-drag, --mobile-reader, --library-prefs, --visual-lock, --style-templates, --bubble, --pdf, --progress, --links, --report-links, --reset-filters, --radar, --fresh-data, or one empty fixture directory');
 const drillthrough = fixtureArg === '--drillthrough';
 const trend = fixtureArg === '--trend';
 const radar = fixtureArg === '--radar';
 const progress = fixtureArg === '--progress';
 const bubble = fixtureArg === '--bubble';
-const resetFilters = fixtureArg === '--reset-filters';
+const freshData = fixtureArg === '--fresh-data';
+const resetFilters = fixtureArg === '--reset-filters' || freshData;
 const reportLinks = fixtureArg === '--report-links';
 const links = fixtureArg === '--links';
 const pdf = fixtureArg === '--pdf';
@@ -31,7 +32,7 @@ const buttons = fixtureArg === '--buttons' || dialogs || excel;
 const heatmap = fixtureArg === '--heatmap';
 assert.ok(!fixtureArg?.startsWith('--') || drillthrough || heatmap || trend || bubble || radar || progress || buttons, 'Unknown synthetic review option');
 const explicit = !drillthrough && !heatmap && !trend && !bubble && !radar && !progress && !buttons && fixtureArg ? resolve(fixtureArg) : null;
-const fixture = explicit ?? join(root, '.tmp', radar ? 'radar-review' : resetFilters ? 'reset-filters-review' : reportLinks ? 'report-link-review' : links ? 'link-review' : progress ? 'progress-review' : pdf ? 'pdf-review' : bubble ? 'bubble-review' : styleTemplates ? 'style-templates-review' : visualLock ? 'visual-lock-review' : libraryPrefs ? 'library-prefs-review' : mobileReader ? 'mobile-reader-review' : libraryDrag ? 'library-drag-review' : excel ? 'excel-review' : dialogs ? 'dialog-review' : buttons ? 'button-review' : trend ? 'trend-review' : heatmap ? 'heatmap-review' : drillthrough ? 'drillthrough-review' : 'manufacturing-review');
+const fixture = explicit ?? join(root, '.tmp', freshData ? 'fresh-data-review' : radar ? 'radar-review' : resetFilters ? 'reset-filters-review' : reportLinks ? 'report-link-review' : links ? 'link-review' : progress ? 'progress-review' : pdf ? 'pdf-review' : bubble ? 'bubble-review' : styleTemplates ? 'style-templates-review' : visualLock ? 'visual-lock-review' : libraryPrefs ? 'library-prefs-review' : mobileReader ? 'mobile-reader-review' : libraryDrag ? 'library-drag-review' : excel ? 'excel-review' : dialogs ? 'dialog-review' : buttons ? 'button-review' : trend ? 'trend-review' : heatmap ? 'heatmap-review' : drillthrough ? 'drillthrough-review' : 'manufacturing-review');
 if (explicit) {
   assert.ok(existsSync(explicit) && lstatSync(explicit).isDirectory() && !lstatSync(explicit).isSymbolicLink(), 'Explicit fixture must be an existing real directory');
   assert.equal(readdirSync(explicit).length, 0, 'Explicit fixture must be empty');
@@ -63,7 +64,7 @@ if (radar) {
 }
 
 const edition = root.endsWith('customcharts-next-generation') ? 'b' : 'a';
-const port = radar ? 8837 : resetFilters ? 8835 : reportLinks ? 8832 : links ? 8821 : progress ? 8820 : pdf ? 8818 : bubble ? 8817 : styleTemplates ? 8815 : visualLock ? 8813 : libraryPrefs ? 8811 : mobileReader ? 8809 : libraryDrag ? 8807 : excel ? 8806 : dialogs ? 8805 : buttons ? 8804 : trend ? 8803 : heatmap ? 8802 : drillthrough ? 8801 : edition === 'b' ? 8800 : 8799;
+const port = freshData ? 8839 : radar ? 8837 : resetFilters ? 8835 : reportLinks ? 8832 : links ? 8821 : progress ? 8820 : pdf ? 8818 : bubble ? 8817 : styleTemplates ? 8815 : visualLock ? 8813 : libraryPrefs ? 8811 : mobileReader ? 8809 : libraryDrag ? 8807 : excel ? 8806 : dialogs ? 8805 : buttons ? 8804 : trend ? 8803 : heatmap ? 8802 : drillthrough ? 8801 : edition === 'b' ? 8800 : 8799;
 process.env.CC_DATA_DIR=data; process.env.CC_EXTERNAL_SQLITE_DIR=external; process.env.CC_PORT=String(port); process.env.CC_HOST='127.0.0.1';
 const env = join(fixture,'.env');
 assert.ok(!existsSync(env)||!lstatSync(env).isSymbolicLink());
@@ -209,6 +210,13 @@ if (resetFilters) {
   target.filters=[{id:'fixed_order_limit',field:{table:'sales_orders',column:'id'},op:'lte',values:[2000]}];
   const defaults=visual('reset_default_department','slicer','默认部门1（作者保存）',320,280,280,120,{axis:[dim('sales_orders','department_id','事业部编号')]});defaults.slicer={values:[1]};target.visuals.push(defaults);
 }
+if (freshData) {
+  for(const pageId of ['button_source','button_target']) {
+    const p=doc.pages.find(p=>p.id===pageId)!;
+    p.visuals.push(visual('fresh_'+pageId,'actionButton','',640,300,540,72,{}, {buttonAction:{kind:'refreshPageData',label:'本页数据回源刷新'}}));
+    p.visuals.push(visual('fresh_amount_'+pageId,'card','订单金额（分）· 合成回源验收',960,90,280,110,{values:[{...val('sales_orders','total_cents','sum','金额（分）'),format:{unit:'none',decimals:0}}]}));
+  }
+}
 if (reportLinks) {
   for (const pageId of ['button_source', 'button_target']) doc.pages.find(p => p.id === pageId)!.visuals.push(visual('report_' + pageId, 'actionButton', '', 640, 205, 540, 72, {}, { buttonAction: { kind: 'reportLink', label: '打开其他授权看板', reportId: 'r_synthetic_destination' } }));
 }
@@ -275,6 +283,10 @@ for(const [i,credential] of credentials.entries()){
    const rows=await query('radar_review','sales_radar');
    const control=await driver.query(`SELECT d.name,COUNT(DISTINCT s.id),SUM(i.net_cents),SUM(i.quantity) FROM sales_orders s JOIN sales_order_items i ON i.order_id=s.id LEFT JOIN departments d ON d.id=s.department_id ${i===2 ? 'WHERE s.department_id=1' : ''} GROUP BY d.name ORDER BY d.name IS NULL,d.name`);
    assert.deepEqual(rows,control.rows);console.log(JSON.stringify({radar:rows,scope:i}));
+ }
+ if (freshData) {
+   const rows=await query('button_target','fresh_amount_button_target',{extra:[{id:'default',field:{table:'sales_orders',column:'department_id'},op:'eq',values:[1]}]});
+   const control=await driver.query('SELECT SUM(total_cents) FROM sales_orders WHERE id<=2000 AND department_id=1');assert.deepEqual(rows,control.rows);console.log(JSON.stringify({freshAmount:rows,scope:i}));
  }
  if (resetFilters) {
    const baseline=await query('button_target','button_count',{extra:[{id:'default',field:{table:'sales_orders',column:'department_id'},op:'in',values:[1]}]});

@@ -280,3 +280,12 @@ Actual PDF writer with a valid4×4 synthetic JPEG produced a1-page PDF1.4; local
 - 全量npm run ci：314通过，0失败/跳过；ESLint、双TypeScript、Vite和真实后端/SQLite/HTML启动通过。独立合成reset fixture创建和SQL/权限自检通过。
 
 - 手机单列文字：[真实 Chromium 320/375/1366/1440 与原尺寸 PNG](docs/screenshots/2026-11-17/next/mobile-plain-text/README.md)；314项自动化通过，保存快照不变。
+
+## UI4-04 本页真实回源
+- 实际SQLite授权行加12345后，新代次立即取新值，普通旧缓存/其他页/会话/actor仍旧值；重放同token不再次绕过缓存。
+- 覆盖固定+强制行条件、额外筛选、真实存储按钮、伪/跨页/跨会话/跨actor/过期/发布变化/撤权拒绝；容量/冷却/最新代次限制与真实按钮事件。
+- 原生浏览器/三外部数据库实例/多worker未验证，不能冒充通过；父任务负责浏览器截图与远端门禁。
+- 本地基线CI314通过、0失败/跳过；Lint/前后端类型/Vite及原生后端SQLite冒烟通过。组合后续手机证据基线后再次执行，单独记录。
+- 已rebase到手机标题正式证据 c58155b156891d2d799584ecfb01a3d507efbd79，保留双方文档追加；组合最终CI317通过、0失败/跳过，Lint/类型/构建/运行冒烟通过。原生回源截图与远端门禁仍待父任务。
+
+- 回源刷新：[真实 Chromium 1440/1366/375、普通缓存不变、受限范围和 Excel](docs/screenshots/2026-11-17/next/source-refresh/README.md)；组合 CI 317通过。
