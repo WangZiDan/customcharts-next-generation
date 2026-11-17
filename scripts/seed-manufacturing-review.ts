@@ -10,24 +10,25 @@ import { seedManufacturingDb } from './seed-manufacturing-db.ts';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const [fixtureArg, ...extraArgs] = process.argv.slice(2);
-assert.equal(extraArgs.length, 0, 'Use --drillthrough, --heatmap, --trend, --buttons, --dialogs, --excel, --library-drag, --mobile-reader, --library-prefs, --visual-lock, --style-templates, --bubble, --pdf, --progress, or one empty fixture directory');
+assert.equal(extraArgs.length, 0, 'Use --drillthrough, --heatmap, --trend, --buttons, --dialogs, --excel, --library-drag, --mobile-reader, --library-prefs, --visual-lock, --style-templates, --bubble, --pdf, --progress, --links, or one empty fixture directory');
 const drillthrough = fixtureArg === '--drillthrough';
 const trend = fixtureArg === '--trend';
 const progress = fixtureArg === '--progress';
 const bubble = fixtureArg === '--bubble';
+const links = fixtureArg === '--links';
 const pdf = fixtureArg === '--pdf';
 const styleTemplates = fixtureArg === '--style-templates';
 const visualLock = fixtureArg === '--visual-lock';
 const libraryPrefs = fixtureArg === '--library-prefs' || styleTemplates;
 const mobileReader = fixtureArg === '--mobile-reader';
 const libraryDrag = fixtureArg === '--library-drag';
-const excel = fixtureArg === '--excel' || libraryDrag || mobileReader || libraryPrefs || visualLock || pdf;
+const excel = fixtureArg === '--excel' || libraryDrag || mobileReader || libraryPrefs || visualLock || pdf || links;
 const dialogs = fixtureArg === '--dialogs';
 const buttons = fixtureArg === '--buttons' || dialogs || excel;
 const heatmap = fixtureArg === '--heatmap';
 assert.ok(!fixtureArg?.startsWith('--') || drillthrough || heatmap || trend || bubble || progress || buttons, 'Unknown synthetic review option');
 const explicit = !drillthrough && !heatmap && !trend && !bubble && !progress && !buttons && fixtureArg ? resolve(fixtureArg) : null;
-const fixture = explicit ?? join(root, '.tmp', progress ? 'progress-review' : pdf ? 'pdf-review' : bubble ? 'bubble-review' : styleTemplates ? 'style-templates-review' : visualLock ? 'visual-lock-review' : libraryPrefs ? 'library-prefs-review' : mobileReader ? 'mobile-reader-review' : libraryDrag ? 'library-drag-review' : excel ? 'excel-review' : dialogs ? 'dialog-review' : buttons ? 'button-review' : trend ? 'trend-review' : heatmap ? 'heatmap-review' : drillthrough ? 'drillthrough-review' : 'manufacturing-review');
+const fixture = explicit ?? join(root, '.tmp', links ? 'link-review' : progress ? 'progress-review' : pdf ? 'pdf-review' : bubble ? 'bubble-review' : styleTemplates ? 'style-templates-review' : visualLock ? 'visual-lock-review' : libraryPrefs ? 'library-prefs-review' : mobileReader ? 'mobile-reader-review' : libraryDrag ? 'library-drag-review' : excel ? 'excel-review' : dialogs ? 'dialog-review' : buttons ? 'button-review' : trend ? 'trend-review' : heatmap ? 'heatmap-review' : drillthrough ? 'drillthrough-review' : 'manufacturing-review');
 if (explicit) {
   assert.ok(existsSync(explicit) && lstatSync(explicit).isDirectory() && !lstatSync(explicit).isSymbolicLink(), 'Explicit fixture must be an existing real directory');
   assert.equal(readdirSync(explicit).length, 0, 'Explicit fixture must be empty');
@@ -54,7 +55,7 @@ for (const dir of [data,external]) {
 const database = join(external,'manufacturing-v2.sqlite');
 if (!existsSync(database)) seedManufacturingDb(database);
 const edition = root.endsWith('customcharts-next-generation') ? 'b' : 'a';
-const port = progress ? 8820 : pdf ? 8818 : bubble ? 8817 : styleTemplates ? 8815 : visualLock ? 8813 : libraryPrefs ? 8811 : mobileReader ? 8809 : libraryDrag ? 8807 : excel ? 8806 : dialogs ? 8805 : buttons ? 8804 : trend ? 8803 : heatmap ? 8802 : drillthrough ? 8801 : edition === 'b' ? 8800 : 8799;
+const port = links ? 8821 : progress ? 8820 : pdf ? 8818 : bubble ? 8817 : styleTemplates ? 8815 : visualLock ? 8813 : libraryPrefs ? 8811 : mobileReader ? 8809 : libraryDrag ? 8807 : excel ? 8806 : dialogs ? 8805 : buttons ? 8804 : trend ? 8803 : heatmap ? 8802 : drillthrough ? 8801 : edition === 'b' ? 8800 : 8799;
 process.env.CC_DATA_DIR=data; process.env.CC_EXTERNAL_SQLITE_DIR=external; process.env.CC_PORT=String(port); process.env.CC_HOST='127.0.0.1';
 const env = join(fixture,'.env');
 assert.ok(!existsSync(env)||!lstatSync(env).isSymbolicLink());
@@ -185,6 +186,9 @@ if (buttons) {
     visual('button_count', 'card', '订单数 · 事业部 1 为 991', 24, 100, 440, 140, { values: [val('sales_orders', 'id', 'countDistinct', '订单数')] }),
     visual('button_back', 'actionButton', '', 24, 280, 260, 64, {}, { buttonAction: { ...navigation, pageId: 'button_source', label: '返回参数选择', carry: [] } }),
   ]));
+}
+if (links) {
+  for (const pageId of ['button_source', 'button_target']) doc.pages.find(p => p.id === pageId)!.visuals.push(visual('link_' + pageId, 'actionButton', '', 640, 205, 540, 72, {}, { buttonAction: { kind: 'externalLink', label: '查看合成帮助', url: 'https://docs.example.invalid/guide' } }));
 }
 if (dialogs) {
   for (const [pageId, id, x, y] of [['button_source', 'dialog_source', 640, 110], ['button_target', 'dialog_target', 520, 100], ['sales', 'dialog_sales', 960, 22]] as const) {

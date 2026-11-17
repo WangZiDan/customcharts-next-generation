@@ -1,3 +1,4 @@
+import { externalLink } from '../../../shared/external-link.ts';
 import { isButtonAction } from '../../../shared/button-action.ts';
 import type { ButtonAction, ButtonAppearance, Visual } from '../../../shared/types.ts';
 import { updateVisual, useEditor } from './store.ts';
@@ -15,8 +16,8 @@ export function ButtonActionEditor({ visual }: { visual: Visual }) {
     <label>点击动作<select aria-label="按钮点击动作" value={action.kind} onChange={e => {
       const { label, icon, background, color, fontSize } = action;
       const appearance = { label, icon, background, color, fontSize };
-      setAction(e.target.value === 'exportPdf' ? { ...appearance, kind: 'exportPdf' } : e.target.value === 'exportExcel' ? { ...appearance, kind: 'exportExcel', targetVisualId: '' } : e.target.value === 'dialog' ? { ...appearance, kind: 'dialog', title: '数据口径说明', body: '' } : { ...appearance, kind: 'navigate', pageId: '', carry: [] });
-    }}><option value="navigate">跳转同看板页面</option><option value="dialog">打开文字弹窗</option><option value="exportExcel">导出同页明细表 Excel</option><option value="exportPdf">导出授权整份 PDF（已保存筛选）</option></select></label>
+      setAction(e.target.value === 'externalLink' ? { ...appearance, kind: 'externalLink', url: '' } : e.target.value === 'exportPdf' ? { ...appearance, kind: 'exportPdf' } : e.target.value === 'exportExcel' ? { ...appearance, kind: 'exportExcel', targetVisualId: '' } : e.target.value === 'dialog' ? { ...appearance, kind: 'dialog', title: '数据口径说明', body: '' } : { ...appearance, kind: 'navigate', pageId: '', carry: [] });
+    }}><option value="externalLink">外部 HTTPS 链接（无参数）</option><option value="navigate">跳转同看板页面</option><option value="dialog">打开文字弹窗</option><option value="exportExcel">导出同页明细表 Excel</option><option value="exportPdf">导出授权整份 PDF（已保存筛选）</option></select></label>
     <label>按钮文字<input aria-label="按钮文字" value={action.label} maxLength={120} onChange={e => write({ label: e.target.value })} /></label>
     {action.kind === "navigate" && <label>目标页面<select aria-label="按钮目标页面" value={action.pageId} onChange={e => setAction({ ...action, pageId: e.target.value })}><option value="">选择同看板页面</option>{doc.pages.map(p => <option key={p.id} value={p.id}>{p.name}</option>)}</select></label>}
     <label>图标<select aria-label="按钮图标" value={action.icon ?? 'none'} onChange={e => write({ icon: e.target.value as 'arrow' | 'none' })}><option value="none">无</option><option value="arrow">向右箭头</option></select></label>
@@ -29,7 +30,11 @@ export function ButtonActionEditor({ visual }: { visual: Visual }) {
       <label>目标明细表<select aria-label="Excel 目标明细表" value={action.targetVisualId} onChange={e => setAction({ ...action, targetVisualId: e.target.value })}><option value="">选择当前页明细表</option>{tables.map(table => <option key={table.id} value={table.id}>{table.format?.title?.text || table.id}</option>)}</select></label>
       <p className="fmt-note">仅已发布查看页且当前用户有导出权限时可下载。使用目标表的当前筛选/跳转上下文和服务端权限，最多 10 万行；不是整库导出。设计与预览不下载。目标被删除、跨页或权限失效时停止。</p>
     </>}
-    {action.kind === 'exportPdf' && <p className="fmt-note">仅已发布且有导出权限时可用。重新渲染当前用户获准的整份看板，按原始布局与已保存筛选；不包含当前临时切片器、跳转筛选或下钻。下载前重新检查发布版本及权限；失效即取消。</p>}
+    {action.kind === 'externalLink' && <>
+      <label>静态 HTTPS 地址<input aria-label="外部 HTTPS 地址" value={action.url} maxLength={2048} placeholder="https://docs.example.invalid/guide" onChange={e => setAction({ ...action, url: e.target.value })}/></label>
+      <p className="fmt-note">{externalLink(action.url) ? '有效静态链接；查看或预览时须确认目的地后打开。' : '请输入绝对 HTTPS 公共域名及简单路径。'} 不接受查询参数、锚点、IP、本地域名、端口、凭据或动态占位符。不传递任何看板数据。无法保证域名解析或后续重定向目的地；请只配置可信网站。</p>
+    </>}
+    {action.kind === 'exportPdf'  && <p className="fmt-note">仅已发布且有导出权限时可用。重新渲染当前用户获准的整份看板，按原始布局与已保存筛选；不包含当前临时切片器、跳转筛选或下钻。下载前重新检查发布版本及权限；失效即取消。</p>}
     {action.kind === 'dialog' && <>
       <label>弹窗标题<input aria-label="弹窗标题" value={action.title} maxLength={120} onChange={e => setAction({ ...action, title: e.target.value })}/></label>
       <label>弹窗正文<textarea aria-label="弹窗正文" value={action.body} maxLength={6000} rows={8} onChange={e => setAction({ ...action, body: e.target.value })}/></label>

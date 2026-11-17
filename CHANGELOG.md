@@ -179,3 +179,11 @@ Validation: `npm run ci` passed (266 tests, 0 failures/skips; ESLint, both TypeS
 - [口径、测试与浏览器步骤](docs/ui-progress-card.md)。截图与GitHub/dev门禁待执行。
 
 - 目标进度卡：[真实绑定、筛选和手机截图](docs/screenshots/2026-11-17/next/progress-card/README.md)。
+
+## UI4-07 静态外部链接（本地候选）
+- 按钮新增作者显式HTTPS地址，域名指示、目的地确认、键盘操作和no-referrer/noopener新标签。
+- 不插值/传递业务数据；拒绝IP、本地名称、凭据、参数、端口、非HTTPS与动态占位符。域名实际解析/外站重定向不作安全承诺。
+- [实现边界和验收](docs/ui-stage4-external-link.md)，截图/远端待父任务。
+- 原生浏览器发现确认框初始焦点可能落到外链；修复为 showModal 后显式聚焦关闭，避免默认连续 Enter 离开看板，保留 Escape/触发按钮焦点恢复。
+
+- 静态外链按钮：[设计器和三视口确认实拍](docs/screenshots/2026-11-17/next/external-link/README.md)。

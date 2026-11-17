@@ -20,6 +20,7 @@ import { AccessStore } from '../src/access.ts';
 import { HttpError, registerRoutes } from '../src/routes.ts';
 import { sha256 } from '../src/crypto.ts';
 import { clearQueryCache } from '../src/engine/run.ts';
+import { externalLink } from '../../shared/external-link.ts';
 import { isButtonAction, resolveButtonAction } from '../../shared/button-action.ts';
 import { scopedDoc } from '../../shared/access.ts';
 import type { ModelDoc, Visual, FilterDef } from '../../shared/types.ts';
@@ -105,7 +106,7 @@ test('Excel control ignores repeated activation while pending and does not reque
     react: { useState: (value: unknown) => [value, () => {}], useRef: (value: unknown) => ({ current: value }), useEffect: () => {} },
     'react/jsx-runtime': { jsx: (type: unknown, props: any) => ({ type, props }), jsxs: (type: unknown, props: any) => ({ type, props }) },
     '../export/button-excel.ts': { buttonExportContext: (h: typeof host) => { if (!h.canExport) throw new Error('denied'); return { key: 'same-context' }; } },
-    './ButtonDialog.tsx': {}, 'lucide-react': {}, '../../../shared/button-action.ts': { isButtonAction, resolveButtonAction },
+    '../../../shared/external-link.ts': { externalLink }, './ButtonDialog.tsx': {}, 'lucide-react': {}, '../../../shared/button-action.ts': { isButtonAction, resolveButtonAction },
     './host.tsx': { useHost: () => host }, '../ui.tsx': { toast: () => {} },
     '../export/excel.ts': { exportTableButton: async () => { calls++; await new Promise<void>(resolve => { release = resolve; }); } },
   });

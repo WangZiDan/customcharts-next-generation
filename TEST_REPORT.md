@@ -233,3 +233,12 @@ Actual PDF writer with a valid4×4 synthetic JPEG produced a1-page PDF1.4; local
 - 最终 npm run ci：294 测试通过、0失败/跳过，ESLint、前后端类型检查、Vite构建及真实运行冒烟通过。
 
 - 目标进度卡：294 自动化，Chromium 1440/1366/375 验证真值、权限、零目标/无匹配区分和手机单列，编辑格式已保存并发布。[截图](docs/screenshots/2026-11-17/next/progress-card/README.md)。
+
+## UI4-07 静态外部链接
+- Fastify/SQLite保存重开发布/作用域；纯函数无效URL边界；React原生安全锚点及设计/预览/无效URL点击处理。
+- 真实浏览器新标签/请求隔离与截图待验。测试仅保留 .invalid 合成域名，不连接真实第三方。
+- 最终 npm run ci：298 测试通过，0失败/跳过；ESLint、前后端类型检查、Vite及原生后端/SQLite/HTML运行冒烟通过。
+- 浏览器反馈后的初始焦点修复：showModal后强制焦点到关闭；实际组件effect顺序测试覆盖重复setup/cleanup与触发按钮恢复。重新全量CI：299通过，0失败/跳过；浏览器复验待执行。
+- 合成链接卡片移位后：重建fixture API验证通过，两页mobilePageReason均为null；全量CI再跑299通过、0失败/跳过。原生截图复验由父任务执行。
+
+- 外链按钮：299 测试，真实 Chromium 1440/1366/375，取消零请求、继续才浏览器本地拦截保留域新页且无来源/业务参数，ACL 不变。[实拍](docs/screenshots/2026-11-17/next/external-link/README.md)。
