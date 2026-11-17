@@ -347,7 +347,7 @@ export function Viewer() {
         {page && !!pageContext[page.id]?.length && <div className="viewer-context"><span>正在查看上一页所选记录</span><Button size="sm" variant="ghost" onClick={() => setPageContext((p) => ({ ...p, [page.id]: [] }))}>清除跳转筛选</Button></div>}
         {page ? <ReportCanvas
           filterBar zoom={zoom} onScale={setScale} key={page.id} mode={review ? "draft" : "published"}
-          reportId={report.id} page={page} model={report.model} themeDef={report.doc.theme}
+          reportId={report.id} page={page} pageIds={report.doc.pages.map(p => p.id)} model={report.model} themeDef={report.doc.theme}
           reportFilters={[...(report.doc.filters ?? []), ...(pageContext[page.id] ?? []), ...(readerFilters[page.id] ?? [])]} refreshToken={token}
           onGotoPage={(nextId, filters) => {
             if (report.doc.pages.some((p) => p.id === nextId)) {

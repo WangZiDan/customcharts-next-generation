@@ -64,3 +64,8 @@
 ## Stage 1 UI Codex 委派 · 2026-11-17
 
 实际 Codex 委派实现于隔离 detached worktree `customcharts-next-ui`；基线树 `7329e57e55a46b7427b625315e6b97d53d277311`。使用已授权现有 Pro Codex；未另开 Work、未购买额外 Credits/增补、未引入付费服务；可归因额度/账单无法核实。未调用子代理。实现/259 项 CI/浏览器 socket 阻塞详见 [任务记录](ui-stage1-navigation.md)。本任务只本地提交；父任务负责截图验收和集成。
+
+## 2026-11-17 · 后续设计器实际执行渠道
+
+- Stage 2 组件库、Stage 3 热力图与趋势指标卡实现分别使用用户已授权的 Codex 子任务；Dot 完成实际 Chromium 页面/截图、GitHub 发布门禁及 dev 推广。未使用 Work，未增加 Credits，无法核实准确消耗量。
+- UI4-01 首个同看板按钮增量由 Dot 内部原生子代理在隔离本地工作区实现，并非另开的 Codex 或 Work 委派。纯类型解析、真实 SQLite/Fastify 和 React 事件检查已执行；实际浏览器、远端 CI、合并 dev 由父任务继续，不能把本地测试当作最终交付。未新增依赖、远端分支、付费服务或生产操作。

@@ -181,7 +181,7 @@ def library_smoke(page, report, saved, evidence, passed):
     before_ids = {v['id'] for v in original_visuals}
     page.locator('[data-visual="sales_trend"]').click(position={'x': 25, 'y': 15})
     dock = page.get_by_role('complementary', name='组件与图层', exact=True)
-    expect(dock.locator('[data-component-type]')).to_have_count(27)
+    expect(dock.locator('[data-component-type]')).to_have_count(28)
     initial_build = page.get_by_role('group',name='分析工具面板').get_by_role('button',name='构建',exact=True)
     if initial_build.get_attribute('aria-pressed') != 'true':
         initial_build.click()

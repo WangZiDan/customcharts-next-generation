@@ -1,3 +1,4 @@
+import { isButtonAction } from './button-action.ts';
 import type {
   FieldRef,
   FilterDef,
@@ -123,6 +124,8 @@ export function scopedVisual(
     if (!relation || deniedField(access, relation.parent) || deniedField(access, relation.child))
       return null;
   }
+  if (source.buttonAction !== undefined && (!isButtonAction(source.buttonAction) ||
+    source.buttonAction.carry.some(m => deniedField(access, m.source) || deniedField(access, m.target)))) return null;
   const v = structuredClone(source);
   const badItems = new Set(
     Object.values(v.wells ?? {})
@@ -213,6 +216,7 @@ export function scopedDoc(
   const pages = new Set(result.pages.map((p) => p.id));
   for (const p of result.pages)
     for (const v of p.visuals) {
+      if (v.buttonAction && !pages.has(v.buttonAction.pageId)) delete v.buttonAction;
       if (v.rowLink && !pages.has(v.rowLink.pageId)) delete v.rowLink;
       if (v.format?.flow?.link && !pages.has(v.format.flow.link))
         delete v.format.flow.link;

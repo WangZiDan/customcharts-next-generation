@@ -31,6 +31,7 @@ import {
 } from "../../../shared/visuals.ts";
 import { Checkbox, Dropdown, cx, toast } from "../ui.tsx";
 import { EChart } from "./EChart.tsx";
+import { ActionButton } from "./ActionButton.tsx";
 import { TrendKpi } from "./TrendKpi.tsx";
 import { FlowCard } from "./FlowCard.tsx";
 import { ColorCards } from "./ColorCards.tsx";
@@ -551,6 +552,8 @@ export const VisualView = memo(function VisualView({
       setExporting(false);
     }
   };
+
+  if (visual.type === "actionButton") return <ActionButton visual={visual} />;
 
   if (visual.type === "flowCard")
     return (

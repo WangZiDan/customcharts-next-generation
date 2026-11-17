@@ -95,6 +95,7 @@ interface Props {
   mode: "draft" | "published";
   reportId: string;
   page: Page;
+  pageIds?: string[];
   model: ModelDoc;
   themeDef: ReportTheme;
   reportFilters: FilterDef[];
@@ -208,6 +209,7 @@ export function ReportCanvas({
   mode,
   reportId,
   page,
+  pageIds,
   model,
   themeDef,
   reportFilters,
@@ -333,6 +335,7 @@ export function ReportCanvas({
       mode,
       reportId,
       pageId: page.id,
+      pageIds,
       model,
       theme,
       scale,
@@ -489,6 +492,7 @@ export function ReportCanvas({
     mode,
     reportId,
     page.id,
+    pageIds,
     page.filters,
     model,
     theme,

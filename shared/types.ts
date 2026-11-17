@@ -195,6 +195,7 @@ export type VisualType =
   | "combo"
   | "pie"
   | "donut"
+  | "actionButton"
   | "trendKpi"
   | "heatmap"
   | "scatter"
@@ -258,7 +259,19 @@ export interface TopNDef {
   dir: "top" | "bottom";
 }
 
+export interface ButtonAction {
+  kind: "navigate";
+  pageId: string;
+  label: string;
+  icon?: "arrow" | "none";
+  background?: string;
+  color?: string;
+  fontSize?: number;
+  carry: { source: FieldRef; target: FieldRef }[];
+}
+
 export interface Visual {
+  buttonAction?: ButtonAction;
   /** 使用模型中启用的直接一对多关系；one 端为父，many 端为子。 */
   parentChild?: { relationshipId: string };
   cardTemplate?: import("./card-template.ts").CardTemplate;

@@ -50,6 +50,7 @@ const rowsOf = (segments: number[][]) =>
   });
 
 const ICONS: Record<VisualType, ReactNode> = {
+  actionButton: <><rect x="2" y="5" width="16" height="10" rx="3" {...stroke}/><path d="M7 10h6m-3-3 3 3-3 3" {...stroke}/></>,
   colorCards: (
     <>
       <rect x="2" y="2" width="16" height="16" rx="2" {...stroke} />

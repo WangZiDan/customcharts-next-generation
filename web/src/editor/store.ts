@@ -348,6 +348,7 @@ const DEFAULT_SIZE: Partial<Record<VisualType, [number, number]>> = {
   card: [220, 120],
   multiCard: [420, 120],
   slicer: [200, 260],
+  actionButton: [200, 64],
   text: [360, 60],
   flowCard: [176, 84],
   colorCards: [740, 580],

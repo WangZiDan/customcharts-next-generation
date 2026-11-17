@@ -82,6 +82,7 @@ export interface VisualHost {
   setDrill(visualId: string, next: DrillState | null): void;
   /** 点带跳转的流程卡片时跳到另一页 */
   gotoPage?(pageId: string, filters?: FilterDef[]): void;
+  pageIds?: string[];
   /** 编辑时双击流程卡片直接改文字 */
   editText?(visual: Visual, text: string): void;
   /** 对这个视觉对象起作用的筛选（不含它自己点选的） */
@@ -287,7 +288,7 @@ export function useVisualData(
     loading: false,
     error: null,
   });
-  const active = hasFields(visual) && visual.type !== "text" &&
+  const active = hasFields(visual) && visual.type !== "text" && visual.type !== "actionButton" &&
     (visual.type !== "parentChildTable" || !!(
       parentChildRelationship(host.model, visual) &&
       visual.wells.columns?.length && visual.wells.children?.length

@@ -137,3 +137,13 @@
 Added a real date-grained trend KPI with latest value, previous-valid-period comparison and accessible SVG sparkline; bounded latest-120 query through existing ACL/BI engine, metric library eligibility 27, heatmap preserved. See [behavior, code locations and reproducible browser sequence](docs/ui-stage3-trend-kpi.md).
 
 Validation: `npm run ci` passed (266 tests, 0 failures/skips; ESLint, both TypeScript workspaces, Vite build and real runtime/SQLite checks). Focused query/ACL/date/save/reopen/publish and React formatting tests passed. Opt-in `--trend` fixture independently reconciled published monthly orders for full and department roles. Python browser harness syntax checked; tracked-file guard passed. Real Chromium checked component insertion, prebound preview, reload, publish, 1440/1366/375 px and department scoping. [Browser screenshots](docs/screenshots/2026-11-17/next/trend-kpi/README.md). No external DB certification or deployment claimed. Other card types and typed actions remain planned.
+
+## 2026-11-17 · UI4-01 interactive button local candidate
+
+- `npm run ci`: ESLint, both TypeScript workspace checks, Vite production build, **269 local tests passed, zero failures/skips**, and real native-TypeScript/Fastify/SQLite runtime readiness checks passed.
+- Focused `server/test/button-action.test.ts`: **3 passed**, covering typed context, empty/multiple/conflicting/removed/denied/malformed mappings; actual SQLite/Fastify save/reopen/publish and authority; native React button dispatch and edit-mode non-navigation. Department 1 → 991; conflicting mandatory department 2 → 0; inaccessible target page 404, denied field no data.
+- Opt-in `scripts/seed-manufacturing-review.ts --buttons` succeeded in a new isolated fixture; actual source query/target query and standard synthetic manufacturing checks passed. Source fixture has no default selection; mapping needs explicit selection.
+- Initial full runs exposed a stale library test cardinality and a test-only OXC import conversion pattern; both fixed and final full suite rerun successfully. Existing npm http-proxy warning remains; no dependency install or upgrade.
+- Browser/UI assertions and screenshots are pending parent acceptance at 1440/1366/375 px. No external database-instance retest, no remote push, no dev promotion or production release claimed. See [acceptance steps and limitations](docs/ui-stage4-buttons.md).
+
+- 交互按钮：269 自动化测试通过；Chromium 核对设计、预览、保存/重开、发布、键盘/鼠标、无参数/多选及越权阻断，三尺寸均验证 991→3,000。[证据](docs/screenshots/2026-11-17/next/buttons/README.md)。

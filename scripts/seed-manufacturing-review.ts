@@ -4,24 +4,26 @@ import { existsSync, lstatSync, mkdirSync, readFileSync, readdirSync, writeFileS
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import type { ModelDoc, ReportDoc, Visual, VisualType, WellItem } from '../shared/types.ts';
+import { resolveButtonAction } from '../shared/button-action.ts';
 import { resolveRowDrillthrough } from '../shared/drillthrough.ts';
 import { seedManufacturingDb } from './seed-manufacturing-db.ts';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const [fixtureArg, ...extraArgs] = process.argv.slice(2);
-assert.equal(extraArgs.length, 0, 'Use --drillthrough, --heatmap, --trend, or one empty fixture directory');
+assert.equal(extraArgs.length, 0, 'Use --drillthrough, --heatmap, --trend, --buttons, or one empty fixture directory');
 const drillthrough = fixtureArg === '--drillthrough';
 const trend = fixtureArg === '--trend';
+const buttons = fixtureArg === '--buttons';
 const heatmap = fixtureArg === '--heatmap';
-assert.ok(!fixtureArg?.startsWith('--') || drillthrough || heatmap || trend, 'Unknown synthetic review option');
-const explicit = !drillthrough && !heatmap && !trend && fixtureArg ? resolve(fixtureArg) : null;
-const fixture = explicit ?? join(root, '.tmp', trend ? 'trend-review' : heatmap ? 'heatmap-review' : drillthrough ? 'drillthrough-review' : 'manufacturing-review');
+assert.ok(!fixtureArg?.startsWith('--') || drillthrough || heatmap || trend || buttons, 'Unknown synthetic review option');
+const explicit = !drillthrough && !heatmap && !trend && !buttons && fixtureArg ? resolve(fixtureArg) : null;
+const fixture = explicit ?? join(root, '.tmp', buttons ? 'button-review' : trend ? 'trend-review' : heatmap ? 'heatmap-review' : drillthrough ? 'drillthrough-review' : 'manufacturing-review');
 if (explicit) {
   assert.ok(existsSync(explicit) && lstatSync(explicit).isDirectory() && !lstatSync(explicit).isSymbolicLink(), 'Explicit fixture must be an existing real directory');
   assert.equal(readdirSync(explicit).length, 0, 'Explicit fixture must be empty');
 }
 // This opt-in run never replaces an earlier fixture or the user's original files.
-if (drillthrough || heatmap || trend) assert.ok(!existsSync(fixture), 'Opt-in fixture already exists; preserve it and use the printed start command.');
+if (drillthrough || heatmap || trend || buttons) assert.ok(!existsSync(fixture), 'Opt-in fixture already exists; preserve it and use the printed start command.');
 const data = join(fixture, 'data'), external = join(fixture, 'external');
 const signature = 'CustomCharts synthetic manufacturing acceptance fixture v1\n';
 for (const path of [join(root,'.tmp'),fixture,data,external]) {
@@ -42,7 +44,7 @@ for (const dir of [data,external]) {
 const database = join(external,'manufacturing-v2.sqlite');
 if (!existsSync(database)) seedManufacturingDb(database);
 const edition = root.endsWith('customcharts-next-generation') ? 'b' : 'a';
-const port = trend ? 8803 : heatmap ? 8802 : drillthrough ? 8801 : edition === 'b' ? 8800 : 8799;
+const port = buttons ? 8804 : trend ? 8803 : heatmap ? 8802 : drillthrough ? 8801 : edition === 'b' ? 8800 : 8799;
 process.env.CC_DATA_DIR=data; process.env.CC_EXTERNAL_SQLITE_DIR=external; process.env.CC_PORT=String(port); process.env.CC_HOST='127.0.0.1';
 const env = join(fixture,'.env');
 assert.ok(!existsSync(env)||!lstatSync(env).isSymbolicLink());
@@ -144,6 +146,17 @@ if (drillthrough) {
         { columns: [dim('sales_orders', 'department_id', '事业部编号'), val('sales_orders', 'id', 'countDistinct', '订单数')] }),
     ]));
 }
+if (buttons) {
+  const navigation = { kind: 'navigate' as const, pageId: 'button_target', label: '查看部门订单', icon: 'arrow' as const, carry: [{ source: { table: 'departments', column: 'id' }, target: { table: 'sales_orders', column: 'department_id' } }] };
+  doc.pages.push(page('button_source', '按钮交互合成验收', [
+    visual('button_department', 'slicer', '选择一个事业部编号', 24, 90, 260, 290, { axis: [dim('departments', 'id', '事业部编号')] }),
+    visual('button_go', 'actionButton', '', 320, 110, 260, 64, {}, { buttonAction: navigation }),
+    visual('button_home', 'actionButton', '', 320, 210, 260, 64, {}, { buttonAction: { ...navigation, pageId: 'sales', label: '返回销售总览', carry: [] } }),
+  ]), page('button_target', '部门订单目标页', [
+    visual('button_count', 'card', '订单数 · 事业部 1 为 991', 24, 100, 440, 140, { values: [val('sales_orders', 'id', 'countDistinct', '订单数')] }),
+    visual('button_back', 'actionButton', '', 24, 280, 260, 64, {}, { buttonAction: { ...navigation, pageId: 'button_source', label: '返回参数选择', carry: [] } }),
+  ]));
+}
 const credentials=[{username:'manufacturing_admin',password:'SyntheticAdmin2026!',displayName:'合成验收管理员',role:'editor' as const},{username:'manufacturing_viewer',password:'SyntheticViewer2026!',displayName:'合成验收查看者',role:'viewer' as const},{username:'manufacturing_department',password:'SyntheticDept2026!',displayName:'事业部 1 验收查看者',role:'viewer' as const}];
 const users=credentials.map(({password,...u})=>{const old=store.getUserByName(u.username); if(old){store.updateUser(old.id,{...u,disabled:false,passwordHash:hashPassword(password)});store.deleteUserSessions(old.id);return store.getUser(old.id)!;}return store.createUser({...u,passwordHash:hashPassword(password)});});
 const menu={name:'制造企业经营分析 · 合成验收',startPageId:'sales',order:0};
@@ -153,7 +166,7 @@ access.saveGroup({id:'g_manufacturing_all',name:'合成验收 · 全部经营数
 access.saveGroup({id:'g_manufacturing_dept',name:'合成验收 · 事业部 1',userIds:[users[2]!.id],homeReportId:reportId});
 access.savePolicy({reportId,revision:access.policy(reportId)?.revision??0,enabled:true,grants:[
 {id:'grant_all',subject:'group',subjectId:'g_manufacturing_all',actions:['view','export'],pageIds:null,visualIds:null,hiddenBlockIds:[],deniedFields:[],filters:[]},
-{id:'grant_dept',subject:'group',subjectId:'g_manufacturing_dept',actions:['view'],pageIds:['sales'],visualIds:null,hiddenBlockIds:[],deniedFields:[],filters:[{id:'department_scope',field:{table:'sales_orders',column:'department_id'},op:'in',values:[1]}]},
+{id:'grant_dept',subject:'group',subjectId:'g_manufacturing_dept',actions:['view'],pageIds:buttons ? ['sales','button_source'] : ['sales'],visualIds:null,hiddenBlockIds:[],deniedFields:[],filters:[{id:'department_scope',field:{table:'sales_orders',column:'department_id'},op:'in',values:[1]}]},
 ]});
 for(const u of users) access.setHome(u.id,reportId);
 // Real HTTP handlers + real external SQLite driver: no mocked rows or bypassed access policy.
@@ -185,6 +198,13 @@ for(const [i,credential] of credentials.entries()){
  if(i===0)fullCount=actual; else if(i===1)assert.equal(actual,fullCount);else assert.ok(actual>0&&actual<fullCount,'Department policy must restrict sales');
  if(i===1){
   for(const p of doc.pages) for(const v of p.visuals) if(Object.values(v.wells).some(w=>w.length)){const rows=await query(p.id,v.id);assert.ok(rows.length>0,`${v.id} empty`);results.push({id:v.id,rows:rows.length});}
+  if (buttons) {
+    const button = doc.pages.find(p => p.id === 'button_source')!.visuals.find(v => v.id === 'button_go')!;
+    const resolved = resolveButtonAction(button.buttonAction, model, doc.pages.map(p => p.id), [{ id: 'selection', field: { table: 'departments', column: 'id' }, op: 'in', values: [1] }]);
+    assert.ok(resolved.ok);
+    assert.deepEqual(await query('button_target', 'button_count', { extra: resolved.filters }), [[991]]);
+    assert.equal(resolveButtonAction(button.buttonAction, model, doc.pages.map(p => p.id), []).ok, false);
+  }
   if (drillthrough) {
     const source = doc.pages.find(p => p.id === 'jump_source')!;
     const response = await app.inject({method:'POST',url:'/api/query',cookies,payload:{reportId,mode:'published',pageId:source.id,visualId:'jump_ok'}});
@@ -216,6 +236,6 @@ const evidenceFile=join(fixture,'verification.json');assert.ok(!existsSync(evide
 console.log(JSON.stringify(evidence,null,2));
 for(const c of credentials)console.log(`Synthetic account: ${c.username} / ${c.password}`);
 console.log(`Start: node --env-file=${env} server/src/index.ts`);
-console.log(`Open: http://127.0.0.1:${port}/view/${reportId}?page=${drillthrough ? 'jump_source' : 'sales'}`);
+console.log(`Open: http://127.0.0.1:${port}/view/${reportId}?page=${buttons ? 'button_source' : drillthrough ? 'jump_source' : 'sales'}`);
 }finally{await app.close();}
 }finally{await closeAllDrivers();access.close();textile.close();store.close();}

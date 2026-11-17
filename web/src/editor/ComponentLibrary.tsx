@@ -19,7 +19,7 @@ export function ComponentLibrary({ onInsert }: { onInsert: (type: VisualType) =>
     <div className="component-results">
       {types.map(type => <button className="component-tile" type="button" key={type} data-component-type={type} aria-label={`新增${VISUAL_LABELS[type]}`} onClick={() => onInsert(type)}>
         <span className="component-preview" aria-hidden="true"><VisualIcon type={type}/></span>
-        <span className="component-copy"><strong>{VISUAL_LABELS[type]}</strong><small>{VISUAL_WELLS[type].map(w => w.label).join(' · ') || '在格式面板编辑内容'}</small></span><Plus size={14} aria-hidden="true"/>
+        <span className="component-copy"><strong>{VISUAL_LABELS[type]}</strong><small>{VISUAL_WELLS[type].map(w => w.label).join(' · ') || (type === 'actionButton' ? '同看板跳转 · 唯一筛选参数' : '在格式面板编辑内容')}</small></span><Plus size={14} aria-hidden="true"/>
       </button>)}
       {!types.length && <p className="pane-empty">没有匹配的组件。尝试其他名称或分类。</p>}
     </div>

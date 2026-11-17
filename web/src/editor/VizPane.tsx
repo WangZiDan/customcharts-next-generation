@@ -1,4 +1,5 @@
 // 右侧「可视化」面板：选图表类型、把字段放进字段井、排序和前 N 项；另一个页签是格式。
+import { ButtonActionEditor } from "./ButtonActionEditor.tsx";
 import { COMPONENT_TYPES } from "./component-library.ts";
 import { useState } from "react";
 import "../styles/viz-actions.css";
@@ -491,7 +492,7 @@ export function VizPane() {
                   })}
                 />
               )}
-              <SortSection visual={visual} />
+              {visual.type === "actionButton" ? <ButtonActionEditor visual={visual} /> : <SortSection visual={visual} />}
               {visual.type === "text" && (
                 <div className="pane-empty">
                   文本框的内容在「格式」页签里填写。

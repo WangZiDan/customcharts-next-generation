@@ -91,3 +91,11 @@ Added a real date-grained trend KPI with latest value, previous-valid-period com
 Validation: `npm run ci` passed (266 tests, 0 failures/skips; ESLint, both TypeScript workspaces, Vite build and real runtime/SQLite checks). Focused query/ACL/date/save/reopen/publish and React formatting tests passed. Opt-in `--trend` fixture independently reconciled published monthly orders for full and department roles. Python browser harness syntax checked; tracked-file guard passed. Real browser screenshots remain pending parent Chromium acceptance at `docs/screenshots/2026-11-17/next/trend-kpi/` (directory/evidence not yet created). No browser pass, external DB certification, remote push, dev promotion or deployment claimed. Other card types and typed actions remain planned.
 
 - 趋势指标卡：试验 SQLite 和真实 Chromium 验证组件插入、重开发布、1440／1366／375px、部门权限。[运行截图](docs/screenshots/2026-11-17/next/trend-kpi/README.md)。
+
+## 2026-11-17 · UI4-01 same-report interactive button (local candidate)
+
+- Added real navigation-button component, designer property panel and persisted publication configuration; optional explicit single-value typed context mapping retains destination query permissions.
+- Malformed/missing/conflicting mappings fail closed. Published scoping removes denied-field buttons and inaccessible page actions. Editor mode only selects; reader/saved preview supports native button activation.
+- 269 local automated tests and complete CI pass. Browser screenshots, remote CI and dev promotion remain the parent gate, not claimed here. See [scope and reproducible acceptance](docs/ui-stage4-buttons.md).
+
+- 交互按钮同页组导航：[设计配置、选值、目标结果及权限的真实 Chromium 截图](docs/screenshots/2026-11-17/next/buttons/README.md)。

@@ -10,9 +10,9 @@ import { addVisual, currentPage, useEditor } from '../../web/src/editor/store.ts
 import type { ReportFull } from '../../shared/types.ts';
 
 test('library exposes only existing semantic renderers, with unique types and complete categories', () => {
-  const custom = ['trendKpi', 'card', 'multiCard', 'table', 'matrix', 'parentChildTable', 'slicer', 'text', 'flowCard', 'colorCards'];
-  assert.equal(library.COMPONENT_TYPES.length, 27);
-  assert.equal(new Set(library.COMPONENT_TYPES).size, 27);
+  const custom = ['actionButton', 'trendKpi', 'card', 'multiCard', 'table', 'matrix', 'parentChildTable', 'slicer', 'text', 'flowCard', 'colorCards'];
+  assert.equal(library.COMPONENT_TYPES.length, 28);
+  assert.equal(new Set(library.COMPONENT_TYPES).size, 28);
   for (const type of library.COMPONENT_TYPES) {
     assert.ok(isChart(type) || custom.includes(type), type);
     assert.ok(visuals.VISUAL_WELLS[type]);
@@ -63,7 +63,7 @@ test('library search and category clicks insert real store objects without conve
   render().find(n => n.type === 'input').props.onChange({ target: { value: '' } });
   render().find(n => n.type === 'button' && n.props.children === '控件').props.onClick();
   tiles = render().filter(n => n.props['data-component-type']);
-  assert.equal(tiles.length, 1); assert.equal(tiles[0].props['data-component-type'], 'slicer');
+  assert.deepEqual(tiles.map(n => n.props['data-component-type']), ['slicer', 'actionButton']);
   tiles[0].props.onClick();
   assert.equal(currentPage(useEditor.getState())!.visuals[2]!.type, 'slicer');
 });

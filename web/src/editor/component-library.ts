@@ -24,6 +24,7 @@ export const COMPONENT_TYPES: VisualType[] = [
   "table",
   "matrix",
   "slicer",
+  "actionButton",
   "text",
   "flowCard",
   "colorCards",
@@ -35,7 +36,7 @@ export type ComponentGroup = keyof typeof COMPONENT_GROUPS;
 export function componentGroup(type: VisualType): ComponentGroup {
   if (['card', 'multiCard', 'gauge', 'trendKpi'].includes(type)) return 'cards';
   if (['table', 'matrix', 'parentChildTable'].includes(type)) return 'tables';
-  if (type === 'slicer') return 'controls';
+  if (['slicer', 'actionButton'].includes(type)) return 'controls';
   if (['text', 'flowCard', 'colorCards'].includes(type)) return 'content';
   return 'charts';
 }

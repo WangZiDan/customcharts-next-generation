@@ -123,6 +123,7 @@ export const VISUAL_WELLS: Record<VisualType, WellDef[]> = {
     values("值"),
   ],
   slicer: [{ key: "axis", label: "字段", accepts: "dim", max: 1 }],
+  actionButton: [],
   text: [],
   flowCard: [
     { key: "values", label: "主内容", accepts: "measure", max: 1 },
@@ -156,6 +157,7 @@ export const VISUAL_LABELS: Record<VisualType, string> = {
   parentChildTable: "父子展开表",
   matrix: "矩阵",
   slicer: "切片器",
+  actionButton: "交互按钮",
   text: "文本框",
   flowCard: "流程卡片",
   colorCards: "自定义颜色卡片",

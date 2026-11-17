@@ -853,6 +853,7 @@ function ReportView() {
           mode="draft"
           reportId={reportId}
           page={page}
+          pageIds={doc.pages.map(p => p.id)}
           model={model}
           themeDef={doc.theme}
           reportFilters={doc.filters}
