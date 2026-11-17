@@ -93,3 +93,13 @@
   .model-navigation-view .model-tip { max-width: calc(100% - 20px); white-space: normal; }
 }
 @media (prefers-reduced-motion: reduce) { .model-navigation-view .react-flow__node { transition: none; } }
+
+/* Bounded read-only relationship navigation; existing table search stays independent. */
+.model-navigation-switch { display:flex; gap:4px; padding:10px 12px; }
+.model-navigation-switch button { flex:1; min-height:32px; border:1px solid var(--studio-line, #dce2eb); border-radius:5px; background:var(--studio-surface, #fff); color:var(--studio-ink, #334155); cursor:pointer; }
+.model-navigation-switch button[aria-pressed="true"] { color:var(--studio-accent, #2563c5); background:var(--studio-soft, #edf4ff); border-color:currentColor; }
+.model-nav-relationship > span { width:100%; }
+.model-nav-relationship strong, .model-nav-relationship small { white-space:normal; overflow-wrap:anywhere; }
+.model-nav-relationship:disabled { cursor:not-allowed; }
+.model-navigation-view .model-panel:focus-visible { outline:2px solid var(--studio-accent, #2563c5); outline-offset:-2px; }
+@media(max-width:720px) { .model-navigation-view .model-navigator:has(.model-relationship-results) { flex-basis:340px; } .model-relationship-results { min-height:105px; } .model-navigation-switch button { min-height:40px; } }

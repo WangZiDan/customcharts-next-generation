@@ -1,0 +1,136 @@
+{
+  "stage": "before",
+  "status": "passed",
+  "synthetic": true,
+  "chromium": "156.0.8078.79",
+  "checks": [],
+  "initialNormalization": [
+    {
+      "path": "/model/tables/1/columns/0/tech",
+      "before": null,
+      "after": true
+    },
+    {
+      "path": "/model/tables/1/columns/4/tech",
+      "before": null,
+      "after": true
+    },
+    {
+      "path": "/model/tables/2/columns/0/tech",
+      "before": null,
+      "after": true
+    },
+    {
+      "path": "/model/tables/3/columns/0/tech",
+      "before": null,
+      "after": true
+    },
+    {
+      "path": "/model/tables/3/columns/2/tech",
+      "before": null,
+      "after": true
+    },
+    {
+      "path": "/model/tables/5/columns/0/tech",
+      "before": null,
+      "after": true
+    },
+    {
+      "path": "/model/tables/6/columns/0/tech",
+      "before": null,
+      "after": true
+    },
+    {
+      "path": "/model/tables/6/columns/3/tech",
+      "before": null,
+      "after": true
+    },
+    {
+      "path": "/model/tables/7/columns/0/tech",
+      "before": null,
+      "after": true
+    },
+    {
+      "path": "/model/tables/8/columns/0/tech",
+      "before": null,
+      "after": true
+    },
+    {
+      "path": "/model/tables/8/columns/1/tech",
+      "before": null,
+      "after": true
+    },
+    {
+      "path": "/model/tables/8/columns/2/tech",
+      "before": null,
+      "after": true
+    },
+    {
+      "path": "/model/tables/9/columns/0/tech",
+      "before": null,
+      "after": true
+    },
+    {
+      "path": "/model/tables/10/columns/0/tech",
+      "before": null,
+      "after": true
+    },
+    {
+      "path": "/model/tables/11/columns/0/tech",
+      "before": null,
+      "after": true
+    },
+    {
+      "path": "/model/tables/11/columns/1/tech",
+      "before": null,
+      "after": true
+    },
+    {
+      "path": "/model/tables/11/columns/2/tech",
+      "before": null,
+      "after": true
+    },
+    {
+      "path": "/model/tables/12/columns/0/tech",
+      "before": null,
+      "after": true
+    },
+    {
+      "path": "/model/tables/13/columns/0/tech",
+      "before": null,
+      "after": true
+    },
+    {
+      "path": "/model/tables/14/columns/0/tech",
+      "before": null,
+      "after": true
+    },
+    {
+      "path": "/model/tables/15/columns/0/tech",
+      "before": null,
+      "after": true
+    },
+    {
+      "path": "/model/tables/15/columns/1/tech",
+      "before": null,
+      "after": true
+    },
+    {
+      "path": "/model/tables/15/columns/3/tech",
+      "before": null,
+      "after": true
+    },
+    {
+      "path": "/revision",
+      "before": 2,
+      "after": 3
+    },
+    {
+      "path": "/updatedAt",
+      "before": "2026-11-17T16:03:59.312Z",
+      "after": "2026-11-17T16:04:00.690Z"
+    }
+  ],
+  "pageErrors": [],
+  "database": "owned synthetic SQLite fixture; navigation only, no new query compatibility claim"
+}

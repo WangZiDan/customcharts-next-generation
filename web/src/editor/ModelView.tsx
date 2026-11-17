@@ -1,6 +1,6 @@
 // 模型视图：把表和字段画出来，从一张表的字段拖到另一张表的字段就建立了关联。
 // 之后画布上的查询都按这些连线自动生成，不需要写 SQL。
-import { memo, useCallback, useEffect, useMemo, useState } from 'react';
+import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   Background,
   BaseEdge,
@@ -31,6 +31,7 @@ import { Button, CommitInput, Empty, IconButton, Segmented, Toggle, confirmDialo
 import { TypeIcon } from './FieldsPane.tsx';
 import { relationshipsFromKeys } from './GetData.tsx';
 import '../styles/model-navigation.css';
+import { relationshipNavigation } from './model-relationship-navigation.ts';
 import { FieldDictionary } from './FieldDictionary.tsx';
 import { addTables, isMeasureLike, removeTable, tableUsage, uid, useEditor } from './store.ts';
 
@@ -125,7 +126,9 @@ const singular = (s: string) => {
   return n.endsWith('s') ? n.slice(0, -1) : n;
 };
 
-function RelPanel({ rel, onClose }: { rel: Relationship; onClose: () => void }) {
+function RelPanel({ rel, onClose, focusOnOpen = false }: { rel: Relationship; onClose: () => void; focusOnOpen?: boolean }) {
+  const panel = useRef<HTMLDivElement>(null);
+  useEffect(() => { if (focusOnOpen) { panel.current?.focus(); panel.current?.scrollIntoView({ block: "nearest" }); } }, [rel.id, focusOnOpen]);
   const model = useEditor((s) => s.model);
   const change = useEditor((s) => s.change);
   const from = model.tables.find((t) => t.id === rel.fromTable);
@@ -142,7 +145,7 @@ function RelPanel({ rel, onClose }: { rel: Relationship; onClose: () => void }) 
   ];
   const kind = rel.fromCard === 'many' && rel.toCard === 'many' ? '多对多' : rel.fromCard === 'one' && rel.toCard === 'one' ? '一对一' : rel.fromCard === 'many' ? '多对一' : '一对多';
   return (
-    <div className="model-panel">
+    <div className="model-panel" ref={panel} tabIndex={-1} role="region" aria-label="关联配置">
       <div className="pane-head">
         <span>关联 · {kind}</span>
         <IconButton label="关闭" size="sm" onClick={onClose}>
@@ -274,6 +277,11 @@ export function ModelView({ onAddTables }: { onAddTables: () => void }) {
   const [detecting, setDetecting] = useState(false);
   const [flow, setFlow] = useState<ReactFlowInstance<TableNode, RelEdge> | null>(null);
   const [search, setSearch] = useState('');
+  const [navigation, setNavigation] = useState<'tables' | 'relationships'>('tables');
+  const [relationshipSearch, setRelationshipSearch] = useState('');
+  const [relationshipFocus, setRelationshipFocus] = useState(false);
+  const relationTrigger = useRef<HTMLButtonElement | null>(null);
+  const relationshipItems = useMemo(() => relationshipNavigation(model.tables, model.relationships, relationshipSearch), [model.tables, model.relationships, relationshipSearch]);
   const [focusTable, setFocusTable] = useState<string | null>(null);
   const focus = model.tables.find((t) => t.id === focusTable);
   const neighborhood = useMemo(() => {
@@ -299,6 +307,7 @@ export function ModelView({ onAddTables }: { onAddTables: () => void }) {
     });
   }, [model.tables, search]);
   const selectTable = (id: string, locate = false) => {
+    setRelationshipFocus(false);
     setSelTable(id);
     setSelRel(null);
     setNodes((cur) => cur.map((n) => ({ ...n, selected: n.id === id })));
@@ -379,6 +388,7 @@ export function ModelView({ onAddTables }: { onAddTables: () => void }) {
       if (dup) return toast('这两个字段之间已经有关联了');
       const rel: Relationship = { id: uid('rel'), fromTable: c.source, fromColumn, fromCard: 'many', toTable: c.target, toColumn, toCard: 'one', active: true };
       change((d) => void d.model.relationships.push(rel));
+      setRelationshipFocus(false);
       setSelRel(rel.id);
       setSelTable(null);
       // 查一下两端的值有没有重复，自动判断哪边是「一」哪边是「多」
@@ -463,6 +473,11 @@ export function ModelView({ onAddTables }: { onAddTables: () => void }) {
   return (
     <div className="model-view model-navigation-view">
       <aside className="model-navigator" aria-label="模型表导航">
+        <div className="model-navigation-switch" role="group" aria-label="模型导航类型">
+          <button type="button" aria-pressed={navigation === 'tables'} onClick={() => setNavigation('tables')}>表 · {model.tables.length}</button>
+          <button type="button" aria-pressed={navigation === 'relationships'} onClick={() => setNavigation('relationships')}>关联 · {model.relationships.length}</button>
+        </div>
+        {navigation === 'tables' ? <>
         <div className="model-nav-heading"><strong>模型表</strong><span>{model.tables.length}</span></div>
         <label className="model-nav-search">
           <span>搜索表</span>
@@ -478,6 +493,16 @@ export function ModelView({ onAddTables }: { onAddTables: () => void }) {
           ))}
           {!matches.length && <p className="model-nav-no-results">{model.tables.length ? '没有匹配的表' : '添加表后可在这里搜索和定位'}</p>}
         </div>
+        </> : <>
+          <label className="model-nav-search"><span>搜索关联</span><input type="search" aria-label="按表、字段、基数或状态搜索关联" placeholder="表、字段、基数或状态" value={relationshipSearch} onChange={e => setRelationshipSearch(e.target.value)} /></label>
+          <div className="model-nav-count" role="status">{relationshipItems.length} / {model.relationships.length} 条关联</div>
+          <div className="model-nav-results model-relationship-results" aria-label="关联搜索结果">
+            {relationshipItems.map(item => <button key={item.rel.id} type="button" className={cx('model-nav-table model-nav-relationship', selRel === item.rel.id && 'is-selected')} disabled={!item.available} aria-pressed={selRel === item.rel.id} onClick={e => { relationTrigger.current = e.currentTarget; setRelationshipFocus(true); setSelRel(item.rel.id); setSelTable(null); }}>
+              <span><strong>{item.fromLabel}</strong><small>→ {item.toLabel}</small><small>{item.cardinality} · {item.status}{!item.available ? ' · 端点表缺失' : ''}</small></span>
+            </button>)}
+            {!relationshipItems.length && <p className="model-nav-no-results">{model.relationships.length ? '没有匹配的关联' : '从字段连线建立关联后，可在这里查找'}</p>}
+          </div>
+        </>}
         <div className="model-nav-focus">
           <button type="button" className="model-focus-toggle" aria-pressed={!!focus} disabled={!table && !focus} onClick={() => setFocusTable(focus ? null : table?.id ?? null)}> {focus ? '退出关联聚焦' : '聚焦所选表的关联'}</button>
           {focus ? <>
@@ -495,7 +520,7 @@ export function ModelView({ onAddTables }: { onAddTables: () => void }) {
               <span className="model-diagnostic-level">{item.severity === 'error' ? '需修复' : '请检查'}</span>
               <span>{item.message}</span>
               {item.relationshipId && model.relationships.some((r) => r.id === item.relationshipId && model.tables.some((t) => t.id === r.fromTable) && model.tables.some((t) => t.id === r.toTable))
-                ? <button type="button" onClick={() => { setSelRel(item.relationshipId!); setSelTable(null); }}>检查关联</button>
+                ? <button type="button" onClick={() => { setRelationshipFocus(false); setSelRel(item.relationshipId!); setSelTable(null); }}>检查关联</button>
                 : item.tableId && <button type="button" onClick={() => selectTable(item.tableId!, true)}>定位表</button>}
             </li>)}
           </ul> : <p>当前检查范围内未发现结构或路径问题。</p>}
@@ -527,6 +552,7 @@ export function ModelView({ onAddTables }: { onAddTables: () => void }) {
           }
           onNodeClick={(_e, node) => selectTable(node.id)}
           onEdgeClick={(_e, edge) => {
+            setRelationshipFocus(false);
             setSelRel(edge.id);
             setSelTable(null);
           }}
@@ -571,7 +597,7 @@ export function ModelView({ onAddTables }: { onAddTables: () => void }) {
         )}
         {model.tables.length > 1 && !model.relationships.length && <div className="model-tip">从一张表的字段拖到另一张表的字段上，就能把两张表连起来；也可以点「自动检测关联」。</div>}
       </div>
-      {rel && <RelPanel rel={rel} onClose={() => setSelRel(null)} />}
+      {rel && <RelPanel rel={rel} focusOnOpen={relationshipFocus} onClose={() => { setSelRel(null); setRelationshipFocus(false); if (relationshipFocus) relationTrigger.current?.focus(); }} />}
       {table && !rel && <TablePanel table={table} onClose={() => setSelTable(null)} />}
     </div>
   );

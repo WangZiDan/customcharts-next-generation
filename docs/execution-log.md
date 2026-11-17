@@ -214,3 +214,9 @@ UI4-10组合：从独立341测试候选rebase到ce7c32b设备预览证据，保�
 ## 2026-11-17 · 数据源列表/详情与筛选上下文
 
 - Dot 自身云端及原生子代理执行；未另外调用 Work/Codex，未购买 Credits。组合全量 CI 372 项；真原生 Chromium 在 1440/1366/375 测试实际 SQLite 探测、结构、创建编辑、筛选和焦点；不改连接密码、后端权限或数据库格式。[实拍](screenshots/2026-11-17/datasource-integration/README.md)。
+
+## 2026-11-17 · 模型关联搜索导航
+
+- Dot 自身云端及内部工程代理执行；未另外委派 Work/Codex，未购买 Credits。复用现有 React/CSS 和 RelPanel，无新增依赖或后端变更。
+- 实际全量 CI 374 通过，原生 Chromium 三尺寸验证。初次完整 JSON 断言发现既有进入编辑器时技术列归一化，逐路径核对 baseline/candidate 后建立稳定参照，未忽略 revision/timestamp；最终导航后全量差异为空。
+- 视觉审查发现手机状态行局部裁切，局部增加结果区高度并加入真实边界检查后重跑。仅归档真实最终 JPG、合成结果 JSON 与说明，不归档原始日志或凭据。[证据](screenshots/2026-11-17/model-relationship/README.md)。本代理未推送远端或部署。
