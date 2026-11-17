@@ -268,3 +268,9 @@ CH-07原生门禁纠错：修复草稿排名查询参数被省略与即时查询
 - 真实SQLite/HTTP与ECharts SVG验证；真实浏览器截图、GitHub/dev由根任务验收，不提前标记。
 
 - 两阶段桑基图：[真实 Chromium 1440/1366/375、3条合65、单边双字段联动和权限](docs/screenshots/2026-11-17/next/sankey/README.md)；组合CI 350项通过。
+
+## UI-F01 · 工作区设计系统与键盘导航
+
+- 逐项评估 11 个工具，隔离实跑 Pro Max 生成设计参考；保留现有 CSS 与 Lucide，不引入运行时依赖。
+- 工作区引入语义密度、图标和焦点样式；Tab 可直达主区，Ctrl+K 搜索支持方向键、Home/End 和 Escape；保持原权限目录、原生链接和中文输入。移动导航触控目标、双主题及 reduced-motion 通过实际浏览器检查。
+- [真实 Chromium 前后与交互证据](docs/screenshots/2026-11-17/ui-foundation/README.md) · [设计系统](UI_DESIGN_SYSTEM.md) · [工具评估](UI_TOOLING_EVALUATION.md)

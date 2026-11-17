@@ -161,3 +161,8 @@ UI4-10组合：从独立341测试候选rebase到ce7c32b设备预览证据，保�
 - 初轮全量发现组件库数量断言33→34需更新，已按真实新增renderer修正，未将失败当通过。保留原EOL、合成夹具旧版备份。
 - 实际本地SQL/HTTP/SVG测试；真实Chromium/远端仍由根任务门禁。
 - Sankey 原候选1a31216冻结347通过，按父任务指示rebase到a9c334c，仅文档尾部冲突并保留双方记录；组合CI350通过，原生浏览器/远端待验收。8853服务未启动。
+
+## 2026-11-17 · UI-F01 工程评估与基础
+
+- 实际执行：Dot 自身云端（包含原生子代理协助各工具研究、隔离 Pro Max、基础 CSS 和可复现浏览器初稿；Dot 本地补测、生产配对测量、Chromium与验收）。没有另发 Work 或 Codex 任务，未购买 Credits，账号用量不可核实。Pro Max 对 Codex 目标生成文件仅在隔离目录进行，不是 Codex 使用记录。
+- 完整 CI 353 通过；真实 Chromium + Fastify/SQLite 三个 CSS 视口对比，通过键盘、主题、密度与无根溢出。截图与验证见 [UI-F01](screenshots/2026-11-17/ui-foundation/README.md)。远端质量门禁单独在 GitHub 记录。

@@ -12,6 +12,8 @@ import { addRecent, catalogEntries, parsePreferences, preferenceKey, reconcilePr
 import "../styles/portal.css";
 import "../next/next-product.css";
 import "../styles/portal-navigation.css";
+import "../styles/ui-foundation.css";
+import { searchFocusIndex } from "./search-keyboard.ts";
 
 const PublicationContext = createContext<{ index: PublicationIndex | null; error: string; refresh(): Promise<void>; recordRecent(id: string): void }>({ index: null, error: "", refresh: async () => {}, recordRecent: () => {} });
 export const usePublications = () => useContext(PublicationContext);
@@ -97,6 +99,7 @@ function AccountPortal() {
   };
   return <PublicationContext.Provider value={{ index, error, refresh, recordRecent }}>
     <div className={`next-shell ${prefs.collapsed ? "nav-collapsed" : ""} ${prefs.compact ? "density-compact" : ""}`}>
+      <a className="workspace-skip-link" href="#workspace-content" inert={mobile && mobileOpen} onClick={e => { e.preventDefault(); document.getElementById("workspace-content")?.focus(); }}>跳到工作区</a>
       {mobileOpen && <button className="next-scrim" aria-label="关闭导航" onClick={closeMobile} />}
       <aside id="global-navigation" ref={side} className={`next-rail ${mobileOpen ? "is-open" : ""}`} inert={mobile && !mobileOpen} aria-label="主导航">
         {mobile && <button className="next-drawer-close" onClick={closeMobile} aria-label="关闭主导航"><X size={18}/></button>}
@@ -118,7 +121,15 @@ function AccountPortal() {
         <header className="next-topbar">
           <button ref={toggle} className="next-mobile-menu" aria-label={mobile ? "打开主导航" : prefs.collapsed ? "展开主导航" : "收起主导航"} aria-controls="global-navigation" aria-expanded={mobile ? mobileOpen : !prefs.collapsed} onClick={() => mobile ? setMobileOpen(true) : setPrefs(old => ({ ...old, collapsed: !old.collapsed }))}><Menu size={20}/></button>
           <div className="next-breadcrumb">工作空间 <ChevronRight size={13}/><strong>{title}</strong></div>
-          <div className="next-global-search" onBlur={e => { if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setSearchOpen(false); }} onKeyDown={e => { if (e.key === 'Escape') { e.stopPropagation(); searchInput.current?.focus(); setSearchOpen(false); } }}>
+          <div className="next-global-search" onBlur={e => { if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setSearchOpen(false); }} onKeyDown={e => {
+            if (e.key === 'Escape') { e.stopPropagation(); searchInput.current?.focus(); setSearchOpen(false); return; }
+            if (!searchOpen || e.nativeEvent.isComposing || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+            const targets = Array.from(e.currentTarget.querySelectorAll<HTMLAnchorElement>('#global-search-results a[href]'));
+            const current = targets.indexOf(document.activeElement as HTMLAnchorElement);
+            if (document.activeElement !== searchInput.current && current < 0) return;
+            const next = searchFocusIndex(e.key, current, targets.length);
+            if (next !== null) { e.preventDefault(); (next === -1 ? searchInput.current : targets[next])?.focus(); }
+          }}>
             <div className="next-search"><Search size={16}/><input ref={searchInput} aria-label="全局搜索已发布看板" aria-controls="global-search-results" aria-expanded={searchOpen} placeholder="搜索看板 / 页面 · Ctrl K" value={query} onFocus={() => setSearchOpen(true)} onChange={e => { setQuery(e.target.value); setSearchOpen(true); }}/></div>
             {searchOpen && <nav id="global-search-results" className="next-search-results" aria-label="搜索结果">
               {!index ? <p>{error ? '目录暂时不可用，请重试。' : '正在加载授权目录…'}</p> : <>{results.slice(0, 20).map(m => <Link key={m.reportId} to={publishedHref(m.reportId, m.startPageId)}>{m.name}<small>{m.pages.length} 页</small></Link>)}{results.length === 0 && <p>没有匹配的已发布看板</p>}</>}
@@ -128,7 +139,7 @@ function AccountPortal() {
             </nav>}
           </div>
         </header>
-        <main className="next-content"><Outlet/></main>
+        <main id="workspace-content" tabIndex={-1} aria-label={title} className="next-content"><Outlet/></main>
       </div>
     </div>
   </PublicationContext.Provider>;
