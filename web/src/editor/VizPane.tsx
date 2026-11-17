@@ -1,5 +1,5 @@
 // 右侧「可视化」面板：选图表类型、把字段放进字段井、排序和前 N 项；另一个页签是格式。
-import { inGalleryGroup, type GalleryGroup } from "./studio-structure.ts";
+import { COMPONENT_TYPES } from "./component-library.ts";
 import { useState } from "react";
 import "../styles/viz-actions.css";
 import type { DragEvent as ReactDragEvent } from "react";
@@ -41,7 +41,6 @@ import { FormatPane } from "./FormatPane.tsx";
 import { DirectRelationshipSelect } from "./DirectRelationshipSelect.tsx";
 import {
   addField,
-  addVisual,
   changeType,
   columnOf,
   getDrag,
@@ -51,34 +50,6 @@ import {
   updateVisual,
   useEditor,
 } from "./store.ts";
-
-const GALLERY: VisualType[] = [
-  "columnClustered",
-  "columnStacked",
-  "column100",
-  "barClustered",
-  "barStacked",
-  "bar100",
-  "line",
-  "area",
-  "areaStacked",
-  "combo",
-  "pie",
-  "donut",
-  "scatter",
-  "funnel",
-  "treemap",
-  "gauge",
-  "card",
-  "multiCard",
-  "table",
-  "matrix",
-  "slicer",
-  "text",
-  "flowCard",
-  "colorCards",
-  "parentChildTable",
-];
 
 const GRAINS: (DateGrain | "raw")[] = [
   "year",
@@ -444,8 +415,6 @@ function SortSection({ visual }: { visual: Visual }) {
 }
 
 export function VizPane() {
-  const [galleryGroup, setGalleryGroup] = useState<GalleryGroup>("all");
-  const [galleryMode, setGalleryMode] = useState<"add" | "change">("change");
   const visual = useEditor(selectedVisual);
   const model = useEditor((s) => s.model);
   const tab = useEditor((s) => s.rightTab);
@@ -455,7 +424,6 @@ export function VizPane() {
     (s) => !!s.selectedLinkId || s.selectedIds.length > 1,
   );
 
-  const action = visual ? galleryMode : "add";
   const selectionCount = useEditor((s) => s.selectedIds.length);
   const selectedLink = useEditor((s) => !!s.selectedLinkId);
   const contextTitle = selectedLink
@@ -500,34 +468,13 @@ export function VizPane() {
         <FormatPane />
       ) : tab === "build" ? (
         <div className="pane-scroll">
-          <div className="viz-gallery-actions" role="group" aria-label="视觉对象操作">
-            <button type="button" aria-pressed={action === "add"} onClick={() => setGalleryMode("add")}>新增视觉对象</button>
-            <button type="button" aria-pressed={action === "change"} disabled={!visual} onClick={() => setGalleryMode("change")}>更改当前类型</button>
-          </div>
-          <p className="viz-gallery-hint" role="status">{action === "add"
-            ? "选择图标新增组件，不会替换当前对象。"
-            : "选择图标更改当前对象；沿用现有字段适配规则。"}</p>
-          <div className="studio-chart-categories" role="group" aria-label="图表用途">
-            {(["all","compare","trend","detail","content"] as const).map(group => <button key={group} type="button" aria-pressed={galleryGroup === group} onClick={() => setGalleryGroup(group)}>{({all:"全部",compare:"比较",trend:"趋势",detail:"明细",content:"内容"})[group]}</button>)}
-          </div>
-          <div className="gallery" role="group" aria-label={action === "add" ? "新增视觉对象类型" : "更改当前视觉对象类型"}>
-            {GALLERY.filter(t => inGalleryGroup(t, galleryGroup)).map((t) => (
-              <button
-                key={t}
-                type="button"
-                className={cx("gallery-item", action === "change" && visual?.type === t && "active")}
-                title={`${action === "add" ? "新增" : "更改为"}${VISUAL_LABELS[t]}`}
-                aria-label={`${action === "add" ? "新增" : "更改为"}${VISUAL_LABELS[t]}`}
-                aria-pressed={action === "change" ? visual?.type === t : undefined}
-                onClick={() => {
-                  if (action === "change" && visual) changeType(visual.id, t);
-                  else addVisual(t);
-                }}
-              >
-                <VisualIcon type={t} />
-              </button>
-            ))}
-          </div>
+          {visual && <label className="component-type-select">
+            更改当前类型
+            <select aria-label="更改当前类型" value={visual.type} onChange={e => changeType(visual.id, e.target.value as VisualType)}>
+              {COMPONENT_TYPES.map(type => <option key={type} value={type}>{VISUAL_LABELS[type]}</option>)}
+            </select>
+            <small>仅更改选中对象，沿用现有字段适配规则。</small>
+          </label>}
           {visual ? (
             <>
               <div className="viz-type-name">当前对象字段 · {VISUAL_LABELS[visual.type]}</div>
@@ -559,7 +506,7 @@ export function VizPane() {
             </>
           ) : (
             <div className="pane-empty">
-              点上面的图标新建一个视觉对象；或者直接把右边「数据」里的字段拖到画布上。
+              从左侧「组件库」添加组件；或者把「选择数据」里的字段拖到画布上。
               <br />
               选中画布上的视觉对象后，这里可以换类型、调整字段。
             </div>

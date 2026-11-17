@@ -4,7 +4,7 @@ import { test } from 'node:test';
 import vm from 'node:vm';
 import { transformWithOxc } from 'vite';
 import * as visuals from '../../shared/visuals.ts';
-import * as studio from '../../web/src/editor/studio-structure.ts';
+import * as library from '../../web/src/editor/component-library.ts';
 import type { VisualType } from '../../shared/types.ts';
 
 const source = readFileSync(new URL('../../web/src/editor/VizPane.tsx', import.meta.url), 'utf8');
@@ -31,7 +31,7 @@ function pane(type?: VisualType, special = false) {
   const exports: any = {};
   vm.runInNewContext(compiled, { exports, require: (name: string) => {
     if (name === 'react') return { useState: (initial: unknown) => { const slot = hookIndex++; if (!(slot in hookState)) hookState[slot] = initial; return [hookState[slot], (value: unknown) => { hookState[slot] = value; }]; } };
-    if (name === './studio-structure.ts') return studio;
+    if (name === './component-library.ts') return library;
     if (name === 'react/jsx-runtime') return { jsx: (type: unknown, props: unknown) => ({ type, props }), jsxs: (type: unknown, props: unknown) => ({ type, props }) };
     if (name === '../../../shared/visuals.ts') return visuals;
     if (name === '../visuals/defaults.ts') return { CARTESIAN: [] };
@@ -51,41 +51,20 @@ function pane(type?: VisualType, special = false) {
   return { render, button, calls };
 }
 
-test('VizPane no selection explicitly adds and disables changing a nonexistent object', () => {
+test('inspector never offers insertion, and no selection keeps page guidance', () => {
   const h = pane();
-  assert.equal(h.button('新增视觉对象').props['aria-pressed'], true);
-  assert.equal(h.button('更改当前类型').props.disabled, true);
-  h.button(`新增${visuals.VISUAL_LABELS.line}`).props.onClick();
-  assert.deepEqual(h.calls, [['add', 'line']]);
+  assert.equal(h.render().some(n => n.type === 'select'), false);
+  assert.equal(h.render().some(n => n.props['aria-label'] === '新增视觉对象类型'), false);
 });
-
-test('VizPane selected object can separately add without converting it, then explicitly change', () => {
-  const h = pane('table');
-  assert.equal(h.button('更改当前类型').props['aria-pressed'], true);
-  h.button('新增视觉对象').props.onClick();
-  const add = h.button(`新增${visuals.VISUAL_LABELS.line}`);
-  assert.equal(add.props['aria-pressed'], undefined, 'add buttons are actions, not selected chart toggles');
-  add.props.onClick();
-  h.button(`新增${visuals.VISUAL_LABELS.card}`).props.onClick();
-  assert.deepEqual(h.calls, [['add', 'line'], ['add', 'card']]);
-  h.button('更改当前类型').props.onClick();
-  h.button(`更改为${visuals.VISUAL_LABELS.line}`).props.onClick();
-  assert.deepEqual(h.calls.at(-1), ['change', 'selected', 'line']);
-});
-
-for (const type of ['flowCard', 'colorCards', 'parentChildTable'] as const) {
-  test(`VizPane preserves ${type} gallery action and existing selected-object path`, () => {
+for (const type of ['table', 'flowCard', 'colorCards', 'parentChildTable'] as const) {
+  test(`inspector changes only the selected ${type} through explicit type control`, () => {
     const h = pane(type);
-    assert.equal(h.button(`更改为${visuals.VISUAL_LABELS[type]}`).props['aria-pressed'], true);
-    h.button(`更改为${visuals.VISUAL_LABELS[type]}`).props.onClick();
-    assert.deepEqual(h.calls, [['change', 'selected', type]]);
-    h.button('新增视觉对象').props.onClick();
-    h.button(`新增${visuals.VISUAL_LABELS[type]}`).props.onClick();
-    assert.deepEqual(h.calls.at(-1), ['add', type]);
+    const select = h.render().find(n => n.type === 'select' && n.props['aria-label'] === '更改当前类型')!;
+    assert.equal(select.props.value, type);
+    select.props.onChange({ target: { value: 'line' } });
+    assert.deepEqual(h.calls, [['change', 'selected', 'line']]);
   });
 }
-
-test('VizPane selected link retains its existing property-only panel', () => {
-  const h = pane(undefined, true);
-  assert.equal(h.render().some((item) => item.props['aria-label'] === '视觉对象操作'), false);
+test('selected link retains property-only inspector', () => {
+  assert.equal(pane(undefined, true).render().some(n => n.type === 'select'), false);
 });

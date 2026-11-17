@@ -74,3 +74,7 @@ After parent execution, inspect images and copy only real synthetic UI captures 
 ## Stage 1 navigation mode
 
 `CC_BROWSER_NAVIGATION_TEST=1 npm run test:browser` uses the existing disposable fixture and real published dashboard. It verifies 1440/1366/375 navigation, optional reader rail, fullscreen, focus, catalog search, and local star/density persistence. It saves one initial dashboard image per viewport. Current task execution stopped before UI assertions at Chromium's restricted socket startup. Run from native desktop terminal; see [exact scope, evidence limits and manual checklist](ui-stage1-navigation.md). This does not supersede the original editor or connection modes.
+
+## Stage 2 designer library mode
+
+`CC_BROWSER_LIBRARY_TEST=1 npm run test:browser` exercises search, keyboard/click insertion via the real library, unchanged selected-object bindings, persisted undo/redo, fresh context and 1440/1366/375 panel access. Default editor mode now inserts its column through the library because the duplicate quick-add toolbar was removed. Python syntax checked; Stage 2 UI execution is pending in the native desktop. See [scope and screenshot instructions](ui-stage2-library.md).

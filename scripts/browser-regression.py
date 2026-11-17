@@ -166,6 +166,81 @@ def navigation_smoke(page, base, evidence, passed):
 
 
 
+def insert_component(page, component):
+    dock = page.get_by_role('complementary', name='组件与图层', exact=True)
+    if not dock.is_visible():
+        page.get_by_role('button', name='组件与图层', exact=True).click()
+    dock.get_by_role('button', name='组件库', exact=True).click()
+    dock.get_by_role('textbox', name='搜索组件', exact=True).fill(component)
+    dock.locator('[data-component-type="' + component + '"]').click()
+
+
+def library_smoke(page, report, saved, evidence, passed):
+    original = report()
+    original_visuals = [v for p in original['doc']['pages'] for v in p['visuals']]
+    before_ids = {v['id'] for v in original_visuals}
+    page.locator('[data-visual="sales_trend"]').click(position={'x': 25, 'y': 15})
+    dock = page.get_by_role('complementary', name='组件与图层', exact=True)
+    expect(dock.locator('[data-component-type]')).to_have_count(25)
+    initial_build = page.get_by_role('group',name='分析工具面板').get_by_role('button',name='构建',exact=True)
+    if initial_build.get_attribute('aria-pressed') != 'true':
+        initial_build.click()
+    expect(page.get_by_label('更改当前类型',exact=True)).to_have_value('line')
+    expect(page.get_by_text('3,000',exact=True).first).to_be_visible()
+    page.screenshot(path=str(evidence/'library-clean-1440.jpg'),type='jpeg',animations='disabled')
+    eligible = {'columnClustered', 'columnStacked', 'column100', 'barClustered', 'barStacked', 'bar100', 'line', 'area', 'areaStacked', 'combo', 'pie', 'donut', 'scatter', 'funnel', 'treemap', 'gauge', 'card', 'multiCard', 'table', 'matrix', 'slicer', 'text', 'flowCard', 'colorCards', 'parentChildTable'}
+    assert set(dock.locator('[data-component-type]').evaluate_all('(els) => els.map(el => el.dataset.componentType)')) == eligible
+    search = dock.get_by_role('textbox', name='搜索组件', exact=True)
+    search.fill('no-such-component')
+    expect(dock.get_by_text('没有匹配的组件。尝试其他名称或分类。', exact=True)).to_be_visible()
+    search.fill('line')
+    expect(dock.locator('[data-component-type]')).to_have_count(1)
+    # Native button activation exercises keyboard insertion, with an existing selected chart.
+    tile = dock.locator('[data-component-type="line"]')
+    tile.focus()
+    tile.press('Enter')
+    saved()
+    added = [v for p in report()['doc']['pages'] for v in p['visuals'] if v['id'] not in before_ids]
+    assert len(added) == 1 and added[0]['type'] == 'line'
+    new = added[0]
+    assert [v for p in report()['doc']['pages'] for v in p['visuals'] if v['id'] in before_ids] == original_visuals
+    expect(page.get_by_label('更改当前类型', exact=True)).to_have_value('line')
+    page.get_by_role('button', name='撤销（Ctrl+Z）', exact=True).click()
+    saved()
+    assert new['id'] not in {v['id'] for p in report()['doc']['pages'] for v in p['visuals']}
+    page.get_by_role('button', name='重做（Ctrl+Y）', exact=True).click()
+    saved()
+    assert new in [v for p in report()['doc']['pages'] for v in p['visuals']]
+    passed('library eligibility, search, keyboard insert, original bindings, persisted undo/redo')
+    for component in ['card', 'table', 'slicer']:
+        insert_component(page, component)
+        saved()
+        expect(page.get_by_label('更改当前类型', exact=True)).to_have_value(component)
+    additions = [v for p in report()['doc']['pages'] for v in p['visuals'] if v['id'] not in before_ids]
+    assert sorted(v['type'] for v in additions) == ['card', 'line', 'slicer', 'table']
+    passed('click inserts real chart, card, table and control drafts without replacing selection')
+    for width, height in [(1440, 900), (1366, 768), (375, 844)]:
+        page.set_viewport_size({'width': width, 'height': height})
+        page.reload()
+        expect(page.get_by_label('看板名称')).to_be_visible()
+        if not dock.is_visible():
+            page.get_by_role('button', name='组件与图层', exact=True).click()
+        expect(dock.get_by_role('textbox', name='搜索组件', exact=True)).to_be_visible()
+        page.screenshot(path=str(evidence / f'library-{width}.jpg'), type='jpeg', animations='disabled')
+        dock.get_by_role('button', name='页面与图层', exact=True).click()
+        expect(dock.get_by_role('textbox', name='查找页面或组件', exact=True)).to_be_visible()
+        page.get_by_role('button', name='组件与图层', exact=True).click()
+        switches = page.get_by_role('group', name='分析工具面板')
+        build = switches.get_by_role('button', name='构建', exact=True)
+        if build.get_attribute('aria-pressed') != 'true':
+            build.click()
+        expect(page.get_by_role('complementary', name='分析工具', exact=True)).to_be_visible()
+        assert page.evaluate('document.documentElement.scrollWidth <= innerWidth + 1'), 'editor root overflow'
+        page.screenshot(path=str(evidence / f'inspector-{width}.jpg'), type='jpeg', animations='disabled')
+        passed(f'{width}px library/layers and inspector access without root overflow')
+    return additions
+
+
 def run():
     chromium = os.environ.get('CC_BROWSER_CHROMIUM') or shutil.which('chromium')
     if not chromium:
@@ -276,6 +351,23 @@ def run():
                             assert not outbound, outbound
                             result['status'] = 'passed'
                             return
+                        if os.environ.get('CC_BROWSER_LIBRARY_TEST') == '1':
+                            phase = 'Stage 2 component library'
+                            login()
+                            additions = library_smoke(page, report, saved, evidence, passed)
+                            ctx.close()
+                            ctx = context()
+                            page = ctx.new_page()
+                            login()
+                            reopened = report()
+                            for item in additions:
+                                assert visual(reopened, item['id']) == item
+                                expect(page.locator('[data-visual="' + item['id'] + '"]')).to_be_visible()
+                            passed('fresh authenticated context reopens persisted library components and layout')
+                            assert not errors, errors
+                            assert not outbound, outbound
+                            result['status'] = 'passed'
+                            return
                         phase = 'login and chart edit'
                         login()
                         original = report()
@@ -292,7 +384,7 @@ def run():
                         passed('repeated chart edits persist the final description')
 
                         phase = 'create chart and keyboard layout'
-                        page.get_by_role('button', name='新建视觉对象', exact=True).click()
+                        insert_component(page, 'columnClustered')
                         saved()
                         after = report()
                         before_ids = {v['id'] for p in original['doc']['pages'] for v in p['visuals']}

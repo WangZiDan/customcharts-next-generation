@@ -42,10 +42,8 @@ import {
   Send,
   Sheet,
   Trash2,
-  Type,
   Undo2,
   Workflow,
-  Palette,
 } from "lucide-react";
 import type { LinkDef, Visual } from "../../../shared/types.ts";
 import { api } from "../api.ts";
@@ -86,6 +84,7 @@ import { CanvasMenu } from "./CanvasMenu.tsx";
 import { paintedFormat, withoutMissingFields } from "./actions.ts";
 import { FiltersPane } from "./FiltersPane.tsx";
 import { DataView, GetDataDialog } from "./GetData.tsx";
+import { ComponentLibrary } from "./ComponentLibrary.tsx";
 import { VizPane } from "./VizPane.tsx";
 import {
   addField,
@@ -587,10 +586,12 @@ function ReportView() {
   const set = useEditor((s) => s.set);
   const [dock, setDock] = useState<"data" | "build" | "format" | null>(() => typeof window !== "undefined" && window.innerWidth <= 620 ? null : "data");
   const [outline, setOutline] = useState(() => typeof window === "undefined" || window.innerWidth > 1180);
+  const [leftTab, setLeftTab] = useState<"library" | "outline">("library");
   const inspectorTab = useEditor(s => s.rightTab);
   useEffect(() => { setDock(mode => mode === "build" || mode === "format" ? inspectorTab : mode); }, [inspectorTab]);
   const setDockMode = (next: "data" | "build" | "format") => {
     setDock(next);
+    if (window.innerWidth <= 900) setOutline(false);
     if (next !== "data") set({ rightTab: next });
   };
   const [zoom, setZoom] = useState<number | "fit">("fit");
@@ -770,42 +771,17 @@ function ReportView() {
 
   return (
     <div className="report-view studio-report">
-      {outline && <StudioOutline />}
+      <aside className="studio-library-dock" hidden={!outline} aria-label="组件与图层">
+        <div className="studio-library-tabs" role="group" aria-label="组件与图层切换">
+          <button type="button" aria-pressed={leftTab === "library"} onClick={() => setLeftTab("library")}>组件库</button>
+          <button type="button" aria-pressed={leftTab === "outline"} onClick={() => setLeftTab("outline")}>页面与图层</button>
+        </div>
+        <div className="studio-library-body" hidden={leftTab !== "library"}><ComponentLibrary onInsert={type => { addVisual(type); setDockMode("build"); }}/></div>
+        <div className="studio-library-body" hidden={leftTab !== "outline"}><StudioOutline /></div>
+      </aside>
       <div className="report-main">
         <div className="ribbon">
-          <Button
-            size="sm"
-            variant="ghost"
-            icon={<ChartColumn size={15} />}
-            onClick={() => addVisual("columnClustered")}
-          >
-            新建视觉对象
-          </Button>
-          <Button
-            size="sm"
-            variant="ghost"
-            icon={<Type size={15} />}
-            onClick={() => addVisual("text")}
-          >
-            文本框
-          </Button>
-          <Button
-            size="sm"
-            variant="ghost"
-            icon={<Workflow size={15} />}
-            onClick={() => addVisual("flowCard")}
-            title="画流程用的卡片：双击写字，从四边的小圆点拉线"
-          >
-            流程卡片
-          </Button>
-          <Button
-            size="sm"
-            variant="ghost"
-            icon={<Palette size={15} />}
-            onClick={() => addVisual("colorCards")}
-          >
-            颜色卡片
-          </Button>
+          <button type="button" className="studio-compact-toggle" aria-expanded={outline} onClick={() => { setOutline(v => !v); if (window.innerWidth <= 900) setDock(null); }}>组件与图层</button>
           <span className="ribbon-sep" />
           <Dropdown
             trigger={({ onClick }) => (
@@ -850,7 +826,6 @@ function ReportView() {
             <Trash2 size={15} />
           </IconButton>
           <span className="grow" />
-          <button type="button" className="studio-compact-toggle" aria-pressed={outline} onClick={() => setOutline(v => !v)}>图层</button>
           <IconButton
             label="筛选器"
             active={showFilters}

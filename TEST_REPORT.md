@@ -109,3 +109,14 @@
 `npm run ci` 通过：259 tests，0 failed/skipped，lint/typecheck/build/runtime 通过。新增偏好/catalog 与成功阅读记录回归。实际 Chromium 在首个 UI assertion 之前因 socket 权限退出，**不是浏览器通过**。新增 `CC_BROWSER_NAVIGATION_TEST=1` 隔离合成验收模式，1440/1366/375 与截图待父任务执行；见 [详细记录](docs/ui-stage1-navigation.md)。
 
 - UI 阶段一整合验证：259 项常规测试通过；真实 Chromium 下导航专项 5 组通过（1440／1366／375px、折叠、目录与筛选、全屏、收藏持久化及搜索）。[前后与交互截图](docs/screenshots/2026-11-17/next/ui-stage1-navigation/README.md)。权限目录和失效偏好由单元回归覆盖；未宣称全部人工专项或移动画布自动重排。
+
+## Stage 2 · 设计器 / 组件库本地验证
+
+- 起点：干净 64baeaa75aacc8cf69c278a7a9d5322aedd3934b，tree c71f940ee32ca6c1d2d3234b57a77e9f43866daa；现有 ai/continuous-optimization。
+- npm run ci 退出 0：ESLint、server/web 类型检查、Vite 构建、本地 261 测试通过（0 失败/跳过）、真实本机 HTTP/SQLite 就绪及构建资源/API 检查。执行日志 /tmp/customcharts-stage2-ci.log 未提交。未运行外库门禁。
+- 新增 component-library.test.ts 验证类别/搜索/现有渲染器、实际组件点击调用真实 store、新对象与既有字段隔离、撤销/重做和序列化；viz-actions.test.ts 验证选中对象类型与连线属性路径。
+- Python AST 检查 browser-regression.py 通过；新增 CC_BROWSER_LIBRARY_TEST=1 的真实浏览器流程及 1440/1366/375 截图计划，默认模式改用组件库新增柱图。本任务没有启动 Chromium，没有实际 Stage 2 UI 截图，不借用 Stage 1 证据。
+- [完整文件范围、检查边界与父任务复现步骤](docs/ui-stage2-library.md)。浏览器手动字段拖放、真实绑定后渲染、暗色与移动使用性待父任务实测。
+- node scripts/check-tracked-files.mjs：308 个跟踪文件通过；git -c core.whitespace=cr-at-eol diff --cached --check 通过，保留现有 TSX CRLF 行尾。
+
+- UI 阶段二：261 常规测试；真实 Chromium 组件库 6 组、原编辑流程 7 项通过。测试覆盖插入而不替换现有绑定、重做/撤销、重开持久化和 1440／1366／375px 面板；[截图](docs/screenshots/2026-11-17/next/ui-stage2-library/README.md)。不算新渲染器/拖拽入库验收。
