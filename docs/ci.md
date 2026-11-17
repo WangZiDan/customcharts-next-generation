@@ -40,3 +40,7 @@ npm run audit:dependencies
 - 工作流 YAML 解析、三种触发、只读权限及完整 SHA 固定检查通过。
 
 这些是本地检查，不是 GitHub 已运行记录。首次推送后仍须确认这两个远程检查在对应提交上实际通过；目前未推送或部署。
+
+## 显式浏览器回归（不加入托管 CI）
+
+`npm run test:browser` 使用本机 Python Playwright、系统 Chromium 和隔离合成制造数据，详见 [P1-02 运行与验收状态](browser-regression.md)。这是单独的 opt-in 检查，不包含在 `npm run ci` 中；当前独立 Codex 环境在 Chromium 进程 socket 处受阻，不能把已有 CI 通过视为浏览器验收通过。

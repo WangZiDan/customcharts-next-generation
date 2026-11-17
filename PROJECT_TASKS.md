@@ -8,3 +8,5 @@
 - [x] 实际 SQLite、MySQL 8.4.10、PostgreSQL 17.11，均在隔离测试数据上。
 - [ ] 实际 SQL Server：本机无可用实例与 Docker，保留可重跑门禁。未标记为通过。
 - [ ] 商业部署的生产数据、目标浏览器/真机、压力和安全准入，不在本次选型宣称范围。
+
+- [ ] P1-02 核心浏览器回归：已在独立 Codex 任务中实现 opt-in Chromium harness；本环境 Chromium 本地进程 socket 被拒绝，浏览器断言尚未执行，不标记验收通过。详见 [运行、覆盖范围与失败证据](docs/browser-regression.md)。父任务 Dot 负责复核与发布；未调用 Work，未购买 Credits，未核实账号用量数字。

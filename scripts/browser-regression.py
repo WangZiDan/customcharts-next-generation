@@ -1,0 +1,225 @@
+"""Opt-in real Chromium regression; all mutations use UI against an owned fixture."""
+import json
+from importlib.metadata import version
+import os
+from pathlib import Path
+import shutil
+import socket
+import subprocess
+import tempfile
+import time
+import traceback
+from urllib.request import build_opener, ProxyHandler
+from urllib.parse import urlsplit
+
+from playwright.sync_api import sync_playwright, expect
+
+ROOT = Path(__file__).resolve().parents[1]
+REPORT = '/api/reports/r_manufacturing_review'
+EDITOR = '/edit/r_manufacturing_review'
+
+
+def run():
+    chromium = os.environ.get('CC_BROWSER_CHROMIUM') or shutil.which('chromium')
+    if not chromium:
+        raise RuntimeError('System Chromium required; set CC_BROWSER_CHROMIUM. No browser is downloaded.')
+    if not (ROOT / 'web/dist/index.html').exists():
+        raise RuntimeError('Run npm run build first.')
+    evidence = Path(tempfile.mkdtemp(prefix='customcharts-browser-evidence-'))
+    result = {'checks': [], 'status': 'failed', 'synthetic': True, 'playwright': version('playwright')}
+    phase = 'fixture startup'
+    process = None
+    # Never inherit a platform store, external DB configuration, or dedicated DB test flag.
+    env = {k: v for k, v in os.environ.items()
+           if not k.startswith(('CC_', 'CUSTOMCHARTS_TEST_'))}
+    try:
+        with tempfile.TemporaryDirectory(prefix='customcharts-browser-fixture-') as fixture:
+            subprocess.run(['node', '--disable-warning=ExperimentalWarning',
+                            'scripts/seed-manufacturing-review.ts', fixture],
+                           cwd=ROOT, env=env, check=True, stdout=subprocess.DEVNULL,
+                           stderr=subprocess.PIPE, timeout=90)
+            with socket.socket() as sock:
+                sock.bind(('127.0.0.1', 0))
+                port = sock.getsockname()[1]
+            base = f'http://127.0.0.1:{port}'
+            env.update(CC_HOST='127.0.0.1', CC_PORT=str(port),
+                       CC_DATA_DIR=f'{fixture}/data', CC_EXTERNAL_SQLITE_DIR=f'{fixture}/external',
+                       CC_LOG_LEVEL='silent', CC_SESSION_COOKIE_NAME='cc_session_browserqa')
+            process = subprocess.Popen(['node', '--disable-warning=ExperimentalWarning',
+                                        'server/src/index.ts'], cwd=ROOT, env=env,
+                                       stdout=subprocess.DEVNULL, stderr=subprocess.PIPE)
+            try:
+                opener = build_opener(ProxyHandler({}))
+                for _ in range(100):
+                    if process.poll() is not None:
+                        raise RuntimeError('Owned backend exited before readiness: ' + process.stderr.read().decode())
+                    try:
+                        with opener.open(base + '/api/health/ready', timeout=1) as response:
+                            if json.load(response)['status'] == 'ready':
+                                break
+                    except OSError:
+                        time.sleep(.1)
+                else:
+                    raise RuntimeError('Owned backend readiness timeout')
+                with sync_playwright() as pw:
+                    phase = 'Chromium launch'
+                    browser = pw.chromium.launch(executable_path=chromium, headless=True,
+                                                 args=['--no-sandbox'])
+                    result['chromium'] = browser.version
+                    errors, outbound = [], []
+
+                    def context():
+                        ctx = browser.new_context(viewport={'width': 1440, 'height': 1000},
+                                                  service_workers='block')
+                        def guard(route):
+                            url = urlsplit(route.request.url)
+                            if f'{url.scheme}://{url.netloc}' != base:
+                                outbound.append(route.request.url)
+                                route.abort()
+                            else:
+                                route.continue_()
+                        ctx.route('**/*', guard)
+                        ctx.on('page', lambda page: page.on('pageerror', lambda error: errors.append(str(error))))
+                        return ctx
+
+                    ctx = context()
+                    page = ctx.new_page()
+                    page.set_default_timeout(10000)
+
+                    def login():
+                        page.goto(base + EDITOR)
+                        page.locator('input[name=username]').fill('manufacturing_admin')
+                        page.locator('input[name=password]').fill('SyntheticAdmin2026!')
+                        page.get_by_role('button', name='登录', exact=True).click()
+                        expect(page.get_by_label('看板名称')).to_be_visible()
+
+                    def report():
+                        response = ctx.request.get(base + REPORT)
+                        assert response.ok, f'report read returned {response.status}'
+                        return response.json()
+
+                    def saved():
+                        expect(page.locator('.save-state')).to_have_text('已保存', timeout=15000)
+
+                    def visual(doc, ident):
+                        return next(v for p in doc['doc']['pages'] for v in p['visuals'] if v['id'] == ident)
+
+                    def passed(name):
+                        result['checks'].append(name)
+                        print('PASS:', name, flush=True)
+
+                    try:
+                        phase = 'login and chart edit'
+                        login()
+                        original = report()
+                        chart = page.locator('[data-visual="sales_trend"]')
+                        expect(chart).to_be_visible()
+                        chart.click(position={'x': 25, 'y': 15})
+                        page.get_by_role('group', name='分析工具面板').get_by_role('button', name='样式', exact=True).click()
+                        description = page.get_by_label('图表说明')
+                        description.fill('QA intermediate')
+                        description.fill('QA persisted synthetic monthly sales')
+                        saved()
+                        assert visual(report(), 'sales_trend')['description'] == 'QA persisted synthetic monthly sales'
+                        passed('repeated chart edits persist the final description')
+
+                        phase = 'create chart and keyboard layout'
+                        page.get_by_role('button', name='新建视觉对象', exact=True).click()
+                        saved()
+                        after = report()
+                        before_ids = {v['id'] for p in original['doc']['pages'] for v in p['visuals']}
+                        added = [v for p in after['doc']['pages'] for v in p['visuals'] if v['id'] not in before_ids]
+                        assert len(added) == 1 and added[0]['type'] == 'columnClustered'
+                        new = added[0]
+                        # Blur toolbar focus without selecting another chart.
+                        page.locator('[data-visual="' + new['id'] + '"]').click(position={'x': 20, 'y': 15})
+                        page.keyboard.press('ArrowRight')
+                        page.keyboard.press('ArrowRight')
+                        page.keyboard.press('ArrowDown')
+                        saved()
+                        moved = visual(report(), new['id'])
+                        assert (moved['x'], moved['y']) == (new['x'] + 8, new['y'] + 4), (new, moved)
+                        passed('new column chart created once; repeated keyboard movement persisted')
+
+                        phase = 'interrupted save and recovery'
+                        def interrupt(route):
+                            if route.request.method == 'PUT':
+                                route.abort('failed')
+                            else:
+                                route.fallback()
+                        page.route(base + REPORT, interrupt)
+                        name = page.get_by_label('看板名称')
+                        name.fill('QA interrupted draft')
+                        name.press('Enter')
+                        expect(page.locator('.save-state')).to_have_text('保存失败', timeout=15000)
+                        assert report()['name'] == original['name']
+                        page.unroute(base + REPORT, interrupt)
+                        name.fill('QA recovered dashboard')
+                        name.press('Enter')
+                        saved()
+                        assert report()['name'] == 'QA recovered dashboard'
+                        passed('interrupted save reports failure; subsequent edit recovers without reload')
+
+                        phase = 'model metadata edit'
+                        page.get_by_title('模型视图', exact=True).click()
+                        page.get_by_role('button', name='选择并定位 产品，main.products', exact=True).click()
+                        table_label = page.get_by_placeholder('products', exact=True)
+                        table_label.fill('QA 产品模型')
+                        table_label.press('Enter')
+                        saved()
+                        assert next(t for t in report()['model']['tables'] if t['id'] == 'products')['label'] == 'QA 产品模型'
+                        passed('model table display name edited and persisted')
+
+                        phase = 'fresh context reopen and narrow viewport'
+                        ctx.close()
+                        ctx = context()
+                        page = ctx.new_page()
+                        login()
+                        expect(page.get_by_label('看板名称')).to_have_value('QA recovered dashboard')
+                        reopened = report()
+                        assert visual(reopened, 'sales_trend')['description'] == 'QA persisted synthetic monthly sales'
+                        assert (visual(reopened, new['id'])['x'], visual(reopened, new['id'])['y']) == (moved['x'], moved['y'])
+                        assert next(t for t in reopened['model']['tables'] if t['id'] == 'products')['label'] == 'QA 产品模型'
+                        passed('fresh authenticated browser context reopens saved chart, layout, model and name')
+                        page.set_viewport_size({'width': 390, 'height': 844})
+                        page.reload()
+                        expect(page.get_by_label('看板名称')).to_be_visible()
+                        switches = page.get_by_role('group', name='分析工具面板')
+                        switches.get_by_role('button', name='样式', exact=True).click()
+                        expect(page.get_by_role('complementary', name='分析工具', exact=True)).to_be_visible()
+                        switches.get_by_role('button', name='样式', exact=True).click()
+                        expect(page.get_by_role('complementary', name='分析工具', exact=True)).to_be_hidden()
+                        assert page.evaluate('document.documentElement.scrollWidth <= innerWidth + 1'), 'narrow editor overflows viewport'
+                        passed('390px editor fits viewport and inspector opens/closes')
+                        assert not errors, errors
+                        assert not outbound, outbound
+                        passed('no uncaught page errors or non-loopback browser requests')
+                        result['status'] = 'passed'
+                    except Exception:
+                        result.update(phase=phase, error=traceback.format_exc(), page_errors=errors,
+                                      blocked_requests=outbound)
+                        # Only disposable synthetic UI; never cookies, storage state, headers or DB files.
+                        page.screenshot(path=str(evidence / 'failure.png'), full_page=True)
+                        (evidence / 'failure.txt').write_text(page.locator('body').inner_text())
+                        raise
+                    finally:
+                        browser.close()
+            finally:
+                if process.poll() is None:
+                    process.terminate()
+                    try:
+                        process.wait(timeout=5)
+                    except subprocess.TimeoutExpired:
+                        process.kill()
+                        process.wait()
+    except Exception:
+        result.setdefault('error', traceback.format_exc())
+        raise
+    finally:
+        result.setdefault('phase', phase)
+        (evidence / 'result.json').write_text(json.dumps(result, ensure_ascii=False, indent=2))
+        print(f'Evidence (outside git): {evidence}', flush=True)
+
+
+if __name__ == '__main__':
+    run()

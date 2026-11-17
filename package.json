@@ -18,6 +18,7 @@
     "seed": "node --disable-warning=ExperimentalWarning scripts/seed-datasources.ts && node --disable-warning=ExperimentalWarning scripts/seed-sample-report.ts",
     "lint": "eslint . --max-warnings=0",
     "test:ci": "node scripts/test-ci.mjs",
+    "test:browser": "python3 scripts/browser-regression.py",
     "verify:runtime": "node scripts/verify-runtime.mjs",
     "audit:dependencies": "npm audit --audit-level=high",
     "ci": "npm run lint && npm run build && npm run test:ci && npm run verify:runtime"
