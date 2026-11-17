@@ -10,22 +10,23 @@ import { seedManufacturingDb } from './seed-manufacturing-db.ts';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const [fixtureArg, ...extraArgs] = process.argv.slice(2);
-assert.equal(extraArgs.length, 0, 'Use --drillthrough, --heatmap, --trend, --buttons, --dialogs, --excel, --library-drag, --mobile-reader, --library-prefs, --visual-lock, --style-templates, --bubble, or one empty fixture directory');
+assert.equal(extraArgs.length, 0, 'Use --drillthrough, --heatmap, --trend, --buttons, --dialogs, --excel, --library-drag, --mobile-reader, --library-prefs, --visual-lock, --style-templates, --bubble, --pdf, or one empty fixture directory');
 const drillthrough = fixtureArg === '--drillthrough';
 const trend = fixtureArg === '--trend';
 const bubble = fixtureArg === '--bubble';
+const pdf = fixtureArg === '--pdf';
 const styleTemplates = fixtureArg === '--style-templates';
 const visualLock = fixtureArg === '--visual-lock';
 const libraryPrefs = fixtureArg === '--library-prefs' || styleTemplates;
 const mobileReader = fixtureArg === '--mobile-reader';
 const libraryDrag = fixtureArg === '--library-drag';
-const excel = fixtureArg === '--excel' || libraryDrag || mobileReader || libraryPrefs || visualLock;
+const excel = fixtureArg === '--excel' || libraryDrag || mobileReader || libraryPrefs || visualLock || pdf;
 const dialogs = fixtureArg === '--dialogs';
 const buttons = fixtureArg === '--buttons' || dialogs || excel;
 const heatmap = fixtureArg === '--heatmap';
 assert.ok(!fixtureArg?.startsWith('--') || drillthrough || heatmap || trend || bubble || buttons, 'Unknown synthetic review option');
 const explicit = !drillthrough && !heatmap && !trend && !bubble && !buttons && fixtureArg ? resolve(fixtureArg) : null;
-const fixture = explicit ?? join(root, '.tmp', bubble ? 'bubble-review' : styleTemplates ? 'style-templates-review' : visualLock ? 'visual-lock-review' : libraryPrefs ? 'library-prefs-review' : mobileReader ? 'mobile-reader-review' : libraryDrag ? 'library-drag-review' : excel ? 'excel-review' : dialogs ? 'dialog-review' : buttons ? 'button-review' : trend ? 'trend-review' : heatmap ? 'heatmap-review' : drillthrough ? 'drillthrough-review' : 'manufacturing-review');
+const fixture = explicit ?? join(root, '.tmp', pdf ? 'pdf-review' : bubble ? 'bubble-review' : styleTemplates ? 'style-templates-review' : visualLock ? 'visual-lock-review' : libraryPrefs ? 'library-prefs-review' : mobileReader ? 'mobile-reader-review' : libraryDrag ? 'library-drag-review' : excel ? 'excel-review' : dialogs ? 'dialog-review' : buttons ? 'button-review' : trend ? 'trend-review' : heatmap ? 'heatmap-review' : drillthrough ? 'drillthrough-review' : 'manufacturing-review');
 if (explicit) {
   assert.ok(existsSync(explicit) && lstatSync(explicit).isDirectory() && !lstatSync(explicit).isSymbolicLink(), 'Explicit fixture must be an existing real directory');
   assert.equal(readdirSync(explicit).length, 0, 'Explicit fixture must be empty');
@@ -52,7 +53,7 @@ for (const dir of [data,external]) {
 const database = join(external,'manufacturing-v2.sqlite');
 if (!existsSync(database)) seedManufacturingDb(database);
 const edition = root.endsWith('customcharts-next-generation') ? 'b' : 'a';
-const port = bubble ? 8817 : styleTemplates ? 8815 : visualLock ? 8813 : libraryPrefs ? 8811 : mobileReader ? 8809 : libraryDrag ? 8807 : excel ? 8806 : dialogs ? 8805 : buttons ? 8804 : trend ? 8803 : heatmap ? 8802 : drillthrough ? 8801 : edition === 'b' ? 8800 : 8799;
+const port = pdf ? 8818 : bubble ? 8817 : styleTemplates ? 8815 : visualLock ? 8813 : libraryPrefs ? 8811 : mobileReader ? 8809 : libraryDrag ? 8807 : excel ? 8806 : dialogs ? 8805 : buttons ? 8804 : trend ? 8803 : heatmap ? 8802 : drillthrough ? 8801 : edition === 'b' ? 8800 : 8799;
 process.env.CC_DATA_DIR=data; process.env.CC_EXTERNAL_SQLITE_DIR=external; process.env.CC_PORT=String(port); process.env.CC_HOST='127.0.0.1';
 const env = join(fixture,'.env');
 assert.ok(!existsSync(env)||!lstatSync(env).isSymbolicLink());
@@ -192,8 +193,12 @@ if (excel) {
     );
   }
 }
+if (pdf) {
+  for (const pageId of ['button_source','button_target']) doc.pages.find(p=>p.id===pageId)!.visuals.push(visual(`pdf_${pageId}`,'actionButton','',920,110,320,64,{}, {buttonAction:{kind:'exportPdf',label:'导出授权整份 PDF（已保存筛选）',icon:'none'}}));
+}
 const credentials=[{username:'manufacturing_admin',password:'SyntheticAdmin2026!',displayName:'合成验收管理员',role:'editor' as const},{username:'manufacturing_viewer',password:'SyntheticViewer2026!',displayName:'合成验收查看者',role:'viewer' as const},{username:'manufacturing_department',password:'SyntheticDept2026!',displayName:'事业部 1 验收查看者',role:'viewer' as const}];
 if (libraryPrefs) credentials.push({username:'manufacturing_editor_two',password:'SyntheticEditorTwo2026!',displayName:'合成验收第二编辑员',role:'editor'});
+if (pdf) credentials.push({username:'manufacturing_pdf_scoped',password:'SyntheticPdfScoped2026!',displayName:'合成PDF范围验收',role:'viewer'});
 const users=credentials.map(({password,...u})=>{const old=store.getUserByName(u.username); if(old){store.updateUser(old.id,{...u,disabled:false,passwordHash:hashPassword(password)});store.deleteUserSessions(old.id);return store.getUser(old.id)!;}return store.createUser({...u,passwordHash:hashPassword(password)});});
 const menu={name:'制造企业经营分析 · 合成验收',startPageId:'sales',order:0};
 const rev=(store.getReport(reportId)?.rev??0)+1;
@@ -202,6 +207,7 @@ access.saveGroup({id:'g_manufacturing_all',name:'合成验收 · 全部经营数
 access.saveGroup({id:'g_manufacturing_dept',name:'合成验收 · 事业部 1',userIds:[users[2]!.id],homeReportId:reportId});
 access.savePolicy({reportId,revision:access.policy(reportId)?.revision??0,enabled:true,grants:[
 ...(libraryPrefs ? [{id:'grant_editor_two',subject:'user' as const,subjectId:users[3]!.id,actions:['view','design','export'] as ('view'|'design'|'export')[],pageIds:null,visualIds:null,hiddenBlockIds:[],deniedFields:[],filters:[]}] : []),
+...(pdf ? [{id:'grant_pdf_scope',subject:'user' as const,subjectId:users[3]!.id,actions:['view','export'] as ('view'|'export')[],pageIds:['button_source'],visualIds:null,hiddenBlockIds:[],deniedFields:[],filters:[{id:'pdf_dept',field:{table:'sales_orders',column:'department_id'},op:'eq' as const,values:[1]}]}] : []),
 {id:'grant_all',subject:'group',subjectId:'g_manufacturing_all',actions:['view','export'],pageIds:null,visualIds:null,hiddenBlockIds:[],deniedFields:[],filters:[]},
 {id:'grant_dept',subject:'group',subjectId:'g_manufacturing_dept',actions:['view'],pageIds:bubble ? ['sales','bubble_review'] : buttons ? ['sales','button_source'] : ['sales'],visualIds:null,hiddenBlockIds:[],deniedFields:[],filters:[{id:'department_scope',field:{table:'sales_orders',column:'department_id'},op:'in',values:[1]}]},
 ]});
@@ -219,8 +225,9 @@ for(const [i,credential] of credentials.entries()){
  const login=await app.inject({method:'POST',url:'/api/auth/login',payload:credential}); assert.equal(login.statusCode,200,login.body);
  const token=login.cookies.find(c=>c.name==='cc_session')!; assert.ok(token); const cookies={cc_session:token.value};
  const publication=await app.inject({method:'GET',url:`/api/reports/${reportId}/published`,cookies});assert.equal(publication.statusCode,200,publication.body);
- if (i===3) { const design=await app.inject({method:'GET',url:`/api/reports/${reportId}`,cookies}); assert.equal(design.statusCode,200,design.body); }
+ if (i===3 && libraryPrefs) { const design=await app.inject({method:'GET',url:`/api/reports/${reportId}`,cookies}); assert.equal(design.statusCode,200,design.body); }
  const query=async(pageId:string,visualId:string,more:object={})=>{const r=await app.inject({method:'POST',url:'/api/query',cookies,payload:{reportId,mode:'published',pageId,visualId,...more}});assert.equal(r.statusCode,200,`${visualId}: ${r.body}`);return r.json().main.rows as unknown[][];};
+ if (pdf && i===3) { assert.equal(publication.json().doc.pages.length,1); assert.ok(publication.json().exportContext); assert.equal((await query('button_source','excel_source_table')).length,991); continue; }
  if (bubble) {
    const rows = await query('bubble_review', 'sales_bubble');
    const control = await driver.query(`SELECT d.name,COUNT(DISTINCT s.id),SUM(i.net_cents),SUM(i.quantity) FROM sales_orders s JOIN sales_order_items i ON i.order_id=s.id LEFT JOIN departments d ON d.id=s.department_id ${i===2 ? 'WHERE s.department_id=1' : ''} GROUP BY d.name ORDER BY d.name IS NULL,d.name`);

@@ -94,6 +94,7 @@ export interface CanvasContext {
 import { mobileLayout } from "./mobile-layout.ts";
 
 interface Props {
+  exportContext?: string;
   compactReading?: boolean;
   mode: "draft" | "published";
   reportId: string;
@@ -225,6 +226,7 @@ export function ReportCanvas({
   bare = false,
   filterBar = false,
   compactReading = false,
+  exportContext,
 }: Props) {
   const theme = useMemo(() => themeOf(themeDef), [themeDef]);
   const wrap = useRef<HTMLDivElement>(null);
@@ -344,6 +346,7 @@ export function ReportCanvas({
     const host: VisualHost = {
       mode,
       reportId,
+      exportContext,
       pageId: page.id,
       pageIds,
       exportTable: (id) => latestVisuals.current.find(v => v.id === id && v.type === "table"),
@@ -519,6 +522,7 @@ export function ReportCanvas({
     slicerKey,
     drills,
     hasGoto,
+    exportContext,
   ]);
 
   const toPage = (clientX: number, clientY: number) => {

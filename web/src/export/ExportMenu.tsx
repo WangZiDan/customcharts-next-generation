@@ -1,5 +1,5 @@
 // 「导出」菜单：当前页导出图片，整份报表导出 PDF。编辑器和只读查看页共用。
-import { useRef, useState, type MouseEvent, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type MouseEvent, type ReactNode } from 'react';
 import { Download, FileImage, FileText } from 'lucide-react';
 import type { ModelDoc, Page, ReportDoc } from '../../../shared/types.ts';
 import { Dropdown, IconButton, MenuItem, toast } from '../ui.tsx';
@@ -17,6 +17,8 @@ interface Props {
 }
 
 export function ExportMenu({ mode, reportId, name, model, doc, page, before, renderTrigger }: Props) {
+  const alive=useRef(true), latestReport=useRef(reportId);latestReport.current=reportId;
+  useEffect(()=>{alive.current=true;return()=>{alive.current=false;};},[]);
   const [busy, setBusy] = useState('');
   const running = useRef(false);
 
@@ -66,7 +68,11 @@ export function ExportMenu({ mode, reportId, name, model, doc, page, before, ren
               disabled={!!busy || !doc.pages.length}
               onClick={() => {
                 close();
-                void run('正在导出 PDF…', (m) => m.exportReportPdf(src, (done, total) => setBusy(done < total ? `正在导出第 ${done + 1} / ${total} 页…` : '正在生成 PDF…')));
+                void run('正在导出 PDF…', async (m) => {
+                  const progress=(done:number,total:number)=>setBusy(done < total ? `正在导出第 ${done + 1} / ${total} 页…` : '正在生成 PDF…');
+                  if (mode === 'published') await (await import('./button-pdf.ts')).exportPublishedPdf(reportId,()=>alive.current && latestReport.current===reportId,undefined,progress);
+                  else await m.exportReportPdf(src,progress);
+                });
               }}
             >
               整份 PDF（按已保存筛选）

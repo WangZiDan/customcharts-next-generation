@@ -281,7 +281,8 @@ export interface ExcelButtonAction extends ButtonAppearance {
   kind: "exportExcel";
   targetVisualId: string;
 }
-export type ButtonAction = NavigateButtonAction | DialogButtonAction | ExcelButtonAction;
+export interface PdfButtonAction extends ButtonAppearance { kind: "exportPdf" }
+export type ButtonAction = NavigateButtonAction | DialogButtonAction | ExcelButtonAction | PdfButtonAction;
 
 export interface Visual {
   /** Designer-only position/size guard; not an access permission. Missing means unlocked. */
@@ -403,6 +404,8 @@ export interface ReportFull {
 
 /** 查看者拿到的已发布版本 */
 export interface PublishedReport {
+  /** Opaque session-bound export authority fingerprint, never grants access. */
+  exportContext?: string;
   publicationMenu?: import("./publications.ts").PublicationMenuOptions;
   permissions?: import("./access.ts").BoardAction[];
   id: string;
@@ -458,6 +461,8 @@ export interface VisualData {
 }
 
 export interface QueryRequest {
+  /** Optional opaque authority binding for guarded PDF queries; never grants access. */
+  exportContext?: string;
   reportId: string;
   mode: "draft" | "published";
   pageId: string;

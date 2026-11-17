@@ -28,6 +28,7 @@ import {
   newId,
   newToken,
   sha256,
+  exportContextMac,
   verifyPassword,
 } from "./crypto.ts";
 import { parseConnString, readEnvVar, resolveConn } from "./db/connstring.ts";
@@ -906,6 +907,10 @@ export function registerRoutes(
       model: scopedModel(r.published!.model, a),
     };
   };
+  const exportFingerprint = (req: FastifyRequest, u: StoredUser, r: StoredReport, access: EffectiveAccess) =>
+    exportContextMac(JSON.stringify([
+      "pdf-export-v1",sha256(req.cookies[COOKIE]!),u.id,u.role,r.id,r.publishedRev,r.publishedAt,publishedDatasource(r),access,
+    ]));
   const isDirty = (r: StoredReport) =>
     !!r.published && r.publishedRev !== r.rev;
   registerRecordRoutes(app, {
@@ -1418,6 +1423,8 @@ export function registerRoutes(
         doc: safe.doc,
         publishedAt: r.publishedAt,
         allowExport: safe.access.actions.includes("export"),
+        // Server-keyed, session-bound comparison metadata; not a bearer capability.
+        exportContext: safe.access.actions.includes("export") ? exportFingerprint(req,u,r,safe.access) : undefined,
         permissions: safe.access.actions,
       };
     },
@@ -1614,6 +1621,11 @@ export function registerRoutes(
       (b.childParent !== null && !["string", "number", "boolean"].includes(typeof b.childParent)) ||
       (typeof b.childParent === "number" && !Number.isFinite(b.childParent))
     )) throw new HttpError(400, "父键格式不对或组件不支持展开");
+    if (b.exportContext !== undefined) {
+      if (mode !== "published" || !effective.actions.includes("export")) throw new HttpError(403, "PDF 导出权限已失效");
+      if (typeof b.exportContext !== "string" || b.exportContext !== exportFingerprint(req,u,r,effective))
+        throw new HttpError(409, "PDF 发布版本或权限已变化，请重新导出", "query_context_changed");
+    }
     const exportRows = b.exportRows === true;
     if (exportRows && !effective.actions.includes("export"))
       throw new HttpError(403, "这个看板不允许导出");

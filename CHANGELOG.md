@@ -164,3 +164,11 @@ Validation: `npm run ci` passed (266 tests, 0 failures/skips; ESLint, both TypeS
 - Real synthetic SQL reconciliation and browser fixture8817. [Scope and values](docs/ui-bubble-chart.md).
 
 - 独立气泡图：[配置、实际渲染、悬停与权限验证截图](docs/screenshots/2026-11-17/next/bubble/README.md)。
+
+## 2026-11-17 · UI4-06 guarded PDF button
+
+- Add published-only authorized whole-report PDF action with explicitly saved-filter/original-geometry semantics.
+- Reuse capture/PDF pipeline, fresh scoped snapshot and client query nonce; server-keyed session-bound comparison fingerprint enforces each PDF query and final download authority.
+- Existing published PDF menu shares guard; draft menu, PNG and Excel unchanged. [Scope/acceptance](docs/ui-stage4-pdf.md).
+
+- 授权 PDF 按钮及发布菜单复用：[截图与下载验证](docs/screenshots/2026-11-17/next/pdf-button/README.md)。

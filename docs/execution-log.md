@@ -101,3 +101,7 @@ Dot 内部原生子代理在独立 detached 工作区执行。先检查既有格
 ## 2026-11-17 · CH-03 bubble chart
 
 Dot 内部原生子代理先发现原 Scatter 已有可选大小字段，按父任务确认复用其链路，新增严格正面积语义与必填槽，而非重复开发完整渲染器。无新 Codex/Work 委派、依赖、付费服务或额外 Credits。真实 SQLite/ECharts 测试由本任务执行，父任务负责 Chromium/截图/远端。
+
+## 2026-11-17 · UI4-06 guarded PDF
+
+Dot 内部原生子代理在隔离工作区复用已有 PDF 渲染和写入器。根据权限审查增加既有服务端秘密 HMAC 比较元数据与逐查询/下载前复核，不新增授权。无新 Codex/Work 委派、依赖、付费服务或额外 Credits。真实 SQLite/API及结构PDF/Poppler检查已执行；父任务负责真实浏览器截图PDF和远端门禁。

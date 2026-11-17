@@ -15,6 +15,7 @@ export interface ExportSource {
   name: string;
   model: ModelDoc;
   doc: ReportDoc;
+  exportContext?: string;
 }
 
 /** 编辑时画布上的把手、连接点、参考线这些不该出现在导出的图里 */
@@ -85,7 +86,7 @@ export async function exportPagePng(pageEl: HTMLElement, page: Page, src: Export
 }
 
 /** 在屏幕外把一页画出来，等数据都取回来、图表动画放完，再拍下来 */
-async function renderOffscreen(src: ExportSource, page: Page): Promise<HTMLCanvasElement> {
+async function renderOffscreen(src: ExportSource, page: Page, refreshToken = 0): Promise<HTMLCanvasElement> {
   const holder = document.createElement('div');
   holder.className = 'export-holder';
   holder.style.width = `${page.width}px`;
@@ -95,7 +96,7 @@ async function renderOffscreen(src: ExportSource, page: Page): Promise<HTMLCanva
   let renderError: string | null = null;
   try {
     root = createRoot(holder, { onUncaughtError: () => { renderError = '页面渲染失败，未生成导出文件'; } });
-    root.render(<ReportCanvas mode={src.mode} reportId={src.reportId} page={page} model={src.model} themeDef={src.doc.theme} reportFilters={src.doc.filters ?? []} refreshToken={0} bare />);
+    root.render(<ReportCanvas exportContext={src.exportContext} mode={src.mode} reportId={src.reportId} page={page} model={src.model} themeDef={src.doc.theme} reportFilters={src.doc.filters ?? []} refreshToken={refreshToken} bare />);
     await waitForPage(
       () => holder.querySelector<HTMLElement>('.canvas-page'),
       page,
@@ -110,17 +111,19 @@ async function renderOffscreen(src: ExportSource, page: Page): Promise<HTMLCanva
 }
 
 /** PDF re-renders the saved report/page filters and saved slicer defaults, not temporary interactions. */
-export async function exportReportPdf(src: ExportSource, onProgress?: (done: number, total: number) => void): Promise<void> {
+export async function exportReportPdf(src: ExportSource, onProgress?: (done: number, total: number) => void, guard?: { refreshToken: number; beforeDownload: () => Promise<void> }): Promise<void> {
   const pages: PdfPage[] = [];
   const total = src.doc.pages.length;
   if (!total) throw new Error("没有可导出的页面");
   for (let i = 0; i < total; i++) {
     onProgress?.(i, total);
     const page = src.doc.pages[i]!;
-    const canvas = await renderOffscreen(src, page);
+    const canvas = await renderOffscreen(src, page, guard?.refreshToken);
     const jpeg = new Uint8Array(await (await toBlob(canvas, 'image/jpeg', 0.92)).arrayBuffer());
     pages.push({ width: page.width, height: page.height, pxWidth: canvas.width, pxHeight: canvas.height, jpeg });
   }
   onProgress?.(total, total);
-  download(buildPdf(pages, src.name), `${safeFileName(src.name)}-${stamp()}.pdf`, 'application/pdf');
+  const bytes = buildPdf(pages, src.name);
+  await guard?.beforeDownload();
+  download(bytes, `${safeFileName(src.name)}-${stamp()}.pdf`, 'application/pdf');
 }

@@ -34,18 +34,28 @@ export function ActionButton({ visual }: { visual: Visual }) {
     } catch (error) { if (alive.current) toast(error instanceof Error ? error.message : '导出失败，请重试', 'error'); }
     finally { pending.current = false; if (alive.current) setExporting(false); }
   };
+  const pdfReady = action?.kind === 'exportPdf' && host.mode === 'published' && !host.editable && host.canExport;
+  const exportPdf = async () => {
+    if (pending.current || !pdfReady) { if (!pdfReady) toast('仅已发布且有导出权限时可用', 'error'); return; }
+    pending.current=true;setExporting(true);
+    const isCurrent=()=>alive.current && latest.current.action?.kind==='exportPdf' && latest.current.host.mode==='published' && !latest.current.host.editable && latest.current.host.canExport && latest.current.host.reportId===host.reportId && latest.current.host.pageId===host.pageId;
+    try { await (await import('../export/button-pdf.ts')).exportPdfButton(host,visual.id,isCurrent); }
+    catch(error) { if(alive.current) toast(error instanceof Error ? error.message : 'PDF 导出失败','error'); }
+    finally {pending.current=false;if(alive.current)setExporting(false);}
+  };
   const dialog = action?.kind === "dialog" ? action : undefined;
   const result = resolveButtonAction(action, host.model, host.pageIds ?? [], [...host.reportFilters, ...host.pageFilters, ...visual.filters, ...host.extraFor(visual.id)]);
-  const available = excelReady || !!dialog || (result.ok && !!host.gotoPage);
+  const available = pdfReady || excelReady || !!dialog || (result.ok && !!host.gotoPage);
   const hex = (value: string | undefined, fallback: string) => value && /^#[0-9a-f]{6}$/i.test(value) ? value : fallback;
   return <div style={{ height: '100%', padding: 6, boxSizing: 'border-box' }} data-export-state="ready">
     <button type="button" className="visual-action-button" aria-disabled={!available || exporting} disabled={exporting} aria-busy={exporting} aria-haspopup={dialog ? "dialog" : undefined} aria-expanded={dialog ? !!open : undefined}
-      title={host.editable ? '设计时点击只选择组件；请进入预览测试跳转和参数。' : action?.kind === 'exportExcel' ? (excelReady ? '导出目标明细表的当前授权数据' : excelError) : dialog ? '打开说明弹窗' : result.ok ? '跳转到看板内页面' : result.error}
+      title={host.editable ? '设计时点击只选择组件；请进入预览测试跳转和参数。' : action?.kind === 'exportExcel' ? (excelReady ? '导出目标明细表的当前授权数据' : excelError) : action?.kind === 'exportPdf' ? '导出授权整份 PDF，使用已保存筛选；下载前复核权限' : dialog ? '打开说明弹窗' : result.ok ? '跳转到看板内页面' : result.error}
       style={{ width: '100%', height: '100%', border: '1px solid transparent', borderRadius: 6, display: 'flex', gap: 8, alignItems: 'center', justifyContent: 'center', overflow: 'hidden', cursor: 'pointer',
         background: hex(action?.background, '#2563eb'), color: hex(action?.color, '#ffffff'), fontSize: Math.max(12, Math.min(40, Number(action?.fontSize) || 14)), opacity: available ? 1 : 0.65 }}
       onClick={e => {
         if (host.editable) return;
         e.stopPropagation();
+        if (action?.kind === 'exportPdf') { void exportPdf(); return; }
         if (action?.kind === 'exportExcel') { void exportExcel(); return; }
         if (dialog) { setOpen(e.currentTarget); return; }
         if (!result.ok) { toast(result.error); return; }

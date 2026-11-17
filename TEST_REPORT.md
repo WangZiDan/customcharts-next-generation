@@ -217,3 +217,11 @@ Seed8817 independently reconciles all4 unrestricted groups and the single depart
 CH-03 browser-review edge correction: full `npm run ci` rerun **288 passed, 0 failed/skipped**, lint/types/build/runtime passed. New real ECharts convertToPixel test verifies configured92px/hover radius stays within chart at all fixed axis extremes;150px chart adapts diameter,60px returns explicit space hint. Actual Chromium screenshot retest remains parent gate.
 
 - 气泡图：288 自动化测试，真实 Chromium 1440/1366/375、直径保存发布、4组/受限1组、悬停与边缘像素通过。[截图](docs/screenshots/2026-11-17/next/bubble/README.md)。
+
+## 2026-11-17 · UI4-06 guarded PDF
+
+`npm run ci`: **291 passed, 0 failed/skipped**, lint, both TS checks, Vite build and actual backend/SQLite/HTML runtime passed. Tests include action shape, duplicate report job prevention, fresh scoped snapshot, no download after authority/export change, no draft/no-export API dispatch; real Fastify/SQLite save/publish, scoped pages, session-bound opaque fingerprints, forged/stale409, row-scope3000→991 and revoked403 without export fingerprint.
+
+Actual PDF writer with a valid4×4 synthetic JPEG produced a1-page PDF1.4; local `pdfinfo` confirmed960×720pt, no JavaScript/forms/encryption. Orchestration capture is a test double; actual browser capture/render/download screenshots remain pending parent. [Fixture8818 and scope](docs/ui-stage4-pdf.md).
+
+- 发布版 PDF：291 自动化测试；真实 Chromium 1440/1366/375 生成实际整份 6 页／仅授权 1 页；无权限和草稿无文件，Poppler 解析和渲染通过。[实拍](docs/screenshots/2026-11-17/next/pdf-button/README.md)。

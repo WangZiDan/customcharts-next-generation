@@ -1,4 +1,4 @@
-import { createCipheriv, createDecipheriv, createHash, randomBytes, scryptSync, timingSafeEqual } from 'node:crypto';
+import { createCipheriv, createDecipheriv, createHash, createHmac, randomBytes, scryptSync, timingSafeEqual } from 'node:crypto';
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { config } from './config.ts';
@@ -64,4 +64,9 @@ export function sha256(text: string): string {
 
 export function newId(prefix: string): string {
   return `${prefix}_${randomBytes(8).toString('hex')}`;
+}
+
+/** Comparison-only PDF authority fingerprint, keyed with the server-only application secret. */
+export function exportContextMac(payload: string): string {
+  return createHmac('sha256', secretKey()).update('customcharts:pdf-export:v1\0').update(payload).digest('hex');
 }

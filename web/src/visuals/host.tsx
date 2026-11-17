@@ -55,6 +55,7 @@ export interface ActiveFilter {
 }
 
 export interface VisualHost {
+  exportContext?: string;
   mode: "draft" | "published";
   reportId: string;
   pageId: string;
@@ -240,6 +241,7 @@ export function queryRequest(
 ): QueryRequest {
   const common = {
     reportId: h.reportId,
+    exportContext: h.exportContext,
     pageId: h.pageId,
     visualId: v.id,
     extra: h.mode === "published" ? [...h.reportFilters, ...extra] : extra,
