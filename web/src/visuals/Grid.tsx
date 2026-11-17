@@ -14,6 +14,8 @@ import { dimText, formatCell } from "./format.ts";
 import { inkOn, mix, rgba, type ChartTheme } from "./theme.ts";
 import { useHost } from "./host.tsx";
 import { ActiveFilters } from "./VisualHelp.tsx";
+import { resolveRowDrillthrough } from "../../../shared/drillthrough.ts";
+import { toast } from "../ui.tsx";
 
 interface GridProps {
   visual: Visual;
@@ -231,20 +233,12 @@ export function TableVisual({
                 className={`${on ? "selected" : ""} ${dimmed ? "dimmed" : ""}`}
                 onClick={(e) => {
                   if (visual.rowLink?.pageId && (!host.editable || e.ctrlKey)) {
-                    host.gotoPage?.(
-                      visual.rowLink.pageId,
-                      visual.rowLink.carry.map((c) => {
-                        const value =
-                          r[fields.findIndex((f) => f.itemId === c.itemId)] ??
-                          null;
-                        return {
-                          id: `nav_${c.itemId}`,
-                          field: c.target,
-                          op: value === null ? "isNull" : "eq",
-                          values: [value],
-                        };
-                      }),
-                    );
+                    const navigation = resolveRowDrillthrough(visual, host.model, fields, r);
+                    if (!navigation.ok) {
+                      toast(navigation.error, "error");
+                      return;
+                    }
+                    host.gotoPage?.(visual.rowLink.pageId, navigation.filters);
                   } else if (sel) onPoint(sel, e.ctrlKey || e.metaKey);
                 }}
               >
