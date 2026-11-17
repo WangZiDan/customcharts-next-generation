@@ -6,7 +6,7 @@ import { deepMerge } from './format.ts';
 export const CARTESIAN: VisualType[] = ['columnClustered', 'columnStacked', 'column100', 'barClustered', 'barStacked', 'bar100', 'line', 'area', 'areaStacked', 'combo'];
 export const BAR_LIKE: VisualType[] = ['columnClustered', 'columnStacked', 'column100', 'barClustered', 'barStacked', 'bar100', 'combo'];
 export const LINE_LIKE: VisualType[] = ['line', 'area', 'areaStacked', 'combo'];
-export const CHARTS: VisualType[] = [...CARTESIAN, 'pie', 'donut', 'scatter', 'bubble', 'funnel', 'treemap', 'gauge', 'heatmap', 'radar', 'waterfall'];
+export const CHARTS: VisualType[] = [...CARTESIAN, 'pie', 'donut', 'scatter', 'bubble', 'funnel', 'treemap', 'gauge', 'heatmap', 'radar', 'waterfall', 'sankey'];
 export const isChart = (t: VisualType) => CHARTS.includes(t);
 
 const BASE = {
@@ -27,6 +27,7 @@ const BASE = {
   area: { opacity: 0.16 },
   pie: { inner: 0, outer: 72, rose: false, startAngle: 90, gap: 2, centerTotal: true },
   heatmap: { scale: 'theme', reverse: false, showScale: true, borderWidth: 1 },
+  sankey: { nodeWidth: 18, nodeGap: 12, opacity: 0.5 },
   waterfall: { barWidth: 0.6 },
   radar: { shape: 'polygon', fillOpacity: 0.12, lineWidth: 2, symbolSize: 5 },
   bubble: { minDiameter: 4, maxDiameter: 80, opacity: 0.7 },
@@ -455,6 +456,13 @@ export const FORMAT_SECTIONS: FSection[] = [
       { path: 'ranking.count', label: '最多显示', ctl: num({ min: 1, max: 20, step: 1 }) },
       { path: 'ranking.fontSize', label: '数值字号', ctl: num({ min: 12, max: 32 }) },
       { path: 'ranking.accent', label: '强调色', ctl: { t: 'color' } },
+    ],
+  },
+  {
+    id: 'sankey', label: '桑基', types: ['sankey'], fields: [
+      {path:'sankey.nodeWidth',label:'节点宽度',ctl:num({min:8,max:40})},
+      {path:'sankey.nodeGap',label:'节点间距',ctl:num({min:4,max:30})},
+      {path:'sankey.opacity',label:'流向透明度',ctl:num({min:0.1,max:0.9,step:0.1})},
     ],
   },
   {

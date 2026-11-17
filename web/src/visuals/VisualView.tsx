@@ -509,7 +509,7 @@ export const VisualView = memo(function VisualView({
   const selected = host.selectedKeys(visual.id);
   const onPoint = (sel: PointSel, additive: boolean) => {
     // Tuple selection cannot use the host's per-field union without selecting extra cells.
-    if (visual.type === "heatmap") additive = false;
+    if (visual.type === "heatmap" || visual.type === "sankey") additive = false;
     const item = level >= 0 && level < levels.length - 1 ? levels[level] : null;
     const mine = item
       ? sel.filters.filter(
@@ -777,6 +777,7 @@ export const VisualView = memo(function VisualView({
       <div className="vz-body" ref={bodyRef}>
         {body}
       </div>
+      {visual.type === "sankey" && data && <div role="status" style={{flexShrink:0,fontSize:11,color:theme.text2}}>两阶段 · 仅正数权重 · 缺失类别/非正或缺失权重不绘制（不补零）{data.main.truncated ? " · 仅前100组，不是完整流量" : ""} · 已略去 {data.main.rows.filter(r => r[0] == null || r[1] == null || typeof r[2] !== "number" || !Number.isFinite(r[2]) || r[2] <= 0).length} 组</div>}
       {visual.type === "waterfall" && data && <div role="status" style={{ flexShrink: 0, fontSize: 11, color: theme.text2, paddingTop: 3 }}>
         从0累计 · 类别升序{waterfallState?.stopped ? " · 当前结果存在缺失/溢出：已停止累计，无完整总计" : ""}{data.main.truncated ? " · 仅前100类，不显示完整总计" : ""} · 缺失/溢出后停止累计，不补零
       </div>}

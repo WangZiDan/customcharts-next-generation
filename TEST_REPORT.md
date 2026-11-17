@@ -344,3 +344,10 @@ UI5-07 最终 npm run ci：343通过，0失败/跳过；ESLint、双端TypeScrip
 UI5-07 合并基线639e67b（跨看板证据）后最终npm run ci：348通过，0失败/跳过，完整lint/双端类型/Vite/原生后端SQLite资产启动通过。样式schema/React实现与冻结候选一致；8850合成夹具和合法/拒绝JSON复验通过，未启动服务或推送。
 
 - 个人样式交换：[实际文件、下载回读、前后外观、账号隔离和Chromium三尺寸](docs/screenshots/2026-11-17/next/style-transfer/README.md)；组合 CI 348项通过。
+## CH-08 两阶段桑基（本地候选）
+- 原基线完整 `npm run ci`：347通过、0失败、0跳过；包括真实Fastify/SQLite保存发布/ACL/聚合、真实ECharts SVG及运行时启动。
+- 夹具8853生成并实际查询：正边15/20/30，略去4组；没有伪造外部数据库兼容测试。
+- 真实浏览器截图与GitHub远端门禁尚待根任务执行。
+- 组合样式交换证据基线 a9c334c 后完整重跑：350通过、0失败、0跳过；lint、双端类型、Vite构建、运行时启动全部通过；文件策略613通过。合成8853夹具已重新生成，原夹具保留备份。
+
+- 两阶段桑基图：[真实 Chromium 1440/1366/375、3条合65、单边双字段联动和权限](docs/screenshots/2026-11-17/next/sankey/README.md)；组合CI 350项通过。

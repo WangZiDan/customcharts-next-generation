@@ -20,6 +20,7 @@ export const COMPONENT_TYPES: VisualType[] = [
   "scatter",
   "bubble",
   "radar",
+  "sankey",
   "waterfall",
   "funnel",
   "treemap",

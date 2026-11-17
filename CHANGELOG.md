@@ -263,3 +263,8 @@ CH-07原生门禁纠错：修复草稿排名查询参数被省略与即时查询
 新增单模板JSON导出、严格文件检查、独立预览和确认新增；不覆盖、不自动应用、不交换字段/数据/交互。保持原账号隔离和应用撤销。见 docs/ui-style-transfer.md，真实截图待验。
 
 - 个人样式交换：[实际文件、下载回读、前后外观、账号隔离和Chromium三尺寸](docs/screenshots/2026-11-17/next/style-transfer/README.md)；组合 CI 348项通过。
+## CH-08（本地候选，未发布）
+- 增加两阶段桑基数据绑定、授权聚合、编辑样式与持久化、双字段边选择；缺失/非正与截断提示。
+- 真实SQLite/HTTP与ECharts SVG验证；真实浏览器截图、GitHub/dev由根任务验收，不提前标记。
+
+- 两阶段桑基图：[真实 Chromium 1440/1366/375、3条合65、单边双字段联动和权限](docs/screenshots/2026-11-17/next/sankey/README.md)；组合CI 350项通过。

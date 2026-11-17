@@ -358,6 +358,7 @@ const DEFAULT_SIZE: Partial<Record<VisualType, [number, number]>> = {
   colorCards: [740, 580],
   table: [440, 320],
   matrix: [540, 340],
+  sankey: [760, 440],
   waterfall: [700, 400],
   radar: [600, 400],
   gauge: [300, 240],

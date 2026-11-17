@@ -151,6 +151,8 @@ export function buildChart(visual: Visual, fmt: VisualFormat, data: VisualData, 
       return treemap();
     case 'heatmap':
       return heatmap();
+    case 'sankey':
+      return sankey();
     case 'waterfall':
       return waterfall();
     case 'radar':
@@ -163,6 +165,35 @@ export function buildChart(visual: Visual, fmt: VisualFormat, data: VisualData, 
       return gauge();
     default:
       return cartesian();
+  }
+
+  function sankey(): ChartBuild {
+    const x=idx('dim','x'),y=idx('dim','y'),m=idx('measure','values');
+    const empty=(hint:string):ChartBuild=>({option:null,series:[],hint});
+    if(x.length!==1 || y.length!==1 || m.length!==1) return empty('请绑定来源、目标类别及正数权重');
+    if(rows.length>100) return empty('最多100组，请缩小筛选范围');
+    const nodes=new Map<string,any>(),links:any[]=[];
+    const key=(stage:number,v:Cell)=>JSON.stringify([stage,typeof v,v]);
+    for(const row of rows){
+      const a=row[x[0]!]!,b=row[y[0]!]!,weight=num(row[m[0]!]);
+      if(a==null || b==null || weight===null || weight<=0) continue;
+      const source=key(0,a),target=key(1,b);
+      for(const [name,value,depth] of [[source,a,0],[target,b,1]] as const){
+        if(!nodes.has(name)) nodes.set(name,{name,display:dimText(value),depth,itemStyle:{color:custom[name]??colorAt(theme.colors,nodes.size)},label:{position:depth===0?'right':'left'}});
+      }
+      const sel={key:JSON.stringify([source,target]),filters:[dimFilter(fields[x[0]!]!,a),dimFilter(fields[y[0]!]!,b)]};
+      links.push({source,target,value:weight,sel,display:`${dimText(a)} → ${dimText(b)}`,lineStyle:{opacity:Math.max(.1,Math.min(.9,fmt.sankey.opacity))*fade(sel.key)}});
+    }
+    if(!links.length) return empty('没有可显示的正数权重（缺失/非正值不补零）');
+    if(!Number.isFinite(links.reduce((sum,l)=>sum+l.value,0))) return empty('权重总和溢出，请缩小范围');
+    if(nodes.size>40) return empty('两阶段合计最多40个节点，请筛选缩小范围；不显示不完整图形');
+    const bound=(v:number,min:number,max:number)=>Number.isFinite(v)?Math.max(min,Math.min(max,v)):min;
+    return {series:[...nodes.values()].map(n=>({name:n.name,color:n.itemStyle.color})),option:{...base,
+      tooltip:{...tooltipBase,trigger:'item',formatter:(p:any)=>p.dataType==='edge'?tipHead(p.data.display)+tipRow(null,fields[m[0]!]!.label,valueFmt(fields[m[0]!])(p.data.value)):tipHead((p.data.depth===0?'来源：':'目标：')+p.data.display)},
+      series:[{type:'sankey',left:12,right:12,top:12,bottom:12,layoutIterations:0,draggable:false,
+        nodeWidth:bound(fmt.sankey.nodeWidth,8,40),nodeGap:Math.min(bound(fmt.sankey.nodeGap,4,30),Math.max(1,(size.h-24)/Math.max(2,nodes.size))),
+        label:{color:theme.text,fontSize:12,formatter:(p:any)=>p.data.display,width:Math.max(40,Math.min(140,size.w/3)),overflow:'truncate'},
+        lineStyle:{color:'source',curveness:.5},data:[...nodes.values()],links,emphasis:{focus:'adjacency'}}]}};
   }
 
   function waterfall(): ChartBuild {

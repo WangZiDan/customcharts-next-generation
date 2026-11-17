@@ -76,4 +76,5 @@
 
 - [ ] UI5-06：已保存设计的桌面/平板/大屏/手机真实视口预览，本地候选；见 docs/ui-device-preview.md。
 
-- [ ] UI5-07：基于现有白名单的个人纯样式交换，不含业务配置，待原生浏览器/远端。见 docs/ui-style-transfer.md。
+- [x] UI5-07：基于现有白名单的个人纯样式交换，不含业务配置，待原生浏览器/远端。见 docs/ui-style-transfer.md。
+- [ ] CH-08：两阶段真实桑基图本地候选，授权单SQL/阶段类型ID/正权重/双条件边选择/缺失截断提示。待真实Chromium与远端门禁。[说明](docs/ui-sankey-chart.md)。

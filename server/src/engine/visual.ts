@@ -467,6 +467,18 @@ export async function queryVisual(
       break;
     }
 
+    case "sankey": {
+      const x=dimsOf("x"),y=dimsOf("y"),ms=measuresOf("values");
+      if (["x","y","values"].some(k=>visual.wells[k]?.length!==1) || x.length!==1 || y.length!==1 || dims.length!==2 || ms.length!==1 || measures.length!==1 || ms[0]!.dataType!=="number")
+        throw new QueryError("桑基图需要来源、目标各1个类别和1个数值权重");
+      const ds=[...x,...y];
+      const res=await runSpec(ctx,specOf(ds,ms,filters,allDimsAsc(2),100));
+      if(res.truncated) ctx.warnings.add("桑基图仅前100组（类别升序），不是完整流量");
+      if(res.rows.some(r=>r[0]==null || r[1]==null || typeof r[2]!=="number" || !Number.isFinite(r[2]) || r[2]<=0)) ctx.warnings.add("桑基图略去缺失类别、缺失/非正权重，不补零");
+      out.main={fields:fieldsOf(ds,ms),rows:res.rows,truncated:res.truncated};
+      break;
+    }
+
     case "waterfall": {
       const ds = dimsOf("axis"), ms = measuresOf("values");
       if (ds.length !== 1 || dims.length !== 1 || ms.length !== 1 || measures.length !== 1 || visual.wells.axis?.length !== 1 || visual.wells.values?.length !== 1 || ms[0]!.dataType !== "number")
