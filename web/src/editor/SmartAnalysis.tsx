@@ -2,7 +2,9 @@ import { useEffect, useRef, useState } from 'react';
 import type { AnalysisResponse } from '../../../shared/analysis.ts';
 import { api } from '../api.ts';
 import { Button, Modal } from '../ui.tsx';
+import { AnalysisResults } from './AnalysisResults.tsx';
 import { currentPage, useEditor } from './store.ts';
+import '../styles/smart-analysis.css';
 
 /** Explicit local-rule suggestion, always queried through the server ACL path. */
 export function SmartAnalysis({ beforeAnalyze }: { beforeAnalyze: () => Promise<boolean> }) {
@@ -15,6 +17,7 @@ export function SmartAnalysis({ beforeAnalyze }: { beforeAnalyze: () => Promise<
   useEffect(() => { generation.current++; setResponse(null); setError(''); setBusy(false); }, [reportId, pageId]);
   useEffect(() => () => { generation.current++; }, []);
   const run = async () => {
+    if (busy || !prompt.trim()) return;
     const seq = ++generation.current;
     setBusy(true); setError(''); setResponse(null);
     try {
@@ -45,21 +48,23 @@ export function SmartAnalysis({ beforeAnalyze }: { beforeAnalyze: () => Promise<
   };
   return <>
     <Button onClick={() => setOpen(true)}>智能分析</Button>
-    {open && <Modal title="智能分析 · 本地分析" onClose={close}>
-      <div className="form-stack" style={{ minWidth: 0 }}>
+    {open && <Modal title="智能分析 · 本地分析" onClose={close} width={660} bodyClass="smart-analysis"
+      footer={response?.plan.visual && <div className="analysis-actions">
+        <span>插入可撤销，不会自动发布。</span>
+        <Button onClick={insert}>确认口径并插入图表草稿</Button>
+      </div>}>
+      <div className="analysis-request">
         <p>按当前账号权限和已保存页面筛选分析。不调用云端 AI。默认使用本地规则；管理员可选启用本机模型，仅接收提问和有权使用的字段名称来理解语句，不接收查询结果。统计仍为规则计算。</p>
         <label htmlFor="analysis-prompt">分析需求</label>
-        <textarea id="analysis-prompt" rows={3} maxLength={500} value={prompt} disabled={busy} onChange={e => { setPrompt(e.target.value); setResponse(null); }} placeholder="例如：按地区统计销售额；按月统计销售额趋势。请使用模型中的实际字段名称。" />
-        <Button variant="primary" disabled={busy || !prompt.trim()} onClick={() => void run()}>{busy ? '正在分析…' : '生成建议与分析'}</Button>
-        {error && <p role="alert">{error}</p>}
-        {response && <section aria-live="polite">
-          <p>{response.plan.method === 'local-model-assisted' ? '本机模型辅助理解 · 规则统计' : '本地规则分析'}</p><p>{response.plan.message}</p>
-          <ul>{response.plan.assumptions.map((a, i) => <li key={i}>{a}</li>)}</ul>
-          {response.report && <pre style={{ whiteSpace: 'pre-wrap', overflowWrap: 'anywhere', maxHeight: '35vh', overflow: 'auto', font: 'inherit' }}>{response.report.text}</pre>}
-          {response.plan.visual && <Button onClick={insert}>确认口径并插入图表草稿</Button>}
-          <p className="muted">插入可撤销，不会自动发布。异常候选不是业务错误结论；当前不生成预测。</p>
-        </section>}
+        <textarea id="analysis-prompt" className="input" rows={2} maxLength={500} value={prompt} disabled={busy} onChange={e => { setPrompt(e.target.value); setResponse(null); }} placeholder="例如：按地区统计销售额；按月统计销售额趋势。请使用模型中的实际字段名称。" />
+        <Button variant="primary" disabled={!prompt.trim()} aria-disabled={busy || undefined} onClick={() => void run()}>{busy ? '正在分析…' : '生成建议与分析'}</Button>
       </div>
+      {error && <p role="alert">{error}</p>}
+      <div className="analysis-plan" role="status">
+        {response && <><strong>{response.plan.method === 'local-model-assisted' ? '本机模型辅助理解 · 规则统计' : '本地规则分析'}</strong> {response.plan.message}</>}
+      </div>
+      {!!response?.plan.assumptions.length && <ul className="analysis-assumptions">{response.plan.assumptions.map((a, i) => <li key={i}>{a}</li>)}</ul>}
+      {response?.report && <AnalysisResults report={response.report} />}
     </Modal>}
   </>;
 }

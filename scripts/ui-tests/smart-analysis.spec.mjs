@@ -1,6 +1,10 @@
 import { join } from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
 import { isDeepStrictEqual } from 'node:util';
+import { createElement } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
+import { summarizeAnalysis } from '../../shared/analysis.ts';
+import { AnalysisResults } from '../../web/src/editor/AnalysisResults.tsx';
 import { test as base, expect, fixturePassword } from './fixture.mjs';
 
 const reportId = 'r_manufacturing_review';
@@ -71,8 +75,23 @@ function checkAnalysis(output, rows) {
   expect(metric.max).toBeCloseTo(Math.max(...values), 5);
   expect(metric.average).toBeCloseTo(values.reduce((sum, value) => sum + value, 0) / values.length, 5);
   const center = median(values), mad = median(values.map(value => Math.abs(value - center)));
-  const unusual = rows.filter(([, value]) => mad > 0 && 0.67448975 * Math.abs(value - center) / mad > 3.5);
-  expect(metric.anomalies.map(({ label, value }) => [label, value])).toEqual(unusual);
+  const unusual = rows.map(([label, value], index) => ({ row: index + 1, label, value }))
+    .filter(({ value }) => mad > 0 && 0.67448975 * Math.abs(value - center) / mad > 3.5);
+  expect(unusual.map(candidate => candidate.label)).toEqual(['2026-01', '2026-06', '2026-11']);
+  expect(metric.anomalies).toEqual(unusual);
+  return { first, last, change, percent: change / Math.abs(first) * 100,
+    min: Math.min(...values), max: Math.max(...values),
+    average: values.reduce((sum, v) => sum + v, 0) / values.length, unusual };
+}
+
+async function layout(dialog) {
+  return dialog.evaluate(root => {
+    const body = root.querySelector('.modal-body');
+    const regions = [root, body, ...root.querySelectorAll('.analysis-results, dl, dd, table, th, td, details[open] pre')];
+    return { viewport: innerWidth, documentWidth: document.documentElement.scrollWidth,
+      bodyWidth: body.clientWidth, scrollTop: body.scrollTop, scrollRange: body.scrollHeight - body.clientHeight,
+      pageScroll: [scrollX, scrollY], overflowing: regions.filter(el => el.scrollWidth > el.clientWidth + 1).map(el => el.tagName) };
+  });
 }
 
 const test = base.extend({
@@ -182,32 +201,97 @@ test('restricted designer analyzes, previews and undoes a saved chart without so
   page.on('response', res => {
     if (res.status() >= 400) errors.push({ path: new URL(res.url()).pathname, status: res.status() });
   });
+  const width = page.viewportSize().width;
+  await page.setViewportSize({ width, height: { 1440: 900, 1366: 768, 375: 812 }[width] });
   await login(page.request, app, 'manufacturing_department');
   await page.goto(app + '/edit/' + reportId);
   await expect(page.locator('.fields-pane')).toBeAttached();
   await expect(page.locator('.save-state')).toHaveText('已保存');
-  await page.getByRole('button', { name: '智能分析', exact: true }).click();
+  const opener = page.getByRole('button', { name: '智能分析', exact: true });
+  await opener.click();
   const dialog = page.getByRole('dialog');
   await expect(dialog.getByText(/不调用云端 AI/)).toBeVisible();
-  await dialog.getByLabel('分析需求', { exact: true }).fill(prompt);
+  const ask = dialog.getByLabel('分析需求', { exact: true });
+  const generate = dialog.getByRole('button', { name: '生成建议与分析' });
+  const insert = dialog.getByRole('button', { name: '确认口径并插入图表草稿' });
+  await expect(dialog.getByRole('button', { name: '关闭', exact: true })).toBeFocused();
+  await expect(generate).toBeDisabled();
+  await ask.fill('统计不存在的指标');
+  await generate.click();
+  await expect(dialog.getByRole('status')).toContainText('请明确输入');
+  await expect(dialog.getByRole('region', { name: '当前返回结果' })).toHaveCount(0);
+  await expect(insert).toHaveCount(0);
+  await expect(generate).toBeFocused();
+  await generate.press('Escape');
+  await expect(opener).toBeFocused();
+  await opener.press('Enter');
+  await expect(dialog.getByRole('status')).toBeEmpty();
+  await ask.fill(prompt);
+  await ask.press('Tab');
   const analysisResponse = page.waitForResponse(r => r.url() === url + '/analysis' && r.request().method() === 'POST');
-  await dialog.getByRole('button', { name: '生成建议与分析' }).click();
+  await generate.press('Enter');
   const response = await analysisResponse;
   expect(response.status()).toBe(200);
   const output = await response.json();
-  checkAnalysis(output, rows);
+  const reference = checkAnalysis(output, rows);
   await expect(dialog.getByText('本地规则分析', { exact: true })).toBeVisible();
-  await expect(dialog.locator('pre')).toContainText('这不是预测');
-  await expect(dialog.locator('pre')).toContainText('需复核的异常候选');
-  await expect(dialog.getByText(/异常候选不是业务错误结论/)).toBeVisible();
+  const result = dialog.getByRole('region', { name: '当前返回结果' });
+  const metric = result.getByRole('region', { name: output.report.metrics[0].label });
+  await expect(result.getByText('已分析 11 行')).toBeVisible();
+  await expect(metric.getByText('参与计算 11 行 · 未计入 0 行')).toBeVisible();
+  for (const [label, key] of Object.entries({
+    最小值: 'min', 最大值: 'max', 返回行均值: 'average', 首期值: 'first', 末期值: 'last', 变化量: 'change', 变化率: 'percent',
+  })) {
+    const value = metric.locator('dl > div').filter({ has: page.getByText(label, { exact: true }) }).getByRole('definition');
+    expect(Number((await value.innerText()).replaceAll(',', '').replace('%', ''))).toBeCloseTo(reference[key], 2);
+    expect(Number(await value.locator('data').getAttribute('value'))).toBeCloseTo(reference[key], 5);
+  }
+  const candidates = metric.getByRole('table', { name: '异常候选 · 已返回 3 条' });
+  for (const { row, label, value } of reference.unusual) {
+    const evidence = candidates.getByRole('row').filter({ has: page.getByRole('rowheader', { name: label }) });
+    await expect(evidence.getByRole('cell')).toHaveText([String(row), value.toLocaleString('zh-CN')]);
+  }
+  await expect(result.getByRole('list', { name: '统计说明' }).getByRole('listitem')).toHaveText(output.report.warnings);
+  await expect(dialog.locator('pre')).toBeHidden();
+  await expect(generate).toBeFocused();
+  const dimensions = await layout(dialog);
+  expect(dimensions).toMatchObject({ documentWidth: dimensions.viewport, overflowing: [], scrollTop: 0, pageScroll: [0, 0] });
   expect(await read(admin, url)).toEqual(fullDraft);
   await checkPublication();
   await page.screenshot({ path: info.outputPath('scoped-analysis.png'), animations: 'disabled' });
+  const disclosure = result.getByText('查看原始文本报告', { exact: true });
+  await generate.press('Tab');
+  await expect(disclosure).toBeFocused();
+  if (dimensions.viewport === 375) {
+    const cellsInView = await candidates.evaluate(table => {
+      const body = table.closest('.modal-body').getBoundingClientRect();
+      return [...table.querySelectorAll('th, td')].every(cell => {
+        const rect = cell.getBoundingClientRect();
+        return rect.top >= body.top && rect.bottom <= body.bottom && rect.left >= body.left && rect.right <= body.right;
+      });
+    });
+    expect(cellsInView).toBe(true);
+    expect((await layout(dialog)).scrollTop).toBeGreaterThan(0);
+    await page.screenshot({ path: info.outputPath('candidate-rows.png'), animations: 'disabled' });
+  }
+  await disclosure.press('Enter');
+  await expect(result.locator('pre')).toHaveText(output.report.text);
+  await expect(result.locator('pre')).toBeVisible();
+  expect(await layout(dialog)).toMatchObject({ overflowing: [], pageScroll: [0, 0] });
+  await disclosure.press('Space');
+  await expect(result.locator('pre')).toBeHidden();
+  await disclosure.press('Tab');
+  await expect(insert).toBeFocused();
+  await insert.press('Tab');
+  await expect(dialog.getByRole('button', { name: '关闭', exact: true })).toBeFocused();
+  await page.keyboard.press('Shift+Tab');
+  await expect(insert).toBeFocused();
   expect(errors).toEqual([]);
   expect(sourceRequests).toEqual([]);
 
-  await dialog.getByRole('button', { name: '确认口径并插入图表草稿' }).click();
+  await insert.press('Enter');
   await expect(dialog).toHaveCount(0);
+  await expect(opener).toBeFocused();
   const original = salesPage(fullDraft.doc).visuals;
   await expect.poll(async () => salesPage((await read(admin, url)).doc).visuals.length, { timeout: 15000 }).toBe(original.length + 1);
   await expect(page.locator('.save-state')).toHaveText('已保存');
@@ -229,7 +313,6 @@ test('restricted designer analyzes, previews and undoes a saved chart without so
   await checkPublication();
 
   await page.getByRole('button', { name: '设备预览', exact: true }).click();
-  const width = page.viewportSize().width;
   await page.getByLabel('设备视口').selectOption({ 1440: 'desktop', 1366: 'laptop', 375: 'phone' }[width]);
   const frame = page.frameLocator('iframe[title="已保存设计设备预览"]');
   const canvas = frame.locator(chartCanvas).first();
@@ -256,9 +339,56 @@ test('restricted designer analyzes, previews and undoes a saved chart without so
   expect(errors).toEqual([]);
   await info.attach('scoped-analysis', { contentType: 'application/json', body: JSON.stringify({
     method: output.plan.method, months: rows.length, first: rows[0], last: rows.at(-1),
-    anomalyMonths: output.report.metrics[0].anomalies.map(a => a.label),
+    reference, layout: dimensions,
     previewRowsMatched: rows.length, automaticMetadataRequests: sourceRequests.length,
   }) });
+});
+
+test('report component preserves calculation boundaries and the bounded candidate list', async ({ page }) => {
+  const fields = [
+    { role: 'dim', label: '月份', dataType: 'date', grain: 'month' },
+    { role: 'measure', label: '测试指标', dataType: 'number' },
+  ];
+  async function show(rows, { truncated = false, warnings = [] } = {}) {
+    const report = summarizeAnalysis({ main: { fields, rows, truncated }, warnings });
+    await page.setContent(renderToStaticMarkup(createElement(AnalysisResults, { report })));
+    return page.getByRole('region', { name: '当前返回结果' });
+  }
+  const months = [['2026-01', 0], ['2026-02', 14]];
+  let result = await show(months);
+  await expect(result.getByText('起点为零，不计算百分比', { exact: true })).toBeVisible();
+  await expect(result.getByText('本次未返回异常候选。', { exact: true })).toBeVisible();
+  await expect(result.getByRole('table')).toHaveCount(0);
+
+  result = await show(months, { truncated: true });
+  await expect(result.getByText('· 部分结果', { exact: true })).toBeVisible();
+  await expect(result.getByRole('listitem').filter({ hasText: '不计算趋势或异常' })).toBeVisible();
+  await expect(result.getByText('首期值', { exact: true })).toHaveCount(0);
+  await expect(result.getByRole('table')).toHaveCount(0);
+
+  result = await show(months, { warnings: ['fixture warning'] });
+  await expect(result.getByRole('listitem').filter({ hasText: '上游查询含警告' })).toBeVisible();
+  await expect(result.getByText('本次未返回可比较的日期首末值。', { exact: true })).toBeVisible();
+  await expect(result.getByText('本次未返回异常候选。', { exact: true })).toBeVisible();
+
+  result = await show([['2026-01', '99999999999999999.01'], ['2026-02', null], ['2026-03', 3]]);
+  await expect(result.getByText('参与计算 1 行 · 未计入 2 行（空值或非安全数值）')).toBeVisible();
+  result = await show([['2026-01', '99999999999999999.01']]);
+  await expect(result.getByText('已分析 1 行')).toBeVisible();
+  await expect(result.locator('.analysis-empty')).toContainText('当前没有可分析的安全数值指标');
+  await expect(result.getByRole('definition')).toHaveCount(0);
+  result = await show([]);
+  await expect(result.getByText('已分析 0 行')).toBeVisible();
+  await expect(result.locator('.analysis-empty')).toContainText('当前筛选未返回数据行');
+
+  const longLabel = 'x'.repeat(240);
+  const ordinary = Array.from({ length: 100 }, (_, i) => [String(i), i % 10]);
+  const outliers = Array.from({ length: 25 }, (_, i) => [i === 0 ? longLabel : '候选' + i, 200 + i]);
+  result = await show([...ordinary, ...outliers]);
+  const bounded = result.getByRole('table', { name: '异常候选 · 已返回 20 条' });
+  await expect(bounded.getByRole('rowheader')).toHaveCount(20);
+  await expect(bounded.getByRole('rowheader').first()).toHaveText(longLabel.slice(0, 200));
+  await expect(bounded.getByRole('rowheader').last()).toHaveText('候选19');
 });
 
 test('global editor can refresh source metadata on open and manually in the field dictionary', async ({ app, auditedPage: page }) => {
