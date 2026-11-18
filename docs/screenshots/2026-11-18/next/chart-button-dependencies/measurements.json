@@ -1,0 +1,835 @@
+{
+  "source": {
+    "run": 44361438563,
+    "job": 135003604007,
+    "artifact": 14455541193,
+    "baseline": "9e826258b212210d2942601cc8d204295f4fc587",
+    "baselineTree": "51a0ed17ac02d6d93ba8ca1f2795d3cf12f7ba43",
+    "candidate": "27b07d2aa8aa1700ce1d0b50fae3aa0acdcf10de",
+    "candidateTree": "14c61c4dcfb2db0d4f0eca459d8aab0c13fc6063",
+    "archiveBytes": 5078112,
+    "archiveSHA256": "17b8bfda5f43b6374979859c4226ec2bee853692c8b764189d7709558316733c",
+    "checkedManifestEntries": 81,
+    "dependencyPNGs": 36,
+    "dependencyGeometryJSON": 36,
+    "dependencyCaseJSON": 6,
+    "existingFieldGuardOnlyPNGs": 3
+  },
+  "units": "CSS pixels. The focus assertion applies to the Cancel button, not the dialog container. For each control the geometric check samples its center and four inset points.",
+  "nativeScreenshots": [
+    {
+      "file": "parameter-before-unguarded-375.png",
+      "sourcePath": "baseline/chart-button-dependencies--9b181-and-undo-restores-readiness-chromium-375/applied-without-review.png",
+      "sha256": "43058f8d9accaa72d15d9f820e45fc0888879d6ff64b317562b30f6e67462bc5",
+      "bytes": 65022,
+      "size": [
+        375,
+        812
+      ]
+    },
+    {
+      "file": "excel-before-unguarded-1440.png",
+      "sourcePath": "baseline/chart-button-dependencies--39771-and-undo-restores-readiness-chromium-1440/applied-without-review.png",
+      "sha256": "5a1ff06268abfeaa6ee2103ef541dd8a5e97766215af39c52d76e3aa6b42c183",
+      "bytes": 145775,
+      "size": [
+        1440,
+        900
+      ]
+    },
+    {
+      "file": "parameter-review-1440.png",
+      "sourcePath": "candidate/chart-button-dependencies--9b181-and-undo-restores-readiness-chromium-1440/dependency-review.png",
+      "sha256": "300fbe8fbbdf86b57bcfd3f15d41ec2602e2e54c5d372af08fee030040ba92b4",
+      "bytes": 174974,
+      "size": [
+        1440,
+        900
+      ]
+    },
+    {
+      "file": "excel-review-1440.png",
+      "sourcePath": "candidate/chart-button-dependencies--39771-and-undo-restores-readiness-chromium-1440/dependency-review.png",
+      "sha256": "6915862ea5d43e4af4167e01b1d728d9a388335edb40bee29b7dfcfa34194778",
+      "bytes": 166366,
+      "size": [
+        1440,
+        900
+      ]
+    },
+    {
+      "file": "parameter-review-1366.png",
+      "sourcePath": "candidate/chart-button-dependencies--9b181-and-undo-restores-readiness-chromium-1366/dependency-review.png",
+      "sha256": "65ce4aa7fa0d4c282c468337d5d1520c7cdb72c2c48e3074f2ec29547f496fac",
+      "bytes": 165049,
+      "size": [
+        1366,
+        768
+      ]
+    },
+    {
+      "file": "excel-review-1366.png",
+      "sourcePath": "candidate/chart-button-dependencies--39771-and-undo-restores-readiness-chromium-1366/dependency-review.png",
+      "sha256": "e87d551bd1a37616dbd74bc83f258f7c47fe7202cc22283ea3d2292ccb4d4c95",
+      "bytes": 157806,
+      "size": [
+        1366,
+        768
+      ]
+    },
+    {
+      "file": "parameter-review-375.png",
+      "sourcePath": "candidate/chart-button-dependencies--9b181-and-undo-restores-readiness-chromium-375/dependency-review.png",
+      "sha256": "b5b7d1c3067831ca8e4d525b4884ab02ea0b857c4e040cd269b22b85f6b54249",
+      "bytes": 73605,
+      "size": [
+        375,
+        812
+      ]
+    },
+    {
+      "file": "excel-review-375.png",
+      "sourcePath": "candidate/chart-button-dependencies--39771-and-undo-restores-readiness-chromium-375/dependency-review.png",
+      "sha256": "3e4caab01d88c48ad5f22db152d987cd2e55273a13771fa9bacf2e6aa7c5b581",
+      "bytes": 71998,
+      "size": [
+        375,
+        812
+      ]
+    },
+    {
+      "file": "parameter-confirmed-stale-375.png",
+      "sourcePath": "candidate/chart-button-dependencies--9b181-and-undo-restores-readiness-chromium-375/button-stale.png",
+      "sha256": "6da86eb04a5623d796766d5e0b7f6736bc13bf12c2220b1f1f99149a8b2ef41b",
+      "bytes": 83560,
+      "size": [
+        375,
+        812
+      ]
+    },
+    {
+      "file": "parameter-undo-restored-375.png",
+      "sourcePath": "candidate/chart-button-dependencies--9b181-and-undo-restores-readiness-chromium-375/button-restored.png",
+      "sha256": "da51030e7d8758910ddf514b075347be73945d767f4c32b2815ba663327040b7",
+      "bytes": 89879,
+      "size": [
+        375,
+        812
+      ]
+    },
+    {
+      "file": "excel-confirmed-stale-1366.png",
+      "sourcePath": "candidate/chart-button-dependencies--39771-and-undo-restores-readiness-chromium-1366/button-stale.png",
+      "sha256": "931ae5aca6268df888567dc4c0f32fda187b5381f9a3d8a0dd9badcbb48cd027",
+      "bytes": 151150,
+      "size": [
+        1366,
+        768
+      ]
+    },
+    {
+      "file": "excel-undo-restored-1366.png",
+      "sourcePath": "candidate/chart-button-dependencies--39771-and-undo-restores-readiness-chromium-1366/button-restored.png",
+      "sha256": "f2c118403e5b2ef295d83f0c57d7e805fe9560179ac94229248939ff0c0734b0",
+      "bytes": 148808,
+      "size": [
+        1366,
+        768
+      ]
+    }
+  ],
+  "cases": [
+    {
+      "kind": "reportParameter",
+      "viewportWidth": 1440,
+      "resultPath": "candidate/chart-button-dependencies--9b181-and-undo-restores-readiness-chromium-1440/dependency-results.json",
+      "resultSha256": "1405d05a538d6f20b486b3f662769a928a566a00efde1b4b9852f691a1158612",
+      "types": [
+        "slicer",
+        "table"
+      ],
+      "sourceId": "customer_key",
+      "bindingId": "w93",
+      "field": "sales_orders.customer_id",
+      "grain": "raw",
+      "fromWell": "axis",
+      "toWell": "columns",
+      "cancelWrites": 0,
+      "confirmationWrites": 1,
+      "undoRestored": true,
+      "unrelatedWarning": false,
+      "publishedAndPoliciesUnchanged": true
+    },
+    {
+      "kind": "reportParameter",
+      "viewportWidth": 1366,
+      "resultPath": "candidate/chart-button-dependencies--9b181-and-undo-restores-readiness-chromium-1366/dependency-results.json",
+      "resultSha256": "88781fcda15c1643a95a7548b7b9aa2d95a4d7acb793a02740d7379e6a76954d",
+      "types": [
+        "slicer",
+        "table"
+      ],
+      "sourceId": "customer_key",
+      "bindingId": "w93",
+      "field": "sales_orders.customer_id",
+      "grain": "raw",
+      "fromWell": "axis",
+      "toWell": "columns",
+      "cancelWrites": 0,
+      "confirmationWrites": 1,
+      "undoRestored": true,
+      "unrelatedWarning": false,
+      "publishedAndPoliciesUnchanged": true
+    },
+    {
+      "kind": "reportParameter",
+      "viewportWidth": 375,
+      "resultPath": "candidate/chart-button-dependencies--9b181-and-undo-restores-readiness-chromium-375/dependency-results.json",
+      "resultSha256": "e837b91b5304b98959d019854e5039c87181f9af936d56b43e67f89e2fd4f37b",
+      "types": [
+        "slicer",
+        "table"
+      ],
+      "sourceId": "customer_key",
+      "bindingId": "w93",
+      "field": "sales_orders.customer_id",
+      "grain": "raw",
+      "fromWell": "axis",
+      "toWell": "columns",
+      "cancelWrites": 0,
+      "confirmationWrites": 1,
+      "undoRestored": true,
+      "unrelatedWarning": false,
+      "publishedAndPoliciesUnchanged": true
+    },
+    {
+      "kind": "exportExcel",
+      "viewportWidth": 1440,
+      "resultPath": "candidate/chart-button-dependencies--39771-and-undo-restores-readiness-chromium-1440/dependency-results.json",
+      "resultSha256": "aa117d23785b30918005c72f3e0056bc600bca2c6fc42c25aaa9a1390b130b25",
+      "types": [
+        "table",
+        "slicer"
+      ],
+      "sourceId": "customer_key",
+      "bindingId": "w93",
+      "field": "sales_orders.customer_id",
+      "grain": "raw",
+      "fromWell": "columns",
+      "toWell": "axis",
+      "cancelWrites": 0,
+      "confirmationWrites": 1,
+      "undoRestored": true,
+      "unrelatedWarning": false,
+      "publishedAndPoliciesUnchanged": true
+    },
+    {
+      "kind": "exportExcel",
+      "viewportWidth": 1366,
+      "resultPath": "candidate/chart-button-dependencies--39771-and-undo-restores-readiness-chromium-1366/dependency-results.json",
+      "resultSha256": "15e5bc74de2faf5eb2c0d1f6db422af8e834b23b2cfb6b398dd3481208189565",
+      "types": [
+        "table",
+        "slicer"
+      ],
+      "sourceId": "customer_key",
+      "bindingId": "w93",
+      "field": "sales_orders.customer_id",
+      "grain": "raw",
+      "fromWell": "columns",
+      "toWell": "axis",
+      "cancelWrites": 0,
+      "confirmationWrites": 1,
+      "undoRestored": true,
+      "unrelatedWarning": false,
+      "publishedAndPoliciesUnchanged": true
+    },
+    {
+      "kind": "exportExcel",
+      "viewportWidth": 375,
+      "resultPath": "candidate/chart-button-dependencies--39771-and-undo-restores-readiness-chromium-375/dependency-results.json",
+      "resultSha256": "afe3aea1517d5043721df536f0a59a22b967aee32afa150a53bda7b3cf40d953",
+      "types": [
+        "table",
+        "slicer"
+      ],
+      "sourceId": "customer_key",
+      "bindingId": "w93",
+      "field": "sales_orders.customer_id",
+      "grain": "raw",
+      "fromWell": "columns",
+      "toWell": "axis",
+      "cancelWrites": 0,
+      "confirmationWrites": 1,
+      "undoRestored": true,
+      "unrelatedWarning": false,
+      "publishedAndPoliciesUnchanged": true
+    }
+  ],
+  "measurements": [
+    {
+      "version": "baseline",
+      "kind": "reportParameter",
+      "viewport": [
+        1440,
+        900
+      ],
+      "artifactDirectory": "baseline/chart-button-dependencies--9b181-and-undo-restores-readiness-chromium-1440",
+      "captures": {
+        "before": {
+          "boxXYWH": [
+            1203,
+            229.390625,
+            223,
+            34
+          ],
+          "fivePointVisible": true,
+          "rootOverflow": 0,
+          "paneOverflow": 0,
+          "geometrySha256": "f8b86ff539a30ba30a48d7f985f007debbdd958d0804d0d97a3a4e70fbfa4c09"
+        },
+        "applied-without-review": {
+          "boxXYWH": [
+            1203,
+            229.390625,
+            223,
+            34
+          ],
+          "fivePointVisible": true,
+          "rootOverflow": 0,
+          "paneOverflow": 0,
+          "geometrySha256": "670ffc6e8515d322976c416e6175fd3ce168c9bd0a3a20cbf2c7fa4e05ec420f"
+        }
+      }
+    },
+    {
+      "version": "baseline",
+      "kind": "reportParameter",
+      "viewport": [
+        1366,
+        768
+      ],
+      "artifactDirectory": "baseline/chart-button-dependencies--9b181-and-undo-restores-readiness-chromium-1366",
+      "captures": {
+        "before": {
+          "boxXYWH": [
+            1129,
+            229.390625,
+            223,
+            34
+          ],
+          "fivePointVisible": true,
+          "rootOverflow": 0,
+          "paneOverflow": 0,
+          "geometrySha256": "b9430c191ea45cabd5b6e6399cefec97f40910fffb52bfcd4b9ed87a5fee39e5"
+        },
+        "applied-without-review": {
+          "boxXYWH": [
+            1129,
+            229.390625,
+            223,
+            34
+          ],
+          "fivePointVisible": true,
+          "rootOverflow": 0,
+          "paneOverflow": 0,
+          "geometrySha256": "34f188bf3549071f48bc335d9ea1fa0274a1f37af5245697a284b7ac88047e19"
+        }
+      }
+    },
+    {
+      "version": "baseline",
+      "kind": "reportParameter",
+      "viewport": [
+        375,
+        812
+      ],
+      "artifactDirectory": "baseline/chart-button-dependencies--9b181-and-undo-restores-readiness-chromium-375",
+      "captures": {
+        "before": {
+          "boxXYWH": [
+            90,
+            331.375,
+            271,
+            34
+          ],
+          "fivePointVisible": true,
+          "rootOverflow": 0,
+          "paneOverflow": 0,
+          "geometrySha256": "84588e0fed05e053c71a8de399ec647214da8b7deb3537e4d6656060fe159138"
+        },
+        "applied-without-review": {
+          "boxXYWH": [
+            90,
+            331.375,
+            271,
+            34
+          ],
+          "fivePointVisible": true,
+          "rootOverflow": 0,
+          "paneOverflow": 0,
+          "geometrySha256": "388c16c7d7b3120a5b507c0291db313a2f56e00cffad83dfdcc9ed4749e2b57d"
+        }
+      }
+    },
+    {
+      "version": "baseline",
+      "kind": "exportExcel",
+      "viewport": [
+        1440,
+        900
+      ],
+      "artifactDirectory": "baseline/chart-button-dependencies--39771-and-undo-restores-readiness-chromium-1440",
+      "captures": {
+        "before": {
+          "boxXYWH": [
+            1203,
+            229.390625,
+            223,
+            34
+          ],
+          "fivePointVisible": true,
+          "rootOverflow": 0,
+          "paneOverflow": 0,
+          "geometrySha256": "f8b86ff539a30ba30a48d7f985f007debbdd958d0804d0d97a3a4e70fbfa4c09"
+        },
+        "applied-without-review": {
+          "boxXYWH": [
+            1203,
+            229.390625,
+            223,
+            34
+          ],
+          "fivePointVisible": true,
+          "rootOverflow": 0,
+          "paneOverflow": 0,
+          "geometrySha256": "670ffc6e8515d322976c416e6175fd3ce168c9bd0a3a20cbf2c7fa4e05ec420f"
+        }
+      }
+    },
+    {
+      "version": "baseline",
+      "kind": "exportExcel",
+      "viewport": [
+        1366,
+        768
+      ],
+      "artifactDirectory": "baseline/chart-button-dependencies--39771-and-undo-restores-readiness-chromium-1366",
+      "captures": {
+        "before": {
+          "boxXYWH": [
+            1129,
+            229.390625,
+            223,
+            34
+          ],
+          "fivePointVisible": true,
+          "rootOverflow": 0,
+          "paneOverflow": 0,
+          "geometrySha256": "b9430c191ea45cabd5b6e6399cefec97f40910fffb52bfcd4b9ed87a5fee39e5"
+        },
+        "applied-without-review": {
+          "boxXYWH": [
+            1129,
+            229.390625,
+            223,
+            34
+          ],
+          "fivePointVisible": true,
+          "rootOverflow": 0,
+          "paneOverflow": 0,
+          "geometrySha256": "34f188bf3549071f48bc335d9ea1fa0274a1f37af5245697a284b7ac88047e19"
+        }
+      }
+    },
+    {
+      "version": "baseline",
+      "kind": "exportExcel",
+      "viewport": [
+        375,
+        812
+      ],
+      "artifactDirectory": "baseline/chart-button-dependencies--39771-and-undo-restores-readiness-chromium-375",
+      "captures": {
+        "before": {
+          "boxXYWH": [
+            90,
+            331.375,
+            271,
+            34
+          ],
+          "fivePointVisible": true,
+          "rootOverflow": 0,
+          "paneOverflow": 0,
+          "geometrySha256": "84588e0fed05e053c71a8de399ec647214da8b7deb3537e4d6656060fe159138"
+        },
+        "applied-without-review": {
+          "boxXYWH": [
+            90,
+            331.375,
+            271,
+            34
+          ],
+          "fivePointVisible": true,
+          "rootOverflow": 0,
+          "paneOverflow": 0,
+          "geometrySha256": "388c16c7d7b3120a5b507c0291db313a2f56e00cffad83dfdcc9ed4749e2b57d"
+        }
+      }
+    },
+    {
+      "version": "candidate",
+      "kind": "reportParameter",
+      "viewport": [
+        1440,
+        900
+      ],
+      "artifactDirectory": "candidate/chart-button-dependencies--9b181-and-undo-restores-readiness-chromium-1440",
+      "captures": {
+        "before": {
+          "boxXYWH": [
+            1203,
+            229.390625,
+            223,
+            34
+          ],
+          "fivePointVisible": true,
+          "rootOverflow": 0,
+          "paneOverflow": 0,
+          "geometrySha256": "f8b86ff539a30ba30a48d7f985f007debbdd958d0804d0d97a3a4e70fbfa4c09"
+        },
+        "dependency-review": {
+          "boxXYWH": [
+            490,
+            306.734375,
+            460,
+            286.515625
+          ],
+          "fivePointVisible": true,
+          "rootOverflow": 0,
+          "paneOverflow": 0,
+          "geometrySha256": "88d6c1594bbfa57983031fe4a3ff959c131ee7d3c7d798d32f67b2e6ea736bdc"
+        },
+        "button-stale": {
+          "boxXYWH": [
+            1212,
+            440.078125,
+            136,
+            72
+          ],
+          "fivePointVisible": true,
+          "rootOverflow": 0,
+          "paneOverflow": 0,
+          "geometrySha256": "6fc29af75b7ac1513fabcbb7103407ace9916ef94e7130cff713360196ed332b"
+        },
+        "button-restored": {
+          "boxXYWH": [
+            1212,
+            440.078125,
+            136,
+            90
+          ],
+          "fivePointVisible": true,
+          "rootOverflow": 0,
+          "paneOverflow": 0,
+          "geometrySha256": "17c72363576c9011d7bdaf714549853c1e8b77b932d968f877cc0690d322ca68"
+        }
+      }
+    },
+    {
+      "version": "candidate",
+      "kind": "reportParameter",
+      "viewport": [
+        1366,
+        768
+      ],
+      "artifactDirectory": "candidate/chart-button-dependencies--9b181-and-undo-restores-readiness-chromium-1366",
+      "captures": {
+        "before": {
+          "boxXYWH": [
+            1129,
+            229.390625,
+            223,
+            34
+          ],
+          "fivePointVisible": true,
+          "rootOverflow": 0,
+          "paneOverflow": 0,
+          "geometrySha256": "b9430c191ea45cabd5b6e6399cefec97f40910fffb52bfcd4b9ed87a5fee39e5"
+        },
+        "dependency-review": {
+          "boxXYWH": [
+            453,
+            240.734375,
+            460,
+            286.515625
+          ],
+          "fivePointVisible": true,
+          "rootOverflow": 0,
+          "paneOverflow": 0,
+          "geometrySha256": "18c1be2754ab37abf45493368a75c40c13dba6df4510031bb4f053de09691f3e"
+        },
+        "button-stale": {
+          "boxXYWH": [
+            1138,
+            440.078125,
+            136,
+            72
+          ],
+          "fivePointVisible": true,
+          "rootOverflow": 0,
+          "paneOverflow": 0,
+          "geometrySha256": "9b2325f26586acc1f9f0102fa2ee8a6e1e00fad5f17dca4d028c8cd3107a5e78"
+        },
+        "button-restored": {
+          "boxXYWH": [
+            1138,
+            440.078125,
+            136,
+            90
+          ],
+          "fivePointVisible": true,
+          "rootOverflow": 0,
+          "paneOverflow": 0,
+          "geometrySha256": "899bfd85b0d4192124a8d17ba19a17f46329989b55efa5a28016b82b74a3de6e"
+        }
+      }
+    },
+    {
+      "version": "candidate",
+      "kind": "reportParameter",
+      "viewport": [
+        375,
+        812
+      ],
+      "artifactDirectory": "candidate/chart-button-dependencies--9b181-and-undo-restores-readiness-chromium-375",
+      "captures": {
+        "before": {
+          "boxXYWH": [
+            90,
+            331.375,
+            271,
+            34
+          ],
+          "fivePointVisible": true,
+          "rootOverflow": 0,
+          "paneOverflow": 0,
+          "geometrySha256": "84588e0fed05e053c71a8de399ec647214da8b7deb3537e4d6656060fe159138"
+        },
+        "dependency-review": {
+          "boxXYWH": [
+            24,
+            254.890625,
+            327,
+            302.203125
+          ],
+          "fivePointVisible": true,
+          "rootOverflow": 0,
+          "paneOverflow": 0,
+          "geometrySha256": "c06b71139549a88deb34db20aa12143bf4100442a8a9c69643dae30d5f26b659"
+        },
+        "button-stale": {
+          "boxXYWH": [
+            99,
+            527.5625,
+            184,
+            72
+          ],
+          "fivePointVisible": true,
+          "rootOverflow": 0,
+          "paneOverflow": 0,
+          "geometrySha256": "a08db2cca8de72c941c6457f704b9fa7b577203c4a5b9d0fd2b98792b075754c"
+        },
+        "button-restored": {
+          "boxXYWH": [
+            99,
+            527.5625,
+            184,
+            72
+          ],
+          "fivePointVisible": true,
+          "rootOverflow": 0,
+          "paneOverflow": 0,
+          "geometrySha256": "321e9fa780ef6285bc34212874875256982a9eb33d6211ed3899cae93a1df269"
+        }
+      }
+    },
+    {
+      "version": "candidate",
+      "kind": "exportExcel",
+      "viewport": [
+        1440,
+        900
+      ],
+      "artifactDirectory": "candidate/chart-button-dependencies--39771-and-undo-restores-readiness-chromium-1440",
+      "captures": {
+        "before": {
+          "boxXYWH": [
+            1203,
+            229.390625,
+            223,
+            34
+          ],
+          "fivePointVisible": true,
+          "rootOverflow": 0,
+          "paneOverflow": 0,
+          "geometrySha256": "f8b86ff539a30ba30a48d7f985f007debbdd958d0804d0d97a3a4e70fbfa4c09"
+        },
+        "dependency-review": {
+          "boxXYWH": [
+            490,
+            306.734375,
+            460,
+            286.515625
+          ],
+          "fivePointVisible": true,
+          "rootOverflow": 0,
+          "paneOverflow": 0,
+          "geometrySha256": "5fa29de2e21e9077a612add0c94e713145c795989f8ad63790a0c8d57a8d1217"
+        },
+        "button-stale": {
+          "boxXYWH": [
+            1212,
+            440.078125,
+            208,
+            54
+          ],
+          "fivePointVisible": true,
+          "rootOverflow": 0,
+          "paneOverflow": 0,
+          "geometrySha256": "bc51548cd41cf73e450e33204cb06ddc6759e74f94c45e5b26bca4ea1be0964e"
+        },
+        "button-restored": {
+          "boxXYWH": [
+            1212,
+            440.078125,
+            208,
+            54
+          ],
+          "fivePointVisible": true,
+          "rootOverflow": 0,
+          "paneOverflow": 0,
+          "geometrySha256": "0418fa9a69e26edbae1eaeeba38b62086327cf27ff653f48a204ea8561f4150f"
+        }
+      }
+    },
+    {
+      "version": "candidate",
+      "kind": "exportExcel",
+      "viewport": [
+        1366,
+        768
+      ],
+      "artifactDirectory": "candidate/chart-button-dependencies--39771-and-undo-restores-readiness-chromium-1366",
+      "captures": {
+        "before": {
+          "boxXYWH": [
+            1129,
+            229.390625,
+            223,
+            34
+          ],
+          "fivePointVisible": true,
+          "rootOverflow": 0,
+          "paneOverflow": 0,
+          "geometrySha256": "b9430c191ea45cabd5b6e6399cefec97f40910fffb52bfcd4b9ed87a5fee39e5"
+        },
+        "dependency-review": {
+          "boxXYWH": [
+            453,
+            240.734375,
+            460,
+            286.515625
+          ],
+          "fivePointVisible": true,
+          "rootOverflow": 0,
+          "paneOverflow": 0,
+          "geometrySha256": "b4341ea585ec25dd71675a12d23d77e36eb70ef51e57b2c7f7d79b2a08837f55"
+        },
+        "button-stale": {
+          "boxXYWH": [
+            1138,
+            440.078125,
+            208,
+            54
+          ],
+          "fivePointVisible": true,
+          "rootOverflow": 0,
+          "paneOverflow": 0,
+          "geometrySha256": "a224ebc41037fd98a97df823823bfb33295210e278cdcd9d9eab12d08bd8c54e"
+        },
+        "button-restored": {
+          "boxXYWH": [
+            1138,
+            440.078125,
+            208,
+            54
+          ],
+          "fivePointVisible": true,
+          "rootOverflow": 0,
+          "paneOverflow": 0,
+          "geometrySha256": "a33748d61daa0c32ef9aca23a2a3a03ed9492d51591ce023377e7edc338d3b99"
+        }
+      }
+    },
+    {
+      "version": "candidate",
+      "kind": "exportExcel",
+      "viewport": [
+        375,
+        812
+      ],
+      "artifactDirectory": "candidate/chart-button-dependencies--39771-and-undo-restores-readiness-chromium-375",
+      "captures": {
+        "before": {
+          "boxXYWH": [
+            90,
+            331.375,
+            271,
+            34
+          ],
+          "fivePointVisible": true,
+          "rootOverflow": 0,
+          "paneOverflow": 0,
+          "geometrySha256": "84588e0fed05e053c71a8de399ec647214da8b7deb3537e4d6656060fe159138"
+        },
+        "dependency-review": {
+          "boxXYWH": [
+            24,
+            254.890625,
+            327,
+            302.203125
+          ],
+          "fivePointVisible": true,
+          "rootOverflow": 0,
+          "paneOverflow": 0,
+          "geometrySha256": "ed83589f78381058cc9de01dfbbe69fb40f312045472091ccb355ad86abf1083"
+        },
+        "button-stale": {
+          "boxXYWH": [
+            99,
+            527.5625,
+            256,
+            36
+          ],
+          "fivePointVisible": true,
+          "rootOverflow": 0,
+          "paneOverflow": 0,
+          "geometrySha256": "a0685a8e12fba3ea2cb24491a387e79b4b1f04338dc9bfd9abdbd7e943fe3942"
+        },
+        "button-restored": {
+          "boxXYWH": [
+            99,
+            527.5625,
+            256,
+            36
+          ],
+          "fivePointVisible": true,
+          "rootOverflow": 0,
+          "paneOverflow": 0,
+          "geometrySha256": "edf33f6bbc0c833f4df187e788442ac56bcae6fc751dd811aaa730a17fd635ae"
+        }
+      }
+    }
+  ]
+}

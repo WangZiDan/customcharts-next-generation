@@ -7,6 +7,10 @@
 - 打包所有源文件、锁文件、说明和生成脚本；排除 `node_modules`、缓存、工作数据、密钥和生成数据库。
 - 未部署生产。旧基线记录见 [历史变更](docs/enterprise-changelog.md)。
 
+## 2026-11-18 · 切换组件类型前提示依赖它的同页按钮
+
+- 字段可保留也不代表按钮还能工作：如果切换会让跨看板参数按钮失去原同页切片器，或让 Excel 导出按钮失去原明细表，转换确认框会列出受影响的按钮和下一步。只检查当前草稿里能看到的按钮；不改写、不执行动作，不触碰发布版本或读者权限。取消零写入；撤销恢复原组件与按钮就绪状态。[三种视口的截图与验证范围](docs/screenshots/2026-11-18/next/chart-button-dependencies/README.md)
+
 ## 2026-11-18 · 更改图表类型前列出会丢失的字段和设置
 
 - 从双数值的簇状柱形图改成饼图时，设计器先列出放不下的字段，以及依赖这些字段的排序、前／后 N 项。取消不写草稿；确认可撤销或重做。能保留字段、排序和前／后 N 项的转换仍然一步完成。只影响编辑器，既有发布和权限不变。[桌面确认框](docs/screenshots/2026-11-18/next/chart-conversion-guard/1440-warning.png) · [手机确认框](docs/screenshots/2026-11-18/next/chart-conversion-guard/375-warning.png) · [三尺寸前后对照与真实查询](docs/screenshots/2026-11-18/next/chart-conversion-guard/README.md)

@@ -25,7 +25,7 @@ import {
   isDimItem,
   type WellDef,
 } from "../../../shared/visuals.ts";
-import { planChartConversion, type ChartConversion } from "./chart-conversion.ts";
+import { affectedPageButtons, planChartConversion, type ChartConversion } from "./chart-conversion.ts";
 import { statusMetricFields } from "../../../shared/status-card.ts";
 import { expandGroups, groupOf, hasGroups, remapGroups, validGroupMove } from "./visual-groups.ts";
 import { layoutFlow } from "../canvas/flowLayout.ts";
@@ -1036,16 +1036,27 @@ export interface ChartTypeReview {
 
 export function prepareChartTypeChange(visualId: string, target: VisualType): ChartTypeReview | null {
   const s = useEditor.getState();
-  const source = s.doc.pages.find(p => p.id === s.pageId)?.visuals.find(v => v.id === s.selectedId);
-  if (s.view !== "report" || !source || source.id !== visualId || source.type === target) return null;
-  return {reportId: s.reportId, pageId: s.pageId, source, model: s.model, plan: planChartConversion(source, target)};
+  const current = s.doc.pages.find(p => p.id === s.pageId);
+  const source = current?.visuals.find(v => v.id === s.selectedId);
+  if (s.view !== "report" || !current || !source || source.id !== visualId || source.type === target) return null;
+  return {reportId: s.reportId, pageId: s.pageId, source, model: s.model, plan: planChartConversion(source, target, current.visuals)};
+}
+
+export function chartTypeReviewCurrent(review: ChartTypeReview, s: EditorState): boolean {
+  const current = s.doc.pages.find(p => p.id === s.pageId);
+  if (s.view !== "report" || s.pageId !== review.pageId || s.reportId !== review.reportId ||
+      s.selectedId !== review.source.id || s.model !== review.model ||
+      !current || current.visuals.find(v => v.id === s.selectedId) !== review.source) return false;
+  // A sibling can add/remove a reference or change the displayed button name without changing the source visual.
+  const uses = affectedPageButtons(review.source, review.plan.target, current.visuals);
+  const before = review.plan.affectedButtons;
+  return uses.length === before.length && uses.every((u, i) =>
+    u.id === before[i].id && u.kind === before[i].kind && u.label === before[i].label);
 }
 
 export function applyChartTypeChange(review: ChartTypeReview): boolean {
   const s = useEditor.getState();
-  if (s.view !== "report" || s.pageId !== review.pageId || s.reportId !== review.reportId ||
-      s.selectedId !== review.source.id || s.model !== review.model ||
-      s.doc.pages.find(p => p.id === s.pageId)?.visuals.find(v => v.id === s.selectedId) !== review.source) return false;
+  if (!chartTypeReviewCurrent(review, s)) return false;
   const {plan, source} = review;
   s.change(d => {
     const v = d.doc.pages.find(p => p.id === review.pageId)!.visuals.find(v => v.id === source.id)!;
