@@ -1,0 +1,64 @@
+name: Private UI browser evidence
+on:
+  push:
+    branches: [feature/cartesian-ui-evidence]
+permissions:
+  contents: read
+jobs:
+  evidence:
+    if: github.ref == 'refs/heads/feature/cartesian-ui-evidence'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      TZ: UTC
+      CI: 'true'
+      CC_MODEL_BASE_SHA: 59f13a7bf96ccb195fb8d75ac660ba4fc983b98d
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020
+        with:
+          node-version: '24.22.1'
+          package-manager-cache: false
+      - run: npm ci
+      - run: npm run build
+      - run: npx --no-install playwright install --with-deps chromium
+      - name: Test candidate and collect actual screenshots
+        run: npm run test:ui -- model-minimap.spec.mjs --reporter=list
+      - name: Capture corresponding baseline real browser states
+        env:
+          CC_MODEL_MINIMAP_CAPTURE: baseline
+        run: |
+          evidence="$RUNNER_TEMP/cc-model-minimap-evidence"
+          mkdir -p "$evidence"
+          git rev-parse HEAD > "$evidence/candidate-sha.txt"
+          git rev-parse "$CC_MODEL_BASE_SHA" > "$evidence/baseline-sha.txt"
+          git rev-parse HEAD^{tree} > "$evidence/candidate-tree.txt"
+          find .tmp/ui-test-results -type f \( -name 'overview.png' -o -name 'overview.json' -o -name 'located-default.png' -o -name 'located-default.json' -o -name 'located-toggled.png' -o -name 'located-toggled.json' -o -name 'located-restored.png' -o -name 'located-restored.json' -o -name 'map-navigated.png' -o -name 'map-navigated.json' -o -name 'map-navigation.json' \) -print0 | while IFS= read -r -d '' f; do
+            d="$evidence/candidate/$(dirname "${f#.tmp/ui-test-results/}")"
+            mkdir -p "$d"
+            cp "$f" "$d/"
+          done
+          git worktree add --detach "$RUNNER_TEMP/cc-cartesian-baseline" "$CC_MODEL_BASE_SHA"
+          cp scripts/ui-tests/{model-minimap.spec.mjs,model-fixture.mjs} "$RUNNER_TEMP/cc-cartesian-baseline/scripts/ui-tests/"
+          cd "$RUNNER_TEMP/cc-cartesian-baseline"
+          npm ci
+          npm run build
+          npm run test:ui -- model-minimap.spec.mjs --grep 'default map coverage' --reporter=list
+          find .tmp/ui-test-results -type f \( -name 'overview.png' -o -name 'overview.json' -o -name 'located-default.png' -o -name 'located-default.json' -o -name 'located-toggled.png' -o -name 'located-toggled.json' -o -name 'located-restored.png' -o -name 'located-restored.json' -o -name 'map-navigated.png' -o -name 'map-navigated.json' -o -name 'map-navigation.json' \) -print0 | while IFS= read -r -d '' f; do
+            d="$evidence/baseline/$(dirname "${f#.tmp/ui-test-results/}")"
+            mkdir -p "$d"
+            cp "$f" "$d/"
+          done
+          cd "$evidence"
+          find baseline candidate -type f \( -name 'overview.png' -o -name 'overview.json' -o -name 'located-default.png' -o -name 'located-default.json' -o -name 'located-toggled.png' -o -name 'located-toggled.json' -o -name 'located-restored.png' -o -name 'located-restored.json' -o -name 'map-navigated.png' -o -name 'map-navigated.json' -o -name 'map-navigation.json' \) -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS
+          test -s SHA256SUMS
+      - name: Archive only screenshots and source hashes
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: model-minimap-browser-evidence-${{ github.sha }}
+          path: ${{ runner.temp }}/cc-model-minimap-evidence/
+          retention-days: 3
+          if-no-files-found: error

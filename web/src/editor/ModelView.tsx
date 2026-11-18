@@ -1,6 +1,6 @@
 // 模型视图：把表和字段画出来，从一张表的字段拖到另一张表的字段就建立了关联。
 // 之后画布上的查询都按这些连线自动生成，不需要写 SQL。
-import { memo, useCallback, useEffect, useId, useMemo, useRef, useState, type KeyboardEvent } from 'react';
+import { memo, useCallback, useEffect, useId, useMemo, useRef, useState, useSyncExternalStore, type KeyboardEvent } from 'react';
 import {
   Background,
   BaseEdge,
@@ -37,6 +37,14 @@ import { addTables, isMeasureLike, removeTable, tableUsage, uid, useEditor } fro
 
 const NODE_W = 248;
 const COLLAPSED = 12;
+// Match the stacked navigator/canvas layout in model-navigation.css.
+const NARROW_MODEL = '(max-width: 720px)';
+function subscribeModelWidth(notify: () => void) {
+  const media = window.matchMedia(NARROW_MODEL);
+  media.addEventListener('change', notify);
+  return () => media.removeEventListener('change', notify);
+}
+const isModelNarrow = () => window.matchMedia(NARROW_MODEL).matches;
 
 interface TableData extends Record<string, unknown> {
   table: ModelTable;
@@ -281,6 +289,12 @@ export function ModelView({ onAddTables }: { onAddTables: () => void }) {
   const [selTable, setSelTable] = useState<string | null>(null);
   const [detecting, setDetecting] = useState(false);
   const [flow, setFlow] = useState<ReactFlowInstance<TableNode, RelEdge> | null>(null);
+  const narrow = useSyncExternalStore(subscribeModelWidth, isModelNarrow);
+  const layout = narrow ? 'narrow' : 'wide';
+  const [mapVisibility, setMapVisibility] = useState({ narrow: false, wide: true });
+  const hasMap = model.tables.length > 6;
+  const mapVisible = mapVisibility[layout];
+  const mapId = useId();
   const [search, setSearch] = useState('');
   const [navigation, setNavigation] = useState<'tables' | 'relationships'>('tables');
   const [relationshipSearch, setRelationshipSearch] = useState('');
@@ -579,9 +593,26 @@ export function ModelView({ onAddTables }: { onAddTables: () => void }) {
         </details>
       </aside>
       <div className="model-canvas">
-        <div className="studio-model-summary">
+        <div className={cx('studio-model-summary', hasMap && 'has-minimap')}>
           <div><strong>关系工作室</strong><p>从字段连线建立关系。先核对基数，再用于汇总。</p></div>
           <span>{model.relationships.filter(r => r.active).length} 条启用关系 · {diagnostics.length} 项待检查</span>
+          {hasMap && (
+            <Button size="sm" className="model-minimap-toggle" aria-expanded={mapVisible} aria-controls={mapId}
+              onClick={() => setMapVisibility(current => ({ ...current, [layout]: !current[layout] }))}>
+              {mapVisible ? '收起小地图' : '显示小地图'}
+            </Button>
+          )}
+          <div className="model-toolbar">
+            <Button variant="primary" size="sm" icon={<Plus size={14} />} onClick={onAddTables}>
+              添加表
+            </Button>
+            <Button size="sm" icon={<Waypoints size={14} />} onClick={autoDetect} loading={detecting} disabled={model.tables.length < 2}>
+              自动检测关联
+            </Button>
+            <Button size="sm" icon={<LayoutGrid size={14} />} onClick={autoLayout} disabled={!model.tables.length}>
+              整理布局
+            </Button>
+          </div>
         </div>
         <ReactFlow
           nodes={displayNodes}
@@ -623,19 +654,12 @@ export function ModelView({ onAddTables }: { onAddTables: () => void }) {
         >
           <Background gap={20} size={1} color="#dce2eb" />
           <Controls showInteractive={false} position="bottom-left" />
-          {model.tables.length > 6 && <MiniMap pannable zoomable position="bottom-right" nodeColor={(node) => focus && !neighborhood.tables.has(node.id) ? '#e2e8f0' : '#7da5df'} maskColor="rgba(244,246,249,0.7)" />}
+          {hasMap && <div id={mapId} hidden={!mapVisible}>
+            {mapVisible && <MiniMap pannable zoomable ariaLabel="模型小地图" position="bottom-right"
+              style={narrow ? { width: 128, height: 96 } : undefined}
+              nodeColor={(node) => focus && !neighborhood.tables.has(node.id) ? '#e2e8f0' : '#7da5df'} maskColor="rgba(244,246,249,0.7)" />}
+          </div>}
         </ReactFlow>
-        <div className="model-toolbar">
-          <Button variant="primary" size="sm" icon={<Plus size={14} />} onClick={onAddTables}>
-            添加表
-          </Button>
-          <Button size="sm" icon={<Waypoints size={14} />} onClick={autoDetect} loading={detecting} disabled={model.tables.length < 2}>
-            自动检测关联
-          </Button>
-          <Button size="sm" icon={<LayoutGrid size={14} />} onClick={autoLayout} disabled={!model.tables.length}>
-            整理布局
-          </Button>
-        </div>
         {!model.tables.length && (
           <div className="model-empty">
             <Empty icon={<Table2 size={26} />} title="先把要用的表加进来">
