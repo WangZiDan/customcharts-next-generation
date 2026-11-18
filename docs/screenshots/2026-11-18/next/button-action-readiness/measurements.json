@@ -1,0 +1,1683 @@
+{
+  "artifact": {
+    "id": 14444284253,
+    "run": 44343881452,
+    "candidate": "7750e8dd42c067dd9a99620919dcc85a2dfd8e66",
+    "candidateTree": "cbbae0db03a818ea7dc2924501cfdfbfdda4282d",
+    "baseline": "fb0295eeb2f7381d0cdd0b95671f537b5e39f076",
+    "sizeBytes": 7304650,
+    "zipSHA256": "05724467b1e0c67ffa6e2e862f9acb76cf8e00221aeda25c3cbd7c316864570f",
+    "allowlistChecked": {
+      "png": 45,
+      "geometryJSON": 45,
+      "sourceMetadata": 3,
+      "sha256Manifest": 1
+    }
+  },
+  "nativeScreenshots": [
+    {
+      "file": "before-stale-1440.png",
+      "sourcePath": "baseline/button-action-readiness-st-11387-lacement-survives-reopening-chromium-1440/stale-target.png",
+      "sha256": "04049fec1ac9da638b7ad961bcb7ba824a680bebdb5cd3f36bbb78f03e02fc18",
+      "sizeBytes": 208922,
+      "size": [
+        1440,
+        900
+      ],
+      "measurementPath": "baseline/button-action-readiness-st-11387-lacement-survives-reopening-chromium-1440/stale-target.json"
+    },
+    {
+      "file": "before-stale-1366.png",
+      "sourcePath": "baseline/button-action-readiness-st-11387-lacement-survives-reopening-chromium-1366/stale-target.png",
+      "sha256": "5f4e907bf1fdb6326e804544d50e384669cbac17dadd88a53bca6276e1542a4b",
+      "sizeBytes": 184328,
+      "size": [
+        1366,
+        768
+      ],
+      "measurementPath": "baseline/button-action-readiness-st-11387-lacement-survives-reopening-chromium-1366/stale-target.json"
+    },
+    {
+      "file": "before-stale-375.png",
+      "sourcePath": "baseline/button-action-readiness-st-11387-lacement-survives-reopening-chromium-375/stale-target.png",
+      "sha256": "1a9bdbf8f7b89b01e65870d11e7575928fdef1a293d8b7954eecee42e02171c6",
+      "sizeBytes": 73090,
+      "size": [
+        375,
+        812
+      ],
+      "measurementPath": "baseline/button-action-readiness-st-11387-lacement-survives-reopening-chromium-375/stale-target.json"
+    },
+    {
+      "file": "after-stale-1440.png",
+      "sourcePath": "candidate/button-action-readiness-st-11387-lacement-survives-reopening-chromium-1440/stale-target.png",
+      "sha256": "ed7a4ced33269f11f3ba1deade0da69e124834eec720e8b20585f639b6c0f1a7",
+      "sizeBytes": 221880,
+      "size": [
+        1440,
+        900
+      ],
+      "measurementPath": "candidate/button-action-readiness-st-11387-lacement-survives-reopening-chromium-1440/stale-target.json"
+    },
+    {
+      "file": "after-stale-1366.png",
+      "sourcePath": "candidate/button-action-readiness-st-11387-lacement-survives-reopening-chromium-1366/stale-target.png",
+      "sha256": "8f825692d50de9277baeff182ccf322d3ddaf330b6d3d3e667f575819fa2bfe9",
+      "sizeBytes": 187984,
+      "size": [
+        1366,
+        768
+      ],
+      "measurementPath": "candidate/button-action-readiness-st-11387-lacement-survives-reopening-chromium-1366/stale-target.json"
+    },
+    {
+      "file": "after-stale-375.png",
+      "sourcePath": "candidate/button-action-readiness-st-11387-lacement-survives-reopening-chromium-375/stale-target.png",
+      "sha256": "1c40ea8be96ef1dd329d6f81f2fb97ac0732db0fea3891c25aea579a24b81b79",
+      "sizeBytes": 81316,
+      "size": [
+        375,
+        812
+      ],
+      "measurementPath": "candidate/button-action-readiness-st-11387-lacement-survives-reopening-chromium-375/stale-target.json"
+    },
+    {
+      "file": "blank-375.png",
+      "sourcePath": "candidate/button-action-readiness-st-11387-lacement-survives-reopening-chromium-375/blank-status.png",
+      "sha256": "a992a5952fbe163a8f787347a9ff872e370df0673ff2afe659a5798c6e3b401a",
+      "sizeBytes": 77122,
+      "size": [
+        375,
+        812
+      ],
+      "measurementPath": "candidate/button-action-readiness-st-11387-lacement-survives-reopening-chromium-375/blank-status.json"
+    },
+    {
+      "file": "reopened-1440.png",
+      "sourcePath": "candidate/button-action-readiness-st-11387-lacement-survives-reopening-chromium-1440/reopened-target.png",
+      "sha256": "28d10eac67bae129a4c4a7c25cc1d3f5d9ec4be078028d5e9650eadc6a2e9fa9",
+      "sizeBytes": 217061,
+      "size": [
+        1440,
+        900
+      ],
+      "measurementPath": "candidate/button-action-readiness-st-11387-lacement-survives-reopening-chromium-1440/reopened-target.json"
+    },
+    {
+      "file": "failed-503-375.png",
+      "sourcePath": "candidate/button-action-readiness-pa-f42c0-ved-receiver-or-invoking-it-chromium-375/failed-status.png",
+      "sha256": "17d90b12302495879546aae9694d28ced6870fa01de800562b9689c4d1827bc4",
+      "sizeBytes": 80673,
+      "size": [
+        375,
+        812
+      ],
+      "measurementPath": "candidate/button-action-readiness-pa-f42c0-ved-receiver-or-invoking-it-chromium-375/failed-status.json"
+    },
+    {
+      "file": "recovered-375.png",
+      "sourcePath": "candidate/button-action-readiness-pa-f42c0-ved-receiver-or-invoking-it-chromium-375/recovered-target.png",
+      "sha256": "3d6015588459adcac108c2052339f934d39125542058723bd869fa186874710f",
+      "sizeBytes": 85960,
+      "size": [
+        375,
+        812
+      ],
+      "measurementPath": "candidate/button-action-readiness-pa-f42c0-ved-receiver-or-invoking-it-chromium-375/recovered-target.json"
+    },
+    {
+      "file": "denied-403-1366.png",
+      "sourcePath": "candidate/button-action-readiness-pa-f42c0-ved-receiver-or-invoking-it-chromium-1366/permission-denied.png",
+      "sha256": "b04537ad33ee4be3552612013a67a9ba4dde2263056d057cbf71cb52b0ab02f9",
+      "sizeBytes": 201706,
+      "size": [
+        1366,
+        768
+      ],
+      "measurementPath": "candidate/button-action-readiness-pa-f42c0-ved-receiver-or-invoking-it-chromium-1366/permission-denied.json"
+    },
+    {
+      "file": "filter-mapping-1440.png",
+      "sourcePath": "candidate/button-action-readiness-lo-604b5-come-configured-and-persist-chromium-1440/local-filter-mapping.png",
+      "sha256": "703b9d657b03cd6bbab72100fd3881310ca098ca0e1f8a1aed04b7a5aef96308",
+      "sizeBytes": 227414,
+      "size": [
+        1440,
+        900
+      ],
+      "measurementPath": "candidate/button-action-readiness-lo-604b5-come-configured-and-persist-chromium-1440/local-filter-mapping.json"
+    }
+  ],
+  "browserMeasurements": [
+    {
+      "sourcePath": "baseline/button-action-readiness-st-11387-lacement-survives-reopening-chromium-1440/blank-target.json",
+      "measureSHA256": "bb245c0e82ddba90885fb7972ac0af770da68e426d2fb4ab86038f89e73572be",
+      "pngSHA256": "f8d078fbd3e3661c43b4e11aae47e51de1d50fc8bf68009713afb52f9babdeae",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "capture": "blank-target",
+      "version": "baseline",
+      "measure": {
+        "box": {
+          "x": 1201,
+          "y": 691.796875,
+          "width": 227,
+          "height": 30,
+          "top": 691.796875,
+          "right": 1428,
+          "bottom": 721.796875,
+          "left": 1201
+        },
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "text": "选择当前可访问的已发布看板合成客户详情看板",
+        "value": "",
+        "state": null,
+        "focused": false,
+        "visible": true,
+        "rootOverflow": 0,
+        "paneOverflow": 0
+      }
+    },
+    {
+      "sourcePath": "baseline/button-action-readiness-st-11387-lacement-survives-reopening-chromium-1440/stale-target.json",
+      "measureSHA256": "bb245c0e82ddba90885fb7972ac0af770da68e426d2fb4ab86038f89e73572be",
+      "pngSHA256": "04049fec1ac9da638b7ad961bcb7ba824a680bebdb5cd3f36bbb78f03e02fc18",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "capture": "stale-target",
+      "version": "baseline",
+      "measure": {
+        "box": {
+          "x": 1201,
+          "y": 691.796875,
+          "width": 227,
+          "height": 30,
+          "top": 691.796875,
+          "right": 1428,
+          "bottom": 721.796875,
+          "left": 1201
+        },
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "text": "选择当前可访问的已发布看板合成客户详情看板",
+        "value": "",
+        "state": null,
+        "focused": false,
+        "visible": true,
+        "rootOverflow": 0,
+        "paneOverflow": 0
+      }
+    },
+    {
+      "sourcePath": "baseline/button-action-readiness-st-11387-lacement-survives-reopening-chromium-1366/blank-target.json",
+      "measureSHA256": "a11790d599a63cacc9372b4b0a0593ef7c14863faaf222f80941766677b39b5c",
+      "pngSHA256": "9ee0d51b223db432b50bb99b34fe090bb59313f7cab92071a4d5c3fb3c3f9d1a",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "capture": "blank-target",
+      "version": "baseline",
+      "measure": {
+        "box": {
+          "x": 1127,
+          "y": 691.796875,
+          "width": 227,
+          "height": 30,
+          "top": 691.796875,
+          "right": 1354,
+          "bottom": 721.796875,
+          "left": 1127
+        },
+        "viewport": {
+          "width": 1366,
+          "height": 768
+        },
+        "text": "选择当前可访问的已发布看板合成客户详情看板",
+        "value": "",
+        "state": null,
+        "focused": false,
+        "visible": true,
+        "rootOverflow": 0,
+        "paneOverflow": 0
+      }
+    },
+    {
+      "sourcePath": "baseline/button-action-readiness-st-11387-lacement-survives-reopening-chromium-1366/stale-target.json",
+      "measureSHA256": "a11790d599a63cacc9372b4b0a0593ef7c14863faaf222f80941766677b39b5c",
+      "pngSHA256": "5f4e907bf1fdb6326e804544d50e384669cbac17dadd88a53bca6276e1542a4b",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "capture": "stale-target",
+      "version": "baseline",
+      "measure": {
+        "box": {
+          "x": 1127,
+          "y": 691.796875,
+          "width": 227,
+          "height": 30,
+          "top": 691.796875,
+          "right": 1354,
+          "bottom": 721.796875,
+          "left": 1127
+        },
+        "viewport": {
+          "width": 1366,
+          "height": 768
+        },
+        "text": "选择当前可访问的已发布看板合成客户详情看板",
+        "value": "",
+        "state": null,
+        "focused": false,
+        "visible": true,
+        "rootOverflow": 0,
+        "paneOverflow": 0
+      }
+    },
+    {
+      "sourcePath": "baseline/button-action-readiness-st-11387-lacement-survives-reopening-chromium-375/blank-target.json",
+      "measureSHA256": "650193c2fb3293b050715d0261da28b7d02ecbd8bd5db1f91c7745ecd5a73679",
+      "pngSHA256": "1a98202c85a4bde9f198afa0e4fae83d10666a8fe8eaee87676f91e6f9367cf4",
+      "viewport": {
+        "width": 375,
+        "height": 812
+      },
+      "capture": "blank-target",
+      "version": "baseline",
+      "measure": {
+        "box": {
+          "x": 88,
+          "y": 646.78125,
+          "width": 275,
+          "height": 30,
+          "top": 646.78125,
+          "right": 363,
+          "bottom": 676.78125,
+          "left": 88
+        },
+        "viewport": {
+          "width": 375,
+          "height": 812
+        },
+        "text": "选择当前可访问的已发布看板合成客户详情看板",
+        "value": "",
+        "state": null,
+        "focused": false,
+        "visible": true,
+        "rootOverflow": 0,
+        "paneOverflow": 0
+      }
+    },
+    {
+      "sourcePath": "baseline/button-action-readiness-st-11387-lacement-survives-reopening-chromium-375/stale-target.json",
+      "measureSHA256": "650193c2fb3293b050715d0261da28b7d02ecbd8bd5db1f91c7745ecd5a73679",
+      "pngSHA256": "1a9bdbf8f7b89b01e65870d11e7575928fdef1a293d8b7954eecee42e02171c6",
+      "viewport": {
+        "width": 375,
+        "height": 812
+      },
+      "capture": "stale-target",
+      "version": "baseline",
+      "measure": {
+        "box": {
+          "x": 88,
+          "y": 646.78125,
+          "width": 275,
+          "height": 30,
+          "top": 646.78125,
+          "right": 363,
+          "bottom": 676.78125,
+          "left": 88
+        },
+        "viewport": {
+          "width": 375,
+          "height": 812
+        },
+        "text": "选择当前可访问的已发布看板合成客户详情看板",
+        "value": "",
+        "state": null,
+        "focused": false,
+        "visible": true,
+        "rootOverflow": 0,
+        "paneOverflow": 0
+      }
+    },
+    {
+      "sourcePath": "candidate/button-action-readiness-st-11387-lacement-survives-reopening-chromium-1440/blank-target.json",
+      "measureSHA256": "ebe9982d5b6cdb807421008f0bdd12ea596c31c468617a95ad63e3d3f4926a45",
+      "pngSHA256": "47b3a05ebb980bd72d18bac23e02bf6d8536f0f1873a1589e53890431e2b503e",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "capture": "blank-target",
+      "version": "candidate",
+      "measure": {
+        "box": {
+          "x": 1201,
+          "y": 520.421875,
+          "width": 227,
+          "height": 30,
+          "top": 520.421875,
+          "right": 1428,
+          "bottom": 550.421875,
+          "left": 1201
+        },
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "text": "选择当前可访问的已发布看板合成客户详情看板",
+        "value": "",
+        "state": null,
+        "focused": false,
+        "visible": true,
+        "rootOverflow": 0,
+        "paneOverflow": 0
+      }
+    },
+    {
+      "sourcePath": "candidate/button-action-readiness-st-11387-lacement-survives-reopening-chromium-1440/stale-target.json",
+      "measureSHA256": "331604644ebac1501e0fae8465bc63d7312e41f4350f276cd0945c64e60501a8",
+      "pngSHA256": "ed7a4ced33269f11f3ba1deade0da69e124834eec720e8b20585f639b6c0f1a7",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "capture": "stale-target",
+      "version": "candidate",
+      "measure": {
+        "box": {
+          "x": 1201,
+          "y": 538.421875,
+          "width": 227,
+          "height": 30,
+          "top": 538.421875,
+          "right": 1428,
+          "bottom": 568.421875,
+          "left": 1201
+        },
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "text": "选择当前可访问的已发布看板已存选择（当前不可用）合成客户详情看板",
+        "value": "r_removed_synthetic_destination",
+        "state": null,
+        "focused": true,
+        "visible": true,
+        "rootOverflow": 0,
+        "paneOverflow": 0
+      }
+    },
+    {
+      "sourcePath": "candidate/button-action-readiness-st-11387-lacement-survives-reopening-chromium-1440/stale-status.json",
+      "measureSHA256": "7477b275789020285b1c3785f9262e492bf424ab8d441876314393f9a63ee1d4",
+      "pngSHA256": "68476ceee5a6411b4efa431a38a51b27957d57c0e4b7503606dd6ced150c2ff4",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "capture": "stale-status",
+      "version": "candidate",
+      "measure": {
+        "box": {
+          "x": 1212,
+          "y": 425.578125,
+          "width": 136,
+          "height": 72,
+          "top": 425.578125,
+          "right": 1348,
+          "bottom": 497.578125,
+          "left": 1212
+        },
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "text": "需重新核对原目标不在当前可选列表中。请重新选择，或核对发布状态和访问权限。",
+        "value": null,
+        "state": "stale",
+        "focused": false,
+        "visible": true,
+        "rootOverflow": 0,
+        "paneOverflow": 0
+      }
+    },
+    {
+      "sourcePath": "candidate/button-action-readiness-st-11387-lacement-survives-reopening-chromium-1440/blank-status.json",
+      "measureSHA256": "cd7528c7181adc2fed82e96e1eacb20fec7420897ee36c581d62c77d4cdbb021",
+      "pngSHA256": "47b3a05ebb980bd72d18bac23e02bf6d8536f0f1873a1589e53890431e2b503e",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "capture": "blank-status",
+      "version": "candidate",
+      "measure": {
+        "box": {
+          "x": 1212,
+          "y": 425.578125,
+          "width": 136,
+          "height": 54,
+          "top": 425.578125,
+          "right": 1348,
+          "bottom": 479.578125,
+          "left": 1212
+        },
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "text": "待配置请选择要打开的已发布看板。",
+        "value": null,
+        "state": "missing",
+        "focused": false,
+        "visible": true,
+        "rootOverflow": 0,
+        "paneOverflow": 0
+      }
+    },
+    {
+      "sourcePath": "candidate/button-action-readiness-st-11387-lacement-survives-reopening-chromium-1440/reopened-status.json",
+      "measureSHA256": "2910dc709cfcc04d5fbe890766e60e5a274fe3def12090dc38fd51f14cec6577",
+      "pngSHA256": "3472aca8d4e151191429f558bfad79060f3a4ef99cb3da05e385aa5d84ad144e",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "capture": "reopened-status",
+      "version": "candidate",
+      "measure": {
+        "box": {
+          "x": 1212,
+          "y": 425.578125,
+          "width": 136,
+          "height": 54,
+          "top": 425.578125,
+          "right": 1348,
+          "bottom": 479.578125,
+          "left": 1212
+        },
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "text": "配置已齐已选目标看板；读者打开时仍会核对权限。",
+        "value": null,
+        "state": "ready",
+        "focused": false,
+        "visible": true,
+        "rootOverflow": 0,
+        "paneOverflow": 0
+      }
+    },
+    {
+      "sourcePath": "candidate/button-action-readiness-st-11387-lacement-survives-reopening-chromium-1440/reopened-target.json",
+      "measureSHA256": "219fa3ae57a4b054ae8fb46485c8429122e7e823ab2c2b1c73fc121728a0f064",
+      "pngSHA256": "28d10eac67bae129a4c4a7c25cc1d3f5d9ec4be078028d5e9650eadc6a2e9fa9",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "capture": "reopened-target",
+      "version": "candidate",
+      "measure": {
+        "box": {
+          "x": 1201,
+          "y": 520.421875,
+          "width": 227,
+          "height": 30,
+          "top": 520.421875,
+          "right": 1428,
+          "bottom": 550.421875,
+          "left": 1201
+        },
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "text": "选择当前可访问的已发布看板合成客户详情看板",
+        "value": "r_parameter_destination",
+        "state": null,
+        "focused": true,
+        "visible": true,
+        "rootOverflow": 0,
+        "paneOverflow": 0
+      }
+    },
+    {
+      "sourcePath": "candidate/button-action-readiness-st-11387-lacement-survives-reopening-chromium-1366/blank-target.json",
+      "measureSHA256": "8cba2ede5386eac48879bcd340390d86e0b878ba7834ed10beb49ee8002bb9b5",
+      "pngSHA256": "225dfb20075c6874b4b7f8e7dc350b48e0467c0196348447066b537012da65df",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "capture": "blank-target",
+      "version": "candidate",
+      "measure": {
+        "box": {
+          "x": 1127,
+          "y": 520.421875,
+          "width": 227,
+          "height": 30,
+          "top": 520.421875,
+          "right": 1354,
+          "bottom": 550.421875,
+          "left": 1127
+        },
+        "viewport": {
+          "width": 1366,
+          "height": 768
+        },
+        "text": "选择当前可访问的已发布看板合成客户详情看板",
+        "value": "",
+        "state": null,
+        "focused": false,
+        "visible": true,
+        "rootOverflow": 0,
+        "paneOverflow": 0
+      }
+    },
+    {
+      "sourcePath": "candidate/button-action-readiness-st-11387-lacement-survives-reopening-chromium-1366/stale-target.json",
+      "measureSHA256": "3ccb6a25a7d6da1f2b85400cd205af8d882e20f9d2c9b82b3dfc1e6f90364653",
+      "pngSHA256": "8f825692d50de9277baeff182ccf322d3ddaf330b6d3d3e667f575819fa2bfe9",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "capture": "stale-target",
+      "version": "candidate",
+      "measure": {
+        "box": {
+          "x": 1127,
+          "y": 538.421875,
+          "width": 227,
+          "height": 30,
+          "top": 538.421875,
+          "right": 1354,
+          "bottom": 568.421875,
+          "left": 1127
+        },
+        "viewport": {
+          "width": 1366,
+          "height": 768
+        },
+        "text": "选择当前可访问的已发布看板已存选择（当前不可用）合成客户详情看板",
+        "value": "r_removed_synthetic_destination",
+        "state": null,
+        "focused": true,
+        "visible": true,
+        "rootOverflow": 0,
+        "paneOverflow": 0
+      }
+    },
+    {
+      "sourcePath": "candidate/button-action-readiness-st-11387-lacement-survives-reopening-chromium-1366/stale-status.json",
+      "measureSHA256": "17fd3309e792bdbf5cbba5e71bf14fc8563fcb7ea1e854d95d2c307c84278e4a",
+      "pngSHA256": "c7ea68111d5d3785d828aaeaff18d9ef85f0bbeb35e883ab485ac6482055947e",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "capture": "stale-status",
+      "version": "candidate",
+      "measure": {
+        "box": {
+          "x": 1138,
+          "y": 425.578125,
+          "width": 136,
+          "height": 72,
+          "top": 425.578125,
+          "right": 1274,
+          "bottom": 497.578125,
+          "left": 1138
+        },
+        "viewport": {
+          "width": 1366,
+          "height": 768
+        },
+        "text": "需重新核对原目标不在当前可选列表中。请重新选择，或核对发布状态和访问权限。",
+        "value": null,
+        "state": "stale",
+        "focused": false,
+        "visible": true,
+        "rootOverflow": 0,
+        "paneOverflow": 0
+      }
+    },
+    {
+      "sourcePath": "candidate/button-action-readiness-st-11387-lacement-survives-reopening-chromium-1366/blank-status.json",
+      "measureSHA256": "5e1c4440f6cf2713cac3e86e2df4b3c59e0faffa280a1fe7502fe7b4f42a2965",
+      "pngSHA256": "0efdbc2745e2e73fea69ff60eaa86b1748e148c47722f9d2b169bd7c65061d35",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "capture": "blank-status",
+      "version": "candidate",
+      "measure": {
+        "box": {
+          "x": 1138,
+          "y": 425.578125,
+          "width": 136,
+          "height": 54,
+          "top": 425.578125,
+          "right": 1274,
+          "bottom": 479.578125,
+          "left": 1138
+        },
+        "viewport": {
+          "width": 1366,
+          "height": 768
+        },
+        "text": "待配置请选择要打开的已发布看板。",
+        "value": null,
+        "state": "missing",
+        "focused": false,
+        "visible": true,
+        "rootOverflow": 0,
+        "paneOverflow": 0
+      }
+    },
+    {
+      "sourcePath": "candidate/button-action-readiness-st-11387-lacement-survives-reopening-chromium-1366/reopened-status.json",
+      "measureSHA256": "5aee869ea80f94f3985c781e83a19524ea11b1a5836ff4ed2418ac6e36ce0eb5",
+      "pngSHA256": "2e57cbc145ffca38ed43b514f5135378ebcfa86252155bba23a47bf5bee4d811",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "capture": "reopened-status",
+      "version": "candidate",
+      "measure": {
+        "box": {
+          "x": 1138,
+          "y": 425.578125,
+          "width": 136,
+          "height": 54,
+          "top": 425.578125,
+          "right": 1274,
+          "bottom": 479.578125,
+          "left": 1138
+        },
+        "viewport": {
+          "width": 1366,
+          "height": 768
+        },
+        "text": "配置已齐已选目标看板；读者打开时仍会核对权限。",
+        "value": null,
+        "state": "ready",
+        "focused": false,
+        "visible": true,
+        "rootOverflow": 0,
+        "paneOverflow": 0
+      }
+    },
+    {
+      "sourcePath": "candidate/button-action-readiness-st-11387-lacement-survives-reopening-chromium-1366/reopened-target.json",
+      "measureSHA256": "c9a84f4b787c4fab9918b0dea573fbf9148a561318e84ec49ec94f3b2f44d794",
+      "pngSHA256": "abe0cd0628d10cab083431d2d2a760e442acd79a0b315bb8697dbeaf7ac0c30b",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "capture": "reopened-target",
+      "version": "candidate",
+      "measure": {
+        "box": {
+          "x": 1127,
+          "y": 520.421875,
+          "width": 227,
+          "height": 30,
+          "top": 520.421875,
+          "right": 1354,
+          "bottom": 550.421875,
+          "left": 1127
+        },
+        "viewport": {
+          "width": 1366,
+          "height": 768
+        },
+        "text": "选择当前可访问的已发布看板合成客户详情看板",
+        "value": "r_parameter_destination",
+        "state": null,
+        "focused": true,
+        "visible": true,
+        "rootOverflow": 0,
+        "paneOverflow": 0
+      }
+    },
+    {
+      "sourcePath": "candidate/button-action-readiness-st-11387-lacement-survives-reopening-chromium-375/blank-target.json",
+      "measureSHA256": "ebeadda8af42711f99d34523a26f1d9db9bdbf7640518d0418ec16124f547a65",
+      "pngSHA256": "a992a5952fbe163a8f787347a9ff872e370df0673ff2afe659a5798c6e3b401a",
+      "viewport": {
+        "width": 375,
+        "height": 812
+      },
+      "capture": "blank-target",
+      "version": "candidate",
+      "measure": {
+        "box": {
+          "x": 88,
+          "y": 612.40625,
+          "width": 275,
+          "height": 30,
+          "top": 612.40625,
+          "right": 363,
+          "bottom": 642.40625,
+          "left": 88
+        },
+        "viewport": {
+          "width": 375,
+          "height": 812
+        },
+        "text": "选择当前可访问的已发布看板合成客户详情看板",
+        "value": "",
+        "state": null,
+        "focused": false,
+        "visible": true,
+        "rootOverflow": 0,
+        "paneOverflow": 0
+      }
+    },
+    {
+      "sourcePath": "candidate/button-action-readiness-st-11387-lacement-survives-reopening-chromium-375/stale-target.json",
+      "measureSHA256": "3427327d87a90a4e5ef1e037cb21364f8be6a2ee8c9b01525c4e1d5e2b6faad5",
+      "pngSHA256": "1c40ea8be96ef1dd329d6f81f2fb97ac0732db0fea3891c25aea579a24b81b79",
+      "viewport": {
+        "width": 375,
+        "height": 812
+      },
+      "capture": "stale-target",
+      "version": "candidate",
+      "measure": {
+        "box": {
+          "x": 88,
+          "y": 640.40625,
+          "width": 275,
+          "height": 30,
+          "top": 640.40625,
+          "right": 363,
+          "bottom": 670.40625,
+          "left": 88
+        },
+        "viewport": {
+          "width": 375,
+          "height": 812
+        },
+        "text": "选择当前可访问的已发布看板已存选择（当前不可用）合成客户详情看板",
+        "value": "r_removed_synthetic_destination",
+        "state": null,
+        "focused": true,
+        "visible": true,
+        "rootOverflow": 0,
+        "paneOverflow": 0
+      }
+    },
+    {
+      "sourcePath": "candidate/button-action-readiness-st-11387-lacement-survives-reopening-chromium-375/stale-status.json",
+      "measureSHA256": "bdf074c8584902381b457fda01ec3c3fcc3d30f6b99a70734acc4e2fffe9ce63",
+      "pngSHA256": "fdb25c89c89ecd8ef0f4240f9ff13f2028e3555dabde687a550c926bf2f11eae",
+      "viewport": {
+        "width": 375,
+        "height": 812
+      },
+      "capture": "stale-status",
+      "version": "candidate",
+      "measure": {
+        "box": {
+          "x": 99,
+          "y": 527.5625,
+          "width": 184,
+          "height": 72,
+          "top": 527.5625,
+          "right": 283,
+          "bottom": 599.5625,
+          "left": 99
+        },
+        "viewport": {
+          "width": 375,
+          "height": 812
+        },
+        "text": "需重新核对原目标不在当前可选列表中。请重新选择，或核对发布状态和访问权限。",
+        "value": null,
+        "state": "stale",
+        "focused": false,
+        "visible": true,
+        "rootOverflow": 0,
+        "paneOverflow": 0
+      }
+    },
+    {
+      "sourcePath": "candidate/button-action-readiness-st-11387-lacement-survives-reopening-chromium-375/blank-status.json",
+      "measureSHA256": "b2926c8b2ec9ec316c4ef61226992b696a6570736af7c4a8bee97d7631467c32",
+      "pngSHA256": "a992a5952fbe163a8f787347a9ff872e370df0673ff2afe659a5798c6e3b401a",
+      "viewport": {
+        "width": 375,
+        "height": 812
+      },
+      "capture": "blank-status",
+      "version": "candidate",
+      "measure": {
+        "box": {
+          "x": 99,
+          "y": 527.5625,
+          "width": 184,
+          "height": 36,
+          "top": 527.5625,
+          "right": 283,
+          "bottom": 563.5625,
+          "left": 99
+        },
+        "viewport": {
+          "width": 375,
+          "height": 812
+        },
+        "text": "待配置请选择要打开的已发布看板。",
+        "value": null,
+        "state": "missing",
+        "focused": false,
+        "visible": true,
+        "rootOverflow": 0,
+        "paneOverflow": 0
+      }
+    },
+    {
+      "sourcePath": "candidate/button-action-readiness-st-11387-lacement-survives-reopening-chromium-375/reopened-status.json",
+      "measureSHA256": "bab5bb388a988d623f144f2455e7aa0b26bce3260a00a98a67aa4a1850d01127",
+      "pngSHA256": "615800a9b80267fffdb3eb86f7da892b494f70736968e9bbf0f95168add9c109",
+      "viewport": {
+        "width": 375,
+        "height": 812
+      },
+      "capture": "reopened-status",
+      "version": "candidate",
+      "measure": {
+        "box": {
+          "x": 99,
+          "y": 527.5625,
+          "width": 184,
+          "height": 54,
+          "top": 527.5625,
+          "right": 283,
+          "bottom": 581.5625,
+          "left": 99
+        },
+        "viewport": {
+          "width": 375,
+          "height": 812
+        },
+        "text": "配置已齐已选目标看板；读者打开时仍会核对权限。",
+        "value": null,
+        "state": "ready",
+        "focused": false,
+        "visible": true,
+        "rootOverflow": 0,
+        "paneOverflow": 0
+      }
+    },
+    {
+      "sourcePath": "candidate/button-action-readiness-st-11387-lacement-survives-reopening-chromium-375/reopened-target.json",
+      "measureSHA256": "df1f2f515929066984b41d82555c16efebb71aebe7a8837f7492cfcdafa482fd",
+      "pngSHA256": "22808a07e6f139b4ed244b27b9cc728bfec1e3ccee0ec98518bffbaecfe5fb7f",
+      "viewport": {
+        "width": 375,
+        "height": 812
+      },
+      "capture": "reopened-target",
+      "version": "candidate",
+      "measure": {
+        "box": {
+          "x": 88,
+          "y": 622.40625,
+          "width": 275,
+          "height": 30,
+          "top": 622.40625,
+          "right": 363,
+          "bottom": 652.40625,
+          "left": 88
+        },
+        "viewport": {
+          "width": 375,
+          "height": 812
+        },
+        "text": "选择当前可访问的已发布看板合成客户详情看板",
+        "value": "r_parameter_destination",
+        "state": null,
+        "focused": true,
+        "visible": true,
+        "rootOverflow": 0,
+        "paneOverflow": 0
+      }
+    },
+    {
+      "sourcePath": "candidate/button-action-readiness-pa-f42c0-ved-receiver-or-invoking-it-chromium-1440/failed-status.json",
+      "measureSHA256": "21fdee28ec7c77fc760b4762be7aad7666a4b1975ce728bcb0768a9734f8f14f",
+      "pngSHA256": "20403889253b0465795442ff492c26dec78365f439f879953f9b1ac59675104d",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "capture": "failed-status",
+      "version": "candidate",
+      "measure": {
+        "box": {
+          "x": 1212,
+          "y": 425.578125,
+          "width": 136,
+          "height": 54,
+          "top": 425.578125,
+          "right": 1348,
+          "bottom": 479.578125,
+          "left": 1212
+        },
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "text": "读取失败目标列表读取失败。原配置保留，可重新读取。",
+        "value": null,
+        "state": "error",
+        "focused": false,
+        "visible": true,
+        "rootOverflow": 0,
+        "paneOverflow": 0
+      }
+    },
+    {
+      "sourcePath": "candidate/button-action-readiness-pa-f42c0-ved-receiver-or-invoking-it-chromium-1440/loading-status.json",
+      "measureSHA256": "b90271820a5c2b5ba894e70cc3ef7326b568231c0db8c4172d35039823f81ed8",
+      "pngSHA256": "60dfe6fb024fdfa80c36b376c0e51ee3bdecf3381bbcbbf9f47aea3a291708e7",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "capture": "loading-status",
+      "version": "candidate",
+      "measure": {
+        "box": {
+          "x": 1212,
+          "y": 425.578125,
+          "width": 136,
+          "height": 54,
+          "top": 425.578125,
+          "right": 1348,
+          "bottom": 479.578125,
+          "left": 1212
+        },
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "text": "正在核对正在读取目标列表，不会改动原配置。",
+        "value": null,
+        "state": "loading",
+        "focused": false,
+        "visible": true,
+        "rootOverflow": 0,
+        "paneOverflow": 0
+      }
+    },
+    {
+      "sourcePath": "candidate/button-action-readiness-pa-f42c0-ved-receiver-or-invoking-it-chromium-1440/permission-denied.json",
+      "measureSHA256": "5298fca05853b41b6dcdb073662d63d92d12f5f7ad9bca525275155117099171",
+      "pngSHA256": "0a2571d5258ef1aed81e448e4cc9c40bea7ab9e722266d76680635ac1ba46c5d",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "capture": "permission-denied",
+      "version": "candidate",
+      "measure": {
+        "box": {
+          "x": 1212,
+          "y": 425.578125,
+          "width": 136,
+          "height": 72,
+          "top": 425.578125,
+          "right": 1348,
+          "bottom": 497.578125,
+          "left": 1212
+        },
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "text": "无法读取当前账号不能读取目标列表。请核对账号权限后重试。",
+        "value": null,
+        "state": "denied",
+        "focused": false,
+        "visible": true,
+        "rootOverflow": 0,
+        "paneOverflow": 0
+      }
+    },
+    {
+      "sourcePath": "candidate/button-action-readiness-pa-f42c0-ved-receiver-or-invoking-it-chromium-1440/recovered-status.json",
+      "measureSHA256": "486deecfab6e02736b19ebfc571ae5bc463d1da258c79c767afe85cb106567b7",
+      "pngSHA256": "cdbd0347bb12c7bc5d98003f12e210ff39286a6119f56dbb29d1e824fa541942",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "capture": "recovered-status",
+      "version": "candidate",
+      "measure": {
+        "box": {
+          "x": 1212,
+          "y": 425.578125,
+          "width": 136,
+          "height": 90,
+          "top": 425.578125,
+          "right": 1348,
+          "bottom": 515.578125,
+          "left": 1212
+        },
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "text": "配置已齐来源与受理字段类型一致；阅读时仍须有唯一值，并通过双方权限检查。",
+        "value": null,
+        "state": "ready",
+        "focused": false,
+        "visible": true,
+        "rootOverflow": 0,
+        "paneOverflow": 0
+      }
+    },
+    {
+      "sourcePath": "candidate/button-action-readiness-pa-f42c0-ved-receiver-or-invoking-it-chromium-1440/recovered-target.json",
+      "measureSHA256": "8bff61c69188da14d92c1f39016a51d74c3cb5e5094fe3dcd397a10f0237a274",
+      "pngSHA256": "8bc3b3952ea9f4a1b5fa7e7604a28031ecf3ceb0d8ff1425257420fa76b6dc1f",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "capture": "recovered-target",
+      "version": "candidate",
+      "measure": {
+        "box": {
+          "x": 1201,
+          "y": 619.265625,
+          "width": 227,
+          "height": 30,
+          "top": 619.265625,
+          "right": 1428,
+          "bottom": 649.265625,
+          "left": 1201
+        },
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "text": "选择同数据源、已授权受理页合成客户详情看板 / 客户详情受理页 / customer_id (number)",
+        "value": "[\"r_parameter_destination\",\"customer_detail\"]",
+        "state": null,
+        "focused": true,
+        "visible": true,
+        "rootOverflow": 0,
+        "paneOverflow": 0
+      }
+    },
+    {
+      "sourcePath": "candidate/button-action-readiness-pa-f42c0-ved-receiver-or-invoking-it-chromium-1366/failed-status.json",
+      "measureSHA256": "a5c401ce7064a7bde5c979f58d1e412b523470b6284de7ee56b1626fc3c1b586",
+      "pngSHA256": "3d5fb19668216c05803a0e4f0a50ec4550db58f5ace85204782a90bf33541ebc",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "capture": "failed-status",
+      "version": "candidate",
+      "measure": {
+        "box": {
+          "x": 1138,
+          "y": 425.578125,
+          "width": 136,
+          "height": 54,
+          "top": 425.578125,
+          "right": 1274,
+          "bottom": 479.578125,
+          "left": 1138
+        },
+        "viewport": {
+          "width": 1366,
+          "height": 768
+        },
+        "text": "读取失败目标列表读取失败。原配置保留，可重新读取。",
+        "value": null,
+        "state": "error",
+        "focused": false,
+        "visible": true,
+        "rootOverflow": 0,
+        "paneOverflow": 0
+      }
+    },
+    {
+      "sourcePath": "candidate/button-action-readiness-pa-f42c0-ved-receiver-or-invoking-it-chromium-1366/loading-status.json",
+      "measureSHA256": "67a2a77a740550f74f120a3d94f60d049f6ae469eb52a3bf76724f5f812bab09",
+      "pngSHA256": "4860f1872e68e33360d2ed311a03e233548f3a1dec3f50b2f0c366acfad5d1e9",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "capture": "loading-status",
+      "version": "candidate",
+      "measure": {
+        "box": {
+          "x": 1138,
+          "y": 425.578125,
+          "width": 136,
+          "height": 54,
+          "top": 425.578125,
+          "right": 1274,
+          "bottom": 479.578125,
+          "left": 1138
+        },
+        "viewport": {
+          "width": 1366,
+          "height": 768
+        },
+        "text": "正在核对正在读取目标列表，不会改动原配置。",
+        "value": null,
+        "state": "loading",
+        "focused": false,
+        "visible": true,
+        "rootOverflow": 0,
+        "paneOverflow": 0
+      }
+    },
+    {
+      "sourcePath": "candidate/button-action-readiness-pa-f42c0-ved-receiver-or-invoking-it-chromium-1366/permission-denied.json",
+      "measureSHA256": "f0c6e60a1a789c408d1465e1c1116793a82dee83ea948d4ae412893fc93384e5",
+      "pngSHA256": "b04537ad33ee4be3552612013a67a9ba4dde2263056d057cbf71cb52b0ab02f9",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "capture": "permission-denied",
+      "version": "candidate",
+      "measure": {
+        "box": {
+          "x": 1138,
+          "y": 425.578125,
+          "width": 136,
+          "height": 72,
+          "top": 425.578125,
+          "right": 1274,
+          "bottom": 497.578125,
+          "left": 1138
+        },
+        "viewport": {
+          "width": 1366,
+          "height": 768
+        },
+        "text": "无法读取当前账号不能读取目标列表。请核对账号权限后重试。",
+        "value": null,
+        "state": "denied",
+        "focused": false,
+        "visible": true,
+        "rootOverflow": 0,
+        "paneOverflow": 0
+      }
+    },
+    {
+      "sourcePath": "candidate/button-action-readiness-pa-f42c0-ved-receiver-or-invoking-it-chromium-1366/recovered-status.json",
+      "measureSHA256": "a5e542d2747f3d86294f9dc518bf6911da0ed4ddf4dfbaa67dcbe7bc815e08ed",
+      "pngSHA256": "682f3cf180d5bdda5c59abd2f5fb9745c0f655d9c5c02227882646b7c6a2166e",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "capture": "recovered-status",
+      "version": "candidate",
+      "measure": {
+        "box": {
+          "x": 1138,
+          "y": 425.578125,
+          "width": 136,
+          "height": 90,
+          "top": 425.578125,
+          "right": 1274,
+          "bottom": 515.578125,
+          "left": 1138
+        },
+        "viewport": {
+          "width": 1366,
+          "height": 768
+        },
+        "text": "配置已齐来源与受理字段类型一致；阅读时仍须有唯一值，并通过双方权限检查。",
+        "value": null,
+        "state": "ready",
+        "focused": false,
+        "visible": true,
+        "rootOverflow": 0,
+        "paneOverflow": 0
+      }
+    },
+    {
+      "sourcePath": "candidate/button-action-readiness-pa-f42c0-ved-receiver-or-invoking-it-chromium-1366/recovered-target.json",
+      "measureSHA256": "73c6df9fb18b5feb02f5d22043ecc2d27c7fcf453f63c3848cdf33554a91610a",
+      "pngSHA256": "7e31f82a1d87f664caade5653c4f18f88b6f2b8ef68534efc4f1dcaae85b04f6",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "capture": "recovered-target",
+      "version": "candidate",
+      "measure": {
+        "box": {
+          "x": 1127,
+          "y": 619.265625,
+          "width": 227,
+          "height": 30,
+          "top": 619.265625,
+          "right": 1354,
+          "bottom": 649.265625,
+          "left": 1127
+        },
+        "viewport": {
+          "width": 1366,
+          "height": 768
+        },
+        "text": "选择同数据源、已授权受理页合成客户详情看板 / 客户详情受理页 / customer_id (number)",
+        "value": "[\"r_parameter_destination\",\"customer_detail\"]",
+        "state": null,
+        "focused": true,
+        "visible": true,
+        "rootOverflow": 0,
+        "paneOverflow": 0
+      }
+    },
+    {
+      "sourcePath": "candidate/button-action-readiness-pa-f42c0-ved-receiver-or-invoking-it-chromium-375/failed-status.json",
+      "measureSHA256": "fd294f7d97e0e0a29acfceada75c49726c5684155c2b5ef7c64c7d6888438b6d",
+      "pngSHA256": "17d90b12302495879546aae9694d28ced6870fa01de800562b9689c4d1827bc4",
+      "viewport": {
+        "width": 375,
+        "height": 812
+      },
+      "capture": "failed-status",
+      "version": "candidate",
+      "measure": {
+        "box": {
+          "x": 99,
+          "y": 527.5625,
+          "width": 184,
+          "height": 54,
+          "top": 527.5625,
+          "right": 283,
+          "bottom": 581.5625,
+          "left": 99
+        },
+        "viewport": {
+          "width": 375,
+          "height": 812
+        },
+        "text": "读取失败目标列表读取失败。原配置保留，可重新读取。",
+        "value": null,
+        "state": "error",
+        "focused": false,
+        "visible": true,
+        "rootOverflow": 0,
+        "paneOverflow": 0
+      }
+    },
+    {
+      "sourcePath": "candidate/button-action-readiness-pa-f42c0-ved-receiver-or-invoking-it-chromium-375/loading-status.json",
+      "measureSHA256": "1d69928cee542834a1582ba1a49a6147001858a7a317db2ebe660929f2dd742c",
+      "pngSHA256": "8cffaad041bdc9601ebf73e85de06965d36402bd62c0b737068b7f476db3cb37",
+      "viewport": {
+        "width": 375,
+        "height": 812
+      },
+      "capture": "loading-status",
+      "version": "candidate",
+      "measure": {
+        "box": {
+          "x": 99,
+          "y": 527.5625,
+          "width": 184,
+          "height": 54,
+          "top": 527.5625,
+          "right": 283,
+          "bottom": 581.5625,
+          "left": 99
+        },
+        "viewport": {
+          "width": 375,
+          "height": 812
+        },
+        "text": "正在核对正在读取目标列表，不会改动原配置。",
+        "value": null,
+        "state": "loading",
+        "focused": false,
+        "visible": true,
+        "rootOverflow": 0,
+        "paneOverflow": 0
+      }
+    },
+    {
+      "sourcePath": "candidate/button-action-readiness-pa-f42c0-ved-receiver-or-invoking-it-chromium-375/permission-denied.json",
+      "measureSHA256": "6e698d78fa26a35ce7627bcbbd3c926df3bcfc833569470c5be1a7010da3f2cf",
+      "pngSHA256": "ea1be496d07035d64b2465cb4c3dbd29ef9fd95268957dae24f74158d710d1e1",
+      "viewport": {
+        "width": 375,
+        "height": 812
+      },
+      "capture": "permission-denied",
+      "version": "candidate",
+      "measure": {
+        "box": {
+          "x": 99,
+          "y": 518.5625,
+          "width": 184,
+          "height": 54,
+          "top": 518.5625,
+          "right": 283,
+          "bottom": 572.5625,
+          "left": 99
+        },
+        "viewport": {
+          "width": 375,
+          "height": 812
+        },
+        "text": "无法读取当前账号不能读取目标列表。请核对账号权限后重试。",
+        "value": null,
+        "state": "denied",
+        "focused": false,
+        "visible": true,
+        "rootOverflow": 0,
+        "paneOverflow": 0
+      }
+    },
+    {
+      "sourcePath": "candidate/button-action-readiness-pa-f42c0-ved-receiver-or-invoking-it-chromium-375/recovered-status.json",
+      "measureSHA256": "2a170d32ac94499a47c05eed9e62f6b16ec513789067f90409d92ef3f9e6f67c",
+      "pngSHA256": "5afc6e1f1967b45476659e9c32b4d781e0eae1ce2635e867e89b484aed877506",
+      "viewport": {
+        "width": 375,
+        "height": 812
+      },
+      "capture": "recovered-status",
+      "version": "candidate",
+      "measure": {
+        "box": {
+          "x": 99,
+          "y": 527.5625,
+          "width": 184,
+          "height": 72,
+          "top": 527.5625,
+          "right": 283,
+          "bottom": 599.5625,
+          "left": 99
+        },
+        "viewport": {
+          "width": 375,
+          "height": 812
+        },
+        "text": "配置已齐来源与受理字段类型一致；阅读时仍须有唯一值，并通过双方权限检查。",
+        "value": null,
+        "state": "ready",
+        "focused": false,
+        "visible": true,
+        "rootOverflow": 0,
+        "paneOverflow": 0
+      }
+    },
+    {
+      "sourcePath": "candidate/button-action-readiness-pa-f42c0-ved-receiver-or-invoking-it-chromium-375/recovered-target.json",
+      "measureSHA256": "ff0a15e0a6ece5e67ed0b6167e85f56e5fdbc13d79fb6e0176f7374432e52c62",
+      "pngSHA256": "3d6015588459adcac108c2052339f934d39125542058723bd869fa186874710f",
+      "viewport": {
+        "width": 375,
+        "height": 812
+      },
+      "capture": "recovered-target",
+      "version": "candidate",
+      "measure": {
+        "box": {
+          "x": 88,
+          "y": 694.25,
+          "width": 275,
+          "height": 30,
+          "top": 694.25,
+          "right": 363,
+          "bottom": 724.25,
+          "left": 88
+        },
+        "viewport": {
+          "width": 375,
+          "height": 812
+        },
+        "text": "选择同数据源、已授权受理页合成客户详情看板 / 客户详情受理页 / customer_id (number)",
+        "value": "[\"r_parameter_destination\",\"customer_detail\"]",
+        "state": null,
+        "focused": true,
+        "visible": true,
+        "rootOverflow": 0,
+        "paneOverflow": 0
+      }
+    },
+    {
+      "sourcePath": "candidate/button-action-readiness-lo-604b5-come-configured-and-persist-chromium-1440/local-filter-mapping.json",
+      "measureSHA256": "b342d3d7ce09327c2bfd7ab7233a0564bbe4cfd977b39f92f97ec8e1445b0a9a",
+      "pngSHA256": "703b9d657b03cd6bbab72100fd3881310ca098ca0e1f8a1aed04b7a5aef96308",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "capture": "local-filter-mapping",
+      "version": "candidate",
+      "measure": {
+        "box": {
+          "x": 1201,
+          "y": 583.265625,
+          "width": 227,
+          "height": 30,
+          "top": 583.265625,
+          "right": 1428,
+          "bottom": 613.265625,
+          "left": 1201
+        },
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "text": "选择同类型目标字段日期维度 / date_year日期维度 / date_quarter日期维度 / date_month日期维度 / week_number客户 / id客户 / department_id事业部 / id财务流水 / id财务流水 / department_id财务流水 / sales_order_id财务流水 / amount_cents财务流水 / settled库存快照 / id库存快照 / product_id库存快照 / department_id库存快照 / on_hand库存快照 / reorder_point采购明细 / id采购明细 / procurement_order_id采购明细 / product_id采购明细 / quantity采购明细 / unit_cost_cents采购明细 / total_cents采购订单 / id采购订单 / department_id采购订单 / total_cents生产批次 / id生产批次 / production_order_id生产批次 / quantity生产批次 / defect_quantity生产订单 / id生产订单 / department_id生产订单 / product_id生产订单 / planned_quantity生产订单 / completed_quantity生产订单 / defect_quantity产品 / id产品 / unit_price_cents产品 / unit_cost_cents销售明细 / id销售明细 / order_id销售明细 / product_id销售明细 / quantity销售明细 / unit_price_cents销售明细 / discount_cents销售明细 / net_cents销售订单 / id销售订单 / customer_id销售订单 / department_id销售订单 / total_cents",
+        "value": "{\"table\":\"sales_orders\",\"column\":\"customer_id\"}",
+        "state": null,
+        "focused": false,
+        "visible": true,
+        "rootOverflow": 0,
+        "paneOverflow": 0
+      }
+    },
+    {
+      "sourcePath": "candidate/button-action-readiness-lo-604b5-come-configured-and-persist-chromium-1440/local-filter-ready.json",
+      "measureSHA256": "bb4ffd4939e29a590e7ec00af817cddbf4972219b305d5e1ef87673bf668dd01",
+      "pngSHA256": "703b9d657b03cd6bbab72100fd3881310ca098ca0e1f8a1aed04b7a5aef96308",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "capture": "local-filter-ready",
+      "version": "candidate",
+      "measure": {
+        "box": {
+          "x": 1212,
+          "y": 425.578125,
+          "width": 208,
+          "height": 54,
+          "top": 425.578125,
+          "right": 1420,
+          "bottom": 479.578125,
+          "left": 1212
+        },
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "text": "配置已齐字段映射已配置。阅读时仍须有唯一筛选值，并满足访问权限。",
+        "value": null,
+        "state": "ready",
+        "focused": false,
+        "visible": true,
+        "rootOverflow": 0,
+        "paneOverflow": 0
+      }
+    },
+    {
+      "sourcePath": "candidate/button-action-readiness-lo-604b5-come-configured-and-persist-chromium-1366/local-filter-mapping.json",
+      "measureSHA256": "f6455b042e74bb8564b7ce57242bfc7e406739b0f7cc0ebb10313e55dfe4506f",
+      "pngSHA256": "e504e8c7841ad04c31f2fa0cf3fb6a01a5b708d53f4778fcaf54e51e9bdc46ea",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "capture": "local-filter-mapping",
+      "version": "candidate",
+      "measure": {
+        "box": {
+          "x": 1127,
+          "y": 583.265625,
+          "width": 227,
+          "height": 30,
+          "top": 583.265625,
+          "right": 1354,
+          "bottom": 613.265625,
+          "left": 1127
+        },
+        "viewport": {
+          "width": 1366,
+          "height": 768
+        },
+        "text": "选择同类型目标字段日期维度 / date_year日期维度 / date_quarter日期维度 / date_month日期维度 / week_number客户 / id客户 / department_id事业部 / id财务流水 / id财务流水 / department_id财务流水 / sales_order_id财务流水 / amount_cents财务流水 / settled库存快照 / id库存快照 / product_id库存快照 / department_id库存快照 / on_hand库存快照 / reorder_point采购明细 / id采购明细 / procurement_order_id采购明细 / product_id采购明细 / quantity采购明细 / unit_cost_cents采购明细 / total_cents采购订单 / id采购订单 / department_id采购订单 / total_cents生产批次 / id生产批次 / production_order_id生产批次 / quantity生产批次 / defect_quantity生产订单 / id生产订单 / department_id生产订单 / product_id生产订单 / planned_quantity生产订单 / completed_quantity生产订单 / defect_quantity产品 / id产品 / unit_price_cents产品 / unit_cost_cents销售明细 / id销售明细 / order_id销售明细 / product_id销售明细 / quantity销售明细 / unit_price_cents销售明细 / discount_cents销售明细 / net_cents销售订单 / id销售订单 / customer_id销售订单 / department_id销售订单 / total_cents",
+        "value": "{\"table\":\"sales_orders\",\"column\":\"customer_id\"}",
+        "state": null,
+        "focused": false,
+        "visible": true,
+        "rootOverflow": 0,
+        "paneOverflow": 0
+      }
+    },
+    {
+      "sourcePath": "candidate/button-action-readiness-lo-604b5-come-configured-and-persist-chromium-1366/local-filter-ready.json",
+      "measureSHA256": "593ed5cb91c498f3df6b782d25aaa72828c7bdb786985560836f1ffb5f62cde0",
+      "pngSHA256": "e504e8c7841ad04c31f2fa0cf3fb6a01a5b708d53f4778fcaf54e51e9bdc46ea",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "capture": "local-filter-ready",
+      "version": "candidate",
+      "measure": {
+        "box": {
+          "x": 1138,
+          "y": 425.578125,
+          "width": 208,
+          "height": 54,
+          "top": 425.578125,
+          "right": 1346,
+          "bottom": 479.578125,
+          "left": 1138
+        },
+        "viewport": {
+          "width": 1366,
+          "height": 768
+        },
+        "text": "配置已齐字段映射已配置。阅读时仍须有唯一筛选值，并满足访问权限。",
+        "value": null,
+        "state": "ready",
+        "focused": false,
+        "visible": true,
+        "rootOverflow": 0,
+        "paneOverflow": 0
+      }
+    },
+    {
+      "sourcePath": "candidate/button-action-readiness-lo-604b5-come-configured-and-persist-chromium-375/local-filter-mapping.json",
+      "measureSHA256": "9b8ee4c374fa911fb5b72084e4029a4c0f748dc342b8176eb58d49e65549244d",
+      "pngSHA256": "19e5e5a0e0ee719bf844d9b53f3860e52e3bc2ca0b58db3188d271d4eca97401",
+      "viewport": {
+        "width": 375,
+        "height": 812
+      },
+      "capture": "local-filter-mapping",
+      "version": "candidate",
+      "measure": {
+        "box": {
+          "x": 88,
+          "y": 685.25,
+          "width": 275,
+          "height": 30,
+          "top": 685.25,
+          "right": 363,
+          "bottom": 715.25,
+          "left": 88
+        },
+        "viewport": {
+          "width": 375,
+          "height": 812
+        },
+        "text": "选择同类型目标字段日期维度 / date_year日期维度 / date_quarter日期维度 / date_month日期维度 / week_number客户 / id客户 / department_id事业部 / id财务流水 / id财务流水 / department_id财务流水 / sales_order_id财务流水 / amount_cents财务流水 / settled库存快照 / id库存快照 / product_id库存快照 / department_id库存快照 / on_hand库存快照 / reorder_point采购明细 / id采购明细 / procurement_order_id采购明细 / product_id采购明细 / quantity采购明细 / unit_cost_cents采购明细 / total_cents采购订单 / id采购订单 / department_id采购订单 / total_cents生产批次 / id生产批次 / production_order_id生产批次 / quantity生产批次 / defect_quantity生产订单 / id生产订单 / department_id生产订单 / product_id生产订单 / planned_quantity生产订单 / completed_quantity生产订单 / defect_quantity产品 / id产品 / unit_price_cents产品 / unit_cost_cents销售明细 / id销售明细 / order_id销售明细 / product_id销售明细 / quantity销售明细 / unit_price_cents销售明细 / discount_cents销售明细 / net_cents销售订单 / id销售订单 / customer_id销售订单 / department_id销售订单 / total_cents",
+        "value": "{\"table\":\"sales_orders\",\"column\":\"customer_id\"}",
+        "state": null,
+        "focused": false,
+        "visible": true,
+        "rootOverflow": 0,
+        "paneOverflow": 0
+      }
+    },
+    {
+      "sourcePath": "candidate/button-action-readiness-lo-604b5-come-configured-and-persist-chromium-375/local-filter-ready.json",
+      "measureSHA256": "ce6bf2e7cfa10b0e2427878e6190689f6e38c56c2e2833a65b5e4a888c9b6e67",
+      "pngSHA256": "19e5e5a0e0ee719bf844d9b53f3860e52e3bc2ca0b58db3188d271d4eca97401",
+      "viewport": {
+        "width": 375,
+        "height": 812
+      },
+      "capture": "local-filter-ready",
+      "version": "candidate",
+      "measure": {
+        "box": {
+          "x": 99,
+          "y": 527.5625,
+          "width": 256,
+          "height": 54,
+          "top": 527.5625,
+          "right": 355,
+          "bottom": 581.5625,
+          "left": 99
+        },
+        "viewport": {
+          "width": 375,
+          "height": 812
+        },
+        "text": "配置已齐字段映射已配置。阅读时仍须有唯一筛选值，并满足访问权限。",
+        "value": null,
+        "state": "ready",
+        "focused": false,
+        "visible": true,
+        "rootOverflow": 0,
+        "paneOverflow": 0
+      }
+    }
+  ]
+}

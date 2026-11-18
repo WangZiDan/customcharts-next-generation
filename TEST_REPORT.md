@@ -7,6 +7,15 @@
 - 两版深色已实际切换；窄屏 Chromium 393 CSS px 检查，页面根无横向溢出，菜单可操作。未声称手机真机、所有交互浏览器自动化、多人生产负载或本机 LLM 测试。
 - 截图是与测试数据库链接的实际页面。浏览器修复回归：SQLite 过载红错改为队列后全部就绪，B 读者条件触发取数后销售额与内置切片器相同。
 
+## 2026-11-18 · 按钮动作配置、目标恢复与手机键盘焦点
+
+- 精确候选 `7750e8dd42c067dd9a99620919dcc85a2dfd8e66` 的[类型、Lint、构建、后端启动及集成作业](https://github.com/WangZiDan/customcharts-next-generation/actions/runs/44343881522/job/134940922387)通过：94 个本地测试文件、403 项通过；不含专用外部数据库门禁。
+- [独立托管 Chromium 专项](https://github.com/WangZiDan/customcharts-next-generation/actions/runs/44343881452/job/134940920177)：基线 `fb0295e` 3/3（30.3 秒），只复核旧版将「旧目标不可选」显示为空选择。候选 15/15（3.1 分钟）：1440 × 900、1366 × 768、375 × 812 各有 3 个新增、2 个既有用例。新用例验证旧值和真空值、保存重开、模拟 503 后重试、真实只读账号 403 后恢复，及导航／Excel／同页筛选的实际保存值。只读和重试未改 SQLite 草稿、发布或策略；主动改选不改发布快照或授权。既有用例另行在合成夹具内发布并核对：带参数 20 笔，普通链接 1,968 笔，同看板筛选 991 笔。
+- 在[首次托管实测](https://github.com/WangZiDan/customcharts-next-generation/actions/runs/44340305806/job/134928122681)中，原用例误认无目标的跳转能通过权限过滤保留按钮文字；375 px 的受理说明也未完全显示。最终用例在选中有效页面之后从表单编辑文字和图标，按完整草稿和重开值断言；手机保留 100% 可见要求，并加验从来源按 Tab 后无需额外滚动，说明距面板底部至少 4 px。未放宽原有权限和可见性断言。
+- [12 张原始 PNG、45 组浏览器测量与完整来源](docs/screenshots/2026-11-18/next/button-action-readiness/README.md)：三种视口的旧版均无法在目标控件中区分已存旧值与空值；新版有不同提示和选中项。每组测量均通过控件五点命中，页面与属性面板的横向溢出均为 0 px。
+- [完整托管 UI 回归尝试](https://github.com/WangZiDan/customcharts-next-generation/actions/runs/44343881610/job/134941122083)：在更新同一临时验证分支后，由 `cancel-in-progress` 取消。日志有 158 项 Chromium 成功、4 项预定跳过，无失败行；最后 3 项未完成，像素对比未运行。组件目录 4 项通过。不得计作整套通过；正式 AI 提交会重新触发精确回归，`dev` 暂不合并。
+- 同一候选的[依赖审计](https://github.com/WangZiDan/customcharts-next-generation/actions/runs/44343881522/job/134940922273)仍报告 13 个 high 条目，关联 `picomatch` 公告 `GHSA-fc5q-39xc-vjpf`；[完整历史扫描](https://github.com/WangZiDan/customcharts-next-generation/actions/runs/44343881527/job/134940920786)仍报告 2 个命中。未禁用门禁，不据此推进 dev 或生产。
+
 ## 2026-11-18 · 模型小地图遮挡与响应式开关
 
 - 本地自动化 398 项通过，真实 HTTP 服务和 SQLite 核对通过。本机沙箱拒绝 Chromium 启动；浏览器证据来自[托管专项作业](https://github.com/WangZiDan/customcharts-next-generation/actions/runs/44331688193/job/134897475875)，不是本机运行或手机真机证书。

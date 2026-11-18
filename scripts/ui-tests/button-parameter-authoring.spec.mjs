@@ -148,6 +148,17 @@ test('author a new customer parameter button, reopen, preview and publish it to 
   await source.press('Tab');
   await expect(target).toBeFocused();
   await expect(target).toHaveCSS('outline-style', 'solid');
+  if (page.viewportSize().width === 375) {
+    // Keyboard focus alone must reveal the receiver, before any test-driven scrolling.
+    await expect(description).toBeInViewport({ratio:1});
+    const geometry = await description.evaluate(el => {
+      const pane = el.closest('.pane-scroll'), box = el.getBoundingClientRect();
+      const top = pane.getBoundingClientRect().top + pane.clientTop;
+      return {receiver:box.toJSON(),scrollport:{top,bottom:top+pane.clientHeight},scrollTop:pane.scrollTop};
+    });
+    await info.attach('phone-receiver-focus', {body: JSON.stringify(geometry), contentType:'application/json'});
+    expect(geometry.receiver.bottom).toBeLessThanOrEqual(geometry.scrollport.bottom-4);
+  }
   await description.scrollIntoViewIfNeeded();
   await expect(description).toBeInViewport({ratio: 1});
   const textLayout = await description.evaluate(el => {

@@ -47,3 +47,27 @@
   white-space: normal;
   overflow-wrap: anywhere;
 }
+
+.button-target-check {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  padding: 8px;
+  border-inline-start: 3px solid var(--studio-accent);
+  border-radius: 4px;
+  background: var(--studio-soft);
+}
+.button-target-check p { flex: 1; min-width: 0; margin: 0; font-size: 12px; line-height: 1.5; overflow-wrap: anywhere; }
+.button-target-check strong { display: block; }
+.button-target-check button {
+  flex: none;
+  min-height: 32px;
+  padding: 0 6px;
+  border: 1px solid var(--studio-line);
+  border-radius: 4px;
+  background: var(--studio-surface);
+  color: var(--studio-accent);
+  font: inherit;
+}
+.button-target-check button[aria-disabled="true"] { color: var(--studio-muted); }
+@media (max-width: 620px), (pointer: coarse) { .button-target-check button { min-height: 44px; } }

@@ -175,6 +175,8 @@
 - [x] P1：单分类饼图、环形图增加键盘联动入口；三尺寸已验证鼠标等价和真实 SQLite 数据。其他图表类型不在本次覆盖范围。见 [前后截图与用例](docs/screenshots/2026-11-18/next/pie-keyboard-linkage/README.md)。dev 仍须通过全部门禁。
 - [x] P1：发布态单维度簇状柱形图和条形图键盘联动，含文本空串正确筛选与手机指针事件；[三尺寸真实浏览器复验](docs/screenshots/2026-11-18/next/cartesian-keyboard-linkage/README.md)，不代表进入 dev。
 - [x] 模型编辑器：手机默认收起小地图，桌面保留可折叠总览；6 张表不显示开关。键盘、拖动缩放、字段命中和无保存副作用已在三个视口实测。[前后实拍与测量](docs/screenshots/2026-11-18/next/model-minimap/README.md)，dev 仍须通过全部门禁。
+- [x] P1：按钮构建面板区分空目标、已存旧目标、暂时读取失败与权限拒绝；三种视口已核对实际授权、重试、保存重开及本地字段映射。[三尺寸前后实拍与验收范围](docs/screenshots/2026-11-18/next/button-action-readiness/README.md)。不改变发布或读者权限；dev 仍被安全门禁阻塞。
+- [ ] 下一项 P1（开发中）：更换图表类型时，如果会丢失现有配置，先说明会丢失什么，再由作者确认；尚未记为验收通过。
 - [ ] P2：低代码设计、模板和权限内 AI 分析。
 - [x] P2 在现有页面与图层中定位画布外的组件，含跨页组合、独立滚动轴和窄屏浮层。[本地 Chromium 实拍](docs/screenshots/2026-11-18/next/outline-reveal/README.md)
 - 保留完整高危审计；独立开发照常推进，dev 合入仍需全部安全与质量门禁通过。

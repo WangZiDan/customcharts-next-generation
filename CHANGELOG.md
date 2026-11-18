@@ -7,6 +7,10 @@
 - 打包所有源文件、锁文件、说明和生成脚本；排除 `node_modules`、缓存、工作数据、密钥和生成数据库。
 - 未部署生产。旧基线记录见 [历史变更](docs/enterprise-changelog.md)。
 
+## 2026-11-18 · 按钮配置：明确目标失效、读取失败和下一步
+
+- 按钮的「构建」面板现在区分真正未配置的目标、已存但不再可选的目标、读取失败和账号无权读取。重读目标列表不覆盖旧选择；同看板跳转、同页筛选和 Excel 导出分别说明哪些字段或目标必需。手机上键盘选中跨看板受理页时可读完说明。「配置已齐」只指作者配置，不放宽发布读者的权限或数据检查。[手机改前](docs/screenshots/2026-11-18/next/button-action-readiness/before-stale-375.png)／[改后](docs/screenshots/2026-11-18/next/button-action-readiness/after-stale-375.png) · [三尺寸原图、保存重开与权限复核](docs/screenshots/2026-11-18/next/button-action-readiness/README.md)
+
 ## 2026-11-18 · 模型小地图不再挡住手机上的订单字段
 
 - 超过 6 张表时，720 px 及以下的模型编辑页默认收起小地图，桌面仍默认展开。可用鼠标、Enter 或空格切换；查看小地图不改变模型、保存状态或当前选中的表。手机展开时为 128 × 96。[手机改前](docs/screenshots/2026-11-18/next/model-minimap/before-located-375.png)／[改后](docs/screenshots/2026-11-18/next/model-minimap/after-located-375.png) · [三尺寸实拍与测量](docs/screenshots/2026-11-18/next/model-minimap/README.md)
