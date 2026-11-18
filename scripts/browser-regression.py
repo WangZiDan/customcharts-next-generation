@@ -419,7 +419,8 @@ def run():
                         name = page.get_by_label('看板名称')
                         name.fill('QA interrupted draft')
                         name.press('Enter')
-                        expect(page.locator('.save-state')).to_have_text('保存失败', timeout=15000)
+                        expect(page.locator('.save-state')).to_have_text('保存未确认', timeout=15000)
+                        expect(page.get_by_role('button', name='重试保存', exact=True)).to_be_visible()
                         assert report()['name'] == original['name']
                         page.unroute(base + REPORT, interrupt)
                         name.fill('QA recovered dashboard')

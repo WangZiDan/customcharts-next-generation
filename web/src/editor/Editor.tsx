@@ -49,7 +49,7 @@ import {
   Workflow,
 } from "lucide-react";
 import type { LinkDef, Visual, VisualType } from "../../../shared/types.ts";
-import { api } from "../api.ts";
+import { api, ApiError } from "../api.ts";
 import { AccountPermissionsDialog } from "../pages/AccountPermissions.tsx";
 import { publishedHref } from "../../../shared/publications.ts";
 import { Logo, useAuth } from "../auth.tsx";
@@ -131,46 +131,64 @@ const ModelView = lazy(() =>
 
 // ------------------------------------------------------------ 自动保存
 let saveTimer: ReturnType<typeof setTimeout> | null = null;
-let saving: Promise<void> | null = null;
+let saving: { reportId: string; result: Promise<boolean> } | null = null;
 
-/** 返回 false 表示这次修改没有成功落到服务端，调用方不能把它当作已保存 */
+const conflictHint = "服务器上的草稿版本已变化。本页保留当前修改，请保持本页打开，在新标签页核对最新草稿。";
+const saveLabels = {
+  saved: "已保存", saving: "保存中…", unsaved: "有改动", error: "保存未确认", conflict: "版本冲突",
+};
+
+function cancelScheduledSave(): void {
+  if (saveTimer) clearTimeout(saveTimer);
+  saveTimer = null;
+}
+
+/** 同一看板的保存、重试和发布前检查共用正在进行的写入。 */
 async function saveNow(): Promise<boolean> {
-  if (saveTimer) {
-    clearTimeout(saveTimer);
-    saveTimer = null;
-  }
-  if (saving) await saving;
+  cancelScheduledSave();
   const s = useEditor.getState();
-  if (!s.loaded) return false;
+  if (!s.loaded || s.saveState === "conflict") return false;
   if (s.saveState === "saved") return true;
-  const sent = { model: s.model, doc: s.doc, name: s.name, revision: s.revision };
-  s.set({ saveState: "saving" });
-  saving = api
-    .saveReport(s.reportId, sent)
-    .then((r) => {
+  if (saving) {
+    if (saving.reportId === s.reportId) return saving.result;
+    await saving.result;
+    return useEditor.getState().reportId === s.reportId && saveNow();
+  }
+
+  const result = saveChanges(s.reportId);
+  saving = { reportId: s.reportId, result };
+  try {
+    return await result;
+  } finally {
+    saving = null;
+  }
+}
+
+async function saveChanges(reportId: string): Promise<boolean> {
+  for (;;) {
+    const s = useEditor.getState();
+    const sent = { model: s.model, doc: s.doc, name: s.name, revision: s.revision };
+    s.set({ saveState: "saving" });
+    let result;
+    try {
+      result = await api.saveReport(reportId, sent);
+      if (!Number.isSafeInteger(result?.revision)) throw new Error("Missing save revision");
+    } catch (error) {
       const now = useEditor.getState();
-      if (now.reportId !== s.reportId) return;
-      // 保存期间又有新的修改，就保持「未保存」等下一轮
-      const clean =
-        now.model === sent.model &&
-        now.doc === sent.doc &&
-        now.name === sent.name;
-      now.set({ saveState: clean ? "saved" : "unsaved", dirty: r.dirty, revision: r.revision });
-      if (!clean) scheduleSave();
-    })
-    .catch((e) => {
-      if (useEditor.getState().reportId !== s.reportId) return;
-      useEditor.getState().set({ saveState: "error" });
-      toast(`保存失败：${e.message}`, "error");
-    })
-    .finally(() => {
-      saving = null;
-    });
-  await saving;
-  // 保存期间又有新修改时会再排一轮；只要还没落盘就不算成功
-  const after = useEditor.getState();
-  if (after.saveState === "unsaved") return saveNow();
-  return after.saveState === "saved";
+      if (now.loaded && now.reportId === reportId && now.revision === sent.revision) {
+        cancelScheduledSave();
+        now.set({ saveState: error instanceof ApiError && error.status === 409 ? "conflict" : "error" });
+      }
+      return false;
+    }
+    const now = useEditor.getState();
+    if (!now.loaded || now.reportId !== reportId || now.revision !== sent.revision) return false;
+    const clean = now.model === sent.model && now.doc === sent.doc && now.name === sent.name;
+    now.set({ saveState: clean ? "saved" : "unsaved", dirty: result.dirty, revision: result.revision });
+    if (clean) return true;
+    // 这一轮直接发送期间的新编辑，吸收它的防抖定时器。
+    cancelScheduledSave();
+  }
 }
 
 function scheduleSave(): void {
@@ -208,7 +226,7 @@ function PublishDialog({ onClose }: { onClose: () => void }) {
     try {
       // 保存没成功就不发布，否则上线的会是服务端的旧稿
       if (!(await saveNow())) {
-        setFailure("当前修改保存失败，尚未发布。请检查网络后重试。");
+        setFailure("保存结果未确认，尚未发布。请检查连接后重试。");
         return;
       }
       apply(
@@ -263,10 +281,10 @@ function PublishDialog({ onClose }: { onClose: () => void }) {
               <Button
                 variant="primary"
                 loading={busy}
-                disabled={!menuName.trim() || !startPageId}
+                disabled={!menuName.trim() || !startPageId || s.saveState === "conflict"}
                 onClick={publish}
               >
-                {failure ? "重试" : s.publishedAt ? "更新发布菜单" : "发布到菜单"}
+                {failure && s.saveState !== "conflict" ? "重试" : s.publishedAt ? "更新发布菜单" : "发布到菜单"}
               </Button>
             </>
           }
@@ -308,9 +326,9 @@ function PublishDialog({ onClose }: { onClose: () => void }) {
           <p>
             只有勾选「查看」权限的账号才能看到此菜单。设计入口单独保留在工作台。
           </p>
-          {failure && (
+          {(failure || s.saveState === "conflict") && (
             <p className="inline-error" role="alert">
-              {failure}
+              {s.saveState === "conflict" ? conflictHint : failure}
             </p>
           )}
           {user?.role === "editor" && (
@@ -1141,6 +1159,7 @@ export function Editor() {
   const name = useEditor((s) => s.name);
   const view = useEditor((s) => s.view);
   const saveState = useEditor((s) => s.saveState);
+  const saveStatus = useRef<HTMLSpanElement>(null);
   const canUndo = useEditor((s) => s.past.length > 0);
   const canRedo = useEditor((s) => s.future.length > 0);
   const dirty = useEditor((s) => s.dirty);
@@ -1198,6 +1217,7 @@ export function Editor() {
         s.doc !== prev.doc ||
         s.name !== prev.name
       ) {
+        if (s.saveState === "conflict") return;
         if (s.saveState !== "unsaved")
           useEditor.setState({ saveState: "unsaved" });
         scheduleSave();
@@ -1324,14 +1344,19 @@ export function Editor() {
           onCommit={(v) => v.trim() && set({ name: v.trim() })}
           aria-label="看板名称"
         />
-        <span className={cx("save-state", saveState)}>
-          {saveState === "saved"
-            ? "已保存"
-            : saveState === "saving"
-              ? "保存中…"
-              : saveState === "error"
-                ? "保存失败"
-                : "有改动"}
+        <span className="studio-draft-save">
+          <span ref={saveStatus} className={cx("save-state", saveState)} role="status"
+            aria-live="polite" aria-atomic="true" tabIndex={-1}
+            aria-describedby={saveState === "conflict" ? "draft-save-conflict" : undefined}>
+            {saveLabels[saveState]}
+          </span>
+          {saveState === "error" && (
+            <Button size="sm" onClick={() => {
+              // 窄屏重试栏收起后，再把焦点交给顶栏中持续存在的保存状态。
+              flushSync(() => { void saveNow(); });
+              saveStatus.current?.focus();
+            }}>重试保存</Button>
+          )}
         </span>
         <span className="topbar-ds" title={`数据源：${datasourceName}`}>
           <Database size={13} />
@@ -1398,6 +1423,11 @@ export function Editor() {
           </Button>
         )}
       </header>
+      {saveState === "conflict" && (
+        <p className="studio-save-conflict" id="draft-save-conflict">
+          <CircleAlert size={15} aria-hidden="true" />{conflictHint}
+        </p>
+      )}
       <div className="studio-workflow">
         <div className="studio-workflow-intro"><span className="studio-wordmark">N / STUDIO</span><span>从数据到决策，保持每一步清晰。</span></div>
         <nav className="studio-stages" aria-label="分析构建流程">

@@ -62,7 +62,7 @@ interface EditorState extends Snapshot {
   selectedLinkId: string | null;
   rightTab: "build" | "format";
   showFilters: boolean;
-  saveState: "saved" | "saving" | "unsaved" | "error";
+  saveState: "saved" | "saving" | "unsaved" | "error" | "conflict";
   past: Snapshot[];
   future: Snapshot[];
   lastKey: string;
