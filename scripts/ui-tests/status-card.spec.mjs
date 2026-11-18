@@ -73,6 +73,37 @@ async function checkState(card, amount, label, icon) {
 test('author and publish an inventory status card, filter real states and enforce reader scopes', async ({
   auditedPage: page, request: admin, app, fixtureDir, browser,
 }, info) => {
+  // Diagnostic only: never suppress console errors or weaken the explicit ACL 404 checks.
+  // Browser page events exclude APIRequestContext probes below, so these identify
+  // background UI failures, not the intentionally denied direct API assertions.
+  let phase = 'setup';
+  const started = Date.now(), requests = new WeakMap();
+  let diagnostics = 0;
+  const safePath = raw => {
+    try { const url = new URL(raw); return url.origin === app ? url.pathname : '[other-origin]'; }
+    catch { return '[no-url]'; }
+  };
+  const reportDiagnostic = detail => {
+    if (diagnostics++ < 30) console.log('[status-card-network]', JSON.stringify({width:page.viewportSize()?.width, ms:Date.now()-started, ...detail}));
+  };
+  page.on('request', request => {
+    const path = safePath(request.url());
+    const record = {phaseStarted:phase, method:request.method(), path};
+    if (path === '/api/query') {
+      try {
+        const body = request.postDataJSON();
+        // Only identifiers of this owned synthetic fixture, never filter values or cookies.
+        for (const key of ['mode', 'reportId', 'pageId', 'visualId']) if (typeof body?.[key] === 'string') record[key] = body[key];
+      } catch { /* Non-JSON bodies have no diagnostic parameters. */ }
+    }
+    requests.set(request, record);
+  });
+  page.on('response', response => {
+    if (response.status() >= 400) reportDiagnostic({event:'http-error', phaseCompleted:phase, status:response.status(), ...requests.get(response.request())});
+  });
+  page.on('console', message => {
+    if (message.type() === 'error') reportDiagnostic({event:'console-error', phase, path:safePath(message.location().url), line:message.location().lineNumber});
+  });
   const width = page.viewportSize().width, theme = width === 1366 ? 'dark' : 'light';
   await page.setViewportSize({width, height: heights[width]});
   const url = await prepare(admin, app, theme);
@@ -82,6 +113,7 @@ test('author and publish an inventory status card, filter real states and enforc
   const draftPath = app + '/edit/' + reportId + '?page=' + pageId;
   const viewPath = app + '/view/' + reportId + '?page=' + pageId;
   const before = await read(admin, url + '/published');
+  phase = 'open-editor';
   await page.goto(draftPath);
   const library = page.getByRole('region', {name: '组件库', exact: true});
   if (width === 375) await page.getByRole('button', {name: '组件与图层', exact: true}).press('Enter');
@@ -133,6 +165,7 @@ test('author and publish an inventory status card, filter real states and enforc
   expect(reopened.wells.values[0]).toMatchObject({field: field('on_hand'), agg: 'sum', format: {suffix: '件'}});
   expect(reopened.format.status.rules.map(({id: _id, ...rule}) => rule)).toEqual(rules);
   expect((await read(admin, url + '/published')).doc).toEqual(before.doc);
+  phase = 'publish-owned-fixture';
   await page.getByRole('button', {name: '发布', exact: true}).click();
   const dialog = page.getByRole('dialog', {name: '发布到用户菜单'});
   await dialog.getByRole('combobox').selectOption(pageId);
@@ -143,6 +176,7 @@ test('author and publish an inventory status card, filter real states and enforc
   const draft = await read(admin, url);
   draft.doc.pages.find(p => p.id === pageId).visuals.find(v => v.id === id).format.status.rules[0].label = '仅草稿';
   expect((await admin.put(url, {data: {revision: draft.revision, doc: draft.doc}})).status()).toBe(200);
+  phase = 'switch-viewer-cookie';
   await login(page.request, app, 'manufacturing_viewer');
   await page.goto(viewPath);
   if (width === 375) await page.getByRole('button', {name: '手机单列阅读', exact: true}).click();
@@ -158,23 +192,30 @@ test('author and publish an inventory status card, filter real states and enforc
     expect(response.status()).toBe(200);
     expect((await response.json()).main.rows).toEqual([[expected]]);
   }
+  phase = 'filter-department';
   await switchFilter('dept_select', '5', sql[1].stock);
   contrast.push(await checkState(card, '928件', '低于目标', 'warning'));
   await card.scrollIntoViewIfNeeded(); await capture(page, info, 'filtered');
+  phase = 'filter-product';
   await switchFilter('product_select', '13', sql[2].stock);
   contrast.push(await checkState(card, '0件', '缺货', 'critical'));
   await card.scrollIntoViewIfNeeded(); await capture(page, info, 'zero');
   expect((await read(admin, url + '/published')).doc).toEqual(published);
+  phase = 'set-department-scope';
   await setDepartment(admin, url, ['sales', pageId]);
+  phase = 'switch-department-cookie';
   await login(page.request, app, 'manufacturing_department');
   await page.goto(viewPath);
   // Selected department 4 intersects the account's mandatory department 5 filter.
   contrast.push(await checkState(card, '—', '无数据', 'missing'));
   await card.scrollIntoViewIfNeeded(); await capture(page, info, 'empty');
+  phase = 'filter-department';
   await switchFilter('dept_select', '5', sql[1].stock);
   await checkState(card, '928件', '低于目标', 'warning');
   for (const [pages, denied] of [[['sales',pageId], [field('on_hand')]], [['sales'], []]]) {
+    phase = denied.length ? 'revoke-column' : 'revoke-page';
     await setDepartment(admin, url, pages, denied);
+    phase += ':reload';
     await page.goto(viewPath);
     const visibleVisual = pages.includes(pageId) ? 'dept_select' : 'sales_orders';
     await expect(page.locator('[data-visual="' + visibleVisual + '"] [data-export-state="ready"]')).toBeVisible();
@@ -186,6 +227,7 @@ test('author and publish an inventory status card, filter real states and enforc
     expect(JSON.stringify(scoped.doc)).not.toContain('库存达标');
   }
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
+  phase = 'completed-body';
   await info.attach('status-evidence', {body: JSON.stringify({width, height: heights[width], theme, browser: browser.version(), snapshot, sql, contrast,
     measure: reopened.wells.values[0].field, aggregate: reopened.wells.values[0].agg, rules, rowScopeDepartment: 5,
     columnDenial: 404, pageDenial: 404}), contentType: 'application/json'});
