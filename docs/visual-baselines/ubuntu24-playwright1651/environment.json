@@ -18,12 +18,12 @@
   "diagnostics": {
     "runnerImage": "20261111.370.1"
   },
-  "generatedFrom": "1632e5199800fa6522409ce2d0562ddfa6f958df",
+  "generatedFrom": "dba46342761e66136986a0a1715bce0fd7305228",
   "review": "reviewed",
   "reviewEvidence": {
-    "workflowRun": 44111868624,
-    "artifactSha256": "fb4d43d1c3e9c2e131fae5ca8079f96c1e00cac06d44ae83bbe158b00df63910",
-    "sourceTree": "db7048358b8bca269afdb6c6a436eb1a0cae872e",
-    "inspection": "Both unaltered PNG regions opened and visually checked, including actual selected filter chips, locking and clear control."
+    "workflowRun": 44248210201,
+    "artifactSha256": "f533fc9d9e970fb59ab345360524efa231acfb9f35d2bc75767fb48ead4f3f05",
+    "sourceTree": "cd7bba46b4d88513a25eb352706b72ac4a19a118",
+    "inspection": "2026-11-18: both unchanged source PNGs visually reviewed. Desktop 224→204px and direct dashboard entry match the approved compact layout. The hosted normal run 44245972615 actual desktop image is byte-identical to this candidate. Mobile selected filters and clear/lock controls are unchanged byte-for-byte."
   }
 }

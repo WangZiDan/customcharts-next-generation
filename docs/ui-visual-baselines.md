@@ -1,6 +1,6 @@
 # Controlled visual regression baseline process
 
-Status: implemented test slice; **no approved Ubuntu golden images in this commit**. Normal CI comparisons must not be enabled until controlled candidate generation, visual review and explicit baseline commit complete. The separate candidate workflow is opt-in on one temporary branch; the ordinary comparison gate remains disabled pending review.
+Status: the ordinary visual comparison gate is active and never updates snapshots. The separate candidate workflow is opt-in on one temporary branch; a candidate becomes a baseline only after explicit visual review.
 
 ## Scope and determinism
 
@@ -74,3 +74,9 @@ Verified source `1632e5199800fa6522409ce2d0562ddfa6f958df`, exact tree `db704835
 - [Reviewed 375px active filter controls](visual-baselines/ubuntu24-playwright1651/mobile375/active-filter-controls.png).
 
 This tests just two representative regions in light mode; it is not a baseline for every page, system, language or theme. Unreviewed baselines and font/browser drift fail explicitly. Existing real interaction tests and task captures continue independently.
+
+## 2026-11-18 compact navigation baseline review
+
+Ordinary [UI quality run 44245972615](https://github.com/WangZiDan/customcharts-next-generation/actions/runs/44245972615) on `dba46342761e66136986a0a1715bce0fd7305228` passed 76 SQLite-driven Chromium checks (two planned skips) and all four catalog checks. Its mobile snapshot passed; the desktop rail failed because the compact sidebar intentionally changed from 224 to 204 px and moved the first authorized dashboard above Explore.
+
+The [candidate run 44248210201](https://github.com/WangZiDan/customcharts-next-generation/actions/runs/44248210201) generated both regions from the same source SHA and exact tree, with the same Ubuntu 24.04, Node, Chromium and font fingerprint as the previous baseline. Verified the exact archive and file checksums and opened both unaltered PNGs. The new desktop rail preserves the dashboard name, direct entry, favorite control, density and theme. Its PNG is byte-identical to the actual image from the failed ordinary run; the mobile candidate is byte-identical to the existing golden and is not replaced. No tests, pixel tolerances, security audit, or workflow trigger changed. Candidate success is not a release result: the new commit must pass the ordinary comparison with updates disabled.
