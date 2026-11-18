@@ -30,6 +30,7 @@
   font: inherit;
 }
 .model-nav-search input::placeholder { color: #64748b; }
+.model-nav-keys { margin: 5px 12px 0; color: var(--studio-muted, #526176); font-size: 11px; line-height: 1.5; }
 .model-nav-count { padding: 10px 14px; color: #64748b; font-size: 11px; }
 .model-nav-results { flex: 1; min-height: 70px; overflow-y: auto; padding: 0 7px 8px; }
 .model-nav-table {
@@ -74,17 +75,18 @@
 .model-nav-focus > span { display: block; margin-top: 4px; color: #526176; font-size: 11px; }
 .model-focus-clear { margin-top: 8px; padding: 0; border: 0; background: transparent; color: var(--model-blue); font: inherit; cursor: pointer; }
 .model-navigator :is(button, input):focus-visible { outline: 2px solid var(--model-blue); outline-offset: 2px; }
+.model-nav-results .model-nav-table:focus-visible { outline-offset: -2px; }
 .model-navigation-view .react-flow__node.model-table-dimmed { opacity: .25; }
 .model-navigation-view .model-relation-dimmed { opacity: .18; }
 .model-navigation-view .react-flow__node { transition: opacity 160ms ease; }
 @media (max-width: 1000px) { .model-navigator { flex-basis: 184px; } }
 @media (max-width: 720px) {
   .model-navigation-view { flex-direction: column; overflow-y: auto; }
-  .model-navigation-view .model-navigator { flex: 0 0 210px; width: 100%; border-right: 0; border-bottom: 1px solid #dce2eb; }
+  .model-navigation-view .model-navigator { flex: none; width: 100%; border-right: 0; border-bottom: 1px solid #dce2eb; }
   .model-nav-heading { padding: 8px 12px; }
   .model-nav-search { gap: 3px; }
   .model-nav-count { padding: 5px 12px; }
-  .model-nav-results { min-height: 45px; }
+  .model-nav-results { flex: none; min-height: 58px; max-height: 112px; }
   .model-nav-focus { padding: 6px 12px; }
   .model-nav-focus p, .model-nav-focus > span { display: none; }
   .model-navigation-view .model-canvas { flex: 1 0 340px; width: 100%; }
@@ -102,4 +104,4 @@
 .model-nav-relationship strong, .model-nav-relationship small { white-space:normal; overflow-wrap:anywhere; }
 .model-nav-relationship:disabled { cursor:not-allowed; }
 .model-navigation-view .model-panel:focus-visible { outline:2px solid var(--studio-accent, #2563c5); outline-offset:-2px; }
-@media(max-width:720px) { .model-navigation-view .model-navigator:has(.model-relationship-results) { flex-basis:340px; } .model-relationship-results { min-height:105px; } .model-navigation-switch button { min-height:40px; } }
+@media(max-width:720px) { .model-navigation-switch button { min-height:40px; } }

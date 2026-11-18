@@ -1,0 +1,655 @@
+{
+  "baseline": {
+    "commit": "d4b582c0854ea97a24dd1ad2a54e7adda7f8da10",
+    "tree": "0c86bf323649e6f8d2fe114a1be57175760a0c7b",
+    "modelAssets": [
+      "ModelView--7ZboUoG.css",
+      "ModelView-CXglCrxW.js"
+    ],
+    "equivalentAiCommitReportedByDot": "344c4cc098b432673c50c2baae1c1c75c4cd6de9"
+  },
+  "candidate": {
+    "sourceGitBlobs": {
+      "web/src/editor/ModelView.tsx": "39121a634cf3d03b451491ebc18ec5ac553a44f7",
+      "web/src/styles/model-navigation.css": "efd3bb9e40d6c1b5ec16916aba4de505f86bdf30",
+      "scripts/ui-tests/model-keyboard-find.spec.mjs": "a0e0734868c2d3f40d4a92d229e7203cb4a0f44a"
+    },
+    "modelAssets": [
+      "ModelView-B7Bjbuyw.js",
+      "ModelView-DPt3RsX6.css"
+    ]
+  },
+  "runtime": {
+    "os": "Debian 13",
+    "node": "24.22.1",
+    "npm": "11.9.0",
+    "playwright": "1.65.1",
+    "chromium": "156.0.8078.79",
+    "browser": "system Chromium, headless, new local fixtures and isolated browser contexts",
+    "deviceScaleFactor": 1
+  },
+  "fixture": {
+    "seed": "scripts/seed-manufacturing-review.ts",
+    "report": "r_manufacturing_review",
+    "table": "main.sales_orders",
+    "relationship": [
+      "sales_orders.customer_id",
+      "customers.id"
+    ],
+    "readOnlyDepartmentOrderCount": 991
+  },
+  "geometry": "CSS pixels. visible requires the entire rectangle inside the screen and five unobstructed hit tests, including the center. node includes fields under the existing phone mini-map; heading is tested separately.",
+  "screenshots": [
+    {
+      "file": "before-table-1440.png",
+      "build": "baseline",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "search": {
+        "x": 12,
+        "y": 216.78125,
+        "width": 195,
+        "height": 35.390625,
+        "focused": true,
+        "visible": true
+      },
+      "result": {
+        "x": 7,
+        "y": 288.109375,
+        "width": 205,
+        "height": 56.328125,
+        "focused": false,
+        "visible": true
+      }
+    },
+    {
+      "file": "table-search-1440.png",
+      "build": "candidate",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "search": {
+        "x": 12,
+        "y": 216.78125,
+        "width": 195,
+        "height": 35.390625,
+        "focused": true,
+        "visible": true
+      },
+      "result": {
+        "x": 7,
+        "y": 309.609375,
+        "width": 205,
+        "height": 56.328125,
+        "focused": false,
+        "visible": true
+      }
+    },
+    {
+      "file": "after-table-1440.png",
+      "build": "candidate",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "search": {
+        "x": 12,
+        "y": 216.78125,
+        "width": 195,
+        "height": 35.390625,
+        "focused": false,
+        "visible": true
+      },
+      "result": {
+        "x": 7,
+        "y": 309.609375,
+        "width": 205,
+        "height": 56.328125,
+        "focused": true,
+        "visible": true
+      }
+    },
+    {
+      "file": "table-located-1440.png",
+      "build": "candidate",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "world": {
+        "x": 930,
+        "y": 840
+      },
+      "initialZoom": 0.594595,
+      "finalZoom": 1,
+      "node": {
+        "x": 706,
+        "y": 420.828125,
+        "width": 248,
+        "height": 207,
+        "focused": false,
+        "visible": true
+      },
+      "heading": {
+        "x": 707,
+        "y": 421.828125,
+        "width": 246,
+        "height": 41,
+        "focused": false,
+        "visible": true
+      },
+      "canvas": {
+        "x": 220,
+        "y": 148.328125,
+        "width": 920,
+        "height": 751.671875,
+        "focused": false,
+        "visible": true
+      }
+    },
+    {
+      "file": "before-relationship-1440.png",
+      "build": "baseline",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "search": {
+        "x": 12,
+        "y": 159.390625,
+        "width": 195,
+        "height": 35.390625,
+        "focused": true,
+        "visible": true
+      },
+      "result": {
+        "x": 7,
+        "y": 230.71875,
+        "width": 205,
+        "height": 75.265625,
+        "focused": false,
+        "visible": true
+      }
+    },
+    {
+      "file": "relationship-search-1440.png",
+      "build": "candidate",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "search": {
+        "x": 12,
+        "y": 159.390625,
+        "width": 195,
+        "height": 35.390625,
+        "focused": true,
+        "visible": true
+      },
+      "result": {
+        "x": 7,
+        "y": 252.21875,
+        "width": 205,
+        "height": 75.265625,
+        "focused": false,
+        "visible": true
+      }
+    },
+    {
+      "file": "after-relationship-1440.png",
+      "build": "candidate",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "search": {
+        "x": 12,
+        "y": 159.390625,
+        "width": 195,
+        "height": 35.390625,
+        "focused": false,
+        "visible": true
+      },
+      "result": {
+        "x": 7,
+        "y": 252.21875,
+        "width": 205,
+        "height": 75.265625,
+        "focused": true,
+        "visible": true
+      }
+    },
+    {
+      "file": "relationship-open-1440.png",
+      "build": "candidate",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "panel": {
+        "x": 1140,
+        "y": 84,
+        "width": 300,
+        "height": 816,
+        "focused": true,
+        "visible": true
+      }
+    },
+    {
+      "file": "before-table-1366.png",
+      "build": "baseline",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "search": {
+        "x": 12,
+        "y": 216.78125,
+        "width": 195,
+        "height": 35.390625,
+        "focused": true,
+        "visible": true
+      },
+      "result": {
+        "x": 7,
+        "y": 288.109375,
+        "width": 205,
+        "height": 56.328125,
+        "focused": false,
+        "visible": true
+      }
+    },
+    {
+      "file": "table-search-1366.png",
+      "build": "candidate",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "search": {
+        "x": 12,
+        "y": 216.78125,
+        "width": 195,
+        "height": 35.390625,
+        "focused": true,
+        "visible": true
+      },
+      "result": {
+        "x": 7,
+        "y": 309.609375,
+        "width": 205,
+        "height": 56.328125,
+        "focused": false,
+        "visible": true
+      }
+    },
+    {
+      "file": "after-table-1366.png",
+      "build": "candidate",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "search": {
+        "x": 12,
+        "y": 216.78125,
+        "width": 195,
+        "height": 35.390625,
+        "focused": false,
+        "visible": true
+      },
+      "result": {
+        "x": 7,
+        "y": 309.609375,
+        "width": 205,
+        "height": 56.328125,
+        "focused": true,
+        "visible": true
+      }
+    },
+    {
+      "file": "table-located-1366.png",
+      "build": "candidate",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "world": {
+        "x": 930,
+        "y": 840
+      },
+      "initialZoom": 0.490214,
+      "finalZoom": 1,
+      "node": {
+        "x": 669,
+        "y": 354.828125,
+        "width": 248,
+        "height": 207,
+        "focused": false,
+        "visible": true
+      },
+      "heading": {
+        "x": 670,
+        "y": 355.828125,
+        "width": 246,
+        "height": 41,
+        "focused": false,
+        "visible": true
+      },
+      "canvas": {
+        "x": 220,
+        "y": 148.328125,
+        "width": 846,
+        "height": 619.671875,
+        "focused": false,
+        "visible": true
+      }
+    },
+    {
+      "file": "before-relationship-1366.png",
+      "build": "baseline",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "search": {
+        "x": 12,
+        "y": 159.390625,
+        "width": 195,
+        "height": 35.390625,
+        "focused": true,
+        "visible": true
+      },
+      "result": {
+        "x": 7,
+        "y": 230.71875,
+        "width": 205,
+        "height": 75.265625,
+        "focused": false,
+        "visible": true
+      }
+    },
+    {
+      "file": "relationship-search-1366.png",
+      "build": "candidate",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "search": {
+        "x": 12,
+        "y": 159.390625,
+        "width": 195,
+        "height": 35.390625,
+        "focused": true,
+        "visible": true
+      },
+      "result": {
+        "x": 7,
+        "y": 252.21875,
+        "width": 205,
+        "height": 75.265625,
+        "focused": false,
+        "visible": true
+      }
+    },
+    {
+      "file": "after-relationship-1366.png",
+      "build": "candidate",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "search": {
+        "x": 12,
+        "y": 159.390625,
+        "width": 195,
+        "height": 35.390625,
+        "focused": false,
+        "visible": true
+      },
+      "result": {
+        "x": 7,
+        "y": 252.21875,
+        "width": 205,
+        "height": 75.265625,
+        "focused": true,
+        "visible": true
+      }
+    },
+    {
+      "file": "relationship-open-1366.png",
+      "build": "candidate",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "panel": {
+        "x": 1066,
+        "y": 84,
+        "width": 300,
+        "height": 684,
+        "focused": true,
+        "visible": true
+      }
+    },
+    {
+      "file": "before-table-375.png",
+      "build": "baseline",
+      "viewport": {
+        "width": 375,
+        "height": 812
+      },
+      "search": {
+        "x": 12,
+        "y": 254.78125,
+        "width": 351,
+        "height": 35.390625,
+        "focused": true,
+        "visible": true
+      },
+      "result": {
+        "x": 7,
+        "y": 316.109375,
+        "width": 361,
+        "height": 56.328125,
+        "focused": false,
+        "visible": false
+      }
+    },
+    {
+      "file": "table-search-375.png",
+      "build": "candidate",
+      "viewport": {
+        "width": 375,
+        "height": 812
+      },
+      "search": {
+        "x": 12,
+        "y": 254.78125,
+        "width": 351,
+        "height": 35.390625,
+        "focused": true,
+        "visible": true
+      },
+      "result": {
+        "x": 7,
+        "y": 337.609375,
+        "width": 361,
+        "height": 56.328125,
+        "focused": false,
+        "visible": true
+      }
+    },
+    {
+      "file": "after-table-375.png",
+      "build": "candidate",
+      "viewport": {
+        "width": 375,
+        "height": 812
+      },
+      "search": {
+        "x": 12,
+        "y": 254.78125,
+        "width": 351,
+        "height": 35.390625,
+        "focused": false,
+        "visible": true
+      },
+      "result": {
+        "x": 7,
+        "y": 337.609375,
+        "width": 361,
+        "height": 56.328125,
+        "focused": true,
+        "visible": true
+      }
+    },
+    {
+      "file": "table-located-375.png",
+      "build": "candidate",
+      "viewport": {
+        "width": 375,
+        "height": 812
+      },
+      "world": {
+        "x": 930,
+        "y": 840
+      },
+      "initialZoom": 0.205965,
+      "finalZoom": 0.932367,
+      "node": {
+        "x": 71.886474609375,
+        "y": 367.546875,
+        "width": 231.22705078125,
+        "height": 193,
+        "focused": false,
+        "visible": false
+      },
+      "heading": {
+        "x": 72.81884765625,
+        "y": 368.479248046875,
+        "width": 229.3623046875,
+        "height": 38.22705078125,
+        "focused": false,
+        "visible": true
+      },
+      "canvas": {
+        "x": 0,
+        "y": 334.546875,
+        "width": 375,
+        "height": 259.171875,
+        "focused": false,
+        "visible": true
+      }
+    },
+    {
+      "file": "before-relationship-375.png",
+      "build": "baseline",
+      "viewport": {
+        "width": 375,
+        "height": 812
+      },
+      "search": {
+        "x": 12,
+        "y": 197.390625,
+        "width": 351,
+        "height": 35.390625,
+        "focused": true,
+        "visible": true
+      },
+      "result": {
+        "x": 7,
+        "y": 258.71875,
+        "width": 361,
+        "height": 75.265625,
+        "focused": false,
+        "visible": true
+      }
+    },
+    {
+      "file": "relationship-search-375.png",
+      "build": "candidate",
+      "viewport": {
+        "width": 375,
+        "height": 812
+      },
+      "search": {
+        "x": 12,
+        "y": 197.390625,
+        "width": 351,
+        "height": 35.390625,
+        "focused": true,
+        "visible": true
+      },
+      "result": {
+        "x": 7,
+        "y": 280.21875,
+        "width": 361,
+        "height": 75.265625,
+        "focused": false,
+        "visible": true
+      }
+    },
+    {
+      "file": "after-relationship-375.png",
+      "build": "candidate",
+      "viewport": {
+        "width": 375,
+        "height": 812
+      },
+      "search": {
+        "x": 12,
+        "y": 197.390625,
+        "width": 351,
+        "height": 35.390625,
+        "focused": false,
+        "visible": true
+      },
+      "result": {
+        "x": 7,
+        "y": 280.21875,
+        "width": 361,
+        "height": 75.265625,
+        "focused": true,
+        "visible": true
+      }
+    },
+    {
+      "file": "relationship-open-375.png",
+      "build": "candidate",
+      "viewport": {
+        "width": 375,
+        "height": 812
+      },
+      "panel": {
+        "x": 0,
+        "y": 532.265625,
+        "width": 375,
+        "height": 280,
+        "focused": true,
+        "visible": true
+      }
+    },
+    {
+      "file": "relationship-return-375.png",
+      "build": "candidate",
+      "viewport": {
+        "width": 375,
+        "height": 812
+      },
+      "relationshipId": "rel_0",
+      "search": {
+        "x": 12,
+        "y": 197.390625,
+        "width": 351,
+        "height": 35.390625,
+        "focused": true,
+        "visible": true
+      }
+    }
+  ]
+}

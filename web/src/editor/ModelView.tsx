@@ -1,6 +1,6 @@
 // 模型视图：把表和字段画出来，从一张表的字段拖到另一张表的字段就建立了关联。
 // 之后画布上的查询都按这些连线自动生成，不需要写 SQL。
-import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { memo, useCallback, useEffect, useId, useMemo, useRef, useState, type KeyboardEvent } from 'react';
 import {
   Background,
   BaseEdge,
@@ -117,6 +117,11 @@ function RelEdgeView({ sourceX, sourceY, targetX, targetY, sourcePosition, targe
 
 const nodeTypes = { table: TableNodeView };
 const edgeTypes = { rel: RelEdgeView };
+
+function isNavigatorKey(e: KeyboardEvent) {
+  return !e.defaultPrevented && !e.nativeEvent.isComposing && e.keyCode !== 229
+    && !e.altKey && !e.ctrlKey && !e.metaKey && !e.shiftKey;
+}
 
 const normalize = (s: string) => s.toLowerCase().replace(/[_\s-]/g, '');
 const singular = (s: string) => {
@@ -280,6 +285,9 @@ export function ModelView({ onAddTables }: { onAddTables: () => void }) {
   const [navigation, setNavigation] = useState<'tables' | 'relationships'>('tables');
   const [relationshipSearch, setRelationshipSearch] = useState('');
   const [relationshipFocus, setRelationshipFocus] = useState(false);
+  const searchInput = useRef<HTMLInputElement>(null);
+  const searchResults = useRef<HTMLDivElement>(null);
+  const searchHintId = useId();
   const relationTrigger = useRef<HTMLButtonElement | null>(null);
   const relationshipItems = useMemo(() => relationshipNavigation(model.tables, model.relationships, relationshipSearch), [model.tables, model.relationships, relationshipSearch]);
   const [focusTable, setFocusTable] = useState<string | null>(null);
@@ -469,6 +477,45 @@ export function ModelView({ onAddTables }: { onAddTables: () => void }) {
   const rel = model.relationships.find((r) => r.id === selRel);
   const table = model.tables.find((t) => t.id === selTable);
   const diagnostics = useMemo(() => modelDiagnostics(model, selTable ?? undefined), [model, selTable]);
+  const findingTables = navigation === 'tables';
+
+  function enterResults(e: KeyboardEvent<HTMLInputElement>) {
+    if (!isNavigatorKey(e) || (e.key !== 'ArrowDown' && e.key !== 'Enter')) return;
+    const first = searchResults.current?.querySelector<HTMLButtonElement>('button:enabled');
+    if (first) {
+      e.preventDefault();
+      first.focus();
+    }
+  }
+
+  function moveInResults(e: KeyboardEvent<HTMLDivElement>) {
+    if (!isNavigatorKey(e) || !(e.target instanceof HTMLButtonElement)) return;
+    const rows = Array.from(e.currentTarget.querySelectorAll<HTMLButtonElement>('button:enabled'));
+    const index = rows.indexOf(e.target);
+    if (index < 0) return;
+    let next: HTMLElement | null;
+    switch (e.key) {
+      case 'ArrowDown': next = rows[Math.min(index + 1, rows.length - 1)]; break;
+      case 'ArrowUp': next = index === 0 ? searchInput.current : rows[index - 1]; break;
+      case 'Home': next = rows[0]; break;
+      case 'End': next = rows[rows.length - 1]; break;
+      case 'Escape': next = searchInput.current; break;
+      default: return;
+    }
+    e.preventDefault();
+    e.stopPropagation();
+    next?.focus();
+  }
+
+  function closeRelationship() {
+    setSelRel(null);
+    setRelationshipFocus(false);
+    if (relationshipFocus) {
+      const trigger = relationTrigger.current;
+      if (trigger?.isConnected && !trigger.disabled) trigger.focus();
+      else searchInput.current?.focus();
+    }
+  }
 
   return (
     <div className="model-view model-navigation-view">
@@ -477,32 +524,36 @@ export function ModelView({ onAddTables }: { onAddTables: () => void }) {
           <button type="button" aria-pressed={navigation === 'tables'} onClick={() => setNavigation('tables')}>表 · {model.tables.length}</button>
           <button type="button" aria-pressed={navigation === 'relationships'} onClick={() => setNavigation('relationships')}>关联 · {model.relationships.length}</button>
         </div>
-        {navigation === 'tables' ? <>
-        <div className="model-nav-heading"><strong>模型表</strong><span>{model.tables.length}</span></div>
+        {findingTables && <div className="model-nav-heading"><strong>模型表</strong><span>{model.tables.length}</span></div>}
         <label className="model-nav-search">
-          <span>搜索表</span>
-          <input type="search" value={search} onChange={(e) => setSearch(e.target.value)} placeholder="架构、表名或显示名" aria-label="按架构、表名或显示名搜索表" />
+          <span>{findingTables ? '搜索表' : '搜索关联'}</span>
+          <input ref={searchInput} type="search"
+            aria-label={findingTables ? '按架构、表名或显示名搜索表' : '按表、字段、基数或状态搜索关联'}
+            aria-describedby={searchHintId} placeholder={findingTables ? '架构、表名或显示名' : '表、字段、基数或状态'}
+            value={findingTables ? search : relationshipSearch}
+            onChange={e => (findingTables ? setSearch : setRelationshipSearch)(e.target.value)}
+            onKeyDown={enterResults} />
         </label>
-        <div className="model-nav-count" role="status">{search.trim() ? `${matches.length} / ${model.tables.length} 张表` : `${model.tables.length} 张表`} · {model.relationships.length} 条关联</div>
-        <div className="model-nav-results" aria-label="表搜索结果">
-          {matches.map((t) => (
+        <p className="model-nav-keys" id={searchHintId}>↓ / Enter 进入结果 · Esc 返回搜索</p>
+        <div className="model-nav-count" role="status">
+          {findingTables && <>{search.trim() ? `${matches.length} / ${model.tables.length} 张表` : `${model.tables.length} 张表`} · </>}
+          {!findingTables && `${relationshipItems.length} / `}{model.relationships.length} 条关联
+        </div>
+        <div key={navigation} ref={searchResults} className={cx('model-nav-results', !findingTables && 'model-relationship-results')}
+          aria-label={findingTables ? '表搜索结果' : '关联搜索结果'} onKeyDown={moveInResults}>
+          {findingTables ? matches.map((t) => (
             <button key={t.id} type="button" className={cx('model-nav-table', selTable === t.id && 'is-selected')} aria-pressed={selTable === t.id} aria-label={`选择并定位 ${t.label || t.name}，${t.schema}.${t.name}`} onClick={() => selectTable(t.id, true)}>
               <Table2 size={15} aria-hidden="true" />
               <span><strong>{t.label || t.name}</strong><small>{t.schema}.{t.name}</small></span>
             </button>
-          ))}
-          {!matches.length && <p className="model-nav-no-results">{model.tables.length ? '没有匹配的表' : '添加表后可在这里搜索和定位'}</p>}
-        </div>
-        </> : <>
-          <label className="model-nav-search"><span>搜索关联</span><input type="search" aria-label="按表、字段、基数或状态搜索关联" placeholder="表、字段、基数或状态" value={relationshipSearch} onChange={e => setRelationshipSearch(e.target.value)} /></label>
-          <div className="model-nav-count" role="status">{relationshipItems.length} / {model.relationships.length} 条关联</div>
-          <div className="model-nav-results model-relationship-results" aria-label="关联搜索结果">
-            {relationshipItems.map(item => <button key={item.rel.id} type="button" className={cx('model-nav-table model-nav-relationship', selRel === item.rel.id && 'is-selected')} disabled={!item.available} aria-pressed={selRel === item.rel.id} onClick={e => { relationTrigger.current = e.currentTarget; setRelationshipFocus(true); setSelRel(item.rel.id); setSelTable(null); }}>
+          )) : relationshipItems.map(item => (
+            <button key={item.rel.id} type="button" className={cx('model-nav-table model-nav-relationship', selRel === item.rel.id && 'is-selected')} disabled={!item.available} aria-pressed={selRel === item.rel.id} onClick={e => { relationTrigger.current = e.currentTarget; setRelationshipFocus(true); setSelRel(item.rel.id); setSelTable(null); }}>
               <span><strong>{item.fromLabel}</strong><small>→ {item.toLabel}</small><small>{item.cardinality} · {item.status}{!item.available ? ' · 端点表缺失' : ''}</small></span>
-            </button>)}
-            {!relationshipItems.length && <p className="model-nav-no-results">{model.relationships.length ? '没有匹配的关联' : '从字段连线建立关联后，可在这里查找'}</p>}
-          </div>
-        </>}
+            </button>
+          ))}
+          {findingTables && !matches.length && <p className="model-nav-no-results">{model.tables.length ? '没有匹配的表' : '添加表后可在这里搜索和定位'}</p>}
+          {!findingTables && !relationshipItems.length && <p className="model-nav-no-results">{model.relationships.length ? '没有匹配的关联' : '从字段连线建立关联后，可在这里查找'}</p>}
+        </div>
         <div className="model-nav-focus">
           <button type="button" className="model-focus-toggle" aria-pressed={!!focus} disabled={!table && !focus} onClick={() => setFocusTable(focus ? null : table?.id ?? null)}> {focus ? '退出关联聚焦' : '聚焦所选表的关联'}</button>
           {focus ? <>
@@ -597,7 +648,7 @@ export function ModelView({ onAddTables }: { onAddTables: () => void }) {
         )}
         {model.tables.length > 1 && !model.relationships.length && <div className="model-tip">从一张表的字段拖到另一张表的字段上，就能把两张表连起来；也可以点「自动检测关联」。</div>}
       </div>
-      {rel && <RelPanel rel={rel} focusOnOpen={relationshipFocus} onClose={() => { setSelRel(null); setRelationshipFocus(false); if (relationshipFocus) relationTrigger.current?.focus(); }} />}
+      {rel && <RelPanel rel={rel} focusOnOpen={relationshipFocus} onClose={closeRelationship} />}
       {table && !rel && <TablePanel table={table} onClose={() => setSelTable(null)} />}
     </div>
   );
