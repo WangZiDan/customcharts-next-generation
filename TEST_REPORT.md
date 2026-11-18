@@ -394,3 +394,7 @@ UI5-08 新视觉整合精确36b13caca原生复验通过：真实Chromium/Fastify
 - 本地 CI 383 项通过。两个隔离预览均通过真实 HTTP 登录、重跑后旧密码及旧会话 401、三项发布菜单及筛选取数验证。壳内 Chromium 在首次导航前因套接字权限终止，桌面实拍待复核。[命令、结果与截图目录](docs/screenshots/2026-11-18/next/textile-viewer-credentials/README.md)
 
 - Parent native Chromium 156.0.8078.79 rerun: actual login, menu selection and both published dashboard filter flows passed at 1440 × 1000. Three genuine screenshots archived; no page/API error in either scoped browser flow. No external database or official visual pixel-comparison assertion is added.
+
+## 2026-11-18 · 智能分析授权与草稿预览
+
+- 本地 CI 383 项通过，0 失败、0 跳过。独立 Playwright HTTP 用例在真实临时 SQLite 上验证三个账号角色、设计者的分析、草稿写入和撤销、11 个按月预览结果、完整发布快照。受限壳内 Chromium 首启受阻后，云桌面原生 Chromium 156.0.8078.79 三尺寸共 9 项通过，0 跳过，完成管理员手动刷新、受限设计者零公共列请求、真实草稿预览与撤销，及六张截图。[数据、命令与浏览器门禁](docs/screenshots/2026-11-18/next/smart-analysis-scope/README.md)

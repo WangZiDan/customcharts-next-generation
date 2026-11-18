@@ -25,9 +25,16 @@ export const test = base.extend({
   seedMode: ['', {option:true}],
   randomEditorCredential: [false, {option:true}],
   editorPassword: async ({randomEditorCredential}, provide) => { await provide(randomEditorCredential ? randomBytes(32).toString('base64url') : undefined); },
-  app: async ({seedMode,editorPassword}, provide) => {
+  fixtureDir: async ({}, provide) => {
+    const dir = await mkdtemp(join(tmpdir(), 'customcharts-ui-owned-'));
+    try {
+      await provide(dir);
+    } finally {
+      await rm(dir, {recursive:true,force:true});
+    }
+  },
+  app: async ({seedMode,editorPassword,fixtureDir: fixture}, provide) => {
     if (!existsSync(resolve(root, 'web/dist/index.html'))) throw new Error('Run npm run build first');
-    const fixture = await mkdtemp(join(tmpdir(), 'customcharts-ui-owned-'));
     const env = Object.fromEntries(Object.entries(process.env).filter(([key]) => !/^(CC_|CUSTOMCHARTS_TEST_)/.test(key)));
     let child, appUrl;
     try {
@@ -61,7 +68,6 @@ export const test = base.extend({
         child.kill('SIGTERM');
         await new Promise(resolve => { const timer=setTimeout(() => {child.kill('SIGKILL');resolve();},5000); child.once('exit',()=>{clearTimeout(timer);resolve();}); });
       }
-      await rm(fixture, {recursive:true,force:true});
     }
   },
   auditedPage: async ({page, app, browser}, provide, info) => {

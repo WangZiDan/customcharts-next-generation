@@ -158,3 +158,9 @@
 - [x] 每次运行、每个账号独立加密随机密码；Node/Python/视觉/benchmark 消费者及手工说明同步，Git 排除并门禁拒绝凭据文件。CI382及实际benchmark通过。
 - [x] 原生 Chromium 已补跑：Node 40 通过 / 2 计划跳过；六套 Python 脚本通过；1440/1366/375 实拍归档。见 [执行范围](docs/fixture-credentials.md)。
 - [ ] 正式视觉比对与完整依赖安全门禁待确切远端提交验证；`picomatch` 高危仍阻塞 `dev`，不跳过审计。
+
+## 2026-11-18 · 智能分析受限设计者
+
+- [x] 字段目录按全局角色决定是否自动查询数据源公共列。真实 SQLite 与 HTTP 核对设计者销售页的 11 个月分析和草稿预览、独立查看者拒绝、写入范围及完整发布快照，本地 CI 383 项通过。
+- [x] 云桌面 Chromium 9 项通过，三尺寸六张实拍完成。
+- [ ] 完整依赖审计仍是 `dev` 晋升前置门禁。[验证记录与命令](docs/screenshots/2026-11-18/next/smart-analysis-scope/README.md)

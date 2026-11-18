@@ -5,6 +5,7 @@ import { Calculator, Calendar, ChevronDown, ChevronRight, Ellipsis, EyeOff, Hash
 import type { Agg, DataType, MeasureDef, MeasureExpr, ModelColumn, ModelTable, NumberFormat } from '../../../shared/types.ts';
 import { AGG_LABELS, aggsFor } from '../../../shared/visuals.ts';
 import { api } from '../api.ts';
+import { useAuth } from '../auth.tsx';
 import { FieldDictionary } from './FieldDictionary.tsx';
 import { clearFieldSamples, FieldHint } from './FieldHint.tsx';
 import { Button, Checkbox, Dropdown, Field, IconButton, MenuDivider, MenuItem, Modal, NumberInput, Segmented, Select, TextInput, Toggle, cx } from '../ui.tsx';
@@ -229,6 +230,7 @@ export function MeasureDialog({ tableId, measure, onClose }: { tableId: string; 
 
 // ------------------------------------------------------------ 面板
 export function FieldsPane() {
+  const canRefreshDatasourceMetadata = useAuth().user?.role === 'editor';
   const model = useEditor((s) => s.model);
   const change = useEditor((s) => s.change);
   const visual = useEditor(selectedVisual);
@@ -237,6 +239,8 @@ export function FieldsPane() {
   const [techOpen, setTechOpen] = useState<Set<string>>(new Set());
   useEffect(() => {
     clearFieldSamples();
+    // 公共列按整个数据源统计。受限设计者沿用已授权模型中的技术字段标记。
+    if (!canRefreshDatasourceMetadata || !datasourceId) return;
     let cancelled = false;
     api.commonColumns(datasourceId).then(({ names }) => {
       if (cancelled) return;
@@ -247,7 +251,7 @@ export function FieldsPane() {
       });
     }).catch(() => {});
     return () => { cancelled = true; };
-  }, [datasourceId, change]);
+  }, [datasourceId, change, canRefreshDatasourceMetadata]);
   const [q, setQ] = useState('');
   const [fieldKind, setFieldKind] = useState<'all' | 'dimensions' | 'metrics'>('all');
   const [closed, setClosed] = useState<Set<string>>(new Set());
