@@ -7,6 +7,13 @@
 - 两版深色已实际切换；窄屏 Chromium 393 CSS px 检查，页面根无横向溢出，菜单可操作。未声称手机真机、所有交互浏览器自动化、多人生产负载或本机 LLM 测试。
 - 截图是与测试数据库链接的实际页面。浏览器修复回归：SQLite 过载红错改为队列后全部就绪，B 读者条件触发取数后销售额与内置切片器相同。
 
+## 2026-11-18 · 模型小地图遮挡与响应式开关
+
+- 本地自动化 398 项通过，真实 HTTP 服务和 SQLite 核对通过。本机沙箱拒绝 Chromium 启动；浏览器证据来自[托管专项作业](https://github.com/WangZiDan/customcharts-next-generation/actions/runs/44331688193/job/134897475875)，不是本机运行或手机真机证书。
+- 同一专项脚本在独立构建的基线跑了 3 项（28.8 秒）、在候选跑了 6 项（56.3 秒），全部通过。候选在 1440、1366、375 px 各测 16 表模型交互及 6 表边界。375 px 定位到订单表时，原小地图遮挡五个字段中心，占画布 30.87%；新版默认不覆盖画布，六行字段共 30 个命中点全部可用。展开后的可选小地图为 128 × 96。桌面默认保留 200 × 150。
+- 已核对键盘焦点、收展前后视角与选表、真实拖动与滚轮、断点之间独立的开关状态、重载恢复默认及零持久化写入；三尺寸均无页面横向溢出。[20 张仓库原图、完整证据包与几何测量](docs/screenshots/2026-11-18/next/model-minimap/README.md)。
+- 精确候选 `408bcc4` 的[类型、Lint、构建与集成作业](https://github.com/WangZiDan/customcharts-next-generation/actions/runs/44331688294/job/134897477569)通过。[整套托管 UI 质量作业](https://github.com/WangZiDan/customcharts-next-generation/actions/runs/44331688444/job/134897477401)通过：152 项 Chromium 用例通过、4 项按用途跳过；另有 4 项组件目录用例及 2 项桌面／手机像素对比通过。[依赖审计](https://github.com/WangZiDan/customcharts-next-generation/actions/runs/44331688294/job/134897477076)报告与 `picomatch` 公告 `GHSA-fc5q-39xc-vjpf` 关联的 13 个高危条目；[完整历史密钥扫描](https://github.com/WangZiDan/customcharts-next-generation/actions/runs/44331688291/job/134897477011)未通过。专项验收不能替代这些门禁，不据此推进 dev。
+
 ## 2026-11-18 · P1 柱形图／条形图键盘联动
 
 - 执行记录：Codex 云任务未完成环境启动，没有工作树或代码输出。Dot 在现有云工作区接手产品和引擎改动，Dot 子任务负责浏览器用例与证据复核。实际浏览器由私有仓库的 GitHub Actions 执行。未委派额外 Work 任务。

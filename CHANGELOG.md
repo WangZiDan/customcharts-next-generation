@@ -7,6 +7,10 @@
 - 打包所有源文件、锁文件、说明和生成脚本；排除 `node_modules`、缓存、工作数据、密钥和生成数据库。
 - 未部署生产。旧基线记录见 [历史变更](docs/enterprise-changelog.md)。
 
+## 2026-11-18 · 模型小地图不再挡住手机上的订单字段
+
+- 超过 6 张表时，720 px 及以下的模型编辑页默认收起小地图，桌面仍默认展开。可用鼠标、Enter 或空格切换；查看小地图不改变模型、保存状态或当前选中的表。手机展开时为 128 × 96。[手机改前](docs/screenshots/2026-11-18/next/model-minimap/before-located-375.png)／[改后](docs/screenshots/2026-11-18/next/model-minimap/after-located-375.png) · [三尺寸实拍与测量](docs/screenshots/2026-11-18/next/model-minimap/README.md)
+
 ## 2026-11-18 · P1 柱形图／条形图键盘联动
 
 - 已发布的单维度、单系列簇状柱形图和条形图可从标题处用键盘选择、多选或清除类别，与鼠标点击复用相同筛选。保留大类别数图表的原有缩放，区分 SQL NULL、空字符串和同名文本。修复文本集合筛选忽略空字符串及手机端更新图表时的指针错误。[三尺寸实拍与测试数据](docs/screenshots/2026-11-18/next/cartesian-keyboard-linkage/README.md)

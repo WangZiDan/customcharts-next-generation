@@ -1,0 +1,2446 @@
+{
+  "baselineCommit": "59f13a7bf96ccb195fb8d75ac660ba4fc983b98d",
+  "candidateCommit": "408bcc424f6e2cdc8c33e8a6cc3f82a5ed420400",
+  "testedCandidateTree": "c9bdd57060bd092bbfe3e360479b18dafe418732",
+  "actionsRun": 44331688193,
+  "actionsJob": 134897475875,
+  "actionsArtifact": 14440161842,
+  "archiveSha256": "9d955ad67ee5dab7271143458d670e6f23f9658a69e3973b9ac79063b8ad153d",
+  "screens": {
+    "before-located-1366.png": {
+      "source": "baseline/model-minimap-default-map--0ec8b-le-focus-and-map-navigation-chromium-1366/located-default.png",
+      "sha256": "5d5aa54fb4d65ed86e1d31467a254b0b233da85c9ee7d2b5becafb9140a96253",
+      "geometry": {
+        "viewport": {
+          "width": 1366,
+          "height": 768
+        },
+        "canvas": {
+          "x": 220,
+          "y": 148.328125,
+          "width": 846,
+          "height": 619.671875,
+          "top": 148.328125,
+          "right": 1066,
+          "bottom": 768,
+          "left": 220
+        },
+        "minimap": {
+          "x": 851,
+          "y": 603,
+          "width": 200,
+          "height": 150,
+          "top": 603,
+          "right": 1051,
+          "bottom": 753,
+          "left": 851
+        },
+        "mapArea": 30000,
+        "mapFraction": 0.057225435490034816,
+        "toggle": null,
+        "toggleClear": null,
+        "toggleOverCanvas": 0,
+        "toggleOverSearch": 0,
+        "tools": [
+          {
+            "name": "Zoom In",
+            "clear": true,
+            "overlapsToggle": 0
+          },
+          {
+            "name": "Zoom Out",
+            "clear": true,
+            "overlapsToggle": 0
+          },
+          {
+            "name": "Fit View",
+            "clear": true,
+            "overlapsToggle": 0
+          },
+          {
+            "name": "添加表",
+            "clear": true,
+            "overlapsToggle": 0
+          },
+          {
+            "name": "自动检测关联",
+            "clear": true,
+            "overlapsToggle": 0
+          },
+          {
+            "name": "整理布局",
+            "clear": true,
+            "overlapsToggle": 0
+          }
+        ],
+        "node": {
+          "x": 669,
+          "y": 354.828125,
+          "width": 248,
+          "height": 207,
+          "top": 354.828125,
+          "right": 917,
+          "bottom": 561.828125,
+          "left": 669
+        },
+        "fields": [
+          {
+            "name": "id",
+            "clear": true,
+            "mapCoversCenter": false
+          },
+          {
+            "name": "order_date",
+            "clear": true,
+            "mapCoversCenter": false
+          },
+          {
+            "name": "customer_id",
+            "clear": true,
+            "mapCoversCenter": false
+          },
+          {
+            "name": "department_id",
+            "clear": true,
+            "mapCoversCenter": false
+          },
+          {
+            "name": "status",
+            "clear": true,
+            "mapCoversCenter": false
+          },
+          {
+            "name": "total_cents",
+            "clear": true,
+            "mapCoversCenter": false
+          }
+        ],
+        "selectedTable": "sales_orders",
+        "world": {
+          "x": 930,
+          "y": 840,
+          "scale": 1
+        },
+        "camera": {
+          "x": -481,
+          "y": -633.5,
+          "scale": 1
+        },
+        "rootOverflow": 0
+      }
+    },
+    "before-overview-1366.png": {
+      "source": "baseline/model-minimap-default-map--0ec8b-le-focus-and-map-navigation-chromium-1366/overview.png",
+      "sha256": "5846ae5885d032094508898d77d5c6aa95647002985d5efdeef15f1867aa3310",
+      "geometry": {
+        "viewport": {
+          "width": 1366,
+          "height": 768
+        },
+        "canvas": {
+          "x": 220,
+          "y": 148.328125,
+          "width": 1146,
+          "height": 619.671875,
+          "top": 148.328125,
+          "right": 1366,
+          "bottom": 768,
+          "left": 220
+        },
+        "minimap": {
+          "x": 1151,
+          "y": 603,
+          "width": 200,
+          "height": 150,
+          "top": 603,
+          "right": 1351,
+          "bottom": 753,
+          "left": 1151
+        },
+        "mapArea": 30000,
+        "mapFraction": 0.042244954995261305,
+        "toggle": null,
+        "toggleClear": null,
+        "toggleOverCanvas": 0,
+        "toggleOverSearch": 0,
+        "tools": [
+          {
+            "name": "Zoom In",
+            "clear": true,
+            "overlapsToggle": 0
+          },
+          {
+            "name": "Zoom Out",
+            "clear": true,
+            "overlapsToggle": 0
+          },
+          {
+            "name": "Fit View",
+            "clear": true,
+            "overlapsToggle": 0
+          },
+          {
+            "name": "添加表",
+            "clear": true,
+            "overlapsToggle": 0
+          },
+          {
+            "name": "自动检测关联",
+            "clear": true,
+            "overlapsToggle": 0
+          },
+          {
+            "name": "整理布局",
+            "clear": true,
+            "overlapsToggle": 0
+          }
+        ],
+        "node": null,
+        "fields": [],
+        "world": null,
+        "camera": {
+          "x": 284.264,
+          "y": 47,
+          "scale": 0.490214
+        },
+        "rootOverflow": 0
+      }
+    },
+    "before-located-1440.png": {
+      "source": "baseline/model-minimap-default-map--0ec8b-le-focus-and-map-navigation-chromium-1440/located-default.png",
+      "sha256": "362ef44cafb707049c950d33ae776d19a174d7e4860d145fe6c84d9dd0e17d1e",
+      "geometry": {
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "canvas": {
+          "x": 220,
+          "y": 148.328125,
+          "width": 920,
+          "height": 751.671875,
+          "top": 148.328125,
+          "right": 1140,
+          "bottom": 900,
+          "left": 220
+        },
+        "minimap": {
+          "x": 925,
+          "y": 735,
+          "width": 200,
+          "height": 150,
+          "top": 735,
+          "right": 1125,
+          "bottom": 885,
+          "left": 925
+        },
+        "mapArea": 30000,
+        "mapFraction": 0.04338155615064607,
+        "toggle": null,
+        "toggleClear": null,
+        "toggleOverCanvas": 0,
+        "toggleOverSearch": 0,
+        "tools": [
+          {
+            "name": "Zoom In",
+            "clear": true,
+            "overlapsToggle": 0
+          },
+          {
+            "name": "Zoom Out",
+            "clear": true,
+            "overlapsToggle": 0
+          },
+          {
+            "name": "Fit View",
+            "clear": true,
+            "overlapsToggle": 0
+          },
+          {
+            "name": "添加表",
+            "clear": true,
+            "overlapsToggle": 0
+          },
+          {
+            "name": "自动检测关联",
+            "clear": true,
+            "overlapsToggle": 0
+          },
+          {
+            "name": "整理布局",
+            "clear": true,
+            "overlapsToggle": 0
+          }
+        ],
+        "node": {
+          "x": 706,
+          "y": 420.828125,
+          "width": 248,
+          "height": 207,
+          "top": 420.828125,
+          "right": 954,
+          "bottom": 627.828125,
+          "left": 706
+        },
+        "fields": [
+          {
+            "name": "id",
+            "clear": true,
+            "mapCoversCenter": false
+          },
+          {
+            "name": "order_date",
+            "clear": true,
+            "mapCoversCenter": false
+          },
+          {
+            "name": "customer_id",
+            "clear": true,
+            "mapCoversCenter": false
+          },
+          {
+            "name": "department_id",
+            "clear": true,
+            "mapCoversCenter": false
+          },
+          {
+            "name": "status",
+            "clear": true,
+            "mapCoversCenter": false
+          },
+          {
+            "name": "total_cents",
+            "clear": true,
+            "mapCoversCenter": false
+          }
+        ],
+        "selectedTable": "sales_orders",
+        "world": {
+          "x": 930,
+          "y": 840,
+          "scale": 1
+        },
+        "camera": {
+          "x": -444,
+          "y": -567.5,
+          "scale": 1
+        },
+        "rootOverflow": 0
+      }
+    },
+    "before-overview-1440.png": {
+      "source": "baseline/model-minimap-default-map--0ec8b-le-focus-and-map-navigation-chromium-1440/overview.png",
+      "sha256": "851d190776c5ed0114bc5012db8a4b75029b22856a3ce15cd0b86e55b34f3cab",
+      "geometry": {
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "canvas": {
+          "x": 220,
+          "y": 148.328125,
+          "width": 1220,
+          "height": 751.671875,
+          "top": 148.328125,
+          "right": 1440,
+          "bottom": 900,
+          "left": 220
+        },
+        "minimap": {
+          "x": 1225,
+          "y": 735,
+          "width": 200,
+          "height": 150,
+          "top": 735,
+          "right": 1425,
+          "bottom": 885,
+          "left": 1225
+        },
+        "mapArea": 30000,
+        "mapFraction": 0.032713960375897036,
+        "toggle": null,
+        "toggleClear": null,
+        "toggleOverCanvas": 0,
+        "toggleOverSearch": 0,
+        "tools": [
+          {
+            "name": "Zoom In",
+            "clear": true,
+            "overlapsToggle": 0
+          },
+          {
+            "name": "Zoom Out",
+            "clear": true,
+            "overlapsToggle": 0
+          },
+          {
+            "name": "Fit View",
+            "clear": true,
+            "overlapsToggle": 0
+          },
+          {
+            "name": "添加表",
+            "clear": true,
+            "overlapsToggle": 0
+          },
+          {
+            "name": "自动检测关联",
+            "clear": true,
+            "overlapsToggle": 0
+          },
+          {
+            "name": "整理布局",
+            "clear": true,
+            "overlapsToggle": 0
+          }
+        ],
+        "node": null,
+        "fields": [],
+        "world": null,
+        "camera": {
+          "x": 259.784,
+          "y": 57,
+          "scale": 0.594595
+        },
+        "rootOverflow": 0
+      }
+    },
+    "before-located-375.png": {
+      "source": "baseline/model-minimap-default-map--0ec8b-le-focus-and-map-navigation-chromium-375/located-default.png",
+      "sha256": "94d48d25bdddf479423e5125a18f31c28f24040a04c33ecb28c30a5b408c0a47",
+      "geometry": {
+        "viewport": {
+          "width": 375,
+          "height": 812
+        },
+        "canvas": {
+          "x": 0,
+          "y": 334.546875,
+          "width": 375,
+          "height": 259.171875,
+          "top": 334.546875,
+          "right": 375,
+          "bottom": 593.71875,
+          "left": 0
+        },
+        "minimap": {
+          "x": 160,
+          "y": 428.71875,
+          "width": 200,
+          "height": 150,
+          "top": 428.71875,
+          "right": 360,
+          "bottom": 578.71875,
+          "left": 160
+        },
+        "mapArea": 30000,
+        "mapFraction": 0.30867546874058,
+        "toggle": null,
+        "toggleClear": null,
+        "toggleOverCanvas": 0,
+        "toggleOverSearch": 0,
+        "tools": [
+          {
+            "name": "Zoom In",
+            "clear": true,
+            "overlapsToggle": 0
+          },
+          {
+            "name": "Zoom Out",
+            "clear": true,
+            "overlapsToggle": 0
+          },
+          {
+            "name": "Fit View",
+            "clear": true,
+            "overlapsToggle": 0
+          },
+          {
+            "name": "添加表",
+            "clear": true,
+            "overlapsToggle": 0
+          },
+          {
+            "name": "自动检测关联",
+            "clear": true,
+            "overlapsToggle": 0
+          },
+          {
+            "name": "整理布局",
+            "clear": true,
+            "overlapsToggle": 0
+          }
+        ],
+        "node": {
+          "x": 71.886474609375,
+          "y": 367.546875,
+          "width": 231.22705078125,
+          "height": 193,
+          "top": 367.546875,
+          "right": 303.113525390625,
+          "bottom": 560.546875,
+          "left": 71.886474609375
+        },
+        "fields": [
+          {
+            "name": "id",
+            "clear": false,
+            "mapCoversCenter": false
+          },
+          {
+            "name": "order_date",
+            "clear": false,
+            "mapCoversCenter": true
+          },
+          {
+            "name": "customer_id",
+            "clear": false,
+            "mapCoversCenter": true
+          },
+          {
+            "name": "department_id",
+            "clear": false,
+            "mapCoversCenter": true
+          },
+          {
+            "name": "status",
+            "clear": false,
+            "mapCoversCenter": true
+          },
+          {
+            "name": "total_cents",
+            "clear": false,
+            "mapCoversCenter": true
+          }
+        ],
+        "selectedTable": "sales_orders",
+        "world": {
+          "x": 930,
+          "y": 840,
+          "scale": 1
+        },
+        "camera": {
+          "x": -795.215,
+          "y": -750.188,
+          "scale": 0.932367
+        },
+        "rootOverflow": 0
+      }
+    },
+    "before-overview-375.png": {
+      "source": "baseline/model-minimap-default-map--0ec8b-le-focus-and-map-navigation-chromium-375/overview.png",
+      "sha256": "7a9cc2dcfe4fc33eea2bb4f5a2b18d7e097ada4ed28791661d190ce59f2407b3",
+      "geometry": {
+        "viewport": {
+          "width": 375,
+          "height": 812
+        },
+        "canvas": {
+          "x": 0,
+          "y": 553.21875,
+          "width": 375,
+          "height": 259.171875,
+          "top": 553.21875,
+          "right": 375,
+          "bottom": 812.390625,
+          "left": 0
+        },
+        "minimap": {
+          "x": 160,
+          "y": 647.390625,
+          "width": 200,
+          "height": 150,
+          "top": 647.390625,
+          "right": 360,
+          "bottom": 797.390625,
+          "left": 160
+        },
+        "mapArea": 30000,
+        "mapFraction": 0.30867546874058,
+        "toggle": null,
+        "toggleClear": null,
+        "toggleOverCanvas": 0,
+        "toggleOverSearch": 0,
+        "tools": [
+          {
+            "name": "Zoom In",
+            "clear": true,
+            "overlapsToggle": 0
+          },
+          {
+            "name": "Zoom Out",
+            "clear": true,
+            "overlapsToggle": 0
+          },
+          {
+            "name": "Fit View",
+            "clear": true,
+            "overlapsToggle": 0
+          },
+          {
+            "name": "添加表",
+            "clear": true,
+            "overlapsToggle": 0
+          },
+          {
+            "name": "自动检测关联",
+            "clear": true,
+            "overlapsToggle": 0
+          },
+          {
+            "name": "整理布局",
+            "clear": true,
+            "overlapsToggle": 0
+          }
+        ],
+        "node": null,
+        "fields": [],
+        "world": null,
+        "camera": {
+          "x": 66.1869,
+          "y": 19,
+          "scale": 0.205965
+        },
+        "rootOverflow": 0
+      }
+    },
+    "after-located-1366.png": {
+      "source": "candidate/model-minimap-default-map--0ec8b-le-focus-and-map-navigation-chromium-1366/located-default.png",
+      "sha256": "1f95d1e9281316883f9cce9723375a3818b59f2d4c2e2550f79c844ef839e105",
+      "geometry": {
+        "viewport": {
+          "width": 1366,
+          "height": 768
+        },
+        "canvas": {
+          "x": 220,
+          "y": 148.328125,
+          "width": 846,
+          "height": 619.671875,
+          "top": 148.328125,
+          "right": 1066,
+          "bottom": 768,
+          "left": 220
+        },
+        "minimap": {
+          "x": 851,
+          "y": 603,
+          "width": 200,
+          "height": 150,
+          "top": 603,
+          "right": 1051,
+          "bottom": 753,
+          "left": 851
+        },
+        "mapArea": 30000,
+        "mapFraction": 0.057225435490034816,
+        "toggle": {
+          "x": 968,
+          "y": 99.65625,
+          "width": 80,
+          "height": 32,
+          "top": 99.65625,
+          "right": 1048,
+          "bottom": 131.65625,
+          "left": 968
+        },
+        "toggleClear": true,
+        "toggleOverCanvas": 0,
+        "toggleOverSearch": 0,
+        "tools": [
+          {
+            "name": "添加表",
+            "clear": true,
+            "overlapsToggle": 0
+          },
+          {
+            "name": "自动检测关联",
+            "clear": true,
+            "overlapsToggle": 0
+          },
+          {
+            "name": "整理布局",
+            "clear": true,
+            "overlapsToggle": 0
+          },
+          {
+            "name": "Zoom In",
+            "clear": true,
+            "overlapsToggle": 0
+          },
+          {
+            "name": "Zoom Out",
+            "clear": true,
+            "overlapsToggle": 0
+          },
+          {
+            "name": "Fit View",
+            "clear": true,
+            "overlapsToggle": 0
+          }
+        ],
+        "node": {
+          "x": 669,
+          "y": 354.828125,
+          "width": 248,
+          "height": 207,
+          "top": 354.828125,
+          "right": 917,
+          "bottom": 561.828125,
+          "left": 669
+        },
+        "fields": [
+          {
+            "name": "id",
+            "clear": true,
+            "mapCoversCenter": false
+          },
+          {
+            "name": "order_date",
+            "clear": true,
+            "mapCoversCenter": false
+          },
+          {
+            "name": "customer_id",
+            "clear": true,
+            "mapCoversCenter": false
+          },
+          {
+            "name": "department_id",
+            "clear": true,
+            "mapCoversCenter": false
+          },
+          {
+            "name": "status",
+            "clear": true,
+            "mapCoversCenter": false
+          },
+          {
+            "name": "total_cents",
+            "clear": true,
+            "mapCoversCenter": false
+          }
+        ],
+        "selectedTable": "sales_orders",
+        "world": {
+          "x": 930,
+          "y": 840,
+          "scale": 1
+        },
+        "camera": {
+          "x": -481,
+          "y": -633.5,
+          "scale": 1
+        },
+        "rootOverflow": 0
+      }
+    },
+    "restored-1366.png": {
+      "source": "candidate/model-minimap-default-map--0ec8b-le-focus-and-map-navigation-chromium-1366/located-restored.png",
+      "sha256": "cff478e8b4bd78e025def16cd4e6003c722f9695790fa6745705611fd8bf9e83",
+      "geometry": {
+        "viewport": {
+          "width": 1366,
+          "height": 768
+        },
+        "canvas": {
+          "x": 220,
+          "y": 148.328125,
+          "width": 846,
+          "height": 619.671875,
+          "top": 148.328125,
+          "right": 1066,
+          "bottom": 768,
+          "left": 220
+        },
+        "minimap": {
+          "x": 851,
+          "y": 603,
+          "width": 200,
+          "height": 150,
+          "top": 603,
+          "right": 1051,
+          "bottom": 753,
+          "left": 851
+        },
+        "mapArea": 30000,
+        "mapFraction": 0.057225435490034816,
+        "toggle": {
+          "x": 968,
+          "y": 99.65625,
+          "width": 80,
+          "height": 32,
+          "top": 99.65625,
+          "right": 1048,
+          "bottom": 131.65625,
+          "left": 968
+        },
+        "toggleClear": true,
+        "toggleOverCanvas": 0,
+        "toggleOverSearch": 0,
+        "tools": [
+          {
+            "name": "添加表",
+            "clear": true,
+            "overlapsToggle": 0
+          },
+          {
+            "name": "自动检测关联",
+            "clear": true,
+            "overlapsToggle": 0
+          },
+          {
+            "name": "整理布局",
+            "clear": true,
+            "overlapsToggle": 0
+          },
+          {
+            "name": "Zoom In",
+            "clear": true,
+            "overlapsToggle": 0
+          },
+          {
+            "name": "Zoom Out",
+            "clear": true,
+            "overlapsToggle": 0
+          },
+          {
+            "name": "Fit View",
+            "clear": true,
+            "overlapsToggle": 0
+          }
+        ],
+        "node": {
+          "x": 669,
+          "y": 354.828125,
+          "width": 248,
+          "height": 207,
+          "top": 354.828125,
+          "right": 917,
+          "bottom": 561.828125,
+          "left": 669
+        },
+        "fields": [
+          {
+            "name": "id",
+            "clear": true,
+            "mapCoversCenter": false
+          },
+          {
+            "name": "order_date",
+            "clear": true,
+            "mapCoversCenter": false
+          },
+          {
+            "name": "customer_id",
+            "clear": true,
+            "mapCoversCenter": false
+          },
+          {
+            "name": "department_id",
+            "clear": true,
+            "mapCoversCenter": false
+          },
+          {
+            "name": "status",
+            "clear": true,
+            "mapCoversCenter": false
+          },
+          {
+            "name": "total_cents",
+            "clear": true,
+            "mapCoversCenter": false
+          }
+        ],
+        "selectedTable": "sales_orders",
+        "world": {
+          "x": 930,
+          "y": 840,
+          "scale": 1
+        },
+        "camera": {
+          "x": -481,
+          "y": -633.5,
+          "scale": 1
+        },
+        "rootOverflow": 0
+      }
+    },
+    "toggled-1366.png": {
+      "source": "candidate/model-minimap-default-map--0ec8b-le-focus-and-map-navigation-chromium-1366/located-toggled.png",
+      "sha256": "1a0b97bd80a5db2c5364d7606ccd6552f8077dff11becacd0b0e54953a06fb18",
+      "geometry": {
+        "viewport": {
+          "width": 1366,
+          "height": 768
+        },
+        "canvas": {
+          "x": 220,
+          "y": 148.328125,
+          "width": 846,
+          "height": 619.671875,
+          "top": 148.328125,
+          "right": 1066,
+          "bottom": 768,
+          "left": 220
+        },
+        "minimap": null,
+        "mapArea": 0,
+        "mapFraction": 0,
+        "toggle": {
+          "x": 968,
+          "y": 99.65625,
+          "width": 80,
+          "height": 32,
+          "top": 99.65625,
+          "right": 1048,
+          "bottom": 131.65625,
+          "left": 968
+        },
+        "toggleClear": true,
+        "toggleOverCanvas": 0,
+        "toggleOverSearch": 0,
+        "tools": [
+          {
+            "name": "添加表",
+            "clear": true,
+            "overlapsToggle": 0
+          },
+          {
+            "name": "自动检测关联",
+            "clear": true,
+            "overlapsToggle": 0
+          },
+          {
+            "name": "整理布局",
+            "clear": true,
+            "overlapsToggle": 0
+          },
+          {
+            "name": "Zoom In",
+            "clear": true,
+            "overlapsToggle": 0
+          },
+          {
+            "name": "Zoom Out",
+            "clear": true,
+            "overlapsToggle": 0
+          },
+          {
+            "name": "Fit View",
+            "clear": true,
+            "overlapsToggle": 0
+          }
+        ],
+        "node": {
+          "x": 669,
+          "y": 354.828125,
+          "width": 248,
+          "height": 207,
+          "top": 354.828125,
+          "right": 917,
+          "bottom": 561.828125,
+          "left": 669
+        },
+        "fields": [
+          {
+            "name": "id",
+            "clear": true,
+            "mapCoversCenter": false
+          },
+          {
+            "name": "order_date",
+            "clear": true,
+            "mapCoversCenter": false
+          },
+          {
+            "name": "customer_id",
+            "clear": true,
+            "mapCoversCenter": false
+          },
+          {
+            "name": "department_id",
+            "clear": true,
+            "mapCoversCenter": false
+          },
+          {
+            "name": "status",
+            "clear": true,
+            "mapCoversCenter": false
+          },
+          {
+            "name": "total_cents",
+            "clear": true,
+            "mapCoversCenter": false
+          }
+        ],
+        "selectedTable": "sales_orders",
+        "world": {
+          "x": 930,
+          "y": 840,
+          "scale": 1
+        },
+        "camera": {
+          "x": -481,
+          "y": -633.5,
+          "scale": 1
+        },
+        "rootOverflow": 0
+      }
+    },
+    "navigated-1366.png": {
+      "source": "candidate/model-minimap-default-map--0ec8b-le-focus-and-map-navigation-chromium-1366/map-navigated.png",
+      "sha256": "935d74e1ae22bebabf8026b87de4c42c870a55d9727197399e84012ecc63b7ca",
+      "geometry": {
+        "viewport": {
+          "width": 1366,
+          "height": 768
+        },
+        "canvas": {
+          "x": 220,
+          "y": 148.328125,
+          "width": 846,
+          "height": 619.671875,
+          "top": 148.328125,
+          "right": 1066,
+          "bottom": 768,
+          "left": 220
+        },
+        "minimap": {
+          "x": 851,
+          "y": 603,
+          "width": 200,
+          "height": 150,
+          "top": 603,
+          "right": 1051,
+          "bottom": 753,
+          "left": 851
+        },
+        "mapArea": 30000,
+        "mapFraction": 0.057225435490034816,
+        "toggle": {
+          "x": 968,
+          "y": 99.65625,
+          "width": 80,
+          "height": 32,
+          "top": 99.65625,
+          "right": 1048,
+          "bottom": 131.65625,
+          "left": 968
+        },
+        "toggleClear": true,
+        "toggleOverCanvas": 0,
+        "toggleOverSearch": 0,
+        "tools": [
+          {
+            "name": "添加表",
+            "clear": true,
+            "overlapsToggle": 0
+          },
+          {
+            "name": "自动检测关联",
+            "clear": true,
+            "overlapsToggle": 0
+          },
+          {
+            "name": "整理布局",
+            "clear": true,
+            "overlapsToggle": 0
+          },
+          {
+            "name": "Zoom In",
+            "clear": true,
+            "overlapsToggle": 0
+          },
+          {
+            "name": "Zoom Out",
+            "clear": true,
+            "overlapsToggle": 0
+          },
+          {
+            "name": "Fit View",
+            "clear": true,
+            "overlapsToggle": 0
+          }
+        ],
+        "node": {
+          "x": 539.2324829101562,
+          "y": 274.78912353515625,
+          "width": 252.16009521484375,
+          "height": 210.472412109375,
+          "top": 274.78912353515625,
+          "right": 791.392578125,
+          "bottom": 485.26153564453125,
+          "left": 539.2324829101562
+        },
+        "fields": [
+          {
+            "name": "id",
+            "clear": true,
+            "mapCoversCenter": false
+          },
+          {
+            "name": "order_date",
+            "clear": true,
+            "mapCoversCenter": false
+          },
+          {
+            "name": "customer_id",
+            "clear": true,
+            "mapCoversCenter": false
+          },
+          {
+            "name": "department_id",
+            "clear": true,
+            "mapCoversCenter": false
+          },
+          {
+            "name": "status",
+            "clear": true,
+            "mapCoversCenter": false
+          },
+          {
+            "name": "total_cents",
+            "clear": true,
+            "mapCoversCenter": false
+          }
+        ],
+        "selectedTable": "sales_orders",
+        "world": {
+          "x": 930,
+          "y": 840,
+          "scale": 1
+        },
+        "camera": {
+          "x": -626.368,
+          "y": -727.63,
+          "scale": 1.01677
+        },
+        "rootOverflow": 0
+      }
+    },
+    "after-overview-1366.png": {
+      "source": "candidate/model-minimap-default-map--0ec8b-le-focus-and-map-navigation-chromium-1366/overview.png",
+      "sha256": "5374ed3e5c2f37a3e1cce81da6fd85064189a3b32ac18e8a60b64506d4bccd8e",
+      "geometry": {
+        "viewport": {
+          "width": 1366,
+          "height": 768
+        },
+        "canvas": {
+          "x": 220,
+          "y": 148.328125,
+          "width": 1146,
+          "height": 619.671875,
+          "top": 148.328125,
+          "right": 1366,
+          "bottom": 768,
+          "left": 220
+        },
+        "minimap": {
+          "x": 1151,
+          "y": 603,
+          "width": 200,
+          "height": 150,
+          "top": 603,
+          "right": 1351,
+          "bottom": 753,
+          "left": 1151
+        },
+        "mapArea": 30000,
+        "mapFraction": 0.042244954995261305,
+        "toggle": {
+          "x": 1268,
+          "y": 99.65625,
+          "width": 80,
+          "height": 32,
+          "top": 99.65625,
+          "right": 1348,
+          "bottom": 131.65625,
+          "left": 1268
+        },
+        "toggleClear": true,
+        "toggleOverCanvas": 0,
+        "toggleOverSearch": 0,
+        "tools": [
+          {
+            "name": "添加表",
+            "clear": true,
+            "overlapsToggle": 0
+          },
+          {
+            "name": "自动检测关联",
+            "clear": true,
+            "overlapsToggle": 0
+          },
+          {
+            "name": "整理布局",
+            "clear": true,
+            "overlapsToggle": 0
+          },
+          {
+            "name": "Zoom In",
+            "clear": true,
+            "overlapsToggle": 0
+          },
+          {
+            "name": "Zoom Out",
+            "clear": true,
+            "overlapsToggle": 0
+          },
+          {
+            "name": "Fit View",
+            "clear": true,
+            "overlapsToggle": 0
+          }
+        ],
+        "node": null,
+        "fields": [],
+        "world": null,
+        "camera": {
+          "x": 284.264,
+          "y": 47,
+          "scale": 0.490214
+        },
+        "rootOverflow": 0
+      }
+    },
+    "after-located-1440.png": {
+      "source": "candidate/model-minimap-default-map--0ec8b-le-focus-and-map-navigation-chromium-1440/located-default.png",
+      "sha256": "a3a6d021a45acd5421da266adcbc0fb8e2592b85773d72da899a1636a16bc569",
+      "geometry": {
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "canvas": {
+          "x": 220,
+          "y": 148.328125,
+          "width": 920,
+          "height": 751.671875,
+          "top": 148.328125,
+          "right": 1140,
+          "bottom": 900,
+          "left": 220
+        },
+        "minimap": {
+          "x": 925,
+          "y": 735,
+          "width": 200,
+          "height": 150,
+          "top": 735,
+          "right": 1125,
+          "bottom": 885,
+          "left": 925
+        },
+        "mapArea": 30000,
+        "mapFraction": 0.04338155615064607,
+        "toggle": {
+          "x": 1042,
+          "y": 99.65625,
+          "width": 80,
+          "height": 32,
+          "top": 99.65625,
+          "right": 1122,
+          "bottom": 131.65625,
+          "left": 1042
+        },
+        "toggleClear": true,
+        "toggleOverCanvas": 0,
+        "toggleOverSearch": 0,
+        "tools": [
+          {
+            "name": "添加表",
+            "clear": true,
+            "overlapsToggle": 0
+          },
+          {
+            "name": "自动检测关联",
+            "clear": true,
+            "overlapsToggle": 0
+          },
+          {
+            "name": "整理布局",
+            "clear": true,
+            "overlapsToggle": 0
+          },
+          {
+            "name": "Zoom In",
+            "clear": true,
+            "overlapsToggle": 0
+          },
+          {
+            "name": "Zoom Out",
+            "clear": true,
+            "overlapsToggle": 0
+          },
+          {
+            "name": "Fit View",
+            "clear": true,
+            "overlapsToggle": 0
+          }
+        ],
+        "node": {
+          "x": 706,
+          "y": 420.828125,
+          "width": 248,
+          "height": 207,
+          "top": 420.828125,
+          "right": 954,
+          "bottom": 627.828125,
+          "left": 706
+        },
+        "fields": [
+          {
+            "name": "id",
+            "clear": true,
+            "mapCoversCenter": false
+          },
+          {
+            "name": "order_date",
+            "clear": true,
+            "mapCoversCenter": false
+          },
+          {
+            "name": "customer_id",
+            "clear": true,
+            "mapCoversCenter": false
+          },
+          {
+            "name": "department_id",
+            "clear": true,
+            "mapCoversCenter": false
+          },
+          {
+            "name": "status",
+            "clear": true,
+            "mapCoversCenter": false
+          },
+          {
+            "name": "total_cents",
+            "clear": true,
+            "mapCoversCenter": false
+          }
+        ],
+        "selectedTable": "sales_orders",
+        "world": {
+          "x": 930,
+          "y": 840,
+          "scale": 1
+        },
+        "camera": {
+          "x": -444,
+          "y": -567.5,
+          "scale": 1
+        },
+        "rootOverflow": 0
+      }
+    },
+    "restored-1440.png": {
+      "source": "candidate/model-minimap-default-map--0ec8b-le-focus-and-map-navigation-chromium-1440/located-restored.png",
+      "sha256": "bb4b9bbf5e6cb2dbd87ff8dd99e0ac2d107de87298c15948d830dd2946c11b32",
+      "geometry": {
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "canvas": {
+          "x": 220,
+          "y": 148.328125,
+          "width": 920,
+          "height": 751.671875,
+          "top": 148.328125,
+          "right": 1140,
+          "bottom": 900,
+          "left": 220
+        },
+        "minimap": {
+          "x": 925,
+          "y": 735,
+          "width": 200,
+          "height": 150,
+          "top": 735,
+          "right": 1125,
+          "bottom": 885,
+          "left": 925
+        },
+        "mapArea": 30000,
+        "mapFraction": 0.04338155615064607,
+        "toggle": {
+          "x": 1042,
+          "y": 99.65625,
+          "width": 80,
+          "height": 32,
+          "top": 99.65625,
+          "right": 1122,
+          "bottom": 131.65625,
+          "left": 1042
+        },
+        "toggleClear": true,
+        "toggleOverCanvas": 0,
+        "toggleOverSearch": 0,
+        "tools": [
+          {
+            "name": "添加表",
+            "clear": true,
+            "overlapsToggle": 0
+          },
+          {
+            "name": "自动检测关联",
+            "clear": true,
+            "overlapsToggle": 0
+          },
+          {
+            "name": "整理布局",
+            "clear": true,
+            "overlapsToggle": 0
+          },
+          {
+            "name": "Zoom In",
+            "clear": true,
+            "overlapsToggle": 0
+          },
+          {
+            "name": "Zoom Out",
+            "clear": true,
+            "overlapsToggle": 0
+          },
+          {
+            "name": "Fit View",
+            "clear": true,
+            "overlapsToggle": 0
+          }
+        ],
+        "node": {
+          "x": 706,
+          "y": 420.828125,
+          "width": 248,
+          "height": 207,
+          "top": 420.828125,
+          "right": 954,
+          "bottom": 627.828125,
+          "left": 706
+        },
+        "fields": [
+          {
+            "name": "id",
+            "clear": true,
+            "mapCoversCenter": false
+          },
+          {
+            "name": "order_date",
+            "clear": true,
+            "mapCoversCenter": false
+          },
+          {
+            "name": "customer_id",
+            "clear": true,
+            "mapCoversCenter": false
+          },
+          {
+            "name": "department_id",
+            "clear": true,
+            "mapCoversCenter": false
+          },
+          {
+            "name": "status",
+            "clear": true,
+            "mapCoversCenter": false
+          },
+          {
+            "name": "total_cents",
+            "clear": true,
+            "mapCoversCenter": false
+          }
+        ],
+        "selectedTable": "sales_orders",
+        "world": {
+          "x": 930,
+          "y": 840,
+          "scale": 1
+        },
+        "camera": {
+          "x": -444,
+          "y": -567.5,
+          "scale": 1
+        },
+        "rootOverflow": 0
+      }
+    },
+    "toggled-1440.png": {
+      "source": "candidate/model-minimap-default-map--0ec8b-le-focus-and-map-navigation-chromium-1440/located-toggled.png",
+      "sha256": "125b2a6ad5cf99aef9aa2e1ae7d976050ff51c59700d1d4e3abd6048c9bada36",
+      "geometry": {
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "canvas": {
+          "x": 220,
+          "y": 148.328125,
+          "width": 920,
+          "height": 751.671875,
+          "top": 148.328125,
+          "right": 1140,
+          "bottom": 900,
+          "left": 220
+        },
+        "minimap": null,
+        "mapArea": 0,
+        "mapFraction": 0,
+        "toggle": {
+          "x": 1042,
+          "y": 99.65625,
+          "width": 80,
+          "height": 32,
+          "top": 99.65625,
+          "right": 1122,
+          "bottom": 131.65625,
+          "left": 1042
+        },
+        "toggleClear": true,
+        "toggleOverCanvas": 0,
+        "toggleOverSearch": 0,
+        "tools": [
+          {
+            "name": "添加表",
+            "clear": true,
+            "overlapsToggle": 0
+          },
+          {
+            "name": "自动检测关联",
+            "clear": true,
+            "overlapsToggle": 0
+          },
+          {
+            "name": "整理布局",
+            "clear": true,
+            "overlapsToggle": 0
+          },
+          {
+            "name": "Zoom In",
+            "clear": true,
+            "overlapsToggle": 0
+          },
+          {
+            "name": "Zoom Out",
+            "clear": true,
+            "overlapsToggle": 0
+          },
+          {
+            "name": "Fit View",
+            "clear": true,
+            "overlapsToggle": 0
+          }
+        ],
+        "node": {
+          "x": 706,
+          "y": 420.828125,
+          "width": 248,
+          "height": 207,
+          "top": 420.828125,
+          "right": 954,
+          "bottom": 627.828125,
+          "left": 706
+        },
+        "fields": [
+          {
+            "name": "id",
+            "clear": true,
+            "mapCoversCenter": false
+          },
+          {
+            "name": "order_date",
+            "clear": true,
+            "mapCoversCenter": false
+          },
+          {
+            "name": "customer_id",
+            "clear": true,
+            "mapCoversCenter": false
+          },
+          {
+            "name": "department_id",
+            "clear": true,
+            "mapCoversCenter": false
+          },
+          {
+            "name": "status",
+            "clear": true,
+            "mapCoversCenter": false
+          },
+          {
+            "name": "total_cents",
+            "clear": true,
+            "mapCoversCenter": false
+          }
+        ],
+        "selectedTable": "sales_orders",
+        "world": {
+          "x": 930,
+          "y": 840,
+          "scale": 1
+        },
+        "camera": {
+          "x": -444,
+          "y": -567.5,
+          "scale": 1
+        },
+        "rootOverflow": 0
+      }
+    },
+    "navigated-1440.png": {
+      "source": "candidate/model-minimap-default-map--0ec8b-le-focus-and-map-navigation-chromium-1440/map-navigated.png",
+      "sha256": "9b2c3c14ec6ed40b1aa88e057a21f1f280c8cecc0599723a9e5e8327a5e2eb54",
+      "geometry": {
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "canvas": {
+          "x": 220,
+          "y": 148.328125,
+          "width": 920,
+          "height": 751.671875,
+          "top": 148.328125,
+          "right": 1140,
+          "bottom": 900,
+          "left": 220
+        },
+        "minimap": {
+          "x": 925,
+          "y": 735,
+          "width": 200,
+          "height": 150,
+          "top": 735,
+          "right": 1125,
+          "bottom": 885,
+          "left": 925
+        },
+        "mapArea": 30000,
+        "mapFraction": 0.04338155615064607,
+        "toggle": {
+          "x": 1042,
+          "y": 99.65625,
+          "width": 80,
+          "height": 32,
+          "top": 99.65625,
+          "right": 1122,
+          "bottom": 131.65625,
+          "left": 1042
+        },
+        "toggleClear": true,
+        "toggleOverCanvas": 0,
+        "toggleOverSearch": 0,
+        "tools": [
+          {
+            "name": "添加表",
+            "clear": true,
+            "overlapsToggle": 0
+          },
+          {
+            "name": "自动检测关联",
+            "clear": true,
+            "overlapsToggle": 0
+          },
+          {
+            "name": "整理布局",
+            "clear": true,
+            "overlapsToggle": 0
+          },
+          {
+            "name": "Zoom In",
+            "clear": true,
+            "overlapsToggle": 0
+          },
+          {
+            "name": "Zoom Out",
+            "clear": true,
+            "overlapsToggle": 0
+          },
+          {
+            "name": "Fit View",
+            "clear": true,
+            "overlapsToggle": 0
+          }
+        ],
+        "node": {
+          "x": 569.376953125,
+          "y": 336.6661376953125,
+          "width": 252.16009521484375,
+          "height": 210.472412109375,
+          "top": 336.6661376953125,
+          "right": 821.5370483398438,
+          "bottom": 547.1385498046875,
+          "left": 569.376953125
+        },
+        "fields": [
+          {
+            "name": "id",
+            "clear": true,
+            "mapCoversCenter": false
+          },
+          {
+            "name": "order_date",
+            "clear": true,
+            "mapCoversCenter": false
+          },
+          {
+            "name": "customer_id",
+            "clear": true,
+            "mapCoversCenter": false
+          },
+          {
+            "name": "department_id",
+            "clear": true,
+            "mapCoversCenter": false
+          },
+          {
+            "name": "status",
+            "clear": true,
+            "mapCoversCenter": false
+          },
+          {
+            "name": "total_cents",
+            "clear": true,
+            "mapCoversCenter": false
+          }
+        ],
+        "selectedTable": "sales_orders",
+        "world": {
+          "x": 930,
+          "y": 840,
+          "scale": 1
+        },
+        "camera": {
+          "x": -596.223,
+          "y": -665.753,
+          "scale": 1.01677
+        },
+        "rootOverflow": 0
+      }
+    },
+    "after-overview-1440.png": {
+      "source": "candidate/model-minimap-default-map--0ec8b-le-focus-and-map-navigation-chromium-1440/overview.png",
+      "sha256": "d44d6e6c54f34e0d7368aeab237f9ea925ce8ead76ae3d447043164ca3a00ba7",
+      "geometry": {
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "canvas": {
+          "x": 220,
+          "y": 148.328125,
+          "width": 1220,
+          "height": 751.671875,
+          "top": 148.328125,
+          "right": 1440,
+          "bottom": 900,
+          "left": 220
+        },
+        "minimap": {
+          "x": 1225,
+          "y": 735,
+          "width": 200,
+          "height": 150,
+          "top": 735,
+          "right": 1425,
+          "bottom": 885,
+          "left": 1225
+        },
+        "mapArea": 30000,
+        "mapFraction": 0.032713960375897036,
+        "toggle": {
+          "x": 1342,
+          "y": 99.65625,
+          "width": 80,
+          "height": 32,
+          "top": 99.65625,
+          "right": 1422,
+          "bottom": 131.65625,
+          "left": 1342
+        },
+        "toggleClear": true,
+        "toggleOverCanvas": 0,
+        "toggleOverSearch": 0,
+        "tools": [
+          {
+            "name": "添加表",
+            "clear": true,
+            "overlapsToggle": 0
+          },
+          {
+            "name": "自动检测关联",
+            "clear": true,
+            "overlapsToggle": 0
+          },
+          {
+            "name": "整理布局",
+            "clear": true,
+            "overlapsToggle": 0
+          },
+          {
+            "name": "Zoom In",
+            "clear": true,
+            "overlapsToggle": 0
+          },
+          {
+            "name": "Zoom Out",
+            "clear": true,
+            "overlapsToggle": 0
+          },
+          {
+            "name": "Fit View",
+            "clear": true,
+            "overlapsToggle": 0
+          }
+        ],
+        "node": null,
+        "fields": [],
+        "world": null,
+        "camera": {
+          "x": 259.784,
+          "y": 57,
+          "scale": 0.594595
+        },
+        "rootOverflow": 0
+      }
+    },
+    "after-located-375.png": {
+      "source": "candidate/model-minimap-default-map--0ec8b-le-focus-and-map-navigation-chromium-375/located-default.png",
+      "sha256": "8c96f07018fba2dcec1b3c7754ed95c137773326bc36013357bdbdee1a204ee6",
+      "geometry": {
+        "viewport": {
+          "width": 375,
+          "height": 812
+        },
+        "canvas": {
+          "x": 0,
+          "y": 331.546875,
+          "width": 375,
+          "height": 265.171875,
+          "top": 331.546875,
+          "right": 375,
+          "bottom": 596.71875,
+          "left": 0
+        },
+        "minimap": null,
+        "mapArea": 0,
+        "mapFraction": 0,
+        "toggle": {
+          "x": 286,
+          "y": 271.625,
+          "width": 80,
+          "height": 44,
+          "top": 271.625,
+          "right": 366,
+          "bottom": 315.625,
+          "left": 286
+        },
+        "toggleClear": true,
+        "toggleOverCanvas": 0,
+        "toggleOverSearch": 0,
+        "tools": [
+          {
+            "name": "添加表",
+            "clear": true,
+            "overlapsToggle": 0
+          },
+          {
+            "name": "自动检测关联",
+            "clear": true,
+            "overlapsToggle": 0
+          },
+          {
+            "name": "整理布局",
+            "clear": true,
+            "overlapsToggle": 0
+          },
+          {
+            "name": "Zoom In",
+            "clear": true,
+            "overlapsToggle": 0
+          },
+          {
+            "name": "Zoom Out",
+            "clear": true,
+            "overlapsToggle": 0
+          },
+          {
+            "name": "Fit View",
+            "clear": true,
+            "overlapsToggle": 0
+          }
+        ],
+        "node": {
+          "x": 69.49029541015625,
+          "y": 365.546875,
+          "width": 236.01934814453125,
+          "height": 197,
+          "top": 365.546875,
+          "right": 305.5096435546875,
+          "bottom": 562.546875,
+          "left": 69.49029541015625
+        },
+        "fields": [
+          {
+            "name": "id",
+            "clear": true,
+            "mapCoversCenter": false
+          },
+          {
+            "name": "order_date",
+            "clear": true,
+            "mapCoversCenter": false
+          },
+          {
+            "name": "customer_id",
+            "clear": true,
+            "mapCoversCenter": false
+          },
+          {
+            "name": "department_id",
+            "clear": true,
+            "mapCoversCenter": false
+          },
+          {
+            "name": "status",
+            "clear": true,
+            "mapCoversCenter": false
+          },
+          {
+            "name": "total_cents",
+            "clear": true,
+            "mapCoversCenter": false
+          }
+        ],
+        "selectedTable": "sales_orders",
+        "world": {
+          "x": 930,
+          "y": 840,
+          "scale": 1
+        },
+        "camera": {
+          "x": -815.582,
+          "y": -765.42,
+          "scale": 0.951691
+        },
+        "rootOverflow": 0
+      }
+    },
+    "restored-375.png": {
+      "source": "candidate/model-minimap-default-map--0ec8b-le-focus-and-map-navigation-chromium-375/located-restored.png",
+      "sha256": "98bd9a2a5ab931c5cb6a61195078c92d1453e1f0f4f7e26f20a48b1f5e5fe23b",
+      "geometry": {
+        "viewport": {
+          "width": 375,
+          "height": 812
+        },
+        "canvas": {
+          "x": 0,
+          "y": 331.546875,
+          "width": 375,
+          "height": 265.171875,
+          "top": 331.546875,
+          "right": 375,
+          "bottom": 596.71875,
+          "left": 0
+        },
+        "minimap": null,
+        "mapArea": 0,
+        "mapFraction": 0,
+        "toggle": {
+          "x": 286,
+          "y": 271.625,
+          "width": 80,
+          "height": 44,
+          "top": 271.625,
+          "right": 366,
+          "bottom": 315.625,
+          "left": 286
+        },
+        "toggleClear": true,
+        "toggleOverCanvas": 0,
+        "toggleOverSearch": 0,
+        "tools": [
+          {
+            "name": "添加表",
+            "clear": true,
+            "overlapsToggle": 0
+          },
+          {
+            "name": "自动检测关联",
+            "clear": true,
+            "overlapsToggle": 0
+          },
+          {
+            "name": "整理布局",
+            "clear": true,
+            "overlapsToggle": 0
+          },
+          {
+            "name": "Zoom In",
+            "clear": true,
+            "overlapsToggle": 0
+          },
+          {
+            "name": "Zoom Out",
+            "clear": true,
+            "overlapsToggle": 0
+          },
+          {
+            "name": "Fit View",
+            "clear": true,
+            "overlapsToggle": 0
+          }
+        ],
+        "node": {
+          "x": 69.49029541015625,
+          "y": 365.546875,
+          "width": 236.01934814453125,
+          "height": 197,
+          "top": 365.546875,
+          "right": 305.5096435546875,
+          "bottom": 562.546875,
+          "left": 69.49029541015625
+        },
+        "fields": [
+          {
+            "name": "id",
+            "clear": true,
+            "mapCoversCenter": false
+          },
+          {
+            "name": "order_date",
+            "clear": true,
+            "mapCoversCenter": false
+          },
+          {
+            "name": "customer_id",
+            "clear": true,
+            "mapCoversCenter": false
+          },
+          {
+            "name": "department_id",
+            "clear": true,
+            "mapCoversCenter": false
+          },
+          {
+            "name": "status",
+            "clear": true,
+            "mapCoversCenter": false
+          },
+          {
+            "name": "total_cents",
+            "clear": true,
+            "mapCoversCenter": false
+          }
+        ],
+        "selectedTable": "sales_orders",
+        "world": {
+          "x": 930,
+          "y": 840,
+          "scale": 1
+        },
+        "camera": {
+          "x": -815.582,
+          "y": -765.42,
+          "scale": 0.951691
+        },
+        "rootOverflow": 0
+      }
+    },
+    "toggled-375.png": {
+      "source": "candidate/model-minimap-default-map--0ec8b-le-focus-and-map-navigation-chromium-375/located-toggled.png",
+      "sha256": "5fec7e9a4e20a6d15df15eb1dba5133a2536ea77c159b59adc94958736e85d2f",
+      "geometry": {
+        "viewport": {
+          "width": 375,
+          "height": 812
+        },
+        "canvas": {
+          "x": 0,
+          "y": 331.546875,
+          "width": 375,
+          "height": 265.171875,
+          "top": 331.546875,
+          "right": 375,
+          "bottom": 596.71875,
+          "left": 0
+        },
+        "minimap": {
+          "x": 232,
+          "y": 485.71875,
+          "width": 128,
+          "height": 96,
+          "top": 485.71875,
+          "right": 360,
+          "bottom": 581.71875,
+          "left": 232
+        },
+        "mapArea": 12288,
+        "mapFraction": 0.12357268281185552,
+        "toggle": {
+          "x": 286,
+          "y": 271.625,
+          "width": 80,
+          "height": 44,
+          "top": 271.625,
+          "right": 366,
+          "bottom": 315.625,
+          "left": 286
+        },
+        "toggleClear": true,
+        "toggleOverCanvas": 0,
+        "toggleOverSearch": 0,
+        "tools": [
+          {
+            "name": "添加表",
+            "clear": true,
+            "overlapsToggle": 0
+          },
+          {
+            "name": "自动检测关联",
+            "clear": true,
+            "overlapsToggle": 0
+          },
+          {
+            "name": "整理布局",
+            "clear": true,
+            "overlapsToggle": 0
+          },
+          {
+            "name": "Zoom In",
+            "clear": true,
+            "overlapsToggle": 0
+          },
+          {
+            "name": "Zoom Out",
+            "clear": true,
+            "overlapsToggle": 0
+          },
+          {
+            "name": "Fit View",
+            "clear": true,
+            "overlapsToggle": 0
+          }
+        ],
+        "node": {
+          "x": 69.49029541015625,
+          "y": 365.546875,
+          "width": 236.01934814453125,
+          "height": 197,
+          "top": 365.546875,
+          "right": 305.5096435546875,
+          "bottom": 562.546875,
+          "left": 69.49029541015625
+        },
+        "fields": [
+          {
+            "name": "id",
+            "clear": true,
+            "mapCoversCenter": false
+          },
+          {
+            "name": "order_date",
+            "clear": true,
+            "mapCoversCenter": false
+          },
+          {
+            "name": "customer_id",
+            "clear": true,
+            "mapCoversCenter": false
+          },
+          {
+            "name": "department_id",
+            "clear": false,
+            "mapCoversCenter": false
+          },
+          {
+            "name": "status",
+            "clear": false,
+            "mapCoversCenter": false
+          },
+          {
+            "name": "total_cents",
+            "clear": false,
+            "mapCoversCenter": false
+          }
+        ],
+        "selectedTable": "sales_orders",
+        "world": {
+          "x": 930,
+          "y": 840,
+          "scale": 1
+        },
+        "camera": {
+          "x": -815.582,
+          "y": -765.42,
+          "scale": 0.951691
+        },
+        "rootOverflow": 0
+      }
+    },
+    "navigated-375.png": {
+      "source": "candidate/model-minimap-default-map--0ec8b-le-focus-and-map-navigation-chromium-375/map-navigated.png",
+      "sha256": "b8f60bb581831f94e4656d581b10421bb84cfe4b4c94d8795cac5da8b2474950",
+      "geometry": {
+        "viewport": {
+          "width": 375,
+          "height": 812
+        },
+        "canvas": {
+          "x": 0,
+          "y": 331.546875,
+          "width": 375,
+          "height": 265.171875,
+          "top": 331.546875,
+          "right": 375,
+          "bottom": 596.71875,
+          "left": 0
+        },
+        "minimap": {
+          "x": 232,
+          "y": 485.71875,
+          "width": 128,
+          "height": 96,
+          "top": 485.71875,
+          "right": 360,
+          "bottom": 581.71875,
+          "left": 232
+        },
+        "mapArea": 12288,
+        "mapFraction": 0.12357268281185552,
+        "toggle": {
+          "x": 286,
+          "y": 271.625,
+          "width": 80,
+          "height": 44,
+          "top": 271.625,
+          "right": 366,
+          "bottom": 315.625,
+          "left": 286
+        },
+        "toggleClear": true,
+        "toggleOverCanvas": 0,
+        "toggleOverSearch": 0,
+        "tools": [
+          {
+            "name": "添加表",
+            "clear": true,
+            "overlapsToggle": 0
+          },
+          {
+            "name": "自动检测关联",
+            "clear": true,
+            "overlapsToggle": 0
+          },
+          {
+            "name": "整理布局",
+            "clear": true,
+            "overlapsToggle": 0
+          },
+          {
+            "name": "Zoom In",
+            "clear": true,
+            "overlapsToggle": 0
+          },
+          {
+            "name": "Zoom Out",
+            "clear": true,
+            "overlapsToggle": 0
+          },
+          {
+            "name": "Fit View",
+            "clear": true,
+            "overlapsToggle": 0
+          }
+        ],
+        "node": {
+          "x": -102.79498291015625,
+          "y": 261.96600341796875,
+          "width": 239.97845458984375,
+          "height": 200.3045654296875,
+          "top": 261.96600341796875,
+          "right": 137.1834716796875,
+          "bottom": 462.27056884765625,
+          "left": -102.79498291015625
+        },
+        "fields": [
+          {
+            "name": "id",
+            "clear": false,
+            "mapCoversCenter": false
+          },
+          {
+            "name": "order_date",
+            "clear": false,
+            "mapCoversCenter": false
+          },
+          {
+            "name": "customer_id",
+            "clear": false,
+            "mapCoversCenter": false
+          },
+          {
+            "name": "department_id",
+            "clear": false,
+            "mapCoversCenter": false
+          },
+          {
+            "name": "status",
+            "clear": false,
+            "mapCoversCenter": false
+          },
+          {
+            "name": "total_cents",
+            "clear": false,
+            "mapCoversCenter": false
+          }
+        ],
+        "selectedTable": "sales_orders",
+        "world": {
+          "x": 930,
+          "y": 840,
+          "scale": 1
+        },
+        "camera": {
+          "x": -1002.71,
+          "y": -882.411,
+          "scale": 0.967655
+        },
+        "rootOverflow": 0
+      }
+    },
+    "after-overview-375.png": {
+      "source": "candidate/model-minimap-default-map--0ec8b-le-focus-and-map-navigation-chromium-375/overview.png",
+      "sha256": "778bb2ef22cb59224e463024abd34a69c7722fb2317ad8e2e700e9f68c26978b",
+      "geometry": {
+        "viewport": {
+          "width": 375,
+          "height": 812
+        },
+        "canvas": {
+          "x": 0,
+          "y": 547.21875,
+          "width": 375,
+          "height": 265.171875,
+          "top": 547.21875,
+          "right": 375,
+          "bottom": 812.390625,
+          "left": 0
+        },
+        "minimap": null,
+        "mapArea": 0,
+        "mapFraction": 0,
+        "toggle": {
+          "x": 286,
+          "y": 487.296875,
+          "width": 80,
+          "height": 44,
+          "top": 487.296875,
+          "right": 366,
+          "bottom": 531.296875,
+          "left": 286
+        },
+        "toggleClear": true,
+        "toggleOverCanvas": 0,
+        "toggleOverSearch": 0,
+        "tools": [
+          {
+            "name": "添加表",
+            "clear": true,
+            "overlapsToggle": 0
+          },
+          {
+            "name": "自动检测关联",
+            "clear": true,
+            "overlapsToggle": 0
+          },
+          {
+            "name": "整理布局",
+            "clear": true,
+            "overlapsToggle": 0
+          },
+          {
+            "name": "Zoom In",
+            "clear": true,
+            "overlapsToggle": 0
+          },
+          {
+            "name": "Zoom Out",
+            "clear": true,
+            "overlapsToggle": 0
+          },
+          {
+            "name": "Fit View",
+            "clear": true,
+            "overlapsToggle": 0
+          }
+        ],
+        "node": null,
+        "fields": [],
+        "world": null,
+        "camera": {
+          "x": 63.9911,
+          "y": 20,
+          "scale": 0.209692
+        },
+        "rootOverflow": 0
+      }
+    }
+  },
+  "navigation": {
+    "1366": {
+      "start": {
+        "x": -481,
+        "y": -633.5,
+        "zoom": 1
+      },
+      "panned": {
+        "x": -609.055,
+        "y": -710.514,
+        "zoom": 1
+      },
+      "zoomed": {
+        "x": -626.368,
+        "y": -727.63,
+        "zoom": 1.01677
+      }
+    },
+    "1440": {
+      "start": {
+        "x": -444,
+        "y": -567.5,
+        "zoom": 1
+      },
+      "panned": {
+        "x": -578.798,
+        "y": -648.569,
+        "zoom": 1
+      },
+      "zoomed": {
+        "x": -596.223,
+        "y": -665.753,
+        "zoom": 1.01677
+      }
+    },
+    "375": {
+      "start": {
+        "x": -815.582,
+        "y": -765.42,
+        "zoom": 0.951691
+      },
+      "panned": {
+        "x": -983.078,
+        "y": -865.666,
+        "zoom": 0.951691
+      },
+      "zoomed": {
+        "x": -1002.71,
+        "y": -882.411,
+        "zoom": 0.967655
+      }
+    }
+  }
+}
