@@ -3,6 +3,7 @@ import type { FormEvent, ReactNode } from 'react';
 import { CircleAlert } from 'lucide-react';
 import type { AuthState, User } from '../../shared/types.ts';
 import { api } from './api.ts';
+import { PortalPreferencesProvider } from './workspace/PortalPreferences.tsx';
 import { Button, Field, Spinner, TextInput } from './ui.tsx';
 
 interface AuthCtx {
@@ -66,7 +67,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     );
   }
   if (!state.user) return <LoginPage setup={state.needsSetup} onDone={refresh} />;
-  return <Ctx.Provider value={{ user: state.user, refresh, logout }}>{children}</Ctx.Provider>;
+  return (
+    <Ctx.Provider value={{ user: state.user, refresh, logout }}>
+      <PortalPreferencesProvider key={state.user.id} userId={state.user.id}>{children}</PortalPreferencesProvider>
+    </Ctx.Provider>
+  );
 }
 
 function LoginPage({ setup, onDone }: { setup: boolean; onDone: () => Promise<void> }) {

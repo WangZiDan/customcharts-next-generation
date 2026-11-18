@@ -80,7 +80,6 @@
   .next-reader .viewer-header { min-height: 0; height: 48px; padding: 6px 16px; }
   .next-reader .viewer-heading-copy { flex-direction: row; align-items: center; gap: 12px; }
   .next-reader .viewer-status { padding: 2px 6px; }
-  .density-compact .next-reader .viewer-header { height: 42px; }
 }
 @media (max-width: 760px) {
   .next-reader .viewer-header { padding: 8px 12px; }
@@ -158,4 +157,11 @@
   }
   .next-reader .filter-chip-fixed { padding: 8px; }
   .next-reader .filter-chip button:hover, .next-reader .filter-bar-clear:hover { background: var(--reader-blue-soft); }
+}
+
+@media (min-width: 761px) and (pointer: fine) {
+  .density-compact .next-reader .viewer-toolbar { min-height: 40px; gap: 4px 8px; padding: 3px 12px; }
+}
+@media (min-width: 1101px) and (pointer: fine) {
+  .density-compact .next-reader .reader-navigation { width: 220px; }
 }

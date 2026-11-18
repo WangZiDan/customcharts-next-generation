@@ -1,0 +1,1100 @@
+{
+  "baseCommit": "074a591aa7bc6decc871d0f2c93a115e2afbbadf",
+  "test": "scripts/ui-tests/work-area.spec.mjs",
+  "fixture": "scripts/seed-manufacturing-review.ts",
+  "report": "r_manufacturing_review",
+  "page": "sales",
+  "database": "synthetic SQLite",
+  "assertedSalesOrders": 3000,
+  "units": "CSS pixels. The transform gives rendered scale. Client dimensions exclude scrollbars.",
+  "editorPaddingPerSide": 28,
+  "publishedPaddingPerSide": 16,
+  "measurements": {
+    "before": {
+      "chromium-1440": {
+        "work-area": {
+          "screen": {
+            "width": 1440,
+            "height": 900
+          },
+          "chromium": "156.0.8078.79",
+          "firstDashboardCard": {
+            "x": 278,
+            "y": 241.3125,
+            "width": 358.65625,
+            "height": 177.09375
+          },
+          "dashboard": {
+            "viewport": {
+              "x": 224,
+              "y": 95.984375,
+              "width": 1216,
+              "height": 804.015625
+            },
+            "client": {
+              "width": 1206,
+              "height": 804
+            },
+            "authored": {
+              "width": 1280,
+              "height": 960
+            },
+            "rendered": {
+              "width": 1174,
+              "height": 880.5
+            },
+            "scale": 0.917188,
+            "topbar": {
+              "x": 224,
+              "y": 0,
+              "width": 1216,
+              "height": 48
+            },
+            "workflow": null,
+            "ribbon": null,
+            "footer": null,
+            "library": null,
+            "inspector": null,
+            "rail": {
+              "x": 0,
+              "y": 0,
+              "width": 224,
+              "height": 900
+            },
+            "readerTools": {
+              "x": 224,
+              "y": 48,
+              "width": 1216,
+              "height": 47.984375
+            },
+            "filterBar": null
+          },
+          "designer": {
+            "viewport": {
+              "x": 250,
+              "y": 180,
+              "width": 856,
+              "height": 679
+            },
+            "client": {
+              "width": 856,
+              "height": 679
+            },
+            "authored": {
+              "width": 1280,
+              "height": 960
+            },
+            "rendered": {
+              "width": 800,
+              "height": 600
+            },
+            "scale": 0.625,
+            "topbar": {
+              "x": 0,
+              "y": 0,
+              "width": 1440,
+              "height": 52
+            },
+            "workflow": {
+              "x": 0,
+              "y": 52,
+              "width": 1440,
+              "height": 83
+            },
+            "ribbon": {
+              "x": 250,
+              "y": 135,
+              "width": 856,
+              "height": 45
+            },
+            "footer": {
+              "x": 250,
+              "y": 859,
+              "width": 856,
+              "height": 41
+            },
+            "library": {
+              "x": 0,
+              "y": 135,
+              "width": 250,
+              "height": 765
+            },
+            "inspector": {
+              "x": 1140,
+              "y": 135,
+              "width": 300,
+              "height": 765
+            },
+            "rail": null,
+            "readerTools": null,
+            "filterBar": null,
+            "widthFit": 0.625,
+            "heightFit": 0.6489583333333333,
+            "bindingAxis": "width"
+          }
+        }
+      },
+      "chromium-1366": {
+        "work-area": {
+          "screen": {
+            "width": 1366,
+            "height": 768
+          },
+          "chromium": "156.0.8078.79",
+          "firstDashboardCard": {
+            "x": 278,
+            "y": 241.3125,
+            "width": 334,
+            "height": 177.09375
+          },
+          "dashboard": {
+            "viewport": {
+              "x": 224,
+              "y": 95.984375,
+              "width": 1142,
+              "height": 672.015625
+            },
+            "client": {
+              "width": 1132,
+              "height": 672
+            },
+            "authored": {
+              "width": 1280,
+              "height": 960
+            },
+            "rendered": {
+              "width": 1100,
+              "height": 825
+            },
+            "scale": 0.859375,
+            "topbar": {
+              "x": 224,
+              "y": 0,
+              "width": 1142,
+              "height": 48
+            },
+            "workflow": null,
+            "ribbon": null,
+            "footer": null,
+            "library": null,
+            "inspector": null,
+            "rail": {
+              "x": 0,
+              "y": 0,
+              "width": 224,
+              "height": 768
+            },
+            "readerTools": {
+              "x": 224,
+              "y": 48,
+              "width": 1142,
+              "height": 47.984375
+            },
+            "filterBar": null
+          },
+          "designer": {
+            "viewport": {
+              "x": 250,
+              "y": 180,
+              "width": 782,
+              "height": 547
+            },
+            "client": {
+              "width": 782,
+              "height": 547
+            },
+            "authored": {
+              "width": 1280,
+              "height": 960
+            },
+            "rendered": {
+              "width": 654.6666870117188,
+              "height": 491
+            },
+            "scale": 0.511458,
+            "topbar": {
+              "x": 0,
+              "y": 0,
+              "width": 1366,
+              "height": 52
+            },
+            "workflow": {
+              "x": 0,
+              "y": 52,
+              "width": 1366,
+              "height": 83
+            },
+            "ribbon": {
+              "x": 250,
+              "y": 135,
+              "width": 782,
+              "height": 45
+            },
+            "footer": {
+              "x": 250,
+              "y": 727,
+              "width": 782,
+              "height": 41
+            },
+            "library": {
+              "x": 0,
+              "y": 135,
+              "width": 250,
+              "height": 633
+            },
+            "inspector": {
+              "x": 1066,
+              "y": 135,
+              "width": 300,
+              "height": 633
+            },
+            "rail": null,
+            "readerTools": null,
+            "filterBar": null,
+            "widthFit": 0.5671875,
+            "heightFit": 0.5114583333333333,
+            "bindingAxis": "height"
+          }
+        }
+      },
+      "chromium-375": {
+        "work-area": {
+          "screen": {
+            "width": 375,
+            "height": 812
+          },
+          "chromium": "156.0.8078.79",
+          "firstDashboardCard": {
+            "x": 34,
+            "y": 339.3125,
+            "width": 307,
+            "height": 177.09375
+          },
+          "dashboard": {
+            "viewport": {
+              "x": 0,
+              "y": 232.640625,
+              "width": 375,
+              "height": 579.359375
+            },
+            "client": {
+              "width": 365,
+              "height": 579
+            },
+            "authored": {
+              "width": 1280,
+              "height": 960
+            },
+            "rendered": {
+              "width": 333,
+              "height": 249.75
+            },
+            "scale": 0.260156,
+            "topbar": {
+              "x": 0,
+              "y": 0,
+              "width": 375,
+              "height": 56
+            },
+            "workflow": null,
+            "ribbon": null,
+            "footer": null,
+            "library": null,
+            "inspector": null,
+            "rail": {
+              "x": -300,
+              "y": 0,
+              "width": 300,
+              "height": 812
+            },
+            "readerTools": {
+              "x": 0,
+              "y": 56,
+              "width": 375,
+              "height": 115.640625
+            },
+            "filterBar": null
+          },
+          "designer": {
+            "viewport": {
+              "x": 0,
+              "y": 162,
+              "width": 341,
+              "height": 609
+            },
+            "client": {
+              "width": 341,
+              "height": 609
+            },
+            "authored": {
+              "width": 1280,
+              "height": 960
+            },
+            "rendered": {
+              "width": 285,
+              "height": 213.75
+            },
+            "scale": 0.222656,
+            "topbar": {
+              "x": 0,
+              "y": 0,
+              "width": 375,
+              "height": 52
+            },
+            "workflow": {
+              "x": 0,
+              "y": 52,
+              "width": 375,
+              "height": 65
+            },
+            "ribbon": {
+              "x": 0,
+              "y": 117,
+              "width": 341,
+              "height": 45
+            },
+            "footer": {
+              "x": 0,
+              "y": 771,
+              "width": 341,
+              "height": 41
+            },
+            "library": null,
+            "inspector": null,
+            "rail": null,
+            "readerTools": null,
+            "filterBar": null,
+            "widthFit": 0.22265625,
+            "heightFit": 0.5760416666666667,
+            "bindingAxis": "width"
+          }
+        }
+      }
+    },
+    "after": {
+      "chromium-1440": {
+        "work-area": {
+          "screen": {
+            "width": 1440,
+            "height": 900
+          },
+          "chromium": "156.0.8078.79",
+          "firstDashboardCard": {
+            "x": 224,
+            "y": 174.4375,
+            "width": 388,
+            "height": 177.09375
+          },
+          "dashboard": {
+            "viewport": {
+              "x": 204,
+              "y": 82,
+              "width": 1236,
+              "height": 818
+            },
+            "client": {
+              "width": 1226,
+              "height": 818
+            },
+            "authored": {
+              "width": 1280,
+              "height": 960
+            },
+            "rendered": {
+              "width": 1194,
+              "height": 895.5
+            },
+            "scale": 0.932813,
+            "topbar": {
+              "x": 204,
+              "y": 0,
+              "width": 1236,
+              "height": 42
+            },
+            "workflow": null,
+            "ribbon": null,
+            "footer": null,
+            "library": null,
+            "inspector": null,
+            "rail": {
+              "x": 0,
+              "y": 0,
+              "width": 204,
+              "height": 900
+            },
+            "readerTools": {
+              "x": 204,
+              "y": 42,
+              "width": 1236,
+              "height": 40
+            },
+            "filterBar": null
+          },
+          "designer": {
+            "viewport": {
+              "x": 224,
+              "y": 122,
+              "width": 930,
+              "height": 737
+            },
+            "client": {
+              "width": 930,
+              "height": 737
+            },
+            "authored": {
+              "width": 1280,
+              "height": 960
+            },
+            "rendered": {
+              "width": 874,
+              "height": 655.5
+            },
+            "scale": 0.682813,
+            "topbar": {
+              "x": 0,
+              "y": 0,
+              "width": 1440,
+              "height": 44
+            },
+            "workflow": {
+              "x": 0,
+              "y": 44,
+              "width": 1440,
+              "height": 40
+            },
+            "ribbon": {
+              "x": 224,
+              "y": 84,
+              "width": 930,
+              "height": 38
+            },
+            "footer": {
+              "x": 224,
+              "y": 859,
+              "width": 930,
+              "height": 41
+            },
+            "library": {
+              "x": 0,
+              "y": 84,
+              "width": 224,
+              "height": 816
+            },
+            "inspector": {
+              "x": 1188,
+              "y": 84,
+              "width": 252,
+              "height": 816
+            },
+            "rail": null,
+            "readerTools": null,
+            "filterBar": null,
+            "widthFit": 0.6828125,
+            "heightFit": 0.709375,
+            "bindingAxis": "width"
+          }
+        },
+        "density-modes": {
+          "comfortable": {
+            "viewport": {
+              "x": 250,
+              "y": 180,
+              "width": 856,
+              "height": 679
+            },
+            "client": {
+              "width": 856,
+              "height": 679
+            },
+            "authored": {
+              "width": 1280,
+              "height": 960
+            },
+            "rendered": {
+              "width": 800,
+              "height": 600
+            },
+            "scale": 0.625,
+            "topbar": {
+              "x": 0,
+              "y": 0,
+              "width": 1440,
+              "height": 52
+            },
+            "workflow": {
+              "x": 0,
+              "y": 52,
+              "width": 1440,
+              "height": 83
+            },
+            "ribbon": {
+              "x": 250,
+              "y": 135,
+              "width": 856,
+              "height": 45
+            },
+            "footer": {
+              "x": 250,
+              "y": 859,
+              "width": 856,
+              "height": 41
+            },
+            "library": {
+              "x": 0,
+              "y": 135,
+              "width": 250,
+              "height": 765
+            },
+            "inspector": {
+              "x": 1140,
+              "y": 135,
+              "width": 300,
+              "height": 765
+            },
+            "rail": null,
+            "readerTools": null,
+            "filterBar": null
+          },
+          "compact": {
+            "viewport": {
+              "x": 224,
+              "y": 122,
+              "width": 930,
+              "height": 737
+            },
+            "client": {
+              "width": 930,
+              "height": 737
+            },
+            "authored": {
+              "width": 1280,
+              "height": 960
+            },
+            "rendered": {
+              "width": 874,
+              "height": 655.5
+            },
+            "scale": 0.682813,
+            "topbar": {
+              "x": 0,
+              "y": 0,
+              "width": 1440,
+              "height": 44
+            },
+            "workflow": {
+              "x": 0,
+              "y": 44,
+              "width": 1440,
+              "height": 40
+            },
+            "ribbon": {
+              "x": 224,
+              "y": 84,
+              "width": 930,
+              "height": 38
+            },
+            "footer": {
+              "x": 224,
+              "y": 859,
+              "width": 930,
+              "height": 41
+            },
+            "library": {
+              "x": 0,
+              "y": 84,
+              "width": 224,
+              "height": 816
+            },
+            "inspector": {
+              "x": 1188,
+              "y": 84,
+              "width": 252,
+              "height": 816
+            },
+            "rail": null,
+            "readerTools": null,
+            "filterBar": null
+          }
+        }
+      },
+      "chromium-1366": {
+        "work-area": {
+          "screen": {
+            "width": 1366,
+            "height": 768
+          },
+          "chromium": "156.0.8078.79",
+          "firstDashboardCard": {
+            "x": 224,
+            "y": 174.4375,
+            "width": 363.328125,
+            "height": 177.09375
+          },
+          "dashboard": {
+            "viewport": {
+              "x": 204,
+              "y": 82,
+              "width": 1162,
+              "height": 686
+            },
+            "client": {
+              "width": 1152,
+              "height": 686
+            },
+            "authored": {
+              "width": 1280,
+              "height": 960
+            },
+            "rendered": {
+              "width": 1120,
+              "height": 840
+            },
+            "scale": 0.875,
+            "topbar": {
+              "x": 204,
+              "y": 0,
+              "width": 1162,
+              "height": 42
+            },
+            "workflow": null,
+            "ribbon": null,
+            "footer": null,
+            "library": null,
+            "inspector": null,
+            "rail": {
+              "x": 0,
+              "y": 0,
+              "width": 204,
+              "height": 768
+            },
+            "readerTools": {
+              "x": 204,
+              "y": 42,
+              "width": 1162,
+              "height": 40
+            },
+            "filterBar": null
+          },
+          "designer": {
+            "viewport": {
+              "x": 224,
+              "y": 122,
+              "width": 856,
+              "height": 605
+            },
+            "client": {
+              "width": 856,
+              "height": 605
+            },
+            "authored": {
+              "width": 1280,
+              "height": 960
+            },
+            "rendered": {
+              "width": 732,
+              "height": 549
+            },
+            "scale": 0.571875,
+            "topbar": {
+              "x": 0,
+              "y": 0,
+              "width": 1366,
+              "height": 44
+            },
+            "workflow": {
+              "x": 0,
+              "y": 44,
+              "width": 1366,
+              "height": 40
+            },
+            "ribbon": {
+              "x": 224,
+              "y": 84,
+              "width": 856,
+              "height": 38
+            },
+            "footer": {
+              "x": 224,
+              "y": 727,
+              "width": 856,
+              "height": 41
+            },
+            "library": {
+              "x": 0,
+              "y": 84,
+              "width": 224,
+              "height": 684
+            },
+            "inspector": {
+              "x": 1114,
+              "y": 84,
+              "width": 252,
+              "height": 684
+            },
+            "rail": null,
+            "readerTools": null,
+            "filterBar": null,
+            "widthFit": 0.625,
+            "heightFit": 0.571875,
+            "bindingAxis": "height"
+          }
+        },
+        "density-modes": {
+          "comfortable": {
+            "viewport": {
+              "x": 250,
+              "y": 180,
+              "width": 782,
+              "height": 547
+            },
+            "client": {
+              "width": 782,
+              "height": 547
+            },
+            "authored": {
+              "width": 1280,
+              "height": 960
+            },
+            "rendered": {
+              "width": 654.6666870117188,
+              "height": 491
+            },
+            "scale": 0.511458,
+            "topbar": {
+              "x": 0,
+              "y": 0,
+              "width": 1366,
+              "height": 52
+            },
+            "workflow": {
+              "x": 0,
+              "y": 52,
+              "width": 1366,
+              "height": 83
+            },
+            "ribbon": {
+              "x": 250,
+              "y": 135,
+              "width": 782,
+              "height": 45
+            },
+            "footer": {
+              "x": 250,
+              "y": 727,
+              "width": 782,
+              "height": 41
+            },
+            "library": {
+              "x": 0,
+              "y": 135,
+              "width": 250,
+              "height": 633
+            },
+            "inspector": {
+              "x": 1066,
+              "y": 135,
+              "width": 300,
+              "height": 633
+            },
+            "rail": null,
+            "readerTools": null,
+            "filterBar": null
+          },
+          "compact": {
+            "viewport": {
+              "x": 224,
+              "y": 122,
+              "width": 856,
+              "height": 605
+            },
+            "client": {
+              "width": 856,
+              "height": 605
+            },
+            "authored": {
+              "width": 1280,
+              "height": 960
+            },
+            "rendered": {
+              "width": 732,
+              "height": 549
+            },
+            "scale": 0.571875,
+            "topbar": {
+              "x": 0,
+              "y": 0,
+              "width": 1366,
+              "height": 44
+            },
+            "workflow": {
+              "x": 0,
+              "y": 44,
+              "width": 1366,
+              "height": 40
+            },
+            "ribbon": {
+              "x": 224,
+              "y": 84,
+              "width": 856,
+              "height": 38
+            },
+            "footer": {
+              "x": 224,
+              "y": 727,
+              "width": 856,
+              "height": 41
+            },
+            "library": {
+              "x": 0,
+              "y": 84,
+              "width": 224,
+              "height": 684
+            },
+            "inspector": {
+              "x": 1114,
+              "y": 84,
+              "width": 252,
+              "height": 684
+            },
+            "rail": null,
+            "readerTools": null,
+            "filterBar": null
+          }
+        }
+      },
+      "chromium-375": {
+        "work-area": {
+          "screen": {
+            "width": 375,
+            "height": 812
+          },
+          "chromium": "156.0.8078.79",
+          "firstDashboardCard": {
+            "x": 16,
+            "y": 284.984375,
+            "width": 343,
+            "height": 177.09375
+          },
+          "dashboard": {
+            "viewport": {
+              "x": 0,
+              "y": 232.640625,
+              "width": 375,
+              "height": 579.359375
+            },
+            "client": {
+              "width": 365,
+              "height": 579
+            },
+            "authored": {
+              "width": 1280,
+              "height": 960
+            },
+            "rendered": {
+              "width": 333,
+              "height": 249.75
+            },
+            "scale": 0.260156,
+            "topbar": {
+              "x": 0,
+              "y": 0,
+              "width": 375,
+              "height": 56
+            },
+            "workflow": null,
+            "ribbon": null,
+            "footer": null,
+            "library": null,
+            "inspector": null,
+            "rail": {
+              "x": -300,
+              "y": 0,
+              "width": 300,
+              "height": 812
+            },
+            "readerTools": {
+              "x": 0,
+              "y": 56,
+              "width": 375,
+              "height": 115.640625
+            },
+            "filterBar": null
+          },
+          "designer": {
+            "viewport": {
+              "x": 0,
+              "y": 162,
+              "width": 341,
+              "height": 609
+            },
+            "client": {
+              "width": 341,
+              "height": 609
+            },
+            "authored": {
+              "width": 1280,
+              "height": 960
+            },
+            "rendered": {
+              "width": 285,
+              "height": 213.75
+            },
+            "scale": 0.222656,
+            "topbar": {
+              "x": 0,
+              "y": 0,
+              "width": 375,
+              "height": 52
+            },
+            "workflow": {
+              "x": 0,
+              "y": 52,
+              "width": 375,
+              "height": 65
+            },
+            "ribbon": {
+              "x": 0,
+              "y": 117,
+              "width": 341,
+              "height": 45
+            },
+            "footer": {
+              "x": 0,
+              "y": 771,
+              "width": 341,
+              "height": 41
+            },
+            "library": null,
+            "inspector": null,
+            "rail": null,
+            "readerTools": null,
+            "filterBar": null,
+            "widthFit": 0.22265625,
+            "heightFit": 0.5760416666666667,
+            "bindingAxis": "width"
+          }
+        },
+        "density-modes": {
+          "comfortable": {
+            "viewport": {
+              "x": 0,
+              "y": 162,
+              "width": 341,
+              "height": 609
+            },
+            "client": {
+              "width": 341,
+              "height": 609
+            },
+            "authored": {
+              "width": 1280,
+              "height": 960
+            },
+            "rendered": {
+              "width": 285,
+              "height": 213.75
+            },
+            "scale": 0.222656,
+            "topbar": {
+              "x": 0,
+              "y": 0,
+              "width": 375,
+              "height": 52
+            },
+            "workflow": {
+              "x": 0,
+              "y": 52,
+              "width": 375,
+              "height": 65
+            },
+            "ribbon": {
+              "x": 0,
+              "y": 117,
+              "width": 341,
+              "height": 45
+            },
+            "footer": {
+              "x": 0,
+              "y": 771,
+              "width": 341,
+              "height": 41
+            },
+            "library": null,
+            "inspector": null,
+            "rail": null,
+            "readerTools": null,
+            "filterBar": null
+          },
+          "compact": {
+            "viewport": {
+              "x": 0,
+              "y": 162,
+              "width": 341,
+              "height": 609
+            },
+            "client": {
+              "width": 341,
+              "height": 609
+            },
+            "authored": {
+              "width": 1280,
+              "height": 960
+            },
+            "rendered": {
+              "width": 285,
+              "height": 213.75
+            },
+            "scale": 0.222656,
+            "topbar": {
+              "x": 0,
+              "y": 0,
+              "width": 375,
+              "height": 52
+            },
+            "workflow": {
+              "x": 0,
+              "y": 52,
+              "width": 375,
+              "height": 65
+            },
+            "ribbon": {
+              "x": 0,
+              "y": 117,
+              "width": 341,
+              "height": 45
+            },
+            "footer": {
+              "x": 0,
+              "y": 771,
+              "width": 341,
+              "height": 41
+            },
+            "library": null,
+            "inspector": null,
+            "rail": null,
+            "readerTools": null,
+            "filterBar": null
+          }
+        }
+      }
+    }
+  },
+  "screenshots": {
+    "designer-before-1440.png": "05ca64e642b5ff33e06ab7cb254230bf33cc47f40056b02e1d0dcb477027ce6f",
+    "published-before-1440.png": "804301cf746be12e5a8633198953d32c9f81b50de0e93ad8bf3008774f9af42e",
+    "explore-before-1440.png": "8e821d66157004f23a7bf6d33f964f437fb973d70b8718b556c3f677eefd9243",
+    "designer-before-1366.png": "9dda09dbeb5d16d0d45587d73e15af1737d2fe3ea55c7847a0fe1b7703e4cf89",
+    "published-before-1366.png": "ce12f1eb4eba6e0b64022804348c35b8179036bc2c3c89102d01f5a08bd06ebf",
+    "drawer-before-375.png": "46f2be43696a30986f01688cb2634f1b62d202a981d2d92c5aca493732d6e98c",
+    "explore-before-375.png": "4acfde957b2dd1437582fca0b34504e6219a6ec7cc60f57dacf855c51f86cc2c",
+    "designer-after-1440.png": "3504dafff94618201fe4f020f7d63928c52d764ac4c0f7f049b89f3d95f7b67c",
+    "published-after-1440.png": "dcc32dca8a7362fcf6c875734f2cc1bca17507f986ce5b2dcca30b598e241f06",
+    "explore-after-1440.png": "b720f49f3bd130fef352e0918ffe00686a7b3bc11061fb6e6fb538b5872046f3",
+    "designer-after-1366.png": "4e990d588543a32bbe65f8339166e739cdfaa0092e8d148fd449dd22b2c1a18f",
+    "published-after-1366.png": "0188db2d2e46e0bab2cf6c1ed3fdc5facab034fa18c1b0e2c32d2316eff5b372",
+    "drawer-after-375.png": "46f2be43696a30986f01688cb2634f1b62d202a981d2d92c5aca493732d6e98c",
+    "explore-after-375.png": "ec8e53997dd13fc398edc2cf8f641bd7e6d435cbb75ff2232bf2e5ca6aee218c",
+    "published-after-375.png": "d271ebcfdd51974b93d3ef8d6a246236748eff2342ceaba8673fea4f50c38797",
+    "layers-keyboard-after-375.png": "9372a4c4f9df08f8a59b4e95cb7638198d1efe5572e33fb769f201d34fec7508"
+  }
+}

@@ -398,3 +398,12 @@ UI5-08 新视觉整合精确36b13caca原生复验通过：真实Chromium/Fastify
 ## 2026-11-18 · 智能分析授权与草稿预览
 
 - 本地 CI 383 项通过，0 失败、0 跳过。独立 Playwright HTTP 用例在真实临时 SQLite 上验证三个账号角色、设计者的分析、草稿写入和撤销、11 个按月预览结果、完整发布快照。受限壳内 Chromium 首启受阻后，云桌面原生 Chromium 156.0.8078.79 三尺寸共 9 项通过，0 跳过，完成管理员手动刷新、受限设计者零公共列请求、真实草稿预览与撤销，及六张截图。[数据、命令与浏览器门禁](docs/screenshots/2026-11-18/next/smart-analysis-scope/README.md)
+
+## 2026-11-18 · P0 工作区密度
+
+- `npm run ci` 通过，涵盖 ESLint、服务端与 Web 类型检查、生产前端构建、385 项本地测试，以及真实后端 SQLite 就绪与静态资源检查。`npm test` 通过 385 项，33 项专用 PostgreSQL、MySQL、SQL Server 实例测试按配置跳过。
+- Chromium 156 连接临时 SQLite 实例，基线三尺寸 3 项通过，本次专项 6 项通过。全量 `test:ui` 64 项通过，2 项是既定的仅 1440 px 创作测试在其他尺寸的跳过。两套 Python 浏览器回归共 12 项检查通过。Storybook 类型和构建通过，4 项浏览器测试与静态服务单测通过。
+- 两个桌面尺寸的画布客户区均增宽 74 px、增高 58 px。原始 PNG、变换矩阵、双轴拟合值、跨标签页偏好、草稿几何与发布快照核对见[实测记录](docs/screenshots/2026-11-18/next/work-area-density/README.md)。
+- 原有 `npm run audit:dependencies` 返回 1，报告 13 个 high，涉及 picomatch。官方逐像素比较命令已执行，两个用例在启动浏览器时终止。本机为 Debian 13／系统 Chromium 156，缺少基准要求的 Ubuntu 24.04／Playwright Chromium 159 环境。发布门禁仍待满足。
+
+- 执行：本任务由 Codex 云端实现并执行验证（请求 GPT-6.2 Astra、最大推理、标准速度，运行端未单独提供模型遥测）；Dot 复核关键截图、日志和提交内容并进行 GitHub 交付。未另调用 Work 或购买额外 Credits。

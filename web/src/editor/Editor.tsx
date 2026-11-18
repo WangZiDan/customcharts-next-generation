@@ -1,6 +1,7 @@
 import { DevicePreview } from "./DevicePreview.tsx";
 import { requestedStudioView } from "./studio-structure.ts";
 import { StudioOutline } from "./StudioOutline.tsx";
+import { usePortalPreferences } from "../workspace/PortalPreferences.tsx";
 import "../styles/next-studio.css";
 import { SmartAnalysis } from "./SmartAnalysis.tsx";
 // 编辑器外壳：顶栏、左侧视图切换（看板 / 数据 / 模型）、页签、自动保存、快捷键、发布。
@@ -1044,6 +1045,7 @@ const VIEWS: { key: EditorView; label: string; icon: React.ReactNode }[] = [
 ];
 
 export function Editor() {
+  const { prefs } = usePortalPreferences();
   const [devicePreview,setDevicePreview] = useState(false);
   const { user } = useAuth();
   const { id } = useParams();
@@ -1219,7 +1221,7 @@ export function Editor() {
   }
 
   return (
-    <div className="editor precision-editor next-studio">
+    <div className={cx("editor precision-editor next-studio", prefs.compact && "density-compact")}>
       <header className="topbar">
         <Link
           to="/workspace"
@@ -1317,7 +1319,7 @@ export function Editor() {
             { key: "model", number: "02", title: "连接模型", hint: "定义关系与口径" },
             { key: "report", number: "03", title: "编排看板", hint: "构建、交互与发布" },
           ] as const).filter(stage => user?.role === "editor" || stage.key === "report").map(stage =>
-            <button type="button" key={stage.key} aria-current={view === stage.key ? "step" : undefined} onClick={() => set({ view: stage.key })}><b>{stage.number}</b><span><strong>{stage.title}</strong><small>{stage.hint}</small></span></button>)}
+            <button type="button" key={stage.key} title={stage.hint} aria-current={view === stage.key ? "step" : undefined} onClick={() => set({ view: stage.key })}><b>{stage.number}</b><span><strong>{stage.title}</strong><small>{stage.hint}</small></span></button>)}
         </nav>
         <div className="studio-workflow-status"><span className="studio-live-dot"/>{tableCount} 张表已连接</div>
       </div>

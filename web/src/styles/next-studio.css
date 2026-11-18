@@ -165,3 +165,20 @@ html[data-workspace-theme=dark] .next-studio .topbar .btn-primary { color:#201d2
 .component-search-summary .component-count { min-width:0; }
 .component-search-summary button { flex:none; background:transparent; border:0; color:var(--studio-accent); font-size:11px; cursor:pointer; padding:6px 3px; }
 .component-search button:focus-visible, .component-search-summary button:focus-visible, .component-tile:focus-visible { outline:2px solid var(--studio-accent); outline-offset:2px; }
+
+/* The editor fits both axes. Shorten the workflow and tools as well as the desktop docks. */
+@media (min-width: 901px) and (pointer: fine) {
+  .next-studio.density-compact .topbar { height: 44px; gap: 6px; padding-inline: 12px; }
+  .next-studio.density-compact .studio-workflow { min-height: 40px; padding: 3px 12px; }
+  .next-studio.density-compact .studio-workflow-intro,
+  .next-studio.density-compact .studio-stages small,
+  .next-studio.density-compact .studio-inspector-tabs small { display: none; }
+  .next-studio.density-compact .studio-stages { gap: 4px; }
+  .next-studio.density-compact .studio-stages button { min-height: 32px; gap: 6px; padding: 4px 10px; border-radius: 5px; }
+  .next-studio.density-compact .studio-stages b { width: 20px; height: 20px; font-size: 11px; }
+  .next-studio.density-compact .studio-library-dock { width: 224px; }
+  .next-studio.density-compact .studio-inspector { width: 252px; }
+  .next-studio.density-compact :is(.studio-library-tabs, .studio-inspector-tabs) { padding: 4px 6px; }
+  .next-studio.density-compact :is(.studio-library-tabs, .studio-inspector-tabs) button { min-height: 32px; padding: 4px; }
+  .next-studio.density-compact .studio-report .ribbon { height: auto; min-height: 38px; padding: 2px 8px; }
+}

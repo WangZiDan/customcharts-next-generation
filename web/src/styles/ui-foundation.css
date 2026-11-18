@@ -44,3 +44,13 @@
 .next-global-search .next-search > button { align-items: center; justify-content: center; min-width: var(--ui-control-height); flex: none; }
 /* Shell text must use readable semantic workspace colors, never chart/canvas colors. */
 .next-rail, .next-topbar { --next-muted: var(--text-2); --next-violet: var(--accent); }
+
+.next-explore .next-section-head h2 { margin: 0; }
+.density-compact .next-explore .next-section-head { gap: 12px; padding-block: 14px 10px; }
+@media (min-width: 761px) and (pointer: fine) {
+  .next-shell.density-compact .next-rail { width: 204px; padding-inline: 6px; }
+  .next-shell.density-compact .next-topbar { height: 42px; }
+  .next-shell.density-compact .next-page { padding: 16px 20px; }
+  .density-compact .next-studio-library .next-library-head { margin-block: 6px 16px; }
+  .density-compact .next-studio-library .next-collection-controls { margin-block: 12px; }
+}

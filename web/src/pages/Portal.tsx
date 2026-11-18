@@ -8,7 +8,8 @@ import { useAuth } from "../auth.tsx";
 import { Button, Spinner } from "../ui.tsx";
 import { AccountMenu } from "./AccountMenu.tsx";
 import { WorkspaceThemeControl } from "../workspace/WorkspaceTheme.tsx";
-import { addRecent, dashboardOrder, defaultDashboard, parsePreferences, preferenceKey, reconcilePreferences, searchCatalog, type PortalPreferences } from './portal-preferences.ts';
+import { addRecent, dashboardOrder, defaultDashboard, reconcilePreferences, searchCatalog } from './portal-preferences.ts';
+import { usePortalPreferences } from '../workspace/PortalPreferences.tsx';
 import "../styles/portal.css";
 import "../next/next-product.css";
 import "../styles/portal-navigation.css";
@@ -28,19 +29,10 @@ function AccountPortal() {
   const currentReportId = useMatch("/view/:id")?.params.id;
   const [params] = useSearchParams();
   const [index, setIndex] = useState<PublicationIndex | null>(null), [error, setError] = useState("");
-  const storageKey = user ? preferenceKey(user.id) : null;
-  const [prefs, setPrefs] = useState<PortalPreferences>(() => {
-    try { return parsePreferences(storageKey ? localStorage.getItem(storageKey) : null); } catch { return parsePreferences(null); }
-  });
-  const [storageError, setStorageError] = useState('');
+  const { prefs, setPrefs, storageError } = usePortalPreferences();
   const [searchOpen, setSearchOpen] = useState(false);
   const [query, setQuery] = useState('');
   const searchInput = useRef<HTMLInputElement>(null);
-  useEffect(() => {
-    if (!storageKey) return;
-    try { localStorage.setItem(storageKey, JSON.stringify(prefs)); setStorageError(''); }
-    catch { setStorageError('浏览器无法保存偏好；本次会话仍可使用。'); }
-  }, [prefs, storageKey]);
   useEffect(() => {
     const key = (event: KeyboardEvent) => {
       if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k' && !document.querySelector('.viewer-stage.is-fullscreen') && !searchInput.current?.closest('[inert]')) {
@@ -192,7 +184,7 @@ export function PortalHome() {
   const preferred = defaultDashboard(index?.menus ?? [], user?.homeReportId);
   return <div className="next-page next-explore">
     <section className="next-explore-intro"><div><h1>探索看板</h1><p>已发布且获授权的分析视图</p></div><div className="next-hero-actions">{preferred && <Link className="btn btn-primary" to={publishedHref(preferred.reportId,preferred.startPageId)}>打开默认看板 <ArrowUpRight size={16}/></Link>}{index?.canWork && <Link className="btn" to="/workspace">设计空间 <Plus size={15}/></Link>}</div></section>
-    <section className="next-library"><div className="next-section-head"><div><span className="next-eyebrow">EXPLORE LIBRARY</span><h2>已发布的分析视图</h2></div><div className="next-search"><Search size={17}/><input aria-label="搜索已发布看板" placeholder="搜索看板或页面…" value={query} onChange={e=>setQuery(e.target.value)}/>{query && <button aria-label="清除搜索" onClick={()=>setQuery("")}><X size={14}/></button>}</div></div>
+    <section aria-labelledby="published-views-title"><div className="next-section-head"><h2 id="published-views-title">已发布的分析视图</h2><div className="next-search"><Search size={17}/><input aria-label="搜索已发布看板" placeholder="搜索看板或页面…" value={query} onChange={e=>setQuery(e.target.value)}/>{query && <button aria-label="清除搜索" onClick={()=>setQuery("")}><X size={14}/></button>}</div></div>
       {error && <div role="alert" className="next-error">目录加载失败：{error}<Button onClick={()=>void refresh()}>重新加载</Button></div>}
       {!index && !error && <div className="next-empty"><Spinner/><p>正在读取可访问的分析目录…</p></div>}
       {index && !menus.length && <div className="next-empty"><Compass size={32}/><h3>{query ? "没有匹配的分析视图" : "第一个发现，从一个看板开始"}</h3><p>{query ? "试试其他名称，或清除搜索。" : index.canWork ? "在设计空间连接数据、构建看板并发布，之后即可在此查看。" : "管理员发布并授权后，你可以在这里查看分析内容。"}</p>{query ? <Button onClick={()=>setQuery("")}>清除搜索</Button> : index.canWork ? <Link className="btn" to="/workspace">前往设计空间</Link> : null}</div>}
