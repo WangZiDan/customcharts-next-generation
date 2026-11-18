@@ -33,7 +33,7 @@ import {
 } from "../../../shared/visuals.ts";
 import { Checkbox, Dropdown, cx, toast } from "../ui.tsx";
 import { EChart, type ReadLegend } from "./EChart.tsx";
-import { PieFilter } from "./PieFilter.tsx";
+import { CategoryFilter } from "./CategoryFilter.tsx";
 import { ActionButton } from "./ActionButton.tsx";
 import { PlainText } from "./PlainText.tsx";
 import { RankingCard } from "./RankingCard.tsx";
@@ -676,7 +676,7 @@ export const VisualView = memo(function VisualView({
     body = chart?.option ? (
       <EChart
         key={visual.type}
-        readLegendRef={chart.pieSlices ? readLegend : undefined}
+        readLegendRef={chart.categoryPoints ? readLegend : undefined}
         option={chart.option}
         dpr={host.chartDpr ?? (window.devicePixelRatio || 1) * host.scale}
         onPoint={onPoint}
@@ -768,8 +768,8 @@ export const VisualView = memo(function VisualView({
             {title}
           </span>
           {host.mode === "published" && !host.editable && !host.chartDpr &&
-            !error && chart?.pieSlices && (
-              <PieFilter title={title || autoTitle(host.model, visual)} slices={chart.pieSlices}
+            !error && chart?.categoryPoints && (
+              <CategoryFilter title={title || autoTitle(host.model, visual)} points={chart.categoryPoints}
                 busy={loading} readLegend={readLegend} selected={selected} onPoint={onPoint} onClear={onBlank} />
             )}
           <VisualExplanation visual={visual} />

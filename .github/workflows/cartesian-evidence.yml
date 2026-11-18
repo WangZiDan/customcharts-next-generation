@@ -1,0 +1,63 @@
+name: Cartesian browser evidence
+on:
+  push:
+    branches: [feature/cartesian-ui-evidence]
+permissions:
+  contents: read
+jobs:
+  evidence:
+    if: github.ref == 'refs/heads/feature/cartesian-ui-evidence'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      TZ: UTC
+      CI: 'true'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020
+        with:
+          node-version: '24.22.1'
+          package-manager-cache: false
+      - run: npm ci
+      - run: npm run build
+      - run: npx --no-install playwright install --with-deps chromium
+      - name: Test candidate and collect actual screenshots
+        run: npm run test:ui -- cartesian-filter.spec.mjs --reporter=list
+      - name: Capture corresponding baseline real browser states
+        env:
+          CC_CARTESIAN_BASELINE: '1'
+        run: |
+          evidence="$RUNNER_TEMP/cc-cartesian-evidence"
+          mkdir -p "$evidence"
+          git rev-parse HEAD > "$evidence/candidate-sha.txt"
+          git rev-parse HEAD^ > "$evidence/baseline-sha.txt"
+          git rev-parse HEAD^{tree} > "$evidence/candidate-tree.txt"
+          find .tmp/ui-test-results -type f \( -name 'entry.png' -o -name 'columnClustered-checked.png' -o -name 'barClustered-checked.png' -o -name 'pointer.png' -o -name 'restored.png' -o -name 'empty-string.png' \) -print0 | while IFS= read -r -d '' f; do
+            d="$evidence/candidate/$(dirname "${f#.tmp/ui-test-results/}")"
+            mkdir -p "$d"
+            cp "$f" "$d/"
+          done
+          git worktree add --detach "$RUNNER_TEMP/cc-cartesian-baseline" HEAD^
+          cp scripts/ui-tests/cartesian-filter.spec.mjs "$RUNNER_TEMP/cc-cartesian-baseline/scripts/ui-tests/"
+          cd "$RUNNER_TEMP/cc-cartesian-baseline"
+          npm ci
+          npm run build
+          npm run test:ui -- cartesian-filter.spec.mjs --grep 'baseline:' --reporter=list
+          find .tmp/ui-test-results -type f \( -name 'entry.png' -o -name 'columnClustered-checked.png' -o -name 'barClustered-checked.png' -o -name 'pointer.png' -o -name 'restored.png' -o -name 'empty-string.png' \) -print0 | while IFS= read -r -d '' f; do
+            d="$evidence/baseline/$(dirname "${f#.tmp/ui-test-results/}")"
+            mkdir -p "$d"
+            cp "$f" "$d/"
+          done
+          cd "$evidence"
+          find baseline candidate -type f \( -name 'entry.png' -o -name 'columnClustered-checked.png' -o -name 'barClustered-checked.png' -o -name 'pointer.png' -o -name 'restored.png' -o -name 'empty-string.png' \) -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS
+          test -s SHA256SUMS
+      - name: Archive only screenshots and source hashes
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: cartesian-browser-evidence-${{ github.sha }}
+          path: ${{ runner.temp }}/cc-cartesian-evidence/
+          retention-days: 3
+          if-no-files-found: error

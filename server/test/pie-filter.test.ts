@@ -14,16 +14,16 @@ const build = (v: Visual, d: VisualData) => buildChart(v, defaultFormat(v.type),
 
 test('pie and donut expose the exact point objects of their painted category slices', () => {
   for (const type of ['pie', 'donut'] as const) {
-    const { pieSlices, option } = build({ ...visual, type }, data);
-    assert.deepEqual(pieSlices?.map(slice => slice.name), ['A', '（空白）']);
-    pieSlices!.forEach((slice, i) => assert.equal(slice.sel, option.series[0].data[i].sel));
-    assert.equal(pieSlices![1]!.sel.filters[0]!.op, 'isNull');
+    const { categoryPoints, option } = build({ ...visual, type }, data);
+    assert.deepEqual(categoryPoints?.map(slice => slice.name), ['A', '（空白）']);
+    categoryPoints!.forEach((slice, i) => assert.equal(slice.sel, option.series[0].data[i].sel));
+    assert.equal(categoryPoints![1]!.sel.filters[0]!.op, 'isNull');
   }
 });
 
 test('unbound, ambiguous and entirely unpainted pies expose no category picker', () => {
-  assert.equal(build({ ...visual, wells: {} }, data).pieSlices, undefined);
-  assert.equal(build({ ...visual, wells: { axis: [...visual.wells.axis!, ...visual.wells.axis!] } }, data).pieSlices, undefined);
-  assert.equal(build(visual, { ...data, main: { truncated: false, fields: [category, value, { ...category, well: 'other' }], rows: [['A', 4, 'X']] } }).pieSlices, undefined);
-  assert.equal(build(visual, { ...data, main: { truncated: false, fields: [category, value], rows: [['A', 0]] } }).pieSlices, undefined);
+  assert.equal(build({ ...visual, wells: {} }, data).categoryPoints, undefined);
+  assert.equal(build({ ...visual, wells: { axis: [...visual.wells.axis!, ...visual.wells.axis!] } }, data).categoryPoints, undefined);
+  assert.equal(build(visual, { ...data, main: { truncated: false, fields: [category, value, { ...category, well: 'other' }], rows: [['A', 4, 'X']] } }).categoryPoints, undefined);
+  assert.equal(build(visual, { ...data, main: { truncated: false, fields: [category, value], rows: [['A', 0]] } }).categoryPoints, undefined);
 });

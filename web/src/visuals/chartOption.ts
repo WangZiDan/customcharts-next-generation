@@ -16,13 +16,14 @@ export interface SeriesInfo {
   color: string;
 }
 
-export interface PieSlice {
+export interface CategoryPoint {
   name: string;
+  legendName: string;
   sel: PointSel;
 }
 
 export interface ChartBuild {
-  pieSlices?: PieSlice[];
+  categoryPoints?: CategoryPoint[];
   option: any | null;
   /** 给格式面板「数据颜色」用：当前图里有哪些系列/类别 */
   series: SeriesInfo[];
@@ -628,7 +629,30 @@ export function buildChart(visual: Visual, fmt: VisualFormat, data: VisualData, 
     };
 
     const info: SeriesInfo[] = byCategory ? cats.slice(0, 40).map((c, ci) => ({ name: c.label, color: colorOfCat(ci) })) : series.slice(0, 40).map((s, i) => ({ name: s.name, color: colorOfSeries(i, s) }));
-    return { option, series: info };
+    // Do not advertise points outside a live dataZoom window, or invent hit targets for zero-height/null bars.
+    const singleCategory = !zoom && (t === 'columnClustered' || t === 'barClustered') &&
+      visual.wells.axis?.length === 1 && axisI.length === 1 && fields[axisI[0]!]!.field &&
+      fields.filter(f => f.role === 'dim').length === 1 && !legendField && !visual.wells.legend?.length &&
+      series.length === 1 && barI.length === 1 && !lineI.length;
+    const points = singleCategory ? eSeries[0]!.data.flatMap(({ raw, sel }, ci) =>
+      raw !== null && raw !== 0 && sel ? [{ cat: cats[ci]!, sel }] : []) : [];
+    const labelCounts = new Map<string, number>();
+    for (const { cat } of points) labelCounts.set(cat.label, (labelCounts.get(cat.label) ?? 0) + 1);
+    const usedNames = new Set(labelCounts.keys());
+    const categoryPoints = points.map(({ cat, sel }) => {
+      let name = cat.label;
+      if (labelCounts.get(name)! > 1) {
+        const raw = cat.row[axisI[0]!] ?? null;
+        const kind = raw === null ? 'NULL' : raw === '' ? '空字符串' :
+          typeof raw === 'string' ? '文本' : typeof raw === 'number' ? '数值' : '布尔值';
+        const base = `${name} · ${kind}`;
+        name = base;
+        for (let i = 2; usedNames.has(name); i++) name = `${base} (${i})`;
+        usedNames.add(name);
+      }
+      return { name, legendName: series[0]!.name, sel };
+    });
+    return { option, series: info, categoryPoints: categoryPoints.length ? categoryPoints : undefined };
   }
 
   // ------------------------------------------------------------ 饼图 / 环形图
@@ -743,7 +767,7 @@ export function buildChart(visual: Visual, fmt: VisualFormat, data: VisualData, 
     return {
       option,
       series: items.slice(0, 40).map(x => ({ name: x.name, color: x.color })),
-      pieSlices: singleCategory ? items.flatMap(({ name, sel }) => sel ? [{ name, sel }] : []) : undefined,
+      categoryPoints: singleCategory ? items.flatMap(({ name, sel }) => sel ? [{ name, legendName: name, sel }] : []) : undefined,
     };
   }
 

@@ -1,20 +1,20 @@
 import { Check, Filter } from 'lucide-react';
 import { useEffect, useId, useRef, useState, type KeyboardEvent, type RefObject } from 'react';
 import { Dropdown } from '../ui.tsx';
-import type { PieSlice, PointSel } from './chartOption.ts';
+import type { CategoryPoint, PointSel } from './chartOption.ts';
 import type { ReadLegend } from './EChart.tsx';
 
 interface Props {
   title: string;
   busy: boolean;
-  slices: PieSlice[];
+  points: CategoryPoint[];
   readLegend: RefObject<ReadLegend | null>;
   selected: Set<string> | null;
   onPoint: (point: PointSel, additive: boolean) => void;
   onClear: () => void;
 }
 
-export function PieFilter({ title, busy, slices, readLegend, selected, onPoint, onClear }: Props) {
+export function CategoryFilter({ title, busy, points, readLegend, selected, onPoint, onClear }: Props) {
   const trigger = useRef<HTMLButtonElement>(null);
   const menuId = useId();
   const [legend, setLegend] = useState<Record<string, boolean>>({});
@@ -29,15 +29,15 @@ export function PieFilter({ title, busy, slices, readLegend, selected, onPoint, 
         }}>
         <Filter size={13} aria-hidden="true" />筛选{selected?.size ? ` (${selected.size})` : ''}
       </button>}>
-      {close => <SliceMenu id={menuId} slices={busy ? [] : slices.filter(slice => legend[slice.name] !== false)}
+      {close => <PointMenu id={menuId} points={busy ? [] : points.filter(point => legend[point.legendName] !== false)}
         selected={selected} onPoint={onPoint} onClear={onClear}
         finish={() => { close(); trigger.current?.focus(); }} />}
     </Dropdown>
   </span>;
 }
 
-function SliceMenu({ id, slices, selected, onPoint, onClear, finish }:
-  Pick<Props, 'slices' | 'selected' | 'onPoint' | 'onClear'> & { id: string; finish: () => void }) {
+function PointMenu({ id, points, selected, onPoint, onClear, finish }:
+  Pick<Props, 'points' | 'selected' | 'onPoint' | 'onClear'> & { id: string; finish: () => void }) {
   const menu = useRef<HTMLDivElement>(null);
   useEffect(() => {
     // The dropdown measures its panel before making it visible.
@@ -47,7 +47,7 @@ function SliceMenu({ id, slices, selected, onPoint, onClear, finish }:
         (el.querySelector<HTMLButtonElement>('[aria-checked="true"]') ?? el.querySelector('button'))?.focus();
     });
     return () => cancelAnimationFrame(frame);
-  }, [slices]);
+  }, [points]);
 
   function navigate(event: KeyboardEvent<HTMLDivElement>) {
     if (event.key === 'Tab' || event.key === 'Escape') {
@@ -65,22 +65,22 @@ function SliceMenu({ id, slices, selected, onPoint, onClear, finish }:
     }
   }
 
-  function choose(slice: PieSlice, additive: boolean) {
-    onPoint(slice.sel, additive);
+  function choose(point: CategoryPoint, additive: boolean) {
+    onPoint(point.sel, additive);
     finish();
   }
   return <div ref={menu} id={id} role="menu" aria-label="按类别筛选" aria-describedby={id + "-hint"} className="pie-filter-menu" onKeyDown={navigate}>
-    {slices.map(slice => <button key={slice.sel.key} type="button" role="menuitemcheckbox" tabIndex={-1}
-      aria-checked={selected?.has(slice.sel.key) ?? false}
-      onClick={event => choose(slice, event.ctrlKey || event.metaKey)}
+    {points.map(point => <button key={point.sel.key} type="button" role="menuitemcheckbox" tabIndex={-1}
+      aria-checked={selected?.has(point.sel.key) ?? false}
+      onClick={event => choose(point, event.ctrlKey || event.metaKey)}
       onKeyDown={event => {
         if ((event.ctrlKey || event.metaKey) && (event.key === 'Enter' || event.key === ' ')) {
           event.preventDefault();
-          choose(slice, true);
+          choose(point, true);
         }
       }}>
-      <span className="pie-filter-check">{selected?.has(slice.sel.key) && <Check size={15} aria-hidden="true" />}</span>
-      {slice.name}
+      <span className="pie-filter-check">{selected?.has(point.sel.key) && <Check size={15} aria-hidden="true" />}</span>
+      {point.name}
     </button>)}
     <button type="button" role="menuitem" tabIndex={-1} className="pie-filter-clear"
       onClick={() => { onClear(); finish(); }}>清除本图筛选</button>
