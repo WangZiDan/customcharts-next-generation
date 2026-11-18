@@ -22,11 +22,20 @@ async function build(page){
   const button=page.getByRole('group',{name:'分析工具面板'}).getByRole('button',{name:'构建',exact:true});
   if(await button.getAttribute('aria-pressed')!=='true')await button.press('Enter');
 }
-async function selectLayer(page,name){
+async function selectLayer(page,name,id){
   if(!await page.getByRole('complementary',{name:'组件与图层',exact:true}).isVisible())await page.getByRole('button',{name:'组件与图层',exact:true}).press('Enter');
   await page.getByRole('button',{name:'页面与图层',exact:true}).click();
-  await page.getByRole('textbox',{name:'查找页面或组件'}).fill(name);
-  await page.locator('.studio-outline-objects').getByTitle(name,{exact:true}).press('Enter');
+  const outline=page.getByRole('complementary',{name:'页面与图层',exact:true});
+  await outline.getByRole('textbox',{name:'查找页面或组件',exact:true}).fill(name);
+  // Search spans all report pages. A second real button deliberately shares the
+  // title on Sales; select the item under the *current* page, never a global first().
+  const current=outline.locator('.studio-outline-page').filter({has:page.locator('.studio-outline-page-head[data-current="true"]')});
+  await expect(current).toHaveCount(1);
+  const items=current.locator('.studio-outline-objects');
+  const layer=items.getByRole('button').and(items.getByTitle(name,{exact:true}));
+  await expect(layer).toHaveCount(1);
+  await layer.press('Enter');
+  await expect(page.locator('[data-visual="'+id+'"]')).toHaveClass(/\bselected\b/);
   await build(page);
 }
 async function capture(page,info,name,control){
@@ -41,8 +50,9 @@ async function remove(page,method){
   if(method==='toolbar')return page.getByRole('button',{name:'删除（Delete）',exact:true}).press('Enter');
   if(method==='context'){
     const frame=page.locator('[data-visual="'+targetId+'"]');
-    await frame.scrollIntoViewIfNeeded();await frame.click({button:'right',position:{x:4,y:4}});
-    return page.getByRole('menu').getByRole('button',{name:'删除',exact:true}).click();
+    await expect(frame).toHaveClass(/\bselected\b/);
+    await frame.scrollIntoViewIfNeeded();await frame.click({button:'right',position:{x:14,y:12}});
+    return page.locator('.canvas-context[role="menu"]').getByRole('button',{name:'删除',exact:true}).click();
   }
   // Focus an ordinary existing button, not an input where Delete edits text.
   await page.getByRole('group',{name:'分析工具面板'}).getByRole('button',{name:'构建',exact:true}).focus();
@@ -72,8 +82,8 @@ for(const kind of ['reportParameter','exportExcel'])test((baseline?'baseline: ':
   page.on('request',r=>{if(r.url()===url&&r.method()==='PUT')writes.push(r.postDataJSON());if(/\/(prepare-parameter|parameter-context|publish|export|refresh-page)$/.test(new URL(r.url()).pathname)||(new URL(r.url()).pathname==='/api/query'&&r.postDataJSON()?.exportRows))dispatch.push(r.url());});
   page.on('download',()=>dispatch.push('download'));
   await page.goto(app+'/edit/'+report+'?page='+pageId+'&visual='+targetId);await build(page);
-  await selectLayer(page,'依赖检查按钮');await expect(status(page)).toHaveAttribute('data-state','ready');
-  await selectLayer(page,'依赖检查源组件');await expect(undo(page)).toBeDisabled();
+  await selectLayer(page,'依赖检查按钮','parameter_go');await expect(status(page)).toHaveAttribute('data-state','ready');
+  await selectLayer(page,'依赖检查源组件',targetId);await expect(undo(page)).toBeDisabled();
   const toolbar=page.getByRole('button',{name:'删除（Delete）',exact:true});
   const sourceType=page.getByRole('combobox',{name:'更改当前类型',exact:true});
   await expect(sourceType).toHaveValue(kind==='reportParameter'?'slicer':'table');
@@ -91,26 +101,32 @@ for(const kind of ['reportParameter','exportExcel'])test((baseline?'baseline: ':
     await remove(page,method);await dialog(page).getByRole('button',{name:'仍然删除',exact:true}).press('Enter');
   }else await expect(dialog(page)).toHaveCount(0);
   await expect.poll(()=>rawDoc(snapshot(fixtureDir))).toEqual(deleted);await expect(page.locator('.save-state')).toHaveText('已保存');expect(writes).toHaveLength(1);
-  await selectLayer(page,'依赖检查按钮');await expect(status(page)).toHaveAttribute('data-state','stale');await capture(page,info,baseline?'deleted-without-review':'button-stale',status(page));
+  await selectLayer(page,'依赖检查按钮','parameter_go');await expect(status(page)).toHaveAttribute('data-state','stale');await capture(page,info,baseline?'deleted-without-review':'button-stale',status(page));
   expect(protectedState(snapshot(fixtureDir))).toEqual(protectedState(initial));
   if(baseline){expect(dispatch).toEqual([]);return;}
   await undo(page).press('Enter');await expect(status(page)).toHaveAttribute('data-state','ready');await expect.poll(()=>rawDoc(snapshot(fixtureDir))).toEqual(original);await expect(undo(page)).toBeDisabled();expect(writes).toHaveLength(2);
   await redo(page).press('Enter');await expect(status(page)).toHaveAttribute('data-state','stale');await expect.poll(()=>rawDoc(snapshot(fixtureDir))).toEqual(deleted);expect(writes).toHaveLength(3);
   await undo(page).press('Enter');await expect(status(page)).toHaveAttribute('data-state','ready');await expect.poll(()=>rawDoc(snapshot(fixtureDir))).toEqual(original);expect(writes).toHaveLength(4);
   // Reopen only after undo: GET intentionally sanitizes invalid Excel actions.
-  await page.reload();await selectLayer(page,'依赖检查按钮');await expect(status(page)).toHaveAttribute('data-state','ready');await expect(undo(page)).toBeDisabled();await capture(page,info,'restored-reopened',status(page));
+  await page.reload();await selectLayer(page,'依赖检查按钮','parameter_go');await expect(status(page)).toHaveAttribute('data-state','ready');await expect(undo(page)).toBeDisabled();await capture(page,info,'restored-reopened',status(page));
   expect(rawDoc(snapshot(fixtureDir))).toEqual(original);
-  await selectLayer(page,'独立组件');await remove(page,'toolbar');await expect(dialog(page)).toHaveCount(0);
+  await selectLayer(page,'独立组件','unlinked');await remove(page,'toolbar');await expect(dialog(page)).toHaveCount(0);
   await expect.poll(()=>!!visual(rawDoc(snapshot(fixtureDir)),'unlinked')).toBe(false);
   await undo(page).press('Enter');await expect.poll(()=>rawDoc(snapshot(fixtureDir))).toEqual(original);
   // Intentionally deleting all current-page objects removes dependents too.
-  await selectLayer(page,'依赖检查源组件');await page.getByRole('group',{name:'分析工具面板'}).getByRole('button',{name:'构建',exact:true}).focus();await page.keyboard.press('Control+a');await page.keyboard.press('Delete');
+  await selectLayer(page,'依赖检查源组件',targetId);await page.getByRole('group',{name:'分析工具面板'}).getByRole('button',{name:'构建',exact:true}).focus();await page.keyboard.press('Control+a');await page.keyboard.press('Delete');
   await expect(dialog(page)).toHaveCount(0);await expect.poll(()=>rawDoc(snapshot(fixtureDir)).pages.find(p=>p.id===pageId).visuals.length).toBe(0);
   await undo(page).press('Enter');await expect.poll(()=>rawDoc(snapshot(fixtureDir))).toEqual(original);
   const context=await browser.newContext();try{
     const viewer='manufacturing_viewer';expect((await context.request.post(app+'/api/auth/login',{data:{username:viewer,password:fixturePassword(app,viewer)}})).status()).toBe(200);
     const denied=await context.request.put(url,{data:{revision:(await read(page,url)).revision,doc:deleted,model:saved.model}});expect(denied.status()).toBe(403);
-    const reader=await context.newPage();await reader.goto(app+'/edit/'+report+'?page='+pageId+'&visual='+targetId);await expect(reader.getByRole('button',{name:'删除（Delete）',exact:true})).toHaveCount(0);await reader.keyboard.press('Delete');await reader.keyboard.press('Backspace');
+    const reader=await context.newPage();
+    const blocked=reader.waitForResponse(r=>r.url()===url&&r.request().method()==='GET');
+    await reader.goto(app+'/edit/'+report+'?page='+pageId+'&visual='+targetId);
+    expect((await blocked).status()).toBe(403);
+    await expect(reader.getByRole('button',{name:'返回工作区',exact:true})).toBeVisible();
+    await expect(reader.getByRole('button',{name:'删除（Delete）',exact:true})).toHaveCount(0);
+    await reader.keyboard.press('Delete');await reader.keyboard.press('Backspace');
   }finally{await context.close();}
   expect(rawDoc(snapshot(fixtureDir))).toEqual(original);expect(protectedState(snapshot(fixtureDir))).toEqual(protectedState(initial));expect(dispatch).toEqual([]);
   await writeFile(info.outputPath('deletion-results.json'),JSON.stringify({kind,method,viewport:page.viewportSize(),originalSource:visual(original,targetId),originalButton:visual(original,'parameter_go'),cancelWrites:0,confirmWrites:1,undoRedo:true,reopened:true,unrelatedImmediate:true,allDependentsDeletedImmediate:true,viewerWriteDenied:true,publishedAndPoliciesUnchanged:true},null,2)+'\n');
