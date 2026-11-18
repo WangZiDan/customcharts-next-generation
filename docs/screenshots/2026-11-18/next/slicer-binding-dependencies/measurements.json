@@ -1,0 +1,396 @@
+{
+  "sourceZipSha256": "d3add31f1281ded5ac924f2c2af13b9eff6774af347d197b8e6481e600e3f043",
+  "artifactId": "14464815243",
+  "jobId": "135071222710",
+  "externalIdsSource": "由主线程提供；ZIP 内未重复记录 artifact/job ID。",
+  "baselineCommit": "af8753d1e0f7a40f33d48aad3325bba54d418f2b",
+  "candidateCommit": "541589eb8698a7cce372fe6e6a2f0310f02c81aa",
+  "candidateTree": "94a8b7b60f571f8941bf8c73954e06c1444eefde",
+  "verification": {
+    "safePaths": true,
+    "noSymlinks": true,
+    "uniquePaths": true,
+    "archiveEntries": 46,
+    "manifestEntriesVerified": 42,
+    "rawPngCount": 21,
+    "rawJsonCount": 21,
+    "galleryPngCount": 12,
+    "identityFilesValidated": 3,
+    "allSelectedPngByteIdentical": true
+  },
+  "fullBrowserRegression": "本图集不宣称全量浏览器回归完成。",
+  "images": [
+    {
+      "file": "baseline-1440-baseline-unreviewed-removal.png",
+      "source": "baseline/slicer-binding-dependencie-8a4f7-once-and-restores-with-undo-chromium-1440/baseline-unreviewed-removal.png",
+      "sha256": "6d5cfa4ee1e8834f552fd0fdde6600a6a207b9497e3a90b40c21a40edb6cc402",
+      "pixelSize": {
+        "width": 1440,
+        "height": 900
+      },
+      "measurement": {
+        "box": {
+          "x": 1207,
+          "y": 382.625,
+          "width": 215,
+          "height": 30,
+          "top": 382.625,
+          "right": 1422,
+          "bottom": 412.625,
+          "left": 1207
+        },
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "text": "选择或拖入字段day_iddate_yeardate_quarterdate_monthmonth_labelweek_numberidnameregionsegmentdepartment_ididnameidentry_datedepartment_idsales_order_identry_typeamount_centssettledkeyvalueidscenariotarget_tabletarget_iddescriptionidsnapshot_dateproduct_iddepartment_idon_handreorder_pointidprocurement_order_idproduct_idquantityunit_cost_centstotal_centsidorder_datedepartment_idsupplierstatustotal_centsorder_dateplanned_quantitycompleted_quantitydefect_quantityidproduction_order_idlot_datequantitydefect_quantityidorder_datedepartment_idproduct_idplanned_quantitycompleted_quantitydefect_quantitystatusidskunamecategoryunit_price_centsunit_cost_centsorder_dateorder_counttotal_centsidorder_idproduct_idquantityunit_price_centsdiscount_centsnet_centsidorder_datecustomer_iddepartment_idstatustotal_cents添加",
+        "focused": false,
+        "rootOverflow": 0,
+        "paneOverflow": 0,
+        "visible": true
+      },
+      "visualInspection": "已逐张查看原始 PNG，未裁切、标注或重绘。"
+    },
+    {
+      "file": "baseline-1440-baseline-unreviewed-replacement.png",
+      "source": "baseline/slicer-binding-dependencie-8a4f7-once-and-restores-with-undo-chromium-1440/baseline-unreviewed-replacement.png",
+      "sha256": "8c491f219b1fcb283521ddbd1d0cdb302c12da48a40b3e8289857b116d0563f4",
+      "pixelSize": {
+        "width": 1440,
+        "height": 900
+      },
+      "measurement": {
+        "box": {
+          "x": 1207,
+          "y": 411.625,
+          "width": 215,
+          "height": 30,
+          "top": 411.625,
+          "right": 1422,
+          "bottom": 441.625,
+          "left": 1207
+        },
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "text": "选择或拖入字段day_iddate_yeardate_quarterdate_monthmonth_labelweek_numberidnameregionsegmentdepartment_ididnameidentry_datedepartment_idsales_order_identry_typeamount_centssettledkeyvalueidscenariotarget_tabletarget_iddescriptionidsnapshot_dateproduct_iddepartment_idon_handreorder_pointidprocurement_order_idproduct_idquantityunit_cost_centstotal_centsidorder_datedepartment_idsupplierstatustotal_centsorder_dateplanned_quantitycompleted_quantitydefect_quantityidproduction_order_idlot_datequantitydefect_quantityidorder_datedepartment_idproduct_idplanned_quantitycompleted_quantitydefect_quantitystatusidskunamecategoryunit_price_centsunit_cost_centsorder_dateorder_counttotal_centsidorder_idproduct_idquantityunit_price_centsdiscount_centsnet_centsidorder_datecustomer_iddepartment_idstatustotal_cents替换",
+        "focused": false,
+        "rootOverflow": 0,
+        "paneOverflow": 0,
+        "visible": true
+      },
+      "visualInspection": "已逐张查看原始 PNG，未裁切、标注或重绘。"
+    },
+    {
+      "file": "baseline-375-baseline-unreviewed-removal.png",
+      "source": "baseline/slicer-binding-dependencie-8a4f7-once-and-restores-with-undo-chromium-375/baseline-unreviewed-removal.png",
+      "sha256": "b6b596d57c5d60bdc3b4ae929991d6755cedf936eb3c6df8a58fe327ccb33f22",
+      "pixelSize": {
+        "width": 375,
+        "height": 812
+      },
+      "measurement": {
+        "box": {
+          "x": 111.5,
+          "y": 470.109375,
+          "width": 228,
+          "height": 44,
+          "top": 470.109375,
+          "right": 339.5,
+          "bottom": 514.109375,
+          "left": 111.5
+        },
+        "viewport": {
+          "width": 375,
+          "height": 812
+        },
+        "text": "选择或拖入字段day_iddate_yeardate_quarterdate_monthmonth_labelweek_numberidnameregionsegmentdepartment_ididnameidentry_datedepartment_idsales_order_identry_typeamount_centssettledkeyvalueidscenariotarget_tabletarget_iddescriptionidsnapshot_dateproduct_iddepartment_idon_handreorder_pointidprocurement_order_idproduct_idquantityunit_cost_centstotal_centsidorder_datedepartment_idsupplierstatustotal_centsorder_dateplanned_quantitycompleted_quantitydefect_quantityidproduction_order_idlot_datequantitydefect_quantityidorder_datedepartment_idproduct_idplanned_quantitycompleted_quantitydefect_quantitystatusidskunamecategoryunit_price_centsunit_cost_centsorder_dateorder_counttotal_centsidorder_idproduct_idquantityunit_price_centsdiscount_centsnet_centsidorder_datecustomer_iddepartment_idstatustotal_cents添加",
+        "focused": false,
+        "rootOverflow": 0,
+        "paneOverflow": 0,
+        "visible": true
+      },
+      "visualInspection": "已逐张查看原始 PNG，未裁切、标注或重绘。"
+    },
+    {
+      "file": "baseline-375-baseline-unreviewed-replacement.png",
+      "source": "baseline/slicer-binding-dependencie-8a4f7-once-and-restores-with-undo-chromium-375/baseline-unreviewed-replacement.png",
+      "sha256": "0d5fa32097c955784a04f7f9d32e72429b525436469cabace968eef85af2d339",
+      "pixelSize": {
+        "width": 375,
+        "height": 812
+      },
+      "measurement": {
+        "box": {
+          "x": 94,
+          "y": 499.109375,
+          "width": 263,
+          "height": 44,
+          "top": 499.109375,
+          "right": 357,
+          "bottom": 543.109375,
+          "left": 94
+        },
+        "viewport": {
+          "width": 375,
+          "height": 812
+        },
+        "text": "选择或拖入字段day_iddate_yeardate_quarterdate_monthmonth_labelweek_numberidnameregionsegmentdepartment_ididnameidentry_datedepartment_idsales_order_identry_typeamount_centssettledkeyvalueidscenariotarget_tabletarget_iddescriptionidsnapshot_dateproduct_iddepartment_idon_handreorder_pointidprocurement_order_idproduct_idquantityunit_cost_centstotal_centsidorder_datedepartment_idsupplierstatustotal_centsorder_dateplanned_quantitycompleted_quantitydefect_quantityidproduction_order_idlot_datequantitydefect_quantityidorder_datedepartment_idproduct_idplanned_quantitycompleted_quantitydefect_quantitystatusidskunamecategoryunit_price_centsunit_cost_centsorder_dateorder_counttotal_centsidorder_idproduct_idquantityunit_price_centsdiscount_centsnet_centsidorder_datecustomer_iddepartment_idstatustotal_cents替换",
+        "focused": false,
+        "rootOverflow": 0,
+        "paneOverflow": 0,
+        "visible": true
+      },
+      "visualInspection": "已逐张查看原始 PNG，未裁切、标注或重绘。"
+    },
+    {
+      "file": "candidate-1366-field-removal-review.png",
+      "source": "candidate/slicer-binding-dependencie-eb300-once-and-restores-with-undo-chromium-1366/field-removal-review.png",
+      "sha256": "3d1133c856e0279880c101987f93ae70268d1722738d459a93c6633dba9674ee",
+      "pixelSize": {
+        "width": 1366,
+        "height": 900
+      },
+      "measurement": {
+        "box": {
+          "x": 453,
+          "y": 255.75,
+          "width": 460,
+          "height": 388.5,
+          "top": 255.75,
+          "right": 913,
+          "bottom": 644.25,
+          "left": 453
+        },
+        "viewport": {
+          "width": 1366,
+          "height": 900
+        },
+        "text": "更改参数来源字段这些本页按钮使用此切片器传递跨看板参数。更换字段可能改变参数含义，移除字段或改变类型可能使按钮不可用。字段变更原字段：销售订单 · customer_id新字段：未绑定字段受影响的本页按钮（1）打开客户详情（授权参数）确认后请重新检查按钮的目标和参数。仅修改当前草稿，不执行按钮、不更改目标看板或已发布版本，可一步撤销。取消仍然更改字段",
+        "focused": false,
+        "rootOverflow": 0,
+        "paneOverflow": 0,
+        "visible": true
+      },
+      "visualInspection": "已逐张查看原始 PNG，未裁切、标注或重绘。"
+    },
+    {
+      "file": "candidate-1366-same-type-field-review.png",
+      "source": "candidate/slicer-binding-dependencie-eb300-once-and-restores-with-undo-chromium-1366/same-type-field-review.png",
+      "sha256": "459b622a633c94ed9eca98698c8c4984f96127f567c8e193dfb4ee42ac7a9642",
+      "pixelSize": {
+        "width": 1366,
+        "height": 900
+      },
+      "measurement": {
+        "box": {
+          "x": 453,
+          "y": 255.75,
+          "width": 460,
+          "height": 388.5,
+          "top": 255.75,
+          "right": 913,
+          "bottom": 644.25,
+          "left": 453
+        },
+        "viewport": {
+          "width": 1366,
+          "height": 900
+        },
+        "text": "更改参数来源字段这些本页按钮使用此切片器传递跨看板参数。更换字段可能改变参数含义，移除字段或改变类型可能使按钮不可用。字段变更原字段：销售订单 · customer_id新字段：销售订单 · department_id受影响的本页按钮（1）打开客户详情（授权参数）确认后请重新检查按钮的目标和参数。仅修改当前草稿，不执行按钮、不更改目标看板或已发布版本，可一步撤销。取消仍然更改字段",
+        "focused": false,
+        "rootOverflow": 0,
+        "paneOverflow": 0,
+        "visible": true
+      },
+      "visualInspection": "已逐张查看原始 PNG，未裁切、标注或重绘。"
+    },
+    {
+      "file": "candidate-1440-field-removal-review.png",
+      "source": "candidate/slicer-binding-dependencie-eb300-once-and-restores-with-undo-chromium-1440/field-removal-review.png",
+      "sha256": "15a80756528bb6325f317caa2f002d5d3161a4fec2d0bb3f5697d7a8f3aa0984",
+      "pixelSize": {
+        "width": 1440,
+        "height": 900
+      },
+      "measurement": {
+        "box": {
+          "x": 490,
+          "y": 255.75,
+          "width": 460,
+          "height": 388.5,
+          "top": 255.75,
+          "right": 950,
+          "bottom": 644.25,
+          "left": 490
+        },
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "text": "更改参数来源字段这些本页按钮使用此切片器传递跨看板参数。更换字段可能改变参数含义，移除字段或改变类型可能使按钮不可用。字段变更原字段：销售订单 · customer_id新字段：未绑定字段受影响的本页按钮（1）打开客户详情（授权参数）确认后请重新检查按钮的目标和参数。仅修改当前草稿，不执行按钮、不更改目标看板或已发布版本，可一步撤销。取消仍然更改字段",
+        "focused": false,
+        "rootOverflow": 0,
+        "paneOverflow": 0,
+        "visible": true
+      },
+      "visualInspection": "已逐张查看原始 PNG，未裁切、标注或重绘。"
+    },
+    {
+      "file": "candidate-1440-same-type-field-review.png",
+      "source": "candidate/slicer-binding-dependencie-eb300-once-and-restores-with-undo-chromium-1440/same-type-field-review.png",
+      "sha256": "36d4a6ca513551431b1fd2b60e95ef166061201b081c770cb0a2501d876b108b",
+      "pixelSize": {
+        "width": 1440,
+        "height": 900
+      },
+      "measurement": {
+        "box": {
+          "x": 490,
+          "y": 255.75,
+          "width": 460,
+          "height": 388.5,
+          "top": 255.75,
+          "right": 950,
+          "bottom": 644.25,
+          "left": 490
+        },
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "text": "更改参数来源字段这些本页按钮使用此切片器传递跨看板参数。更换字段可能改变参数含义，移除字段或改变类型可能使按钮不可用。字段变更原字段：销售订单 · customer_id新字段：销售订单 · department_id受影响的本页按钮（1）打开客户详情（授权参数）确认后请重新检查按钮的目标和参数。仅修改当前草稿，不执行按钮、不更改目标看板或已发布版本，可一步撤销。取消仍然更改字段",
+        "focused": false,
+        "rootOverflow": 0,
+        "paneOverflow": 0,
+        "visible": true
+      },
+      "visualInspection": "已逐张查看原始 PNG，未裁切、标注或重绘。"
+    },
+    {
+      "file": "candidate-1440-text-field-review.png",
+      "source": "candidate/slicer-binding-dependencie-eb300-once-and-restores-with-undo-chromium-1440/text-field-review.png",
+      "sha256": "f5a705bd0abad0f05237e52e938f1765f4540b2ab689ecf88fd2e83f8587a390",
+      "pixelSize": {
+        "width": 1440,
+        "height": 900
+      },
+      "measurement": {
+        "box": {
+          "x": 490,
+          "y": 255.75,
+          "width": 460,
+          "height": 388.5,
+          "top": 255.75,
+          "right": 950,
+          "bottom": 644.25,
+          "left": 490
+        },
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "text": "更改参数来源字段这些本页按钮使用此切片器传递跨看板参数。更换字段可能改变参数含义，移除字段或改变类型可能使按钮不可用。字段变更原字段：销售订单 · customer_id新字段：客户 · name受影响的本页按钮（1）打开客户详情（授权参数）确认后请重新检查按钮的目标和参数。仅修改当前草稿，不执行按钮、不更改目标看板或已发布版本，可一步撤销。取消仍然更改字段",
+        "focused": false,
+        "rootOverflow": 0,
+        "paneOverflow": 0,
+        "visible": true
+      },
+      "visualInspection": "已逐张查看原始 PNG，未裁切、标注或重绘。"
+    },
+    {
+      "file": "candidate-375-field-removal-review.png",
+      "source": "candidate/slicer-binding-dependencie-eb300-once-and-restores-with-undo-chromium-375/field-removal-review.png",
+      "sha256": "d10dfac640560511dbb572d77e9b17a867806921155d6d4493d96ec3f65199b8",
+      "pixelSize": {
+        "width": 375,
+        "height": 812
+      },
+      "measurement": {
+        "box": {
+          "x": 24,
+          "y": 192.90625,
+          "width": 327,
+          "height": 426.1875,
+          "top": 192.90625,
+          "right": 351,
+          "bottom": 619.09375,
+          "left": 24
+        },
+        "viewport": {
+          "width": 375,
+          "height": 812
+        },
+        "text": "更改参数来源字段这些本页按钮使用此切片器传递跨看板参数。更换字段可能改变参数含义，移除字段或改变类型可能使按钮不可用。字段变更原字段：销售订单 · customer_id新字段：未绑定字段受影响的本页按钮（1）打开客户详情（授权参数）确认后请重新检查按钮的目标和参数。仅修改当前草稿，不执行按钮、不更改目标看板或已发布版本，可一步撤销。取消仍然更改字段",
+        "focused": false,
+        "rootOverflow": 0,
+        "paneOverflow": 0,
+        "visible": true
+      },
+      "visualInspection": "已逐张查看原始 PNG，未裁切、标注或重绘。"
+    },
+    {
+      "file": "candidate-375-same-type-field-review.png",
+      "source": "candidate/slicer-binding-dependencie-eb300-once-and-restores-with-undo-chromium-375/same-type-field-review.png",
+      "sha256": "3b02c7c83522f70dd579c9a075d0281fac4eb8ea51bc3b5f1bdd45fb5a5b6be8",
+      "pixelSize": {
+        "width": 375,
+        "height": 812
+      },
+      "measurement": {
+        "box": {
+          "x": 24,
+          "y": 192.90625,
+          "width": 327,
+          "height": 426.1875,
+          "top": 192.90625,
+          "right": 351,
+          "bottom": 619.09375,
+          "left": 24
+        },
+        "viewport": {
+          "width": 375,
+          "height": 812
+        },
+        "text": "更改参数来源字段这些本页按钮使用此切片器传递跨看板参数。更换字段可能改变参数含义，移除字段或改变类型可能使按钮不可用。字段变更原字段：销售订单 · customer_id新字段：销售订单 · department_id受影响的本页按钮（1）打开客户详情（授权参数）确认后请重新检查按钮的目标和参数。仅修改当前草稿，不执行按钮、不更改目标看板或已发布版本，可一步撤销。取消仍然更改字段",
+        "focused": false,
+        "rootOverflow": 0,
+        "paneOverflow": 0,
+        "visible": true
+      },
+      "visualInspection": "已逐张查看原始 PNG，未裁切、标注或重绘。"
+    },
+    {
+      "file": "candidate-375-text-field-review.png",
+      "source": "candidate/slicer-binding-dependencie-eb300-once-and-restores-with-undo-chromium-375/text-field-review.png",
+      "sha256": "5c16d16d97e67b1a8b663e88a440d3097c43fddc647f35780852b603bed298d8",
+      "pixelSize": {
+        "width": 375,
+        "height": 812
+      },
+      "measurement": {
+        "box": {
+          "x": 24,
+          "y": 192.90625,
+          "width": 327,
+          "height": 426.1875,
+          "top": 192.90625,
+          "right": 351,
+          "bottom": 619.09375,
+          "left": 24
+        },
+        "viewport": {
+          "width": 375,
+          "height": 812
+        },
+        "text": "更改参数来源字段这些本页按钮使用此切片器传递跨看板参数。更换字段可能改变参数含义，移除字段或改变类型可能使按钮不可用。字段变更原字段：销售订单 · customer_id新字段：客户 · name受影响的本页按钮（1）打开客户详情（授权参数）确认后请重新检查按钮的目标和参数。仅修改当前草稿，不执行按钮、不更改目标看板或已发布版本，可一步撤销。取消仍然更改字段",
+        "focused": false,
+        "rootOverflow": 0,
+        "paneOverflow": 0,
+        "visible": true
+      },
+      "visualInspection": "已逐张查看原始 PNG，未裁切、标注或重绘。"
+    }
+  ]
+}

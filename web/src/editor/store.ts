@@ -1,4 +1,5 @@
 // 编辑器的状态：当前报表（模型 + 页面）、选中项、撤销/重做。
+import { affectedSlicerBindings } from "./slicer-binding.ts";
 import { create } from "zustand";
 import { produce } from "immer";
 import type {
@@ -41,6 +42,7 @@ export interface Snapshot {
 export type EditorView = "report" | "data" | "model";
 
 interface EditorState extends Snapshot {
+  pendingSlicerBinding: SlicerBindingReview | null;
   publicationMenu?: import("../../../shared/publications.ts").PublicationMenuOptions;
   loaded: boolean;
   reportId: string;
@@ -82,6 +84,7 @@ interface EditorState extends Snapshot {
 const HISTORY = 80;
 
 export const useEditor = create<EditorState>((set, get) => ({
+  pendingSlicerBinding: null,
   loaded: false,
   reportId: "",
   name: "",
@@ -112,6 +115,7 @@ export const useEditor = create<EditorState>((set, get) => ({
 
   load(r) {
     set({
+      pendingSlicerBinding: null,
       publicationMenu: r.publicationMenu,
       loaded: true,
       reportId: r.id,
@@ -465,17 +469,58 @@ export function addVisual(
   return visual.id;
 }
 
-export function updateVisual(
-  id: string,
-  recipe: (v: Visual) => void,
-  coalesce?: string,
-): void {
+export interface SlicerBindingReview {
+  reportId: string; page: Page; source: Visual; proposed: Visual; model: ModelDoc;
+  selectedIds: string[]; selectedId: string | null; affected: {id: string; label: string}[];
+}
+export function slicerBindingIsCurrent(review: SlicerBindingReview, s = useEditor.getState()): boolean {
+  return s.pendingSlicerBinding === review && s.view === "report" && s.reportId === review.reportId &&
+    s.pageId === review.page.id && currentPage(s) === review.page && s.model === review.model &&
+    s.selectedId === review.selectedId && s.selectedIds.length === review.selectedIds.length &&
+    s.selectedIds.every((id, index) => id === review.selectedIds[index]);
+}
+export function finishSlicerBinding(review: SlicerBindingReview, apply: boolean): boolean {
+  const s = useEditor.getState(), current = slicerBindingIsCurrent(review, s);
+  if (s.pendingSlicerBinding === review) s.set({pendingSlicerBinding: null});
+  if (!apply || !current) return false;
+  s.change(d => {
+    const page = d.doc.pages.find(p => p.id === review.page.id)!;
+    page.visuals[page.visuals.findIndex(v => v.id === review.source.id)] = review.proposed;
+  });
+  return true;
+}
+export function updateVisual(id: string, recipe: (v: Visual) => void, coalesce?: string): void {
   const s = useEditor.getState();
+  const current = currentPage(s);
+  const local = current?.visuals.find(v => v.id === id);
+  const page = s.view === "report" && local?.type === "slicer" ? current : s.doc.pages.find(p => p.visuals.some(v => v.id === id));
+  const source = page?.visuals.find(v => v.id === id);
+  if (!source || !page) return;
+  if (s.view === "report" && page.id === s.pageId && source.type === "slicer") {
+    const proposed = produce(source, v => {
+      const position = v.positionLocked === true || groupOf(page.visuals, v.id) ? {x:v.x, y:v.y, w:v.w, h:v.h} : null;
+      recipe(v);
+      if (position) Object.assign(v, position);
+    });
+    const affected = affectedSlicerBindings(source, proposed, s.model, page, s.reportId);
+    if (affected.length) {
+      // Never mutate the draft or undo history until the visible review is accepted.
+      if (!s.pendingSlicerBinding) s.set({pendingSlicerBinding: {
+        reportId:s.reportId, page, source, proposed, model:s.model,
+        selectedId:s.selectedId, selectedIds:[...s.selectedIds], affected,
+      }});
+      return;
+    }
+    s.change(d => {
+      const target = d.doc.pages.find(p => p.id === page.id)!;
+      target.visuals[target.visuals.findIndex(v => v.id === id)] = proposed;
+    }, coalesce);
+    return;
+  }
   s.change((d) => {
     for (const p of d.doc.pages) {
       const v = p.visuals.find((x) => x.id === id);
       if (v) {
-        // 不要把 recipe 的返回值交给 immer：既改了草稿又返回值会被它当成错误
         const position = v.positionLocked === true || groupOf(p.visuals,v.id) ? { x:v.x, y:v.y, w:v.w, h:v.h } : null;
         recipe(v);
         if (position) Object.assign(v, position);

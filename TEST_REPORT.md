@@ -7,6 +7,15 @@
 - 两版深色已实际切换；窄屏 Chromium 393 CSS px 检查，页面根无横向溢出，菜单可操作。未声称手机真机、所有交互浏览器自动化、多人生产负载或本机 LLM 测试。
 - 截图是与测试数据库链接的实际页面。浏览器修复回归：SQLite 过载红错改为队列后全部就绪，B 读者条件触发取数后销售额与内置切片器相同。
 
+## 2026-11-18 · 更换切片器字段前提示跨看板参数影响
+
+- [同一候选 541589e 实际 Chromium 专项](https://github.com/WangZiDan/customcharts-next-generation/actions/runs/44380541457/job/135071222710)通过 9 项（新增 3 项、相邻删除流程 6 项），真实旧版基线 af8753d 3 项复现原无提醒写入；1440×900、1366×900、375×812（该行是新切片器用例，旧删除用例仍按各自尺寸）。[原图、测量与来源](docs/screenshots/2026-11-18/next/slicer-binding-dependencies/README.md)。
+- 真实 Chromium 验证 Escape 焦点返回和 0 写入、确认和单步撤销分别仅 1 写入；CustomerId → DepartmentId（同类型）与换到客户名称均提示原／新字段。撤销后重开保持原绑定；不执行按钮或发布。真实 Fastify/SQLite 参数校验验证同一切片器出现空字段、非原始粒度或接收端不匹配的数值→文本时拒绝；保留后端权限、访问策略与已发布快照。合成数据，无真实客户数据。
+- [同一候选的 lint、服务端与 Web 类型检查、生产构建及真实 HTTP/SQLite](https://github.com/WangZiDan/customcharts-next-generation/actions/runs/44380541557/job/135071223916)426/426 通过，0 失败，0 跳过。
+- [首次完整浏览器回归](https://github.com/WangZiDan/customcharts-next-generation/actions/runs/44380541367/job/135071222982)：178 通过、4 预定跳过；375px 状态卡在清理阶段有两条 404 控制台错误（1 失败）。[状态卡诊断](https://github.com/WangZiDan/customcharts-next-generation/actions/runs/44388479657/job/135099393753)零重试 10/10，未复现。只增诊断日志与独立工作流、未修改应用或原断言的[同运行时代码完整复验](https://github.com/WangZiDan/customcharts-next-generation/actions/runs/44388479425/job/135099394277)179 通过、4 预定跳过，目录 4 项与像素基线 2 项通过。未确认原故障根因；诊断文件不纳入本提交。
+- 执行记录：本项由 Dot 和其原生协作完成，隔离的真实 Chromium 由 GitHub Actions 运行。未另启 Codex/Work 会话或购买额外 Credits。
+- 高危依赖审计沿用原范围；历史扫描原样失败。[另行的私有脱敏分类复核](https://github.com/WangZiDan/customcharts-next-generation/actions/runs/44380541457/job/135071221964)仅报告两个已知的生成物摘要、零未分类条目，保留原退出状态。无门禁放宽、dev 推送或生产部署。
+
 ## 2026-11-18 · 删除组件前检查会失效的同页按钮
 
 - [准确候选 af8753d 的真实 Chromium 专项](https://github.com/WangZiDan/customcharts-next-generation/actions/runs/44372371141/job/135042317820)：候选 12 项通过（新增两种依赖 × 1440/1366/375，另含前一任务 6 项），旧版 27b07d2 的 6 项均通过旧行为复现。1440 检查右键菜单、1366 工具栏、375 键盘；同时实际按 Backspace、Escape。先前两次执行先后因不同页面同名图层和重载时误关桌面默认展开图层失效；只修测试的当前页定位和挂载等待，没有去掉断言或改动产品行为。[未经修改的原图、测量和来源](docs/screenshots/2026-11-18/next/delete-button-dependencies/README.md)。
@@ -546,3 +555,4 @@ UI5-08 新视觉整合精确36b13caca原生复验通过：真实Chromium/Fastify
 - `npm run ci` 通过 ESLint、服务端与前端类型检查、生产构建、391 项测试、真实 SQLite 服务就绪和静态资源检查。另跑 `npm test` 通过 391 项，专用外库测试按配置跳过 33 项。Storybook 类型与构建、静态服务测试和 4 项目录浏览器用例通过。Python 浏览器回归通过 7 项检查。
 - 全量 `npm run test:ui` 按仓库默认的单个工作进程运行，82 项通过。既有的仅桌面创作冒烟用例在其余两个尺寸跳过。此前另一次双进程运行的 6 项饼图专项全部通过，手机状态卡权限用例因两个控制台 HTTP 404 失败。该用例在默认全量复跑中通过。
 - 完整依赖审计返回 1，原锁文件中的 picomatch 依赖链仍报告 13 项高危。官方视觉门禁在两项用例启动时均找不到 Playwright 1255 的 Chromium。此主机是 Debian 13，交互实拍使用 Chromium 156.0.8078.79，官方像素对比须在 Ubuntu 24.04 和 Chromium 159.0.8154.6 上运行。这两项门禁仍待通过。
+

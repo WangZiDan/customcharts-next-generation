@@ -179,7 +179,8 @@
 - [x] P1：更换图表类型前列出会丢失的字段、相关排序与前／后 N 项；无损转换不打断操作。真实 Chromium 三个尺寸验证了取消不写入、确认后保存、撤销／重做与刷新重开，发布和权限记录不变。[原图与 SQLite 对账](docs/screenshots/2026-11-18/next/chart-conversion-guard/README.md)
 - [x] P1：图表类型转换提示当前可见的同页按钮依赖，覆盖跨看板参数切片器和 Excel 明细表；不改写按钮原动作。真实 Chromium 在 1440、1366 和 375 px 核对取消、确认和撤销，以及发布和权限不变。[截图与验收](docs/screenshots/2026-11-18/next/chart-button-dependencies/README.md)。此项未晋升 dev。
 - [x] P1：删除组件前检查仍在本页的可见按钮。工具栏、右键菜单、Delete／Backspace 共用检查；已实测保存、撤销、重做及重开，读者写入仍被拒绝，发布版本与权限保持。[三尺寸截图与验收](docs/screenshots/2026-11-18/next/delete-button-dependencies/README.md)。不代表晋升 dev。
-- [ ] P1：复核更改图表数据绑定（类型不变）时是否会导致同页按钮的参数字段失效，优先验证并避免重复已有校验。
+- [x] P1：只有当前页可见、有跨看板参数按钮依赖的来源切片器，在移除、换绑字段时先提示语义影响。取消零写入，单次撤销恢复，真实 Fastify/SQLite 与三个 Chromium 视口通过；发布、权限和按钮配置不改。[原图与验收](docs/screenshots/2026-11-18/next/slicer-binding-dependencies/README.md)。此项不代表进入 dev。
+- [ ] P1：复制页面或选择时，如果按钮与本地来源切片器或 Excel 明细表一起复制，修复其新副本引用；保留合规的同页按钮单独复制。
 - [ ] P2：低代码设计、模板和权限内 AI 分析。
 - [x] P2 在现有页面与图层中定位画布外的组件，含跨页组合、独立滚动轴和窄屏浮层。[本地 Chromium 实拍](docs/screenshots/2026-11-18/next/outline-reveal/README.md)
 - 保留完整高危审计；独立开发照常推进，dev 合入仍需全部安全与质量门禁通过。
