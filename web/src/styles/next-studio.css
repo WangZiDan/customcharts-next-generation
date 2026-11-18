@@ -105,7 +105,11 @@ html[data-workspace-theme=dark] .next-studio .topbar .btn-primary { color:#201d2
 @media(max-width:900px) { .studio-report { position:relative; }.studio-outline { position:absolute; left:0; top:44px; bottom:39px; width:230px; z-index:12; box-shadow:8px 0 25px #241b3420; }.studio-workflow { padding:8px 12px; min-height:65px; }.studio-wordmark { font-size:10px; }.studio-stages small { display:none; }.studio-stages button { gap:6px; padding:7px; }.studio-inspector { width:250px; }.next-studio .topbar-ds { display:none; } }
 @media(max-width:620px) {
   .studio-workflow-intro { display:none; }.studio-stages { width:100%; gap:4px; }.studio-stages button { flex:1; justify-content:center; padding:6px 3px; }.studio-stages b { width:23px; height:23px; font-size:11px; }.studio-stages strong { font-size:11px; }
-  .next-studio .studio-report { position:relative; }.studio-inspector { position:absolute; z-index:12; right:0; top:44px; bottom:39px; width:min(300px,88vw); box-shadow:-8px 0 25px #241b3420; }
+  .next-studio .studio-report { position:relative; --studio-inspector-width:min(300px,88vw); }.studio-inspector { position:absolute; z-index:12; right:0; top:44px; bottom:39px; width:var(--studio-inspector-width); box-shadow:-8px 0 25px #241b3420; }
+  /* Let the report's right edge scroll past the floating inspector at manual zoom. */
+  .report-main[data-inspector-gutter="true"] .canvas-sizer::after {
+    content:""; position:absolute; left:100%; top:0; width:var(--studio-inspector-width); height:1px; pointer-events:none;
+  }
   .next-studio .ribbon { padding:4px; }.next-studio .ribbon .ribbon-sep { display:none; }.next-studio .topbar-name { width:135px; font-size:14px; }.next-studio .studio-report .ribbon { flex-wrap:nowrap; overflow:auto; }
   .next-studio .editor-footer { position:relative; z-index:13; }.next-studio .model-navigator { width:180px; }
 }

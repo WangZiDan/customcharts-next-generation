@@ -584,15 +584,17 @@ function ArrangeMenu({ close }: { close: () => void }) {
   );
 }
 
-function revealInViewport(viewport: HTMLElement, target: HTMLElement) {
+function revealInViewport(viewport: HTMLElement, target: HTMLElement, rightEdge = Infinity) {
   const view = viewport.getBoundingClientRect();
   const rect = target.getBoundingClientRect();
   const offset = (start: number, size: number, available: number) =>
     start >= -0.5 && start + size <= available + 0.5
       ? 0
       : start - Math.max(0, (available - size) / 2);
+  const left = view.left + viewport.clientLeft;
+  const width = Math.max(0, Math.min(viewport.clientWidth, rightEdge - left));
   viewport.scrollBy({
-    left: offset(rect.left - view.left - viewport.clientLeft, rect.width, viewport.clientWidth),
+    left: offset(rect.left - left, rect.width, width),
     top: offset(rect.top - view.top - viewport.clientTop, rect.height, viewport.clientHeight),
     behavior: "instant",
   });
@@ -643,29 +645,44 @@ function ReportView() {
       toggle.focus({ preventScroll: true });
       revealInViewport(toggle.parentElement, toggle);
     }
+    if (useEditor.getState().pageId === pageId) revealSelectedFrame(visualId);
+  }
+
+  function revealSelectedFrame(visualId: string) {
     const main = reportMain.current;
     const viewport = main?.querySelector<HTMLElement>(".canvas-wrap");
     const frame = viewport?.querySelector<HTMLElement>(`.canvas-page > [data-visual="${CSS.escape(visualId)}"].selected`);
-    if (!viewport || !frame || useEditor.getState().pageId !== pageId) return;
-    revealInViewport(viewport, frame);
+    if (!viewport || !frame) return;
+    // On phones the inspector covers the right side of the canvas while fields are being bound.
+    const panel = inspector.current;
+    const rightEdge = panel && !panel.hidden ? panel.getBoundingClientRect().left : undefined;
+    revealInViewport(viewport, frame, rightEdge);
     // An open filters pane can also clip the canvas inside the narrow work area.
     const area = main?.parentElement;
     if (area && area.scrollWidth > area.clientWidth) revealInViewport(area, frame);
   }
 
   function insertComponent(type: VisualType, template?: StyleTemplate, at?: { x: number; y: number }) {
-    const inserted = addLibraryComponent(type, at, template);
+    const narrow = window.innerWidth <= 900;
+    const focusInspector = narrow && !at && libraryDock.current?.contains(document.activeElement);
+    const insert = () => {
+      const id = addLibraryComponent(type, at, template);
+      if (id && (narrow || dock !== null)) setDockMode("build");
+      return id;
+    };
+    // A library activation needs the new frame and the final dock geometry in this event.
+    const inserted = at ? insert() : flushSync(insert);
     if (!inserted) return;
     updateComponentPreference(user?.id, "insert", type);
-    const narrow = window.innerWidth <= 900;
-    if (!narrow && dock === null) return;
-    // Only transfer focus if this activation is about to hide its owner.
-    if (narrow && !at && libraryDock.current?.contains(document.activeElement)) {
-      flushSync(() => setDockMode("build"));
+    if (at) return;
+    if (focusInspector) {
       const target = inspector.current?.querySelector<HTMLSelectElement>(".well-field-select:not(:disabled)")
         ?? inspector.current?.querySelector<HTMLSelectElement>(".component-type-select select");
-      target?.focus();
-    } else setDockMode("build");
+      target?.focus({ preventScroll: true });
+      const pane = target?.closest<HTMLElement>(".pane-scroll");
+      if (pane && target) revealInViewport(pane, target);
+    }
+    revealSelectedFrame(inserted);
   }
   function toggleLibrary(event: React.MouseEvent<HTMLButtonElement>) {
     if (window.innerWidth > 900) {
@@ -864,7 +881,7 @@ function ReportView() {
         <div className="studio-library-body" hidden={leftTab !== "library"}><ComponentLibrary key={user?.id ?? "anonymous"} userId={user?.id} onInsert={insertComponent}/></div>
         <div className="studio-library-body" hidden={leftTab !== "outline"}><StudioOutline onReveal={revealLayer} /></div>
       </aside>
-      <div className="report-main" ref={reportMain}>
+      <div className="report-main" ref={reportMain} data-inspector-gutter={dock !== null && zoom !== "fit"}>
         <div className="ribbon">
           <button ref={libraryToggle} type="button" className="studio-compact-toggle" aria-expanded={outline} aria-controls="studio-library-dock" onClick={toggleLibrary}>组件与图层</button>
           <span className="ribbon-sep" />

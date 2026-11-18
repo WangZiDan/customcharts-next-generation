@@ -1,0 +1,50 @@
+[
+  {
+    "viewport": [1440, 900],
+    "baseline": {
+      "insertedCaptureUtc": "2026-11-18T08:57:04+00:00",
+      "before": {"scroll": [1840, 1040], "area": 0, "window": [0, 0]},
+      "after": {"scroll": [1840, 1040], "area": 0, "window": [0, 0]},
+      "withInspector": {"x": -344, "y": -894, "w": 220, "h": 120, "left": 224, "top": 122, "usableWidth": 720, "fullWidth": 720, "fullHeight": 737, "visible": false, "hit": false}
+    },
+    "candidate": {
+      "insertedCaptureUtc": "2026-11-18T09:17:00+00:00",
+      "before": {"scroll": [1840, 1040], "area": 0, "window": [0, 0]},
+      "after": {"scroll": [1022, 0], "area": 0, "window": [0, 0]},
+      "withInspector": {"x": 474, "y": 146, "w": 220, "h": 120, "left": 224, "top": 122, "usableWidth": 720, "fullWidth": 720, "fullHeight": 737, "visible": true, "hit": true}
+    }
+  },
+  {
+    "viewport": [1366, 768],
+    "baseline": {
+      "insertedCaptureUtc": "2026-11-18T08:57:11+00:00",
+      "before": {"scroll": [1840, 1040], "area": 0, "window": [0, 0]},
+      "after": {"scroll": [1840, 1040], "area": 0, "window": [0, 0]},
+      "withInspector": {"x": -344, "y": -864, "w": 220, "h": 120, "left": 224, "top": 152, "usableWidth": 646, "fullWidth": 646, "fullHeight": 575, "visible": false, "hit": false}
+    },
+    "candidate": {
+      "insertedCaptureUtc": "2026-11-18T09:17:41+00:00",
+      "before": {"scroll": [1840, 1040], "area": 0, "window": [0, 0]},
+      "after": {"scroll": [1059, 0], "area": 0, "window": [0, 0]},
+      "withInspector": {"x": 437, "y": 176, "w": 220, "h": 120, "left": 224, "top": 152, "usableWidth": 646, "fullWidth": 646, "fullHeight": 575, "visible": true, "hit": true}
+    }
+  },
+  {
+    "viewport": [375, 812],
+    "baseline": {
+      "insertedCaptureUtc": "2026-11-18T08:57:17+00:00",
+      "before": {"scroll": [1840, 1040], "area": 0, "window": [0, 0]},
+      "after": {"scroll": [1840, 1040], "area": 0, "window": [0, 0]},
+      "withInspector": {"x": -568, "y": -854, "w": 220, "h": 120, "left": 0, "top": 162, "usableWidth": 75, "fullWidth": 300, "fullHeight": 609, "visible": false, "hit": false},
+      "exposed": {"x": -568, "y": -854, "w": 220, "h": 120, "left": 0, "top": 162, "usableWidth": 300, "fullWidth": 300, "fullHeight": 609, "visible": false, "hit": false}
+    },
+    "candidate": {
+      "insertedCaptureUtc": "2026-11-18T09:18:22+00:00",
+      "before": {"scroll": [1840, 1040], "area": 0, "window": [0, 0]},
+      "after": {"scroll": [1272, 0], "area": 0, "window": [0, 0]},
+      "withInspector": {"x": 0, "y": 186, "w": 220, "h": 120, "left": 0, "top": 162, "usableWidth": 75, "fullWidth": 300, "fullHeight": 609, "visible": true, "hit": true},
+      "dismissed": {"scroll": [1272, 0], "area": 0, "window": [0, 0]},
+      "exposed": {"x": 0, "y": 186, "w": 220, "h": 120, "left": 0, "top": 162, "usableWidth": 300, "fullWidth": 300, "fullHeight": 609, "visible": true, "hit": true}
+    }
+  }
+]
