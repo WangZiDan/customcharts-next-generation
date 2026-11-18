@@ -252,7 +252,9 @@ function predicate(
   };
   const p = (v: unknown) => params.add(dateValue(v));
   const vals = f.values ?? [];
-  const nonNull = vals.filter((v) => v !== null && v !== undefined && v !== "");
+  // A textual membership list contains real data values, not a scalar input placeholder.
+  const keepEmptyText = column.dataType === "string" && (f.op === "in" || f.op === "notIn");
+  const nonNull = vals.filter((v) => v !== null && v !== undefined && (v !== "" || keepEmptyText));
   const hasNull = vals.some((v) => v === null);
   const dateOnly = (v: unknown): v is string =>
     column.dataType === "datetime" &&

@@ -12,10 +12,11 @@ jobs:
     env:
       TZ: UTC
       CI: 'true'
+      CC_CARTESIAN_BASE_SHA: ff3547d689d9e7e267218faf3428096b496676aa
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
-          fetch-depth: 2
+          fetch-depth: 0
           persist-credentials: false
       - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020
         with:
@@ -33,14 +34,14 @@ jobs:
           evidence="$RUNNER_TEMP/cc-cartesian-evidence"
           mkdir -p "$evidence"
           git rev-parse HEAD > "$evidence/candidate-sha.txt"
-          git rev-parse HEAD^ > "$evidence/baseline-sha.txt"
+          git rev-parse "$CC_CARTESIAN_BASE_SHA" > "$evidence/baseline-sha.txt"
           git rev-parse HEAD^{tree} > "$evidence/candidate-tree.txt"
           find .tmp/ui-test-results -type f \( -name 'entry.png' -o -name 'columnClustered-checked.png' -o -name 'barClustered-checked.png' -o -name 'pointer.png' -o -name 'restored.png' -o -name 'empty-string.png' \) -print0 | while IFS= read -r -d '' f; do
             d="$evidence/candidate/$(dirname "${f#.tmp/ui-test-results/}")"
             mkdir -p "$d"
             cp "$f" "$d/"
           done
-          git worktree add --detach "$RUNNER_TEMP/cc-cartesian-baseline" HEAD^
+          git worktree add --detach "$RUNNER_TEMP/cc-cartesian-baseline" "$CC_CARTESIAN_BASE_SHA"
           cp scripts/ui-tests/cartesian-filter.spec.mjs "$RUNNER_TEMP/cc-cartesian-baseline/scripts/ui-tests/"
           cd "$RUNNER_TEMP/cc-cartesian-baseline"
           npm ci
