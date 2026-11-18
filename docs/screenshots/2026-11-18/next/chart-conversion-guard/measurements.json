@@ -1,0 +1,1004 @@
+{
+  "source": {
+    "officialDocumentationParent": "f1c7478bbced1bb6d0d40d62a508b867df126d7a",
+    "candidate": "9e826258b212210d2942601cc8d204295f4fc587",
+    "candidateTree": "51a0ed17ac02d6d93ba8ca1f2795d3cf12f7ba43",
+    "baseline": "7750e8dd42c067dd9a99620919dcc85a2dfd8e66",
+    "run": 44353893969,
+    "job": 134976651747,
+    "artifact": 14450631011,
+    "archiveSha256": "6ea542cc76763c2ff0e0ca652cea6026ce26469ab3b1bb6045c9bee9486157cf",
+    "originalManifestSha256": "285d09ba4f029a4a48171e3f7cf20c0c55724f3577d66816a3030a12037ee169",
+    "originalPngCount": 21,
+    "originalJsonCount": 6
+  },
+  "widths": {
+    "1440": {
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "modalGeometry": {
+        "left": 490.013916015625,
+        "right": 949.986083984375,
+        "top": 273.70672607421875,
+        "bottom": 626.3416748046875,
+        "viewport": [
+          1440,
+          900
+        ],
+        "rootOverflow": 0,
+        "bodyOverflow": 0
+      },
+      "baselineWarningCount": 0,
+      "baselineChecks": [
+        {
+          "phase": "baseline-before",
+          "type": "columnClustered",
+          "revision": 2,
+          "matchedEarlierEditorResponse": false,
+          "rowCount": 5,
+          "fieldIds": [
+            "w33",
+            "w34",
+            "w35"
+          ],
+          "canvas": [
+            726,
+            220
+          ],
+          "coloredSamples": 10104,
+          "priorDifference": null,
+          "otherDifferences": {}
+        },
+        {
+          "phase": "baseline-unguarded",
+          "type": "pie",
+          "revision": 3,
+          "matchedEarlierEditorResponse": false,
+          "rowCount": 11,
+          "fieldIds": [
+            "w33",
+            "w34"
+          ],
+          "canvas": [
+            726,
+            220
+          ],
+          "coloredSamples": 4073,
+          "priorDifference": null,
+          "otherDifferences": {
+            "columnClustered": 1.2453483768804465
+          }
+        }
+      ],
+      "candidateChecks": [
+        {
+          "phase": "before",
+          "type": "columnClustered",
+          "revision": 2,
+          "matchedEarlierEditorResponse": false,
+          "rowCount": 5,
+          "fieldIds": [
+            "w33",
+            "w34",
+            "w35"
+          ],
+          "canvas": [
+            726,
+            220
+          ],
+          "coloredSamples": 10104,
+          "priorDifference": null,
+          "otherDifferences": {}
+        },
+        {
+          "phase": "lossless",
+          "type": "barClustered",
+          "revision": 3,
+          "matchedEarlierEditorResponse": false,
+          "rowCount": 5,
+          "fieldIds": [
+            "w33",
+            "w34",
+            "w35"
+          ],
+          "canvas": [
+            726,
+            220
+          ],
+          "coloredSamples": 13222,
+          "priorDifference": null,
+          "otherDifferences": {
+            "columnClustered": 1.256390863711996
+          }
+        },
+        {
+          "phase": "undo-lossless",
+          "type": "columnClustered",
+          "revision": 4,
+          "matchedEarlierEditorResponse": true,
+          "rowCount": 5,
+          "fieldIds": [
+            "w33",
+            "w34",
+            "w35"
+          ],
+          "canvas": [
+            726,
+            220
+          ],
+          "coloredSamples": 10104,
+          "priorDifference": 0,
+          "otherDifferences": {
+            "barClustered": 1.256390863711996
+          }
+        },
+        {
+          "phase": "converted",
+          "type": "pie",
+          "revision": 5,
+          "matchedEarlierEditorResponse": false,
+          "rowCount": 11,
+          "fieldIds": [
+            "w33",
+            "w34"
+          ],
+          "canvas": [
+            726,
+            220
+          ],
+          "coloredSamples": 4073,
+          "priorDifference": null,
+          "otherDifferences": {
+            "columnClustered": 1.2453483768804465,
+            "barClustered": 1.022311299349568
+          }
+        },
+        {
+          "phase": "undo-destructive",
+          "type": "columnClustered",
+          "revision": 6,
+          "matchedEarlierEditorResponse": true,
+          "rowCount": 5,
+          "fieldIds": [
+            "w33",
+            "w34",
+            "w35"
+          ],
+          "canvas": [
+            726,
+            220
+          ],
+          "coloredSamples": 10104,
+          "priorDifference": 0,
+          "otherDifferences": {
+            "barClustered": 1.256390863711996,
+            "pie": 1.2453483768804465
+          }
+        },
+        {
+          "phase": "redo-destructive",
+          "type": "pie",
+          "revision": 7,
+          "matchedEarlierEditorResponse": true,
+          "rowCount": 11,
+          "fieldIds": [
+            "w33",
+            "w34"
+          ],
+          "canvas": [
+            726,
+            220
+          ],
+          "coloredSamples": 4073,
+          "priorDifference": 0,
+          "otherDifferences": {
+            "columnClustered": 1.2453483768804465,
+            "barClustered": 1.022311299349568
+          }
+        },
+        {
+          "phase": "reopened",
+          "type": "pie",
+          "revision": 7,
+          "matchedEarlierEditorResponse": false,
+          "rowCount": 11,
+          "fieldIds": [
+            "w33",
+            "w34"
+          ],
+          "canvas": [
+            726,
+            220
+          ],
+          "coloredSamples": 4073,
+          "priorDifference": 0,
+          "otherDifferences": {
+            "columnClustered": 1.2453483768804465,
+            "barClustered": 1.022311299349568
+          }
+        }
+      ],
+      "reportWrites": 5,
+      "cancelWrites": 0,
+      "singleDestructiveAction": true,
+      "undoRestoredOriginalBindingIds": true,
+      "publishedAndAclUnchanged": true,
+      "originalJsonSha256": {
+        "baseline/chart-conversion-guard-bas-fd167-emoves-the-completed-series-chromium-1440/baseline.json": "702b9d31050f5370392db55ee9c2ecde3a5478b61a4525753f1795fa7222c23d",
+        "candidate/chart-conversion-guard-cha-68349-erves-undo-plus-publication-chromium-1440/measurements.json": "c459240616194f6c429efbecbd2b5e60d15fb7c5aac1c6268e95d96867fd6cbf"
+      },
+      "selectedOriginalPngs": {
+        "1440-before-unguarded.png": {
+          "archivePath": "baseline/chart-conversion-guard-bas-fd167-emoves-the-completed-series-chromium-1440/unguarded-conversion.png",
+          "sha256": "850dc5253ef97fa2e2983ff28b8125ba1bc1b171a8f841bf370f94227973c79f"
+        },
+        "1440-warning.png": {
+          "archivePath": "candidate/chart-conversion-guard-cha-68349-erves-undo-plus-publication-chromium-1440/warning.png",
+          "sha256": "6d05bb6dbe299157cd2a681e280fc5e4885a1aa4fcbfb56b1c953cfad3ad9475"
+        },
+        "1440-confirmed.png": {
+          "archivePath": "candidate/chart-conversion-guard-cha-68349-erves-undo-plus-publication-chromium-1440/converted.png",
+          "sha256": "71955a7d959e8e95732d13ef9282fd2363a90cbe51ef14c1cf30723053d34166"
+        },
+        "1440-undo.png": {
+          "archivePath": "candidate/chart-conversion-guard-cha-68349-erves-undo-plus-publication-chromium-1440/undo.png",
+          "sha256": "bf06b73730e7fcb02cd1639a94a6a609ae6378968a70888cfa790982de9bb62d"
+        }
+      }
+    },
+    "1366": {
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "modalGeometry": {
+        "left": 453.1530456542969,
+        "right": 912.846923828125,
+        "top": 208.05538940429688,
+        "bottom": 560.4769287109375,
+        "viewport": [
+          1366,
+          768
+        ],
+        "rootOverflow": 0,
+        "bodyOverflow": 0
+      },
+      "baselineWarningCount": 0,
+      "baselineChecks": [
+        {
+          "phase": "baseline-before",
+          "type": "columnClustered",
+          "revision": 2,
+          "matchedEarlierEditorResponse": false,
+          "rowCount": 5,
+          "fieldIds": [
+            "w33",
+            "w34",
+            "w35"
+          ],
+          "canvas": [
+            726,
+            220
+          ],
+          "coloredSamples": 10104,
+          "priorDifference": null,
+          "otherDifferences": {}
+        },
+        {
+          "phase": "baseline-unguarded",
+          "type": "pie",
+          "revision": 3,
+          "matchedEarlierEditorResponse": false,
+          "rowCount": 11,
+          "fieldIds": [
+            "w33",
+            "w34"
+          ],
+          "canvas": [
+            726,
+            220
+          ],
+          "coloredSamples": 4073,
+          "priorDifference": null,
+          "otherDifferences": {
+            "columnClustered": 1.2453483768804465
+          }
+        }
+      ],
+      "candidateChecks": [
+        {
+          "phase": "before",
+          "type": "columnClustered",
+          "revision": 2,
+          "matchedEarlierEditorResponse": false,
+          "rowCount": 5,
+          "fieldIds": [
+            "w33",
+            "w34",
+            "w35"
+          ],
+          "canvas": [
+            726,
+            220
+          ],
+          "coloredSamples": 10104,
+          "priorDifference": null,
+          "otherDifferences": {}
+        },
+        {
+          "phase": "lossless",
+          "type": "barClustered",
+          "revision": 3,
+          "matchedEarlierEditorResponse": false,
+          "rowCount": 5,
+          "fieldIds": [
+            "w33",
+            "w34",
+            "w35"
+          ],
+          "canvas": [
+            726,
+            220
+          ],
+          "coloredSamples": 13222,
+          "priorDifference": null,
+          "otherDifferences": {
+            "columnClustered": 1.256390863711996
+          }
+        },
+        {
+          "phase": "undo-lossless",
+          "type": "columnClustered",
+          "revision": 4,
+          "matchedEarlierEditorResponse": true,
+          "rowCount": 5,
+          "fieldIds": [
+            "w33",
+            "w34",
+            "w35"
+          ],
+          "canvas": [
+            726,
+            220
+          ],
+          "coloredSamples": 10104,
+          "priorDifference": 0,
+          "otherDifferences": {
+            "barClustered": 1.256390863711996
+          }
+        },
+        {
+          "phase": "converted",
+          "type": "pie",
+          "revision": 5,
+          "matchedEarlierEditorResponse": false,
+          "rowCount": 11,
+          "fieldIds": [
+            "w33",
+            "w34"
+          ],
+          "canvas": [
+            726,
+            220
+          ],
+          "coloredSamples": 4073,
+          "priorDifference": null,
+          "otherDifferences": {
+            "columnClustered": 1.2453483768804465,
+            "barClustered": 1.022311299349568
+          }
+        },
+        {
+          "phase": "undo-destructive",
+          "type": "columnClustered",
+          "revision": 6,
+          "matchedEarlierEditorResponse": true,
+          "rowCount": 5,
+          "fieldIds": [
+            "w33",
+            "w34",
+            "w35"
+          ],
+          "canvas": [
+            726,
+            220
+          ],
+          "coloredSamples": 10104,
+          "priorDifference": 0,
+          "otherDifferences": {
+            "barClustered": 1.256390863711996,
+            "pie": 1.2453483768804465
+          }
+        },
+        {
+          "phase": "redo-destructive",
+          "type": "pie",
+          "revision": 7,
+          "matchedEarlierEditorResponse": true,
+          "rowCount": 11,
+          "fieldIds": [
+            "w33",
+            "w34"
+          ],
+          "canvas": [
+            726,
+            220
+          ],
+          "coloredSamples": 4073,
+          "priorDifference": 0,
+          "otherDifferences": {
+            "columnClustered": 1.2453483768804465,
+            "barClustered": 1.022311299349568
+          }
+        },
+        {
+          "phase": "reopened",
+          "type": "pie",
+          "revision": 7,
+          "matchedEarlierEditorResponse": false,
+          "rowCount": 11,
+          "fieldIds": [
+            "w33",
+            "w34"
+          ],
+          "canvas": [
+            726,
+            220
+          ],
+          "coloredSamples": 4073,
+          "priorDifference": 0,
+          "otherDifferences": {
+            "columnClustered": 1.2453483768804465,
+            "barClustered": 1.022311299349568
+          }
+        }
+      ],
+      "reportWrites": 5,
+      "cancelWrites": 0,
+      "singleDestructiveAction": true,
+      "undoRestoredOriginalBindingIds": true,
+      "publishedAndAclUnchanged": true,
+      "originalJsonSha256": {
+        "baseline/chart-conversion-guard-bas-fd167-emoves-the-completed-series-chromium-1366/baseline.json": "bb47321b95d505fd1c1d623904703432d84d9d81ce161e32117511c0a7064eb6",
+        "candidate/chart-conversion-guard-cha-68349-erves-undo-plus-publication-chromium-1366/measurements.json": "6c01bd77b3c176e35e05c885b26915314ce68f9cfa1db7c40346d75b5c69e45b"
+      },
+      "selectedOriginalPngs": {
+        "1366-before-unguarded.png": {
+          "archivePath": "baseline/chart-conversion-guard-bas-fd167-emoves-the-completed-series-chromium-1366/unguarded-conversion.png",
+          "sha256": "8595e902c315ffc6a55bd62605d2584e06f24b90b18b70782eb1c9c48728be79"
+        },
+        "1366-warning.png": {
+          "archivePath": "candidate/chart-conversion-guard-cha-68349-erves-undo-plus-publication-chromium-1366/warning.png",
+          "sha256": "b4e4c8ecb55f1836106856b771e084502338120b4eed5d38e914214d2482cadb"
+        },
+        "1366-confirmed.png": {
+          "archivePath": "candidate/chart-conversion-guard-cha-68349-erves-undo-plus-publication-chromium-1366/converted.png",
+          "sha256": "83bf43ceae93bb32bad9cbd8da2243e0c4d8b99637eea1cd37889f65841fd2d0"
+        },
+        "1366-undo.png": {
+          "archivePath": "candidate/chart-conversion-guard-cha-68349-erves-undo-plus-publication-chromium-1366/undo.png",
+          "sha256": "f0d8b1f723552cc0a5752f23f49119658a91df3997a12ff276f87bbe1d129399"
+        }
+      }
+    },
+    "375": {
+      "viewport": {
+        "width": 375,
+        "height": 812
+      },
+      "modalGeometry": {
+        "left": 24.537109375,
+        "right": 350.462890625,
+        "top": 214.35626220703125,
+        "bottom": 600.2718505859375,
+        "viewport": [
+          375,
+          812
+        ],
+        "rootOverflow": 0,
+        "bodyOverflow": 0
+      },
+      "baselineWarningCount": 0,
+      "baselineChecks": [
+        {
+          "phase": "baseline-before",
+          "type": "columnClustered",
+          "revision": 2,
+          "matchedEarlierEditorResponse": false,
+          "rowCount": 5,
+          "fieldIds": [
+            "w33",
+            "w34",
+            "w35"
+          ],
+          "canvas": [
+            726,
+            220
+          ],
+          "coloredSamples": 10104,
+          "priorDifference": null,
+          "otherDifferences": {}
+        },
+        {
+          "phase": "baseline-unguarded",
+          "type": "pie",
+          "revision": 3,
+          "matchedEarlierEditorResponse": false,
+          "rowCount": 11,
+          "fieldIds": [
+            "w33",
+            "w34"
+          ],
+          "canvas": [
+            726,
+            220
+          ],
+          "coloredSamples": 4073,
+          "priorDifference": null,
+          "otherDifferences": {
+            "columnClustered": 1.2453483768804465
+          }
+        }
+      ],
+      "candidateChecks": [
+        {
+          "phase": "before",
+          "type": "columnClustered",
+          "revision": 2,
+          "matchedEarlierEditorResponse": false,
+          "rowCount": 5,
+          "fieldIds": [
+            "w33",
+            "w34",
+            "w35"
+          ],
+          "canvas": [
+            726,
+            220
+          ],
+          "coloredSamples": 10104,
+          "priorDifference": null,
+          "otherDifferences": {}
+        },
+        {
+          "phase": "lossless",
+          "type": "barClustered",
+          "revision": 3,
+          "matchedEarlierEditorResponse": false,
+          "rowCount": 5,
+          "fieldIds": [
+            "w33",
+            "w34",
+            "w35"
+          ],
+          "canvas": [
+            726,
+            220
+          ],
+          "coloredSamples": 13222,
+          "priorDifference": null,
+          "otherDifferences": {
+            "columnClustered": 1.256390863711996
+          }
+        },
+        {
+          "phase": "undo-lossless",
+          "type": "columnClustered",
+          "revision": 4,
+          "matchedEarlierEditorResponse": true,
+          "rowCount": 5,
+          "fieldIds": [
+            "w33",
+            "w34",
+            "w35"
+          ],
+          "canvas": [
+            726,
+            220
+          ],
+          "coloredSamples": 10104,
+          "priorDifference": 0,
+          "otherDifferences": {
+            "barClustered": 1.256390863711996
+          }
+        },
+        {
+          "phase": "converted",
+          "type": "pie",
+          "revision": 5,
+          "matchedEarlierEditorResponse": false,
+          "rowCount": 11,
+          "fieldIds": [
+            "w33",
+            "w34"
+          ],
+          "canvas": [
+            726,
+            220
+          ],
+          "coloredSamples": 4073,
+          "priorDifference": null,
+          "otherDifferences": {
+            "columnClustered": 1.2453483768804465,
+            "barClustered": 1.022311299349568
+          }
+        },
+        {
+          "phase": "undo-destructive",
+          "type": "columnClustered",
+          "revision": 6,
+          "matchedEarlierEditorResponse": true,
+          "rowCount": 5,
+          "fieldIds": [
+            "w33",
+            "w34",
+            "w35"
+          ],
+          "canvas": [
+            726,
+            220
+          ],
+          "coloredSamples": 10104,
+          "priorDifference": 0,
+          "otherDifferences": {
+            "barClustered": 1.256390863711996,
+            "pie": 1.2453483768804465
+          }
+        },
+        {
+          "phase": "redo-destructive",
+          "type": "pie",
+          "revision": 7,
+          "matchedEarlierEditorResponse": true,
+          "rowCount": 11,
+          "fieldIds": [
+            "w33",
+            "w34"
+          ],
+          "canvas": [
+            726,
+            220
+          ],
+          "coloredSamples": 4073,
+          "priorDifference": 0,
+          "otherDifferences": {
+            "columnClustered": 1.2453483768804465,
+            "barClustered": 1.022311299349568
+          }
+        },
+        {
+          "phase": "reopened",
+          "type": "pie",
+          "revision": 7,
+          "matchedEarlierEditorResponse": false,
+          "rowCount": 11,
+          "fieldIds": [
+            "w33",
+            "w34"
+          ],
+          "canvas": [
+            726,
+            220
+          ],
+          "coloredSamples": 4073,
+          "priorDifference": 0,
+          "otherDifferences": {
+            "columnClustered": 1.2453483768804465,
+            "barClustered": 1.022311299349568
+          }
+        }
+      ],
+      "reportWrites": 5,
+      "cancelWrites": 0,
+      "singleDestructiveAction": true,
+      "undoRestoredOriginalBindingIds": true,
+      "publishedAndAclUnchanged": true,
+      "originalJsonSha256": {
+        "baseline/chart-conversion-guard-bas-fd167-emoves-the-completed-series-chromium-375/baseline.json": "8b5c45282259b141d2775af59dbcb830eb5cdf74178321552d9a2337c564390d",
+        "candidate/chart-conversion-guard-cha-68349-erves-undo-plus-publication-chromium-375/measurements.json": "0f7901ad194193a75fa7732b1378fff04b777bc04b1d155510b3782bd4fb1e4a"
+      },
+      "selectedOriginalPngs": {
+        "375-before-unguarded.png": {
+          "archivePath": "baseline/chart-conversion-guard-bas-fd167-emoves-the-completed-series-chromium-375/unguarded-conversion.png",
+          "sha256": "513e1b94822fd41f4275ac3cdc3750b3dcb0069b51e331b00600b2bef28ce5ec"
+        },
+        "375-warning.png": {
+          "archivePath": "candidate/chart-conversion-guard-cha-68349-erves-undo-plus-publication-chromium-375/warning.png",
+          "sha256": "7405e37cf659931dd36398e2b190d3e7eedb47c4a66a0b4e7ab1074ce5100065"
+        },
+        "375-confirmed.png": {
+          "archivePath": "candidate/chart-conversion-guard-cha-68349-erves-undo-plus-publication-chromium-375/converted.png",
+          "sha256": "72f2adb9442a1b799d7e271ee78c4dcf36d660cdd666e280c2efbdcab3e3419d"
+        },
+        "375-undo.png": {
+          "archivePath": "candidate/chart-conversion-guard-cha-68349-erves-undo-plus-publication-chromium-375/undo.png",
+          "sha256": "320d1705b9d3592e2bd74cbf3584e759aca4d1cced07d759a5f7efc3845c9688"
+        }
+      }
+    }
+  },
+  "allMonthsSql": {
+    "rows": [
+      {
+        "month": "2026-01",
+        "planned": 114664,
+        "completed": 102269
+      },
+      {
+        "month": "2026-02",
+        "planned": 99790,
+        "completed": 87194
+      },
+      {
+        "month": "2026-03",
+        "planned": 99337,
+        "completed": 89131
+      },
+      {
+        "month": "2026-04",
+        "planned": 105797,
+        "completed": 94998
+      },
+      {
+        "month": "2026-05",
+        "planned": 102540,
+        "completed": 90284
+      },
+      {
+        "month": "2026-06",
+        "planned": 97967,
+        "completed": 88062
+      },
+      {
+        "month": "2026-07",
+        "planned": 139297,
+        "completed": 125228
+      },
+      {
+        "month": "2026-08",
+        "planned": 119511,
+        "completed": 105916
+      },
+      {
+        "month": "2026-09",
+        "planned": 108551,
+        "completed": 96929
+      },
+      {
+        "month": "2026-10",
+        "planned": 95895,
+        "completed": 84869
+      },
+      {
+        "month": "2026-11",
+        "planned": 52051,
+        "completed": 46254
+      }
+    ],
+    "total": {
+      "count": 1200,
+      "planned": 1135400,
+      "completed": 1011134
+    },
+    "top": [
+      {
+        "month": "2026-07",
+        "planned": 139297,
+        "completed": 125228
+      },
+      {
+        "month": "2026-08",
+        "planned": 119511,
+        "completed": 105916
+      },
+      {
+        "month": "2026-01",
+        "planned": 114664,
+        "completed": 102269
+      },
+      {
+        "month": "2026-09",
+        "planned": 108551,
+        "completed": 96929
+      },
+      {
+        "month": "2026-04",
+        "planned": 105797,
+        "completed": 94998
+      }
+    ]
+  },
+  "beforeRows": [
+    [
+      "2026-01",
+      114664,
+      102269
+    ],
+    [
+      "2026-04",
+      105797,
+      94998
+    ],
+    [
+      "2026-07",
+      139297,
+      125228
+    ],
+    [
+      "2026-08",
+      119511,
+      105916
+    ],
+    [
+      "2026-09",
+      108551,
+      96929
+    ]
+  ],
+  "afterRows": [
+    [
+      "2026-01",
+      114664
+    ],
+    [
+      "2026-02",
+      99790
+    ],
+    [
+      "2026-03",
+      99337
+    ],
+    [
+      "2026-04",
+      105797
+    ],
+    [
+      "2026-05",
+      102540
+    ],
+    [
+      "2026-06",
+      97967
+    ],
+    [
+      "2026-07",
+      139297
+    ],
+    [
+      "2026-08",
+      119511
+    ],
+    [
+      "2026-09",
+      108551
+    ],
+    [
+      "2026-10",
+      95895
+    ],
+    [
+      "2026-11",
+      52051
+    ]
+  ],
+  "originalVisual": {
+    "id": "production_trend",
+    "type": "columnClustered",
+    "x": 24,
+    "y": 294,
+    "w": 760,
+    "h": 280,
+    "z": 36,
+    "wells": {
+      "axis": [
+        {
+          "id": "w33",
+          "kind": "column",
+          "field": {
+            "table": "production_orders",
+            "column": "order_date"
+          },
+          "agg": "none",
+          "label": "月份",
+          "grain": "month"
+        }
+      ],
+      "values": [
+        {
+          "id": "w34",
+          "kind": "column",
+          "field": {
+            "table": "production_orders",
+            "column": "planned_quantity"
+          },
+          "agg": "sum",
+          "label": "计划"
+        },
+        {
+          "id": "w35",
+          "kind": "column",
+          "field": {
+            "table": "production_orders",
+            "column": "completed_quantity"
+          },
+          "agg": "sum",
+          "label": "完成"
+        }
+      ]
+    },
+    "filters": [],
+    "format": {
+      "title": {
+        "show": true,
+        "text": "每月计划与完成量",
+        "fontSize": 14
+      },
+      "background": "#ffffff",
+      "border": {
+        "show": true,
+        "color": "#e2e8f0"
+      },
+      "padding": 16
+    },
+    "sort": {
+      "itemId": "w35",
+      "dir": "desc"
+    },
+    "topN": {
+      "itemId": "w35",
+      "dir": "top",
+      "n": 5
+    }
+  },
+  "confirmedVisual": {
+    "id": "production_trend",
+    "type": "pie",
+    "x": 24,
+    "y": 294,
+    "w": 760,
+    "h": 280,
+    "z": 36,
+    "wells": {
+      "axis": [
+        {
+          "id": "w33",
+          "kind": "column",
+          "field": {
+            "table": "production_orders",
+            "column": "order_date"
+          },
+          "label": "月份",
+          "grain": "month"
+        }
+      ],
+      "values": [
+        {
+          "id": "w34",
+          "kind": "column",
+          "field": {
+            "table": "production_orders",
+            "column": "planned_quantity"
+          },
+          "agg": "sum",
+          "label": "计划"
+        }
+      ]
+    },
+    "filters": [],
+    "format": {
+      "title": {
+        "show": true,
+        "text": "每月计划与完成量",
+        "fontSize": 14
+      },
+      "background": "#ffffff",
+      "border": {
+        "show": true,
+        "color": "#e2e8f0"
+      },
+      "padding": 16
+    }
+  }
+}

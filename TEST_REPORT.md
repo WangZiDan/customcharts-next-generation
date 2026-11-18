@@ -7,6 +7,15 @@
 - 两版深色已实际切换；窄屏 Chromium 393 CSS px 检查，页面根无横向溢出，菜单可操作。未声称手机真机、所有交互浏览器自动化、多人生产负载或本机 LLM 测试。
 - 截图是与测试数据库链接的实际页面。浏览器修复回归：SQLite 过载红错改为队列后全部就绪，B 读者条件触发取数后销售额与内置切片器相同。
 
+## 2026-11-18 · 转换图表类型：损失说明、取消和可逆保存
+
+- [真实 Chromium 聚焦验收](https://github.com/WangZiDan/customcharts-next-generation/actions/runs/44353893969/job/134976651747)：候选 `9e82625` 3/3（1 分钟），原版 `7750e8d` 3/3（29.1 秒）。后者复现静默丢失，不代表原版已有确认。已检查 1440×900、1366×768、375×812 三个视口的 21 张原图；[入库 12 张原始图、测量和来源](docs/screenshots/2026-11-18/next/chart-conversion-guard/README.md)。
+- 真实 SQLite：1,200 条订单，11 个月计划 1,135,400、完成 1,011,134。原柱图返回按完成量排序的前 5 个月、每月双指标；确认转换后返回 11 个月的计划，撤销恢复原字段 ID 与五行双指标，重做／刷新恢复 11 行。取消与 Esc 的草稿写入为 0；单次确认只增加一个修改，既有发布和权限记录不变。三个视口的恢复画布彩色图形测量与对应初次状态差异均为 0。
+- [上一轮失败的聚焦检查](https://github.com/WangZiDan/customcharts-next-generation/actions/runs/44348623370/job/134957786577)把最后一次网络响应当成撤销后的图表，未考虑编辑器会复用 60 秒内的相同查询。修正只改测试：按查询内容匹配编辑器响应，再用当前保存的草稿独立查询，与 SQLite 逐项对比，同时检查画布。本地 Chromium 因环境套接字限制无法启动，所有上述浏览器原图和结论来自托管执行。
+- [同一候选的构建及集成](https://github.com/WangZiDan/customcharts-next-generation/actions/runs/44353893993/job/134976653742)：lint、服务端和 Web 类型检查、生产构建、410/410 测试及原生 HTTP/SQLite/静态资源检查通过。此数包含已衔接的按钮工作；不混为浏览器用例数。
+- 完整托管 UI：[就绪候选 9e82625](https://github.com/WangZiDan/customcharts-next-generation/actions/runs/44353894353/job/134976656641) 成功：真实 Chromium 164 项通过、4 项预定跳过；独立组件目录 4 项通过，桌面／手机像素基线 2 项通过。
+- [依赖审计](https://github.com/WangZiDan/customcharts-next-generation/actions/runs/44353893993/job/134976654200)仍报 13 个 high 条目，涉及 [picomatch 公告](https://github.com/advisories/GHSA-fc5q-39xc-vjpf)；[全历史扫描](https://github.com/WangZiDan/customcharts-next-generation/actions/runs/44353894118/job/134976652431)在 87 次提交中仍报两条记录。未改锁文件或历史；不据此宣布可晋升 dev 或部署生产。
+
 ## 2026-11-18 · 按钮动作配置、目标恢复与手机键盘焦点
 
 - 精确候选 `7750e8dd42c067dd9a99620919dcc85a2dfd8e66` 的[类型、Lint、构建、后端启动及集成作业](https://github.com/WangZiDan/customcharts-next-generation/actions/runs/44343881522/job/134940922387)通过：94 个本地测试文件、403 项通过；不含专用外部数据库门禁。
@@ -14,6 +23,7 @@
 - 在[首次托管实测](https://github.com/WangZiDan/customcharts-next-generation/actions/runs/44340305806/job/134928122681)中，原用例误认无目标的跳转能通过权限过滤保留按钮文字；375 px 的受理说明也未完全显示。最终用例在选中有效页面之后从表单编辑文字和图标，按完整草稿和重开值断言；手机保留 100% 可见要求，并加验从来源按 Tab 后无需额外滚动，说明距面板底部至少 4 px。未放宽原有权限和可见性断言。
 - [12 张原始 PNG、45 组浏览器测量与完整来源](docs/screenshots/2026-11-18/next/button-action-readiness/README.md)：三种视口的旧版均无法在目标控件中区分已存旧值与空值；新版有不同提示和选中项。每组测量均通过控件五点命中，页面与属性面板的横向溢出均为 0 px。
 - [完整托管 UI 回归尝试](https://github.com/WangZiDan/customcharts-next-generation/actions/runs/44343881610/job/134941122083)：在更新同一临时验证分支后，由 `cancel-in-progress` 取消。日志有 158 项 Chromium 成功、4 项预定跳过，无失败行；最后 3 项未完成，像素对比未运行。组件目录 4 项通过。不得计作整套通过；正式 AI 提交会重新触发精确回归，`dev` 暂不合并。
+- 后续[正式按钮提交 f1c7478 的完整 UI 重跑](https://github.com/WangZiDan/customcharts-next-generation/actions/runs/44351734501/job/134968914780) 成功：真实 Chromium 161 项通过、4 项预定跳过，组件目录 4 项、桌面／手机像素基线 2 项通过。
 - 同一候选的[依赖审计](https://github.com/WangZiDan/customcharts-next-generation/actions/runs/44343881522/job/134940922273)仍报告 13 个 high 条目，关联 `picomatch` 公告 `GHSA-fc5q-39xc-vjpf`；[完整历史扫描](https://github.com/WangZiDan/customcharts-next-generation/actions/runs/44343881527/job/134940920786)仍报告 2 个命中。未禁用门禁，不据此推进 dev 或生产。
 
 ## 2026-11-18 · 模型小地图遮挡与响应式开关

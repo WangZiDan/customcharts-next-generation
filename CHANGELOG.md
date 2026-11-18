@@ -7,6 +7,10 @@
 - 打包所有源文件、锁文件、说明和生成脚本；排除 `node_modules`、缓存、工作数据、密钥和生成数据库。
 - 未部署生产。旧基线记录见 [历史变更](docs/enterprise-changelog.md)。
 
+## 2026-11-18 · 更改图表类型前列出会丢失的字段和设置
+
+- 从双数值的簇状柱形图改成饼图时，设计器先列出放不下的字段，以及依赖这些字段的排序、前／后 N 项。取消不写草稿；确认可撤销或重做。能保留字段、排序和前／后 N 项的转换仍然一步完成。只影响编辑器，既有发布和权限不变。[桌面确认框](docs/screenshots/2026-11-18/next/chart-conversion-guard/1440-warning.png) · [手机确认框](docs/screenshots/2026-11-18/next/chart-conversion-guard/375-warning.png) · [三尺寸前后对照与真实查询](docs/screenshots/2026-11-18/next/chart-conversion-guard/README.md)
+
 ## 2026-11-18 · 按钮配置：明确目标失效、读取失败和下一步
 
 - 按钮的「构建」面板现在区分真正未配置的目标、已存但不再可选的目标、读取失败和账号无权读取。重读目标列表不覆盖旧选择；同看板跳转、同页筛选和 Excel 导出分别说明哪些字段或目标必需。手机上键盘选中跨看板受理页时可读完说明。「配置已齐」只指作者配置，不放宽发布读者的权限或数据检查。[手机改前](docs/screenshots/2026-11-18/next/button-action-readiness/before-stale-375.png)／[改后](docs/screenshots/2026-11-18/next/button-action-readiness/after-stale-375.png) · [三尺寸原图、保存重开与权限复核](docs/screenshots/2026-11-18/next/button-action-readiness/README.md)
