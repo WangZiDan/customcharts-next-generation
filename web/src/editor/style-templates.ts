@@ -29,6 +29,7 @@ export function safeStyle(format:unknown, type:VisualType):Visual['format'] {
   }
   return out;
 }
+export const STYLE_TEMPLATES_EVENT = 'cc:style-templates';
 export const styleTemplateKey=(userId:string)=>`cc:style-templates:v1:${encodeURIComponent(userId)}`;
 export function parseStyleTemplates(raw:string|null):StyleTemplate[] {
   try {
@@ -48,7 +49,13 @@ export function readStyleTemplates(userId:string|undefined):StyleTemplate[] {
 }
 export function writeStyleTemplates(userId:string|undefined, templates:StyleTemplate[]):boolean {
   if(!userId) return false;
-  try {localStorage.setItem(styleTemplateKey(userId),JSON.stringify(parseStyleTemplates(JSON.stringify(templates))));return true;} catch{return false;}
+  try {
+    localStorage.setItem(styleTemplateKey(userId), JSON.stringify(parseStyleTemplates(JSON.stringify(templates))));
+  } catch { return false; }
+  // The native storage event only reaches other documents.
+  const target = globalThis as typeof globalThis & { dispatchEvent?(event: Event): boolean };
+  target.dispatchEvent?.(new Event(STYLE_TEMPLATES_EVENT));
+  return true;
 }
 export function createStyleTemplate(visual:Visual,name:string,id:string):StyleTemplate|null {
   const value={id,name:name.trim(),type:visual.type,format:safeStyle(resolveFormat(visual),visual.type)};

@@ -48,8 +48,12 @@ export function componentGroup(type: VisualType): ComponentGroup {
   if (['text', 'flowCard', 'colorCards'].includes(type)) return 'content';
   return 'charts';
 }
+export function matchesComponent(type: VisualType, query: string, group: ComponentGroup, name = ''): boolean {
+  const category = componentGroup(type);
+  if (group !== 'all' && category !== group) return false;
+  const label = `${name} ${VISUAL_LABELS[type]} ${type} ${COMPONENT_GROUPS[category]}`.toLocaleLowerCase();
+  return query.trim().toLocaleLowerCase().split(/\s+/).every(word => label.includes(word));
+}
 export function searchComponents(query: string, group: ComponentGroup = 'all'): VisualType[] {
-  const words = query.trim().toLocaleLowerCase().split(/\s+/).filter(Boolean);
-  return COMPONENT_TYPES.filter(type => (group === 'all' || componentGroup(type) === group) &&
-    words.every(word => `${VISUAL_LABELS[type]} ${type} ${COMPONENT_GROUPS[componentGroup(type)]}`.toLocaleLowerCase().includes(word)));
+  return COMPONENT_TYPES.filter(type => matchesComponent(type, query, group));
 }

@@ -29,6 +29,7 @@ import { statusMetricFields } from "../../../shared/status-card.ts";
 import { expandGroups, groupOf, hasGroups, remapGroups, validGroupMove } from "./visual-groups.ts";
 import { layoutFlow } from "../canvas/flowLayout.ts";
 import type { SeriesInfo } from "../visuals/chartOption.ts";
+import { applyStyleTemplate, type StyleTemplate } from "./style-templates.ts";
 
 export interface Snapshot {
   model: ModelDoc;
@@ -420,14 +421,14 @@ export function newVisual(
   };
 }
 
-/** Library drops are insertion only, never a conversion or field binding. */
-export function addLibraryComponent(type: unknown, at: { x: number; y: number }): string | null {
+/** Library activation creates a fresh visual. Only a canvas drop supplies coordinates. */
+export function addLibraryComponent(type: unknown, at?: { x: number; y: number }, template?: StyleTemplate): string | null {
   const page = currentPage(useEditor.getState());
-  if (typeof type !== "string" || !Object.hasOwn(VISUAL_WELLS, type) || !page ||
-      !Number.isFinite(at.x) || !Number.isFinite(at.y) ||
-      at.x < 0 || at.y < 0 || at.x > page.width || at.y > page.height) return null;
+  if (typeof type !== "string" || !Object.hasOwn(VISUAL_WELLS, type) || !page) return null;
   if (!Number.isFinite(page.width) || !Number.isFinite(page.height) || page.width <= 0 || page.height <= 0) return null;
-  return addVisual(type as VisualType, at, undefined, true);
+  if (at !== undefined && (!at || !Number.isFinite(at.x) || !Number.isFinite(at.y) ||
+      at.x < 0 || at.y < 0 || at.x > page.width || at.y > page.height)) return null;
+  return addVisual(type as VisualType, at, undefined, at !== undefined, template);
 }
 
 export function addVisual(
@@ -435,11 +436,17 @@ export function addVisual(
   at?: { x: number; y: number },
   first?: DragPayload,
   fit = false,
+  template?: StyleTemplate,
 ): string | null {
   const s = useEditor.getState();
   const page = currentPage(s);
   if (!page) return null;
   const visual = newVisual(type, page, at, fit);
+  if (template) {
+    const format = applyStyleTemplate(visual, template);
+    if (!format) return null;
+    visual.format = format;
+  }
   if (fit) {
     visual.x = Math.min(visual.x, page.width - visual.w);
     visual.y = Math.min(visual.y, page.height - visual.h);

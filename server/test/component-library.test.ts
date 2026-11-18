@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import vm from 'node:vm';
 import { transformWithOxc } from 'vite';
+import * as styles from '../../web/src/editor/style-templates.ts';
 import * as preferences from '../../web/src/editor/component-preferences.ts';
 import * as library from '../../web/src/editor/component-library.ts';
 import * as visuals from '../../shared/visuals.ts';
@@ -41,6 +42,7 @@ test('library search and category clicks insert real store objects without conve
     if (name === 'react') return { useId: () => 'test-search-hint', useRef: () => ({current:null}), useEffect: () => {}, useState: (value: any) => { const i = index++; if (!(i in hooks)) hooks[i] = typeof value === 'function' ? value() : value; return [hooks[i], (next: any) => hooks[i] = next]; } };
     if (name === 'react/jsx-runtime') return { jsx: (type: any, props: any) => ({ type, props }), jsxs: (type: any, props: any) => ({ type, props }) };
     if (name === './component-preferences.ts') return preferences;
+    if (name === './style-templates.ts') return styles;
     if (name === './store.ts') return { setDrag };
     if (name === './component-library.ts') return library;
     if (name === '../../../shared/visuals.ts') return visuals;

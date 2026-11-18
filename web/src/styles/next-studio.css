@@ -136,6 +136,8 @@ html[data-workspace-theme=dark] .next-studio .topbar .btn-primary { color:#201d2
 .component-library input:focus-visible { outline:2px solid var(--studio-accent); outline-offset:3px; }
 .component-categories { display:flex; flex-wrap:wrap; gap:4px; padding:0 10px; }
 .component-categories button { padding:7px 10px; border:1px solid var(--studio-line); border-radius:5px; background:transparent; color:var(--studio-muted); font-size:11px; }
+.component-lists button { padding-inline:3px; }
+.component-style-tile .component-copy strong { overflow-wrap:anywhere; }
 .component-count, .component-library-note { margin:10px 12px; font-size:10px; color:var(--studio-muted); line-height:1.7; }
 .component-results { flex:1; overflow:auto; padding:0 10px; }
 .component-tile { width:100%; display:flex; align-items:center; gap:9px; text-align:left; margin-bottom:7px; padding:10px 8px; border:1px solid var(--studio-line); border-radius:7px; background:var(--studio-surface); color:var(--studio-ink); cursor:pointer; }

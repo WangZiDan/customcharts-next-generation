@@ -89,6 +89,7 @@ import { FiltersPane } from "./FiltersPane.tsx";
 import { DataView, GetDataDialog } from "./GetData.tsx";
 import { updateComponentPreference } from "./component-preferences.ts";
 import { ComponentLibrary } from "./ComponentLibrary.tsx";
+import type { StyleTemplate } from "./style-templates.ts";
 import { VizPane } from "./VizPane.tsx";
 import {
   addField,
@@ -652,8 +653,8 @@ function ReportView() {
     if (area && area.scrollWidth > area.clientWidth) revealInViewport(area, frame);
   }
 
-  function insertComponent(type: VisualType, at?: { x: number; y: number }) {
-    const inserted = at ? addLibraryComponent(type, at) : addVisual(type);
+  function insertComponent(type: VisualType, template?: StyleTemplate, at?: { x: number; y: number }) {
+    const inserted = addLibraryComponent(type, at, template);
     if (!inserted) return;
     updateComponentPreference(user?.id, "insert", type);
     const narrow = window.innerWidth <= 900;
@@ -719,7 +720,7 @@ function ReportView() {
     onMove: (changes, key) => moveVisuals(changes, key),
     onDrop(payload, target) {
       if (payload.kind === "component") {
-        insertComponent(payload.type, target);
+        insertComponent(payload.type, undefined, target);
         return;
       }
       if (payload.kind === "item") return;

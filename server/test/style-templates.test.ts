@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { applyStyleTemplate, createStyleTemplate, parseStyleTemplates, readStyleTemplates, safeStyle, styleTemplateKey, writeStyleTemplates } from '../../web/src/editor/style-templates.ts';
-import { addVisual, currentPage, setVisualPositionLock, updateVisual, useEditor } from '../../web/src/editor/store.ts';
+import { STYLE_TYPES, applyStyleTemplate, createStyleTemplate, parseStyleTemplates, readStyleTemplates, safeStyle, styleTemplateKey, writeStyleTemplates } from '../../web/src/editor/style-templates.ts';
+import { addLibraryComponent, addVisual, currentPage, newVisual, setVisualPositionLock, updateVisual, useEditor } from '../../web/src/editor/store.ts';
 import type { Visual, ReportFull } from '../../shared/types.ts';
 const source:Visual={id:'secret-report-visual',type:'card',x:10,y:20,w:200,h:100,z:1,positionLocked:true,wells:{values:[{id:'secret-metric',kind:'column',field:{table:'secret-table',column:'secret-column'}}]},filters:[],description:'secret description',format:{title:{text:'secret title',color:'#123456'},card:{fontSize:60,color:'#abcdef'},background:{color:'#ffffff'},text:{content:'secret text'},colors:{series:{'secret-series':'#ff0000'}},flow:{link:'https://secret.example'},unknown:{password:'secret password'}}};
 test('named style templates persist only bounded safe appearance leaves, never business configuration',()=>{
@@ -47,4 +47,52 @@ test('template storage isolates accounts, sanitizes stored payloads, bounds20 an
     Object.defineProperty(globalThis,'localStorage',{configurable:true,get(){throw Error('denied');}});
     assert.deepEqual(readStyleTemplates('alice'),[]);assert.equal(writeStyleTemplates('alice',[good]),false);
   }finally{if(descriptor)Object.defineProperty(globalThis,'localStorage',descriptor);else Reflect.deleteProperty(globalThis,'localStorage');}
+});
+function loadDraft(visuals: Visual[] = []) {
+  useEditor.getState().load({
+    id: 'draft', name: 'Styles', datasourceId: 'd', model: {tables: [], relationships: [], measures: []},
+    doc: {pages: [{id: 'p', name: 'P', width: 1280, height: 720, filters: [], visuals}], filters: [], theme: {mode: 'light', palette: 'default'}},
+  } as unknown as ReportFull);
+}
+
+test('each supported type inserts only the chosen appearance in one undoable draft change', () => {
+  for (const type of STYLE_TYPES) {
+    const original: Visual = {...source, type, buttonAction: {kind: 'dialog', label: 'Private', title: 'Source', body: 'Source content'},
+      filters: [{id: 'source-only', field: {table: 'orders', column: 'id'}, op: 'eq', values: [7]}]};
+    loadDraft([original]);
+    const before = useEditor.getState().doc;
+    const plain = newVisual(type, before.pages[0]!);
+    const template = createStyleTemplate(original, 'Appearance', 'saved-style')!;
+    // Include untrusted extra leaves at the insertion boundary as well as at storage read time.
+    template.format.title.text = 'private title';
+    template.format.colors = {series: {'private field': '#123456'}};
+    const id = addLibraryComponent(type, undefined, template);
+    const inserted = currentPage(useEditor.getState())!.visuals[1]!;
+    assert.equal(inserted.id, id);
+    assert.notEqual(id, source.id);
+    assert.deepEqual({...inserted, id: plain.id, format: {}}, plain);
+    assert.equal(inserted.format.title.color, '#123456');
+    assert.equal(inserted.format.title.text, undefined);
+    assert.equal(inserted.format.colors, undefined);
+    assert.deepEqual(currentPage(useEditor.getState())!.visuals[0], original);
+    assert.equal(useEditor.getState().selectedId, id);
+    assert.equal(useEditor.getState().past.length, 1);
+    useEditor.getState().undo();
+    assert.deepEqual(useEditor.getState().doc, before);
+    useEditor.getState().redo();
+    assert.deepEqual(currentPage(useEditor.getState())!.visuals[1], inserted);
+    assert.equal(JSON.stringify(inserted).includes(template.id), false);
+  }
+});
+
+test('incompatible templates cannot insert a blank fallback or change selection and history', () => {
+  loadDraft();
+  const template = createStyleTemplate(source, 'Card', 'preset')!;
+  const original = addVisual('line')!;
+  const before = useEditor.getState();
+  assert.equal(addLibraryComponent('pie', undefined, template), null);
+  assert.equal(addLibraryComponent('table', undefined, {...template, type: 'table'}), null);
+  assert.equal(useEditor.getState(), before);
+  assert.equal(before.selectedId, original);
+  assert.deepEqual(currentPage(before)!.visuals.at(-1)!.format, {});
 });

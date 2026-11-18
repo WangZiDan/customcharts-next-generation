@@ -38,7 +38,7 @@ export const test = base.extend({
     const env = Object.fromEntries(Object.entries(process.env).filter(([key]) => !/^(CC_|CUSTOMCHARTS_TEST_)/.test(key)));
     let child, appUrl;
     try {
-      if (!['', '--report-parameter', '--page-filter', '--sankey', '--first-setup'].includes(seedMode)) throw new Error('Unsupported owned UI fixture mode');
+      if (!['', '--report-parameter', '--page-filter', '--sankey', '--style-templates', '--first-setup'].includes(seedMode)) throw new Error('Unsupported owned UI fixture mode');
       if (seedMode !== '--first-setup') await execute(['scripts/seed-manufacturing-review.ts', ...(seedMode ? [seedMode] : []), fixture], env);
       if (editorPassword) await execute(['scripts/seed-ephemeral-editor.ts', fixture], {...env, CC_TEST_EDITOR_PASSWORD:editorPassword});
       const port = await new Promise((resolve, reject) => {
