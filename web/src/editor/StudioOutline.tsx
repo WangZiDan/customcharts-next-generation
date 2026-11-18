@@ -5,7 +5,7 @@ import { autoTitle } from '../visuals/host.tsx';
 import { groupOf } from './visual-groups.ts';
 import { addPage, useEditor } from './store.ts';
 
-export function StudioOutline() {
+export function StudioOutline({ onReveal }: { onReveal: (pageId: string, visualId: string) => void }) {
   const pages = useEditor(s => s.doc.pages);
   const model = useEditor(s => s.model);
   const pageId = useEditor(s => s.pageId);
@@ -29,7 +29,7 @@ export function StudioOutline() {
             <button type="button" aria-expanded={!!open} aria-label={`${open ? '收起' : '展开'} ${p.name}`} onClick={() => setClosed(prev => { const n = new Set(prev); n.has(p.id) ? n.delete(p.id) : n.add(p.id); return n; })}>{open ? <ChevronDown size={13}/> : <ChevronRight size={13}/>}</button>
             <button type="button" onClick={() => set({ pageId: p.id, selectedIds: [] })} title={p.name}><span className="studio-page-number">{String(index + 1).padStart(2,'0')}</span><span>{p.name}</span><small>{p.visuals.length}</small></button>
           </div>
-          {open && <div className="studio-outline-objects">{visuals.map(v => <button type="button" key={v.id} title={title(v)} aria-pressed={p.id === pageId && selected.includes(v.id)} onClick={() => set({ pageId: p.id, selectedIds: [v.id] })}><Layers size={13}/><span>{title(v)}</span><small>{groupOf(p.visuals,v.id) ? "组合 · " : ""}{VISUAL_LABELS[v.type]}</small></button>)}
+          {open && <div className="studio-outline-objects">{visuals.map(v => <button type="button" key={v.id} title={title(v)} aria-pressed={p.id === pageId && selected.includes(v.id)} aria-description="选中并在画布中定位" onClick={() => onReveal(p.id, v.id)}><Layers size={13}/><span>{title(v)}</span><small>{groupOf(p.visuals,v.id) ? "组合 · " : ""}{VISUAL_LABELS[v.type]}</small></button>)}
           {!p.visuals.length && <p>添加图表开始构建</p>}</div>}
         </section>;
       })}

@@ -24,17 +24,20 @@ function harness() {
   if(name==='./store.ts')return{useEditor:(fn:any)=>fn(state),addPage:()=>added++};
   return{};
  }});
- const render=()=>{index=0;return nodes(exports.StudioOutline());};
- return{render,changes,get added(){return added;}};
+ const reveals:{pageId:string;visualId:string}[]=[];
+ const onReveal=(pageId:string,visualId:string)=>reveals.push({pageId,visualId});
+ const render=()=>{index=0;return nodes(exports.StudioOutline({onReveal}));};
+ return{render,changes,reveals,get added(){return added;}};
 }
 test('outline selects real page and chart identifiers and preserves multi-page navigation',()=>{
  const h=harness();const buttons=h.render().filter(n=>n.type==='button');
  buttons.find(b=>b.props.title==='Revenue')!.props.onClick();
- assert.equal(h.changes[0].pageId,'p1');
- assert.equal(h.changes[0].selectedIds[0],'v1');
+ assert.deepEqual(h.reveals,[{pageId:'p1',visualId:'v1'}]);
+ assert.equal(h.changes.length,0);
  buttons.find(b=>b.props.title==='Details')!.props.onClick();
- assert.equal(h.changes[1].pageId,'p2');
- assert.equal(h.changes[1].selectedIds.length,0);
+ assert.equal(h.changes[0].pageId,'p2');
+ assert.equal(h.changes[0].selectedIds.length,0);
+ assert.equal(h.reveals.length,1);
  buttons.find(b=>b.props['aria-label']==='新增看板页面')!.props.onClick();
  assert.equal(h.added,1);
 });

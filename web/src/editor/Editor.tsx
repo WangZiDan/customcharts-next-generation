@@ -583,6 +583,20 @@ function ArrangeMenu({ close }: { close: () => void }) {
   );
 }
 
+function revealInViewport(viewport: HTMLElement, target: HTMLElement) {
+  const view = viewport.getBoundingClientRect();
+  const rect = target.getBoundingClientRect();
+  const offset = (start: number, size: number, available: number) =>
+    start >= -0.5 && start + size <= available + 0.5
+      ? 0
+      : start - Math.max(0, (available - size) / 2);
+  viewport.scrollBy({
+    left: offset(rect.left - view.left - viewport.clientLeft, rect.width, viewport.clientWidth),
+    top: offset(rect.top - view.top - viewport.clientTop, rect.height, viewport.clientHeight),
+    behavior: "instant",
+  });
+}
+
 function ReportView() {
   const { user } = useAuth();
   const navigate = useNavigate();
@@ -607,6 +621,37 @@ function ReportView() {
   };
   const libraryDock = useRef<HTMLElement>(null);
   const inspector = useRef<HTMLElement>(null);
+  const reportMain = useRef<HTMLDivElement>(null);
+  const libraryToggle = useRef<HTMLButtonElement>(null);
+
+  function revealLayer(pageId: string, visualId: string) {
+    const state = useEditor.getState();
+    const destination = state.doc.pages.find(p => p.id === pageId);
+    if (state.reportId !== reportId || !destination?.visuals.some(v => v.id === visualId)) return;
+
+    const overlay = window.innerWidth <= 900;
+    const returnFocus = overlay && libraryDock.current?.contains(document.activeElement);
+    // Resolve the frame after the new page and its dock layout have committed.
+    flushSync(() => {
+      state.set({ pageId, selectedIds: [visualId] });
+      if (overlay) setOutline(false);
+      if (window.innerWidth <= 620) setDock(null);
+    });
+    const toggle = libraryToggle.current;
+    if (returnFocus && toggle?.parentElement) {
+      toggle.focus({ preventScroll: true });
+      revealInViewport(toggle.parentElement, toggle);
+    }
+    const main = reportMain.current;
+    const viewport = main?.querySelector<HTMLElement>(".canvas-wrap");
+    const frame = viewport?.querySelector<HTMLElement>(`.canvas-page > [data-visual="${CSS.escape(visualId)}"].selected`);
+    if (!viewport || !frame || useEditor.getState().pageId !== pageId) return;
+    revealInViewport(viewport, frame);
+    // An open filters pane can also clip the canvas inside the narrow work area.
+    const area = main?.parentElement;
+    if (area && area.scrollWidth > area.clientWidth) revealInViewport(area, frame);
+  }
+
   function insertComponent(type: VisualType, at?: { x: number; y: number }) {
     const inserted = at ? addLibraryComponent(type, at) : addVisual(type);
     if (!inserted) return;
@@ -816,11 +861,11 @@ function ReportView() {
           <button type="button" aria-pressed={leftTab === "outline"} onClick={() => setLeftTab("outline")}>页面与图层</button>
         </div>
         <div className="studio-library-body" hidden={leftTab !== "library"}><ComponentLibrary key={user?.id ?? "anonymous"} userId={user?.id} onInsert={insertComponent}/></div>
-        <div className="studio-library-body" hidden={leftTab !== "outline"}><StudioOutline /></div>
+        <div className="studio-library-body" hidden={leftTab !== "outline"}><StudioOutline onReveal={revealLayer} /></div>
       </aside>
-      <div className="report-main">
+      <div className="report-main" ref={reportMain}>
         <div className="ribbon">
-          <button type="button" className="studio-compact-toggle" aria-expanded={outline} aria-controls="studio-library-dock" onClick={toggleLibrary}>组件与图层</button>
+          <button ref={libraryToggle} type="button" className="studio-compact-toggle" aria-expanded={outline} aria-controls="studio-library-dock" onClick={toggleLibrary}>组件与图层</button>
           <span className="ribbon-sep" />
           <button type="button" className="position-lock-toggle" disabled={selectedIds.length < 2 || !!page && selectedIds.every(id => groupOf(page.visuals,id) === groupOf(page.visuals,selectedIds[0]!)) && !!groupOf(page.visuals,selectedIds[0]!)} onClick={groupSelection} title="将所选组件作为一组选择和移动，不改变数据和布局">组合</button>
           <button type="button" className="position-lock-toggle" disabled={!page || !selectedIds.some(id=>groupOf(page.visuals,id))} onClick={ungroupSelection} title="解除所选组合，保留组件和位置">取消组合</button>

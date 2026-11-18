@@ -183,18 +183,24 @@ def library_smoke(page, report, saved, evidence, passed):
     before_ids = {v['id'] for v in original_visuals}
     page.locator('[data-visual="sales_trend"]').click(position={'x': 25, 'y': 15})
     dock = page.get_by_role('complementary', name='组件与图层', exact=True)
-    expect(dock.locator('[data-component-type]')).to_have_count(28)
+    eligible = {
+        'columnClustered', 'columnStacked', 'column100', 'barClustered', 'barStacked', 'bar100',
+        'line', 'area', 'areaStacked', 'combo', 'pie', 'donut', 'trendKpi', 'progressCard',
+        'statusCard', 'rankingCard', 'heatmap', 'scatter', 'bubble', 'radar', 'boxplot', 'sankey',
+        'waterfall', 'funnel', 'treemap', 'gauge', 'card', 'multiCard', 'table', 'matrix',
+        'slicer', 'actionButton', 'text', 'flowCard', 'colorCards', 'parentChildTable',
+    }
+    expect(dock.locator('[data-component-type]')).to_have_count(len(eligible))
     initial_build = page.get_by_role('group',name='分析工具面板').get_by_role('button',name='构建',exact=True)
     if initial_build.get_attribute('aria-pressed') != 'true':
         initial_build.click()
     expect(page.get_by_label('更改当前类型',exact=True)).to_have_value('line')
     expect(page.get_by_text('3,000',exact=True).first).to_be_visible()
     page.screenshot(path=str(evidence/'library-clean-1440.jpg'),type='jpeg',animations='disabled')
-    eligible = {'trendKpi', 'heatmap', 'columnClustered', 'columnStacked', 'column100', 'barClustered', 'barStacked', 'bar100', 'line', 'area', 'areaStacked', 'combo', 'pie', 'donut', 'scatter', 'funnel', 'treemap', 'gauge', 'card', 'multiCard', 'table', 'matrix', 'slicer', 'text', 'flowCard', 'colorCards', 'parentChildTable'}
     assert set(dock.locator('[data-component-type]').evaluate_all('(els) => els.map(el => el.dataset.componentType)')) == eligible
     search = dock.get_by_role('textbox', name='搜索组件', exact=True)
     search.fill('no-such-component')
-    expect(dock.get_by_text('没有匹配的组件。尝试其他名称或分类。', exact=True)).to_be_visible()
+    expect(dock.get_by_text('当前搜索与分类没有匹配项。重置筛选可查看全部组件。', exact=True)).to_be_visible()
     search.fill('line')
     expect(dock.locator('[data-component-type]')).to_have_count(1)
     # Native button activation exercises keyboard insertion, with an existing selected chart.

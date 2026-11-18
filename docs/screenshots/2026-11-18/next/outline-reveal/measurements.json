@@ -1,0 +1,356 @@
+{
+  "baseCommit": "00152f8dc77b97ab43d4cb96f70efb130871a78c",
+  "baseTree": "cd7bba46b4d88513a25eb352706b72ac4a19a118",
+  "candidateProductBlobs": {
+    "web/src/editor/Editor.tsx": "7320d811068fa1e5d64639223e424e295e038610",
+    "web/src/editor/StudioOutline.tsx": "2817dc3dc98238f8f755c39ef2e73a52441b0bf6"
+  },
+  "testFile": "scripts/ui-tests/outline-reveal.spec.mjs",
+  "testSha256": "4c341be96ce2460ecdd8e4e36eb20249214784dc0be401b941acffe0ab1e5dbd",
+  "lockfileSha256": "60cc55f615f485002bb888787c8163f7759e48881a1bf237b35e95a7f8b7c124",
+  "fixture": "r_manufacturing_review, sales/sales_orders; SELECT COUNT(DISTINCT id) FROM sales_orders = 3000",
+  "runs": {
+    "before": {
+      "startTime": "2026-11-18T06:35:35.053Z",
+      "editorBundle": "Editor-DmQzj7aG.js",
+      "bundleSha256": "8ea4dcf3c0bf7afac82c6bcee674d0bdd94283da1542ca7cd7218caf54d3cfe1",
+      "playwrightStats": {
+        "expected": 0,
+        "unexpected": 3,
+        "skipped": 0,
+        "flaky": 0
+      },
+      "runtime": {
+        "node": "v24.22.1",
+        "browser": "156.0.8078.79",
+        "browserSource": "explicit system executable",
+        "synthetic": true
+      }
+    },
+    "after": {
+      "startTime": "2026-11-18T06:43:48.324Z",
+      "editorBundle": "Editor-B60XOeji.js",
+      "bundleSha256": "ebbb5a38c706b12717dc8244138cd241f924e009dd3bc670bf59f0210afb1346",
+      "playwrightStats": {
+        "expected": 85,
+        "unexpected": 0,
+        "skipped": 2,
+        "flaky": 0
+      },
+      "runtime": {
+        "node": "v24.22.1",
+        "browser": "156.0.8078.79",
+        "browserSource": "explicit system executable",
+        "synthetic": true
+      }
+    }
+  },
+  "outlineCases": {
+    "outline reveals a cross-page SQLite card while retaining the selected group and draft": [
+      1440,
+      1366,
+      375
+    ],
+    "repeated outline activation scrolls only the clipped axis, including an overflowing dock": [
+      1440,
+      1366,
+      375
+    ],
+    "direct selection, nudge, undo, refresh and later navigation do not replay an outline jump": [
+      1440,
+      1366,
+      375
+    ]
+  },
+  "pythonRuns": {
+    "python-regression": {
+      "status": "passed",
+      "checks": 7,
+      "playwright": "1.62.0"
+    },
+    "python-library": {
+      "status": "passed",
+      "checks": 6,
+      "playwright": "1.62.0"
+    }
+  },
+  "captures": [
+    {
+      "phase": "before",
+      "viewport": [
+        1440,
+        900
+      ],
+      "userAction": "Enter",
+      "file": "before-1440.png",
+      "sha256": "44ca2545a0bf4f3c4fa8556f21a4f968be761f0f6fef9ea513038d6cbccc0863",
+      "beforeCanvasScroll": [
+        0,
+        0
+      ],
+      "box": {
+        "x": 2336,
+        "y": 1578,
+        "width": 224,
+        "height": 128
+      },
+      "view": {
+        "x": 224,
+        "y": 122,
+        "width": 930,
+        "height": 737
+      },
+      "inside": false,
+      "unobstructed": false,
+      "canvasScroll": [
+        0,
+        0
+      ],
+      "windowScroll": [
+        0,
+        0
+      ],
+      "workAreaScroll": 0,
+      "focus": "销售订单数组合 · 卡片",
+      "outlineOpen": true,
+      "zoom": "100%"
+    },
+    {
+      "phase": "before",
+      "viewport": [
+        1366,
+        768
+      ],
+      "userAction": "click",
+      "file": "before-1366.png",
+      "sha256": "c0dd5486428853c6920489f3c8d4184355d44bb9a47f241cf6f0cc088c2d7b3f",
+      "beforeCanvasScroll": [
+        0,
+        0
+      ],
+      "box": {
+        "x": 2336,
+        "y": 1578,
+        "width": 224,
+        "height": 128
+      },
+      "view": {
+        "x": 224,
+        "y": 122,
+        "width": 856,
+        "height": 605
+      },
+      "inside": false,
+      "unobstructed": false,
+      "canvasScroll": [
+        0,
+        0
+      ],
+      "windowScroll": [
+        0,
+        0
+      ],
+      "workAreaScroll": 0,
+      "focus": "销售订单数组合 · 卡片",
+      "outlineOpen": true,
+      "zoom": "100%"
+    },
+    {
+      "phase": "before",
+      "viewport": [
+        375,
+        812
+      ],
+      "userAction": "Enter",
+      "file": "before-375.png",
+      "sha256": "5ecc58227d6798b21e1124fc2b9c3eb5e50e4f43b4bbfa8957bf8f7b85725b1e",
+      "beforeCanvasScroll": [
+        0,
+        0
+      ],
+      "box": {
+        "x": 2112,
+        "y": 1618,
+        "width": 224,
+        "height": 128
+      },
+      "view": {
+        "x": 0,
+        "y": 162,
+        "width": 341,
+        "height": 609
+      },
+      "inside": false,
+      "unobstructed": false,
+      "canvasScroll": [
+        0,
+        0
+      ],
+      "windowScroll": [
+        0,
+        0
+      ],
+      "workAreaScroll": 0,
+      "focus": "销售订单数组合 · 卡片",
+      "outlineOpen": true,
+      "zoom": "100%"
+    },
+    {
+      "phase": "after",
+      "viewport": [
+        1440,
+        900
+      ],
+      "userAction": "Enter",
+      "file": "after-1440.png",
+      "sha256": "22c5c5ab6fb54b78890fe5181ef2f5f9fc4d1490fe1fa86ee3835c0fa61c251c",
+      "beforeCanvasScroll": [
+        0,
+        0
+      ],
+      "box": {
+        "x": 866,
+        "y": 615,
+        "width": 224,
+        "height": 128
+      },
+      "view": {
+        "x": 224,
+        "y": 122,
+        "width": 930,
+        "height": 737
+      },
+      "inside": true,
+      "unobstructed": true,
+      "canvasScroll": [
+        1470,
+        963
+      ],
+      "windowScroll": [
+        0,
+        0
+      ],
+      "workAreaScroll": 0,
+      "focus": "销售订单数组合 · 卡片",
+      "outlineOpen": true,
+      "zoom": "100%"
+    },
+    {
+      "phase": "after",
+      "viewport": [
+        1366,
+        768
+      ],
+      "userAction": "click",
+      "file": "after-1366.png",
+      "sha256": "1ac0bb87e42e8e500c6b3e59d878dcbdd3e1a65348d10405da579dfd8e69ebc3",
+      "beforeCanvasScroll": [
+        0,
+        0
+      ],
+      "box": {
+        "x": 792,
+        "y": 483,
+        "width": 224,
+        "height": 128
+      },
+      "view": {
+        "x": 224,
+        "y": 122,
+        "width": 856,
+        "height": 605
+      },
+      "inside": true,
+      "unobstructed": true,
+      "canvasScroll": [
+        1544,
+        1095
+      ],
+      "windowScroll": [
+        0,
+        0
+      ],
+      "workAreaScroll": 0,
+      "focus": "销售订单数组合 · 卡片",
+      "outlineOpen": true,
+      "zoom": "100%"
+    },
+    {
+      "phase": "after",
+      "viewport": [
+        375,
+        812
+      ],
+      "userAction": "Enter",
+      "file": "after-375.png",
+      "sha256": "f259b91fdedd2dab57e1ac3e1ff97bd5c479f2b88740b21f05072985c02ec9f6",
+      "beforeCanvasScroll": [
+        0,
+        0
+      ],
+      "box": {
+        "x": 58,
+        "y": 527,
+        "width": 224,
+        "height": 128
+      },
+      "view": {
+        "x": 0,
+        "y": 162,
+        "width": 341,
+        "height": 609
+      },
+      "inside": true,
+      "unobstructed": true,
+      "canvasScroll": [
+        2054,
+        1091
+      ],
+      "windowScroll": [
+        0,
+        0
+      ],
+      "workAreaScroll": 0,
+      "focus": "组件与图层",
+      "outlineOpen": false,
+      "zoom": "100%"
+    },
+    {
+      "phase": "after",
+      "viewport": [
+        375,
+        812
+      ],
+      "userAction": "Tab then Space with filters open",
+      "file": "filters-375.png",
+      "sha256": "18c281a50adaad6375de57e8ba63d50d9b866f140bd1bc6062fa978cacb1d930",
+      "workAreaScrollBefore": 169,
+      "box": {
+        "x": 15.400146484375,
+        "y": 478.2000732421875,
+        "width": 268.800048828125,
+        "height": 153.5999755859375
+      },
+      "view": {
+        "x": 0,
+        "y": 162,
+        "width": 300,
+        "height": 609
+      },
+      "inside": true,
+      "unobstructed": true,
+      "canvasScroll": [
+        2519,
+        1431
+      ],
+      "windowScroll": [
+        0,
+        0
+      ],
+      "workAreaScroll": 0,
+      "focus": "组件与图层",
+      "outlineOpen": false,
+      "zoom": "120%"
+    }
+  ]
+}
