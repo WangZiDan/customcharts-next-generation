@@ -1,0 +1,38 @@
+{
+  "before-1440": {
+    "width": 1440,
+    "links": 10,
+    "distinctReports": 5,
+    "firstCatalogRowTop": 464.203125
+  },
+  "before-1366": {
+    "width": 1366,
+    "links": 10,
+    "distinctReports": 5,
+    "firstCatalogRowTop": 464.203125
+  },
+  "before-375": {
+    "width": 375,
+    "links": 10,
+    "distinctReports": 5,
+    "firstCatalogRowTop": 521.9375
+  },
+  "after-1440": {
+    "width": 1440,
+    "links": 5,
+    "distinctReports": 5,
+    "firstCatalogRowTop": 95.390625
+  },
+  "after-1366": {
+    "width": 1366,
+    "links": 5,
+    "distinctReports": 5,
+    "firstCatalogRowTop": 95.390625
+  },
+  "after-375": {
+    "width": 375,
+    "links": 5,
+    "distinctReports": 5,
+    "firstCatalogRowTop": 104.390625
+  }
+}

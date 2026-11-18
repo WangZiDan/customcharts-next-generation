@@ -1,6 +1,6 @@
-import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from "react";
-import { Link, Navigate, Outlet, useLocation, useSearchParams } from "react-router-dom";
-import { ArrowUpRight, BookOpen, ChartNoAxesCombined, ChevronDown, ChevronRight, Compass, Database, LayoutDashboard, Menu, Plus, RefreshCw, Search, ShieldCheck, Star, X } from "lucide-react";
+import { createContext, useCallback, useContext, useEffect, useRef, useState, type MouseEvent, type ReactNode } from "react";
+import { Link, Navigate, Outlet, useLocation, useMatch, useSearchParams } from "react-router-dom";
+import { ArrowUpRight, BookOpen, ChartNoAxesCombined, ChevronDown, ChevronRight, Clock3, Compass, Database, LayoutDashboard, Menu, Plus, RefreshCw, Search, ShieldCheck, Star, X } from "lucide-react";
 import type { PublicationIndex } from "../../../shared/publications.ts";
 import { publishedHref } from "../../../shared/publications.ts";
 import { api } from "../api.ts";
@@ -8,7 +8,7 @@ import { useAuth } from "../auth.tsx";
 import { Button, Spinner } from "../ui.tsx";
 import { AccountMenu } from "./AccountMenu.tsx";
 import { WorkspaceThemeControl } from "../workspace/WorkspaceTheme.tsx";
-import { addRecent, catalogEntries, parsePreferences, preferenceKey, reconcilePreferences, searchCatalog, type PortalPreferences } from './portal-preferences.ts';
+import { addRecent, dashboardOrder, defaultDashboard, parsePreferences, preferenceKey, reconcilePreferences, searchCatalog, type PortalPreferences } from './portal-preferences.ts';
 import "../styles/portal.css";
 import "../next/next-product.css";
 import "../styles/portal-navigation.css";
@@ -25,6 +25,7 @@ export function PortalShell() {
 function AccountPortal() {
   const { user } = useAuth();
   const location = useLocation();
+  const currentReportId = useMatch("/view/:id")?.params.id;
   const [params] = useSearchParams();
   const [index, setIndex] = useState<PublicationIndex | null>(null), [error, setError] = useState("");
   const storageKey = user ? preferenceKey(user.id) : null;
@@ -66,7 +67,11 @@ function AccountPortal() {
   useEffect(() => { const m = matchMedia("(max-width: 760px)"); const change = () => { setMobile(m.matches); setMobileOpen(false); }; m.addEventListener("change", change); return () => m.removeEventListener("change", change); }, []);
   useEffect(() => {
     if (!mobileOpen) return;
-    side.current?.querySelector<HTMLElement>("a")?.focus();
+    const rail = side.current;
+    const initial = rail?.querySelector<HTMLElement>('.next-published-nav a[aria-current]')
+      ?? rail?.querySelector<HTMLElement>('.next-published-nav a')
+      ?? rail?.querySelector<HTMLElement>('.next-drawer-close');
+    initial?.focus();
     const key = (e: KeyboardEvent) => {
       if(e.key === "Escape") { setMobileOpen(false); requestAnimationFrame(() => toggle.current?.focus()); }
       if(e.key === "Tab") {
@@ -84,37 +89,66 @@ function AccountPortal() {
   const isWorkspace = location.pathname === "/workspace";
   const title = location.pathname.startsWith("/view/") ? "分析视图" : isWorkspace ? section === "sources" ? "数据连接" : section === "users" ? "访问与协作" : section === "catalog" ? "数据图谱" : "设计资产" : "探索空间";
   const links = [
-    { label: "探索", en: "Explore", to: "/", icon: Compass, active: location.pathname === "/" },
-    ...(canWork ? [{ label: "设计空间", en: "Studio", to: "/workspace", icon: LayoutDashboard, active: isWorkspace && !section }, { label: "数据图谱", en: "Catalog", to: "/workspace?section=catalog", icon: BookOpen, active: section === "catalog" }] : []),
+    { label: "探索", to: "/", icon: Compass, active: location.pathname === "/" },
+    ...(canWork ? [{ label: "设计空间", to: "/workspace", icon: LayoutDashboard, active: isWorkspace && !section }, { label: "数据图谱", to: "/workspace?section=catalog", icon: BookOpen, active: isWorkspace && section === "catalog" }] : []),
     ...(user?.role === "editor" ? [
-      { label: "数据连接", en: "Data", to: "/workspace?section=sources", icon: Database, active: section === "sources" },
-      { label: "访问与协作", en: "Access", to: "/workspace?section=users", icon: ShieldCheck, active: section === "users" },
+      { label: "数据连接", to: "/workspace?section=sources", icon: Database, active: isWorkspace && section === "sources" },
+      { label: "访问与协作", to: "/workspace?section=users", icon: ShieldCheck, active: isWorkspace && section === "users" },
     ] : []),
   ];
-  const results = searchCatalog(index?.menus ?? [], query);
+  const menus = index?.menus ?? [];
+  const preferred = defaultDashboard(menus, user?.homeReportId);
+  const dashboards = dashboardOrder(menus, prefs, preferred?.reportId, currentReportId);
+  const results = searchCatalog(menus, query);
   const closeMobile = () => { setMobileOpen(false); requestAnimationFrame(() => toggle.current?.focus()); };
-  const quickLinks = (label: string, ids: string[]) => {
-    const entries = catalogEntries(index?.menus ?? [], ids);
-    return entries.length > 0 && <section className="next-quick"><h2>{label}</h2>{entries.slice(0, 5).map(m => <Link key={m.reportId} to={publishedHref(m.reportId, m.startPageId)}>{m.name}</Link>)}</section>;
+  const onNavLink = (event: MouseEvent<HTMLAnchorElement>) => {
+    if (mobileOpen && event.button === 0 && !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) closeMobile();
+  };
+  const toggleStar = (id: string, button: HTMLButtonElement) => {
+    setPrefs(old => ({
+      ...old,
+      starred: old.starred.includes(id) ? old.starred.filter(saved => saved !== id) : addRecent(old.starred, id),
+    }));
+    // A keyed row can move in the DOM when its favorite changes.
+    if (document.activeElement === button) requestAnimationFrame(() => {
+      if (button.isConnected && document.activeElement === document.body) button.focus();
+      if (button.matches(':focus-visible')) button.scrollIntoView({ block: 'nearest' });
+    });
   };
   return <PublicationContext.Provider value={{ index, error, refresh, recordRecent }}>
     <div className={`next-shell ${prefs.collapsed ? "nav-collapsed" : ""} ${prefs.compact ? "density-compact" : ""}`}>
       <a className="workspace-skip-link" href="#workspace-content" inert={mobile && mobileOpen} onClick={e => { e.preventDefault(); document.getElementById("workspace-content")?.focus(); }}>跳到工作区</a>
       {mobileOpen && <button className="next-scrim" aria-label="关闭导航" onClick={closeMobile} />}
       <aside id="global-navigation" ref={side} className={`next-rail ${mobileOpen ? "is-open" : ""}`} inert={mobile && !mobileOpen} aria-label="主导航">
-        {mobile && <button className="next-drawer-close" onClick={closeMobile} aria-label="关闭主导航"><X size={18}/></button>}
-        <Link className="next-brand" to="/"><span className="next-mark"><ChartNoAxesCombined size={23} /></span><span>CustomCharts<small>NEXT / 数据决策空间</small></span></Link>
-        <div className="next-space"><span className="next-space-avatar">{user?.displayName?.slice(0,1) || "C"}</span><span>{user?.displayName || "我的空间"}<small>{user?.role === "editor" ? "管理员工作空间" : "授权协作空间"}</small></span></div>
-        <nav className="next-primary-nav">{links.map(({icon:Icon,...l}) => <Link key={l.to} to={l.to} aria-current={l.active ? "page" : undefined} className={l.active ? "active" : ""}><Icon size={18} /><span>{l.label}</span><small>{l.en}</small></Link>)}</nav>
-        {quickLinks('已收藏', prefs.starred)}
-        {quickLinks('最近打开', prefs.recent)}
-        <div className="next-rail-label">已发布视图 <span>{index?.menus.length ?? "—"}</span></div>
+        <div className="next-rail-head">
+          <Link className="next-brand" to="/" onClick={onNavLink}><span className="next-mark"><ChartNoAxesCombined size={23}/></span><span>CustomCharts</span></Link>
+          {mobile && <button className="next-drawer-close" onClick={closeMobile} aria-label="关闭主导航"><X size={18}/></button>}
+        </div>
+        <h2 className="next-rail-label">已发布看板 {index && <span>{dashboards.length}<span className="sr-only"> 个看板</span></span>}</h2>
         <nav className="next-published-nav" aria-label="已发布看板">
-          {!index && !error && <Spinner />}
-          {index?.menus.map(m => <div className="next-report-link" key={m.reportId}><Link to={publishedHref(m.reportId,m.startPageId)} aria-current={location.pathname === `/view/${m.reportId}` ? "page" : undefined}><ChartNoAxesCombined size={16}/><span>{m.name}</span><ChevronRight size={13}/></Link><button aria-label={`${prefs.starred.includes(m.reportId) ? "取消收藏" : "收藏"} ${m.name}`} aria-pressed={prefs.starred.includes(m.reportId)} onClick={() => setPrefs(old => ({ ...old, starred: old.starred.includes(m.reportId) ? old.starred.filter(id => id !== m.reportId) : addRecent(old.starred, m.reportId) }))}><Star size={15}/></button></div>)}
-          {index?.menus.length === 0 && <p>发布后的授权看板会出现在这里。</p>}
+          {!index && !error && <p role="status"><Spinner/> 正在加载看板…</p>}
+          {dashboards.length > 0 && <ul className="next-report-list">{dashboards.map(menu => {
+            const { reportId, name, startPageId } = menu;
+            const starred = prefs.starred.includes(reportId);
+            const recent = prefs.recent.includes(reportId);
+            const isDefault = preferred?.reportId === reportId;
+            const description = [isDefault && "默认看板", recent && "最近打开"].filter(Boolean).join("，");
+            const Icon = recent ? Clock3 : LayoutDashboard;
+            return <li className="next-report-link" key={reportId}>
+              <Link to={publishedHref(reportId, startPageId)} onClick={onNavLink}
+                aria-current={reportId === currentReportId ? "page" : undefined}
+                aria-description={description || undefined} title={description ? `${name} · ${description}` : name}>
+                <Icon size={16} aria-hidden="true"/><span>{name}</span>
+                {isDefault && <small aria-hidden="true">默认</small>}
+              </Link>
+              <button type="button" aria-label={`${starred ? "取消收藏" : "收藏"} ${name}`} aria-pressed={starred}
+                onClick={event => toggleStar(reportId, event.currentTarget)}><Star size={15} aria-hidden="true"/></button>
+            </li>;
+          })}</ul>}
+          {index && !dashboards.length && <p>暂无可访问的已发布看板。</p>}
           {error && <div className="next-inline-error" role="alert">目录暂时不可用<Button size="sm" onClick={() => void refresh()}>重试</Button></div>}
         </nav>
+        <nav className="next-primary-nav" aria-label="工作空间">{links.map(({icon:Icon,...l}) => <Link key={l.to} to={l.to} onClick={onNavLink} aria-current={l.active ? "page" : undefined} className={l.active ? "active" : ""}><Icon size={18} aria-hidden="true"/><span>{l.label}</span></Link>)}</nav>
         <div className="next-rail-footer"><label className="next-density">显示密度<select aria-label="显示密度" value={prefs.compact ? 'compact' : 'comfortable'} onChange={e => setPrefs(old => ({ ...old, compact: e.target.value === 'compact' }))}><option value="compact">紧凑</option><option value="comfortable">舒适</option></select></label><small role="status">{storageError || '收藏、最近打开和显示偏好仅保存在此账号、此浏览器。'}</small><WorkspaceThemeControl/><AccountMenu/></div>
       </aside>
       <div className="next-stage" inert={mobile && mobileOpen}>
@@ -155,7 +189,7 @@ export function PortalHome() {
   if (section && ["reports","sources","users"].includes(section) && index?.canWork)
     return <Navigate to={section === "reports" ? "/workspace" : `/workspace?section=${section}`} replace/>;
   const menus = (index?.menus ?? []).filter(m => `${m.name} ${m.pages.map(p=>p.name).join(" ")}`.toLocaleLowerCase().includes(query.trim().toLocaleLowerCase()));
-  const preferred = index?.menus.find(m => m.reportId === user?.homeReportId) ?? index?.menus[0];
+  const preferred = defaultDashboard(index?.menus ?? [], user?.homeReportId);
   return <div className="next-page next-explore">
     <section className="next-explore-intro"><div><h1>探索看板</h1><p>已发布且获授权的分析视图</p></div><div className="next-hero-actions">{preferred && <Link className="btn btn-primary" to={publishedHref(preferred.reportId,preferred.startPageId)}>打开默认看板 <ArrowUpRight size={16}/></Link>}{index?.canWork && <Link className="btn" to="/workspace">设计空间 <Plus size={15}/></Link>}</div></section>
     <section className="next-library"><div className="next-section-head"><div><span className="next-eyebrow">EXPLORE LIBRARY</span><h2>已发布的分析视图</h2></div><div className="next-search"><Search size={17}/><input aria-label="搜索已发布看板" placeholder="搜索看板或页面…" value={query} onChange={e=>setQuery(e.target.value)}/>{query && <button aria-label="清除搜索" onClick={()=>setQuery("")}><X size={14}/></button>}</div></div>

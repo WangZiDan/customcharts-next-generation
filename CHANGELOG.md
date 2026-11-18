@@ -425,3 +425,8 @@ UI5-08 新视觉候选整合实拍归档：真实设计器保存竞争有界恢�
 ## 2026-11-18 · 受限设计者打开智能分析
 
 - 字段面板沿用已授权保存模型中的技术字段标记，只有全局编辑者会在打开时刷新数据源公共列。拥有看板设计权的查看者可以直接分析自己可见的页面。真实 Chromium 1440/1366/375px 共 9 项通过，归档六张实拍。[本地验证与截图运行脚本](docs/screenshots/2026-11-18/next/smart-analysis-scope/README.md)
+
+## 未发布 · P0 看板入口重构
+
+- 把授权发布目录移到侧栏顶部，每个看板只保留一个直达入口；默认、当前、收藏及最近访问按优先级排序。保留深链接、全局搜索、账号偏好、移动端键盘焦点及授权边界。
+- 真实 Chromium 对比：[1440 改前](docs/screenshots/2026-11-18/next/p0-dashboard-navigation/before-1440.jpg)／[改后](docs/screenshots/2026-11-18/next/p0-dashboard-navigation/after-1440.jpg) · [375 改前](docs/screenshots/2026-11-18/next/p0-dashboard-navigation/before-375.jpg)／[改后](docs/screenshots/2026-11-18/next/p0-dashboard-navigation/after-375.jpg)。详见 UI_TEST_REPORT。

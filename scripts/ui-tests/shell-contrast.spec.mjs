@@ -21,7 +21,7 @@ async function sample(locator) {
     return {text:e.textContent.trim(),foreground:style.color,background:background.slice(0,3),contrast:(Math.max(a,b)+.05)/(Math.min(a,b)+.05)};
   }));
 }
-const railSelectors = '.next-space > span:nth-child(2) > small, .next-primary-nav > a[href="/"] > span, .next-quick h2, .next-rail-label, .next-published-nav a[aria-current="page"] > span, .next-rail-footer > small[role="status"], .workspace-theme-label, .home-user-role';
+const railSelectors = '.next-rail-label, .next-rail-label > span, .next-published-nav a[aria-current="page"] > span, .next-report-link > a > small, .next-primary-nav > a[href="/"] > span, .next-rail-footer > small[role="status"], .workspace-theme-label, .home-user-name, .home-user-role';
 
 test('stable shell text contrast in both themes without changing authored report', async ({auditedPage:page,app}, info) => {
   await page.goto(app+'/view/r_manufacturing_review');
@@ -41,6 +41,7 @@ test('stable shell text contrast in both themes without changing authored report
     const snapshots = [];
     for(let i=0;i<3;i++) { await page.waitForTimeout(120); snapshots.push(await sample(rail)); }
     expect(snapshots[0].length).toBeGreaterThanOrEqual(8);
+    expect(snapshots[0].map(item => item.text)).toContain('默认');
     expect(snapshots[1]).toEqual(snapshots[0]); expect(snapshots[2]).toEqual(snapshots[0]);
     for(const item of snapshots[0]) expect(item.contrast,`${theme}: ${item.text}`).toBeGreaterThanOrEqual(4.5);
     const railAxe = await new AxeBuilder({page}).include('.next-rail').withTags(['wcag2a','wcag2aa','wcag21aa']).analyze();

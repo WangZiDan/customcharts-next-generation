@@ -187,3 +187,12 @@ Login artwork was already hidden from accessibility APIs; reduced-motion and ale
 Exact source `63164e7` on local dataset remediation `f0d983b`: CI **381 passed**, lint/types/build/runtime passed. Native Chromium 156 before/after at 1440/1366/375 and focused Node Playwright **3 passed**. Native buttons, active-header aria-sort, Enter/Space/pointer parity, visible inset outline, dimension/measure original cycles, totals/reset and 79 rendered NULL-region rows last in both directions verified. Published model/doc/time unchanged; no PUT/PATCH/DELETE during actions. Synthetic editor used published viewer with fresh owned-fixture credentials. Authoring persistence and independent SQL NULL-count reconciliation are not claimed. [Images, results and limits](docs/screenshots/2026-11-17/table-sort/README.md). Remote release gates pending parent coordination.
 
 系统数据集键盘表选择与随机测试凭据改造已实际同步 AI/dev：[提交 b3b909f](https://github.com/WangZiDan/customcharts-next-generation/commit/b3b909fe1bf12933a06a9f9f24583060a1a7237f)，[托管 UI/视觉门禁](https://github.com/WangZiDan/customcharts-next-generation/actions/runs/44134404418) 与构建、安全通过。
+
+## 2026-11-18 · P0 看板入口重构
+
+- 代表性合成 SQLite 夹具含六个真实发布快照，读者只看到五个；未授权报告 HTTP 403，销售看板实际查询 3,000 单。没有生产数据或配置。
+- `npm run test:ci`：385 通过、无跳过，包含 lint、类型检查、前端构建和后端启动。真实 Chromium 156：12 个 Node Playwright 用例、5 项 Python 导航检查通过，覆盖 1440/1366/375；改前的对照用例也在三种宽度通过。
+- 同样五个授权看板，侧栏链接由 10 减到 5。目录首行桌面从 464px 提升至 95px，移动端从 522px 提升至 104px；以上不是改前任意快捷链接的位置。通过真实 UI 检验初始页、收藏、最近访问、键盘、深链接、加载／出错／重试及深浅主题。
+- [六张改前改后和测量数据](docs/screenshots/2026-11-18/next/p0-dashboard-navigation/)。本地真实截图不是官方 CI 像素基线；固定 Chromium 的官方视觉比较尚未验证，未改基线或阈值。
+- 完整高危依赖审计未通过（既有 picomatch 高危公告及传播链），未绕过或降低审计；不合入 dev。
+- 执行：Codex 云端任务请求 GPT-6.2 Astra、最大推理、标准速度，负责实现和本地非浏览器验证；Dot 复核、实跑 Chromium、截图和发布。未额外调用 Work 或购买 Credits。
