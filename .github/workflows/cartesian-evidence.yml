@@ -1,0 +1,64 @@
+name: Private UI browser evidence
+on:
+  push:
+    branches: [feature/cartesian-ui-evidence]
+permissions:
+  contents: read
+jobs:
+  evidence:
+    if: github.ref == 'refs/heads/feature/cartesian-ui-evidence'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      TZ: UTC
+      CI: 'true'
+      CC_BUTTON_BASE_SHA: fb0295eeb2f7381d0cdd0b95671f537b5e39f076
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020
+        with:
+          node-version: '24.22.1'
+          package-manager-cache: false
+      - run: npm ci
+      - run: npm run build
+      - run: npx --no-install playwright install --with-deps chromium
+      - name: Test candidate and collect actual screenshots
+        run: npm run test:ui -- button-action-readiness.spec.mjs button-parameter-authoring.spec.mjs --reporter=list
+      - name: Capture corresponding baseline real browser states
+        env:
+          CC_BUTTON_READINESS_CAPTURE: baseline
+        run: |
+          evidence="$RUNNER_TEMP/cc-button-action-readiness-evidence"
+          mkdir -p "$evidence"
+          git rev-parse HEAD > "$evidence/candidate-sha.txt"
+          git rev-parse "$CC_BUTTON_BASE_SHA" > "$evidence/baseline-sha.txt"
+          git rev-parse HEAD^{tree} > "$evidence/candidate-tree.txt"
+          find .tmp/ui-test-results -type f \( -name 'stale-target.png' -o -name 'stale-target.json' -o -name 'blank-target.png' -o -name 'blank-target.json' -o -name 'stale-status.png' -o -name 'stale-status.json' -o -name 'blank-status.png' -o -name 'blank-status.json' -o -name 'reopened-status.png' -o -name 'reopened-status.json' -o -name 'reopened-target.png' -o -name 'reopened-target.json' -o -name 'loading-status.png' -o -name 'loading-status.json' -o -name 'failed-status.png' -o -name 'failed-status.json' -o -name 'recovered-status.png' -o -name 'recovered-status.json' -o -name 'recovered-target.png' -o -name 'recovered-target.json' -o -name 'permission-denied.png' -o -name 'permission-denied.json' -o -name 'local-filter-ready.png' -o -name 'local-filter-ready.json' -o -name 'local-filter-mapping.png' -o -name 'local-filter-mapping.json' \) -print0 | while IFS= read -r -d '' f; do
+            d="$evidence/candidate/$(dirname "${f#.tmp/ui-test-results/}")"
+            mkdir -p "$d"
+            cp "$f" "$d/"
+          done
+          git worktree add --detach "$RUNNER_TEMP/cc-cartesian-baseline" "$CC_BUTTON_BASE_SHA"
+          cp scripts/ui-tests/button-action-readiness.spec.mjs "$RUNNER_TEMP/cc-cartesian-baseline/scripts/ui-tests/"
+          cd "$RUNNER_TEMP/cc-cartesian-baseline"
+          npm ci
+          npm run build
+          npm run test:ui -- button-action-readiness.spec.mjs --grep 'stored report target' --reporter=list
+          find .tmp/ui-test-results -type f \( -name 'stale-target.png' -o -name 'stale-target.json' -o -name 'blank-target.png' -o -name 'blank-target.json' -o -name 'stale-status.png' -o -name 'stale-status.json' -o -name 'blank-status.png' -o -name 'blank-status.json' -o -name 'reopened-status.png' -o -name 'reopened-status.json' -o -name 'reopened-target.png' -o -name 'reopened-target.json' -o -name 'loading-status.png' -o -name 'loading-status.json' -o -name 'failed-status.png' -o -name 'failed-status.json' -o -name 'recovered-status.png' -o -name 'recovered-status.json' -o -name 'recovered-target.png' -o -name 'recovered-target.json' -o -name 'permission-denied.png' -o -name 'permission-denied.json' -o -name 'local-filter-ready.png' -o -name 'local-filter-ready.json' -o -name 'local-filter-mapping.png' -o -name 'local-filter-mapping.json' \) -print0 | while IFS= read -r -d '' f; do
+            d="$evidence/baseline/$(dirname "${f#.tmp/ui-test-results/}")"
+            mkdir -p "$d"
+            cp "$f" "$d/"
+          done
+          cd "$evidence"
+          find baseline candidate -type f \( -name 'stale-target.png' -o -name 'stale-target.json' -o -name 'blank-target.png' -o -name 'blank-target.json' -o -name 'stale-status.png' -o -name 'stale-status.json' -o -name 'blank-status.png' -o -name 'blank-status.json' -o -name 'reopened-status.png' -o -name 'reopened-status.json' -o -name 'reopened-target.png' -o -name 'reopened-target.json' -o -name 'loading-status.png' -o -name 'loading-status.json' -o -name 'failed-status.png' -o -name 'failed-status.json' -o -name 'recovered-status.png' -o -name 'recovered-status.json' -o -name 'recovered-target.png' -o -name 'recovered-target.json' -o -name 'permission-denied.png' -o -name 'permission-denied.json' -o -name 'local-filter-ready.png' -o -name 'local-filter-ready.json' -o -name 'local-filter-mapping.png' -o -name 'local-filter-mapping.json' \) -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS
+          test -s SHA256SUMS
+      - name: Archive only screenshots and source hashes
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: button-action-readiness-browser-evidence-${{ github.sha }}
+          path: ${{ runner.temp }}/cc-button-action-readiness-evidence/
+          retention-days: 3
+          if-no-files-found: error
