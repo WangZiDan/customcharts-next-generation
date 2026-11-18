@@ -95,6 +95,11 @@ describe('查询生成', () => {
     assert.deepEqual(where({ op: 'notIn', values: ['a'] }), { where: '(t0."channel" NOT IN ($1) OR t0."channel" IS NULL)', params: ['a'] });
     assert.deepEqual(where({ op: 'contains', values: ['50%_a'] }), { where: `t0."channel" ILIKE $1 ESCAPE '!'`, params: ['%50!%!_a%'] });
     assert.deepEqual(where({ op: 'isNull', values: [] }), { where: 't0."channel" IS NULL', params: [] });
+    assert.deepEqual(where({ op: 'in', values: [''] }), { where: 't0."channel" IN ($1)', params: [''] });
+    assert.deepEqual(where({ op: 'in', values: ['', null] }), { where: '(t0."channel" IN ($1) OR t0."channel" IS NULL)', params: [''] });
+    assert.deepEqual(where({ op: 'notIn', values: ['', null] }), { where: '(t0."channel" NOT IN ($1) AND t0."channel" IS NOT NULL)', params: [''] });
+    assert.equal(where({ op: 'eq', values: [''] }).where, undefined);
+    assert.equal(where({ op: 'in', values: [''] }, 'customer_id').where, undefined);
     // 没选任何值 = 不筛选
     assert.equal(where({ op: 'in', values: [] }).where, undefined);
     // 数字列做文本匹配时先转成文本

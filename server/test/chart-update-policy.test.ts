@@ -25,3 +25,11 @@ test('other charts retain lazy updates without changing or mutating options',()=
   assert.equal(sync({}, {series:[null,'sankey',5]}),false);
   assert.equal(sync('sankey',{series:{type:'line'}}),false);
 });
+
+test('a clustered category picker keeps pointer targets synchronous during entry, change and removal', () => {
+  const bar = { series: [{ type: 'bar', data: [1] }] };
+  assert.equal(sync(null, bar, false, true), true);
+  assert.equal(sync(bar, bar, true, true), true);
+  assert.equal(sync(bar, bar, true, false), true);
+  assert.equal(sync(bar, bar, false, false), false);
+});

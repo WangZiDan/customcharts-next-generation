@@ -7,6 +7,16 @@
 - 两版深色已实际切换；窄屏 Chromium 393 CSS px 检查，页面根无横向溢出，菜单可操作。未声称手机真机、所有交互浏览器自动化、多人生产负载或本机 LLM 测试。
 - 截图是与测试数据库链接的实际页面。浏览器修复回归：SQLite 过载红错改为队列后全部就绪，B 读者条件触发取数后销售额与内置切片器相同。
 
+## 2026-11-18 · P1 柱形图／条形图键盘联动
+
+- 执行记录：Codex 云任务未完成环境启动，没有工作树或代码输出。Dot 在现有云工作区接手产品和引擎改动，Dot 子任务负责浏览器用例与证据复核。实际浏览器由私有仓库的 GitHub Actions 执行。未委派额外 Work 任务。
+
+- 本地 398 项自动化、18 项定向（计入全量）、ESLint、前后端类型、生产构建和 Fastify／SQLite 就绪通过。浏览器启动在本机沙箱被拒，不计为实测通过。
+- [GitHub 隔离 Chromium 实测](https://github.com/WangZiDan/customcharts-next-generation/actions/runs/44323742110)：真实 SQLite 合成看板，基线与候选各 3/3，分别覆盖 1440、1366、375 px。旧候选真实浏览器复现空串选中时 991 行而非 6 行；修复后再次暴露 375 px 的 ECharts 指针事件读取旧数据问题，最终两项均通过且控制台断言未放宽。候选的产品及测试文件与最终 AI 提交一致，临时证据工作流不进入正式分支。截图及数据详见[实拍记录](docs/screenshots/2026-11-18/next/cartesian-keyboard-linkage/README.md)。
+- [同一候选完整 GitHub UI 质量回归](https://github.com/WangZiDan/customcharts-next-generation/actions/runs/44323742257)：146 项 Chromium 通过、4 项按配置跳过（其中 3 个本次浏览器用例已计入 146），Storybook 4 项、正式桌面与手机视觉基线 2 项均通过。非本机浏览器或外库证书。
+- 文本谓词参数化验证：空字符串与 NULL 分开统计，分别为 6 与 74 笔，字面文本「（空白）」为 10 笔；清除后仍是权限限定的 991 笔。60 类仍显示选择入口，61 类仅保留原有缩放交互。MySQL、PostgreSQL 和 SQL Server 的真实实例没有为本变更重跑。 下一轮实库验收按现用排序规则分别核对 NULL、空字符串、单个空格和普通文本的原生 IN／NOT IN，不将 SQLite 的比较语义外推。
+- 锁文件未改。完整审计退出 1，当前报告 15 项 high、0 critical，均关联同一 picomatch 通告；未禁用安全门禁。Gitleaks 8.30.1 当前变更新增为 0，完整历史仍命中两项旧构建哈希。
+
 ## 2026-11-18 · 从模型搜索用键盘定位表和关联（本地）
 
 - 真实 Chromium 在 1440 × 900、1366 × 768、375 × 812 各启动两次原版。六次按键后焦点都留在搜索框，均在预期的首项焦点断言处失败。新版专项启动十个独立应用，10 通过、0 失败。手机专用用例在两个桌面尺寸跳过。已逐张复核并校验 25 张原始 PNG，375 px 的输入框、结果及关闭后返回的搜索框均通过焦点、视口边界及五点遮挡命中检查。[三尺寸原版、新版和焦点实拍](docs/screenshots/2026-11-18/next/model-keyboard-find/README.md) · [逐图来源和尺寸](docs/screenshots/2026-11-18/next/model-keyboard-find/manifest.json)
