@@ -12,7 +12,7 @@ jobs:
     env:
       TZ: UTC
       CI: 'true'
-      CC_CHART_BASE_SHA: 7750e8dd42c067dd9a99620919dcc85a2dfd8e66
+      CC_CHART_BASE_SHA: 9e826258b212210d2942601cc8d204295f4fc587
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
@@ -26,39 +26,39 @@ jobs:
       - run: npm run build
       - run: npx --no-install playwright install --with-deps chromium
       - name: Test candidate and collect actual screenshots
-        run: npm run test:ui -- chart-conversion-guard.spec.mjs --reporter=list
+        run: npm run test:ui -- chart-button-dependencies.spec.mjs chart-conversion-guard.spec.mjs --reporter=list
       - name: Capture corresponding baseline real browser states
         env:
-          CC_CHART_CONVERSION_CAPTURE: baseline
+          CC_CHART_BUTTON_CAPTURE: baseline
         run: |
-          evidence="$RUNNER_TEMP/cc-chart-conversion-guard-evidence"
+          evidence="$RUNNER_TEMP/cc-chart-button-dependencies-evidence"
           mkdir -p "$evidence"
           git rev-parse HEAD > "$evidence/candidate-sha.txt"
           git rev-parse "$CC_CHART_BASE_SHA" > "$evidence/baseline-sha.txt"
           git rev-parse HEAD^{tree} > "$evidence/candidate-tree.txt"
-          find .tmp/ui-test-results -type f \( -name 'before.png' -o -name 'warning.png' -o -name 'converted.png' -o -name 'undo.png' -o -name 'reopened.png' -o -name 'unguarded-conversion.png' -o -name 'measurements.json' -o -name 'baseline.json' \) -print0 | while IFS= read -r -d '' f; do
+          find .tmp/ui-test-results -type f \( -name 'before.png' -o -name 'before.json' -o -name 'applied-without-review.png' -o -name 'applied-without-review.json' -o -name 'dependency-review.png' -o -name 'dependency-review.json' -o -name 'button-stale.png' -o -name 'button-stale.json' -o -name 'button-restored.png' -o -name 'button-restored.json' -o -name 'dependency-results.json' \) -print0 | while IFS= read -r -d '' f; do
             d="$evidence/candidate/$(dirname "${f#.tmp/ui-test-results/}")"
             mkdir -p "$d"
             cp "$f" "$d/"
           done
           git worktree add --detach "$RUNNER_TEMP/cc-cartesian-baseline" "$CC_CHART_BASE_SHA"
-          cp scripts/ui-tests/chart-conversion-guard.spec.mjs "$RUNNER_TEMP/cc-cartesian-baseline/scripts/ui-tests/"
+          cp scripts/ui-tests/chart-button-dependencies.spec.mjs "$RUNNER_TEMP/cc-cartesian-baseline/scripts/ui-tests/"
           cd "$RUNNER_TEMP/cc-cartesian-baseline"
           npm ci
           npm run build
-          npm run test:ui -- chart-conversion-guard.spec.mjs --grep baseline --reporter=list
-          find .tmp/ui-test-results -type f \( -name 'before.png' -o -name 'warning.png' -o -name 'converted.png' -o -name 'undo.png' -o -name 'reopened.png' -o -name 'unguarded-conversion.png' -o -name 'measurements.json' -o -name 'baseline.json' \) -print0 | while IFS= read -r -d '' f; do
+          npm run test:ui -- chart-button-dependencies.spec.mjs --reporter=list
+          find .tmp/ui-test-results -type f \( -name 'before.png' -o -name 'before.json' -o -name 'applied-without-review.png' -o -name 'applied-without-review.json' -o -name 'dependency-review.png' -o -name 'dependency-review.json' -o -name 'button-stale.png' -o -name 'button-stale.json' -o -name 'button-restored.png' -o -name 'button-restored.json' -o -name 'dependency-results.json' \) -print0 | while IFS= read -r -d '' f; do
             d="$evidence/baseline/$(dirname "${f#.tmp/ui-test-results/}")"
             mkdir -p "$d"
             cp "$f" "$d/"
           done
           cd "$evidence"
-          find baseline candidate -type f \( -name 'before.png' -o -name 'warning.png' -o -name 'converted.png' -o -name 'undo.png' -o -name 'reopened.png' -o -name 'unguarded-conversion.png' -o -name 'measurements.json' -o -name 'baseline.json' \) -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS
+          find baseline candidate -type f \( -name 'before.png' -o -name 'before.json' -o -name 'applied-without-review.png' -o -name 'applied-without-review.json' -o -name 'dependency-review.png' -o -name 'dependency-review.json' -o -name 'button-stale.png' -o -name 'button-stale.json' -o -name 'button-restored.png' -o -name 'button-restored.json' -o -name 'dependency-results.json' \) -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS
           test -s SHA256SUMS
       - name: Archive only screenshots and source hashes
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
-          name: chart-conversion-guard-browser-evidence-${{ github.sha }}
-          path: ${{ runner.temp }}/cc-chart-conversion-guard-evidence/
+          name: chart-button-dependencies-browser-evidence-${{ github.sha }}
+          path: ${{ runner.temp }}/cc-chart-button-dependencies-evidence/
           retention-days: 3
           if-no-files-found: error
