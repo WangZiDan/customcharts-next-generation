@@ -1,0 +1,1275 @@
+{
+  "source": {
+    "baselineCommit": "541589eb8698a7cce372fe6e6a2f0310f02c81aa",
+    "candidateCommit": "62b0f2b4ace6318496cf60875827ec58363ba389",
+    "candidateTree": "2321781c9fabb4857f754a66ce8cd0a0f8c185a6",
+    "run": "44396154204",
+    "job": "135126448782",
+    "artifact": "14471956106",
+    "zipBytes": 7018020,
+    "zipSha256": "3fbda0b29f5913d2abb4cbe0b77765f43285b6eb154af9753c930b4bc72cf298",
+    "archiveManifestSha256": "971f46e556a634a7903fa8f801fa1c4b30c9877a791c0ff86dfce643d3719b33",
+    "allManifestEntries": 114,
+    "verifiedByExtension": {
+      ".json": 60,
+      ".png": 54
+    },
+    "nativeChecks": 436
+  },
+  "scope": "隔离托管 Chromium 与 Fastify/SQLite。源/目标 ID 由合成测试生成；只核对设计器复制，不执行按钮。",
+  "caseMeasurements": [
+    {
+      "build": "baseline",
+      "width": 1366,
+      "height": 768,
+      "action": "excel",
+      "folder": "baseline/copied-button-references-b-0674a-own-local-button-references-chromium-1366",
+      "states": [
+        {
+          "stage": "original-ready",
+          "original": "baseline/copied-button-references-b-0674a-own-local-button-references-chromium-1366/original-ready.png",
+          "sha256": "4ffea63a25436b6dece6b68cc8ea3a4ad33e0ea5cb43397c2c813286e14b699c",
+          "measurementSha256": "d6ae14e09b2e17f4f60db020a604846ea0648ee8756b52b0388d6b3e21e01e84",
+          "box": {
+            "x": 1138,
+            "y": 440.078125,
+            "width": 208,
+            "height": 54
+          },
+          "text": "配置已齐已选本页明细表；下载仍需读者的导出权限。",
+          "visible": true,
+          "rootOverflow": 0,
+          "paneOverflow": 0
+        },
+        {
+          "stage": "page-copy-stale",
+          "original": "baseline/copied-button-references-b-0674a-own-local-button-references-chromium-1366/page-copy-stale.png",
+          "sha256": "01735aca6216182e476abfda87e433b51a7f90f69116b095e37dc24b0e84712a",
+          "measurementSha256": "2ca90b56c3ad9edafc3ab0a292d271f8fbdd99d609c9487eea8a649c618bfa76",
+          "box": {
+            "x": 1138,
+            "y": 440.078125,
+            "width": 208,
+            "height": 54
+          },
+          "text": "需重新核对本页找不到原明细表。请重新选择目标。",
+          "visible": true,
+          "rootOverflow": 0,
+          "paneOverflow": 0
+        }
+      ]
+    },
+    {
+      "build": "baseline",
+      "width": 1440,
+      "height": 900,
+      "action": "excel",
+      "folder": "baseline/copied-button-references-b-0674a-own-local-button-references-chromium-1440",
+      "states": [
+        {
+          "stage": "original-ready",
+          "original": "baseline/copied-button-references-b-0674a-own-local-button-references-chromium-1440/original-ready.png",
+          "sha256": "cdb5d264fa144c149de42e4c4e6e0bb53cbdbafd377afccee45cf9526706a56a",
+          "measurementSha256": "1e7ed677735d3df6a1ab0088026c04affc5b63dc6770b6bf3b6771f348b178b0",
+          "box": {
+            "x": 1212,
+            "y": 440.078125,
+            "width": 208,
+            "height": 54
+          },
+          "text": "配置已齐已选本页明细表；下载仍需读者的导出权限。",
+          "visible": true,
+          "rootOverflow": 0,
+          "paneOverflow": 0
+        },
+        {
+          "stage": "page-copy-stale",
+          "original": "baseline/copied-button-references-b-0674a-own-local-button-references-chromium-1440/page-copy-stale.png",
+          "sha256": "4964b9e3c178dff833f77d29c3a2a94f64fa9bfb81c6ba8cd5b137845b91b925",
+          "measurementSha256": "883055d6d378ecbd37a47275a1f482be0c4b6b86aa11b6d2316dfeb0232b56b9",
+          "box": {
+            "x": 1212,
+            "y": 440.078125,
+            "width": 208,
+            "height": 54
+          },
+          "text": "需重新核对本页找不到原明细表。请重新选择目标。",
+          "visible": true,
+          "rootOverflow": 0,
+          "paneOverflow": 0
+        }
+      ]
+    },
+    {
+      "build": "baseline",
+      "width": 375,
+      "height": 812,
+      "action": "excel",
+      "folder": "baseline/copied-button-references-b-0674a-own-local-button-references-chromium-375",
+      "states": [
+        {
+          "stage": "original-ready",
+          "original": "baseline/copied-button-references-b-0674a-own-local-button-references-chromium-375/original-ready.png",
+          "sha256": "25c330840af34b646edb05f1bdc76acba850eb646ac12270cf07e13514de002e",
+          "measurementSha256": "a8960e0097f9d593b03663483938e8bd2aff0c0505f1048c3e61edd1d7cd0e94",
+          "box": {
+            "x": 99,
+            "y": 527.5625,
+            "width": 256,
+            "height": 36
+          },
+          "text": "配置已齐已选本页明细表；下载仍需读者的导出权限。",
+          "visible": true,
+          "rootOverflow": 0,
+          "paneOverflow": 0
+        },
+        {
+          "stage": "page-copy-stale",
+          "original": "baseline/copied-button-references-b-0674a-own-local-button-references-chromium-375/page-copy-stale.png",
+          "sha256": "67966994e4c3365e5945082775277756f9e59d2207b2191120e8c0f5f6982848",
+          "measurementSha256": "3e72f7a2ce7995942f674cc9f2d251efcd8cd58ac89ffa45a69ca46f14554877",
+          "box": {
+            "x": 99,
+            "y": 527.5625,
+            "width": 256,
+            "height": 36
+          },
+          "text": "需重新核对本页找不到原明细表。请重新选择目标。",
+          "visible": true,
+          "rootOverflow": 0,
+          "paneOverflow": 0
+        }
+      ]
+    },
+    {
+      "build": "baseline",
+      "width": 1366,
+      "height": 768,
+      "action": "parameter",
+      "folder": "baseline/copied-button-references-b-5d8bd-own-local-button-references-chromium-1366",
+      "states": [
+        {
+          "stage": "original-ready",
+          "original": "baseline/copied-button-references-b-5d8bd-own-local-button-references-chromium-1366/original-ready.png",
+          "sha256": "882664b2cb1a91d0b5391c24f07378c473a0ac8da5014d4d90697ca94b8ce896",
+          "measurementSha256": "c2479e2cd3fcf5b3b5883921312e13e042b8ad26f5d53b95b854e61d9c01b03b",
+          "box": {
+            "x": 1138,
+            "y": 440.078125,
+            "width": 136,
+            "height": 90
+          },
+          "text": "配置已齐来源与受理字段类型一致；阅读时仍须有唯一值，并通过双方权限检查。",
+          "visible": true,
+          "rootOverflow": 0,
+          "paneOverflow": 0
+        },
+        {
+          "stage": "page-copy-stale",
+          "original": "baseline/copied-button-references-b-5d8bd-own-local-button-references-chromium-1366/page-copy-stale.png",
+          "sha256": "dc528b1670fcba38a10090fe01a6042c95e5d73ae308d02a52a6c4368510469c",
+          "measurementSha256": "c67f64b22f0abfd146bdbd7337cc178ffadbc545b45ae109d44ea137f8d9b999",
+          "box": {
+            "x": 1138,
+            "y": 440.078125,
+            "width": 136,
+            "height": 72
+          },
+          "text": "需重新核对原来源切片器已不可用。请改选本页未分组的数值或文字字段切片器。",
+          "visible": true,
+          "rootOverflow": 0,
+          "paneOverflow": 0
+        }
+      ]
+    },
+    {
+      "build": "baseline",
+      "width": 1440,
+      "height": 900,
+      "action": "parameter",
+      "folder": "baseline/copied-button-references-b-5d8bd-own-local-button-references-chromium-1440",
+      "states": [
+        {
+          "stage": "original-ready",
+          "original": "baseline/copied-button-references-b-5d8bd-own-local-button-references-chromium-1440/original-ready.png",
+          "sha256": "4f9aecf332ea076098e0f808b5188180f3432776a3eec136324846f6d561316c",
+          "measurementSha256": "675695e8af14711c02564b6aad20092e6fe354b325428e949344fdc0f57b43c3",
+          "box": {
+            "x": 1212,
+            "y": 440.078125,
+            "width": 136,
+            "height": 90
+          },
+          "text": "配置已齐来源与受理字段类型一致；阅读时仍须有唯一值，并通过双方权限检查。",
+          "visible": true,
+          "rootOverflow": 0,
+          "paneOverflow": 0
+        },
+        {
+          "stage": "page-copy-stale",
+          "original": "baseline/copied-button-references-b-5d8bd-own-local-button-references-chromium-1440/page-copy-stale.png",
+          "sha256": "dbbc079b749aeb49d974242d8d4077aa6c209d0fc5dae7087b36033e5a27e212",
+          "measurementSha256": "548daad6e408ee86cf1dc86b94ae40725a12861919d8d7191b9dab25ba0553db",
+          "box": {
+            "x": 1212,
+            "y": 440.078125,
+            "width": 136,
+            "height": 72
+          },
+          "text": "需重新核对原来源切片器已不可用。请改选本页未分组的数值或文字字段切片器。",
+          "visible": true,
+          "rootOverflow": 0,
+          "paneOverflow": 0
+        }
+      ]
+    },
+    {
+      "build": "baseline",
+      "width": 375,
+      "height": 812,
+      "action": "parameter",
+      "folder": "baseline/copied-button-references-b-5d8bd-own-local-button-references-chromium-375",
+      "states": [
+        {
+          "stage": "original-ready",
+          "original": "baseline/copied-button-references-b-5d8bd-own-local-button-references-chromium-375/original-ready.png",
+          "sha256": "86fd7b95115ea21b98b33e1cb1623a121314da099fc956e633a747b0a41c7d0b",
+          "measurementSha256": "5f2df6136e5b32d6799de9034473cd5569688d1b5a95f36101945fa0f41d861e",
+          "box": {
+            "x": 99,
+            "y": 527.5625,
+            "width": 184,
+            "height": 72
+          },
+          "text": "配置已齐来源与受理字段类型一致；阅读时仍须有唯一值，并通过双方权限检查。",
+          "visible": true,
+          "rootOverflow": 0,
+          "paneOverflow": 0
+        },
+        {
+          "stage": "page-copy-stale",
+          "original": "baseline/copied-button-references-b-5d8bd-own-local-button-references-chromium-375/page-copy-stale.png",
+          "sha256": "5fd446b0808d5b39eb191e6a3d163c34074666a3f91aa94fb65618d083412d87",
+          "measurementSha256": "d606185205a58ad7d30c3e9413fbf69e2bfbe5b036219879f80932ccd2e9e0b0",
+          "box": {
+            "x": 99,
+            "y": 527.5625,
+            "width": 184,
+            "height": 72
+          },
+          "text": "需重新核对原来源切片器已不可用。请改选本页未分组的数值或文字字段切片器。",
+          "visible": true,
+          "rootOverflow": 0,
+          "paneOverflow": 0
+        }
+      ]
+    },
+    {
+      "build": "candidate",
+      "width": 1366,
+      "height": 768,
+      "action": "excel",
+      "folder": "candidate/copied-button-references-e-3f0fb-own-local-button-references-chromium-1366",
+      "states": [
+        {
+          "stage": "original-ready",
+          "original": "candidate/copied-button-references-e-3f0fb-own-local-button-references-chromium-1366/original-ready.png",
+          "sha256": "4ffea63a25436b6dece6b68cc8ea3a4ad33e0ea5cb43397c2c813286e14b699c",
+          "measurementSha256": "d6ae14e09b2e17f4f60db020a604846ea0648ee8756b52b0388d6b3e21e01e84",
+          "box": {
+            "x": 1138,
+            "y": 440.078125,
+            "width": 208,
+            "height": 54
+          },
+          "text": "配置已齐已选本页明细表；下载仍需读者的导出权限。",
+          "visible": true,
+          "rootOverflow": 0,
+          "paneOverflow": 0
+        },
+        {
+          "stage": "page-copy-ready",
+          "original": "candidate/copied-button-references-e-3f0fb-own-local-button-references-chromium-1366/page-copy-ready.png",
+          "sha256": "d11084e3de0aec441ebf3d7fd5844820b675997f0178e184354bbb0bc73b9513",
+          "measurementSha256": "d6ae14e09b2e17f4f60db020a604846ea0648ee8756b52b0388d6b3e21e01e84",
+          "box": {
+            "x": 1138,
+            "y": 440.078125,
+            "width": 208,
+            "height": 54
+          },
+          "text": "配置已齐已选本页明细表；下载仍需读者的导出权限。",
+          "visible": true,
+          "rootOverflow": 0,
+          "paneOverflow": 0
+        },
+        {
+          "stage": "page-copy-reopened",
+          "original": "candidate/copied-button-references-e-3f0fb-own-local-button-references-chromium-1366/page-copy-reopened.png",
+          "sha256": "a6a4facef3ae95f1bffefe5d28ee0ad8242bc32e03048b9d866cfb84ce7abfe7",
+          "measurementSha256": "d6ae14e09b2e17f4f60db020a604846ea0648ee8756b52b0388d6b3e21e01e84",
+          "box": {
+            "x": 1138,
+            "y": 440.078125,
+            "width": 208,
+            "height": 54
+          },
+          "text": "配置已齐已选本页明细表；下载仍需读者的导出权限。",
+          "visible": true,
+          "rootOverflow": 0,
+          "paneOverflow": 0
+        },
+        {
+          "stage": "selection-copy-ready",
+          "original": "candidate/copied-button-references-e-3f0fb-own-local-button-references-chromium-1366/selection-copy-ready.png",
+          "sha256": "bd436ab526c31029b02cae62e752b98bcf808677f946dd53ed62dead347d8538",
+          "measurementSha256": "d6ae14e09b2e17f4f60db020a604846ea0648ee8756b52b0388d6b3e21e01e84",
+          "box": {
+            "x": 1138,
+            "y": 440.078125,
+            "width": 208,
+            "height": 54
+          },
+          "text": "配置已齐已选本页明细表；下载仍需读者的导出权限。",
+          "visible": true,
+          "rootOverflow": 0,
+          "paneOverflow": 0
+        },
+        {
+          "stage": "cross-page-paste-rejected",
+          "original": "candidate/copied-button-references-e-3f0fb-own-local-button-references-chromium-1366/cross-page-paste-rejected.png",
+          "sha256": "f1d6305a4d2a444c0b48fe47543b26e2948c0095197f911965469a97df25db8d",
+          "measurementSha256": "a7de0006afc2ce4706801893aeee77755c4d0ab509b81748f9754db0f2d904a3",
+          "box": {
+            "x": 463,
+            "y": 250.234375,
+            "width": 440,
+            "height": 267.53125
+          },
+          "text": "未粘贴组件没有粘贴。跨页复制交互按钮时，请同时复制它引用的来源切片器或目标明细表。草稿和剪贴板未更改。返回编辑",
+          "visible": true,
+          "rootOverflow": 0,
+          "paneOverflow": 0
+        },
+        {
+          "stage": "button-only-original-source",
+          "original": "candidate/copied-button-references-e-3f0fb-own-local-button-references-chromium-1366/button-only-original-source.png",
+          "sha256": "35e8e95c5e514da522cb5d8886cce7efa8314f96b3bc8034ec0688787669ed2c",
+          "measurementSha256": "d6ae14e09b2e17f4f60db020a604846ea0648ee8756b52b0388d6b3e21e01e84",
+          "box": {
+            "x": 1138,
+            "y": 440.078125,
+            "width": 208,
+            "height": 54
+          },
+          "text": "配置已齐已选本页明细表；下载仍需读者的导出权限。",
+          "visible": true,
+          "rootOverflow": 0,
+          "paneOverflow": 0
+        },
+        {
+          "stage": "cross-page-pair-ready",
+          "original": "candidate/copied-button-references-e-3f0fb-own-local-button-references-chromium-1366/cross-page-pair-ready.png",
+          "sha256": "2dee1bdd213ca7194349aafa4d34c40422e4f94d0c7e51747d3a617bad57223e",
+          "measurementSha256": "d6ae14e09b2e17f4f60db020a604846ea0648ee8756b52b0388d6b3e21e01e84",
+          "box": {
+            "x": 1138,
+            "y": 440.078125,
+            "width": 208,
+            "height": 54
+          },
+          "text": "配置已齐已选本页明细表；下载仍需读者的导出权限。",
+          "visible": true,
+          "rootOverflow": 0,
+          "paneOverflow": 0
+        }
+      ],
+      "result": {
+        "kind": "exportExcel",
+        "viewport": {
+          "width": 1366,
+          "height": 768
+        },
+        "referenceField": "targetVisualId",
+        "pageCopy": {
+          "originalSourceId": "customer_key",
+          "copiedSourceId": "v_i55cl27a",
+          "copiedButtonId": "v_nab8etu3"
+        },
+        "pageCopyWrites": 1,
+        "undoRedoExact": true,
+        "reopenedReady": true,
+        "groupPasteAtomic": true,
+        "groupIdentitiesFresh": true,
+        "selectionDuplicateAtomic": true,
+        "buttonOnlySamePageRetainsSource": true,
+        "crossPageCollisionRejected": true,
+        "crossPageRejectedWrites": 0,
+        "clipboardSurvivesRejection": true,
+        "crossPagePairTargetsFreshLocalCopy": true,
+        "crossPagePairPasteWrites": 1,
+        "crossPagePairUndoWrites": 1,
+        "crossPageCollisionObjectUnchanged": true,
+        "originalPageUnchanged": true,
+        "publishedAndPoliciesUnchanged": true,
+        "noActionDispatch": true
+      },
+      "resultSha256": "a52c38e791a36e6996888d489f98a28a5eab70eb19b803c3a51ac28fa7f79540"
+    },
+    {
+      "build": "candidate",
+      "width": 1440,
+      "height": 900,
+      "action": "excel",
+      "folder": "candidate/copied-button-references-e-3f0fb-own-local-button-references-chromium-1440",
+      "states": [
+        {
+          "stage": "original-ready",
+          "original": "candidate/copied-button-references-e-3f0fb-own-local-button-references-chromium-1440/original-ready.png",
+          "sha256": "cdb5d264fa144c149de42e4c4e6e0bb53cbdbafd377afccee45cf9526706a56a",
+          "measurementSha256": "1e7ed677735d3df6a1ab0088026c04affc5b63dc6770b6bf3b6771f348b178b0",
+          "box": {
+            "x": 1212,
+            "y": 440.078125,
+            "width": 208,
+            "height": 54
+          },
+          "text": "配置已齐已选本页明细表；下载仍需读者的导出权限。",
+          "visible": true,
+          "rootOverflow": 0,
+          "paneOverflow": 0
+        },
+        {
+          "stage": "page-copy-ready",
+          "original": "candidate/copied-button-references-e-3f0fb-own-local-button-references-chromium-1440/page-copy-ready.png",
+          "sha256": "715be20db98da9615f29b8dbd2ba5b67a2cb191f79c92a9b0d3a36147370886c",
+          "measurementSha256": "1e7ed677735d3df6a1ab0088026c04affc5b63dc6770b6bf3b6771f348b178b0",
+          "box": {
+            "x": 1212,
+            "y": 440.078125,
+            "width": 208,
+            "height": 54
+          },
+          "text": "配置已齐已选本页明细表；下载仍需读者的导出权限。",
+          "visible": true,
+          "rootOverflow": 0,
+          "paneOverflow": 0
+        },
+        {
+          "stage": "page-copy-reopened",
+          "original": "candidate/copied-button-references-e-3f0fb-own-local-button-references-chromium-1440/page-copy-reopened.png",
+          "sha256": "ea43057f9ae72d81590593683791a9455a6c1e7e45327dfdab8f212806773de2",
+          "measurementSha256": "1e7ed677735d3df6a1ab0088026c04affc5b63dc6770b6bf3b6771f348b178b0",
+          "box": {
+            "x": 1212,
+            "y": 440.078125,
+            "width": 208,
+            "height": 54
+          },
+          "text": "配置已齐已选本页明细表；下载仍需读者的导出权限。",
+          "visible": true,
+          "rootOverflow": 0,
+          "paneOverflow": 0
+        },
+        {
+          "stage": "selection-copy-ready",
+          "original": "candidate/copied-button-references-e-3f0fb-own-local-button-references-chromium-1440/selection-copy-ready.png",
+          "sha256": "2bc88e4ecb39da7fdae3cca819251e9cedb05a7272c088fc8c803e0ac80d439a",
+          "measurementSha256": "1e7ed677735d3df6a1ab0088026c04affc5b63dc6770b6bf3b6771f348b178b0",
+          "box": {
+            "x": 1212,
+            "y": 440.078125,
+            "width": 208,
+            "height": 54
+          },
+          "text": "配置已齐已选本页明细表；下载仍需读者的导出权限。",
+          "visible": true,
+          "rootOverflow": 0,
+          "paneOverflow": 0
+        },
+        {
+          "stage": "cross-page-paste-rejected",
+          "original": "candidate/copied-button-references-e-3f0fb-own-local-button-references-chromium-1440/cross-page-paste-rejected.png",
+          "sha256": "c7a784d804f18c55d4062a69649f56a8776a5ef7f91b1129908bf40b6bc5ce60",
+          "measurementSha256": "2e7b8afe9ef48dfd2d98edc77ba3be8b4dd0b6da7682367a2437e8e7714fdf37",
+          "box": {
+            "x": 500,
+            "y": 316.234375,
+            "width": 440,
+            "height": 267.53125
+          },
+          "text": "未粘贴组件没有粘贴。跨页复制交互按钮时，请同时复制它引用的来源切片器或目标明细表。草稿和剪贴板未更改。返回编辑",
+          "visible": true,
+          "rootOverflow": 0,
+          "paneOverflow": 0
+        },
+        {
+          "stage": "button-only-original-source",
+          "original": "candidate/copied-button-references-e-3f0fb-own-local-button-references-chromium-1440/button-only-original-source.png",
+          "sha256": "403334bfee946b69c6bde4da12e845ab1d8a590370dbd8639bd72fb65aea50cd",
+          "measurementSha256": "1e7ed677735d3df6a1ab0088026c04affc5b63dc6770b6bf3b6771f348b178b0",
+          "box": {
+            "x": 1212,
+            "y": 440.078125,
+            "width": 208,
+            "height": 54
+          },
+          "text": "配置已齐已选本页明细表；下载仍需读者的导出权限。",
+          "visible": true,
+          "rootOverflow": 0,
+          "paneOverflow": 0
+        },
+        {
+          "stage": "cross-page-pair-ready",
+          "original": "candidate/copied-button-references-e-3f0fb-own-local-button-references-chromium-1440/cross-page-pair-ready.png",
+          "sha256": "f20be4cd0208aefa980814486449b47e350411d1af21937f01dcea071e92658a",
+          "measurementSha256": "1e7ed677735d3df6a1ab0088026c04affc5b63dc6770b6bf3b6771f348b178b0",
+          "box": {
+            "x": 1212,
+            "y": 440.078125,
+            "width": 208,
+            "height": 54
+          },
+          "text": "配置已齐已选本页明细表；下载仍需读者的导出权限。",
+          "visible": true,
+          "rootOverflow": 0,
+          "paneOverflow": 0
+        }
+      ],
+      "result": {
+        "kind": "exportExcel",
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "referenceField": "targetVisualId",
+        "pageCopy": {
+          "originalSourceId": "customer_key",
+          "copiedSourceId": "v_us85ek5o",
+          "copiedButtonId": "v_3gmj3uug"
+        },
+        "pageCopyWrites": 1,
+        "undoRedoExact": true,
+        "reopenedReady": true,
+        "groupPasteAtomic": true,
+        "groupIdentitiesFresh": true,
+        "selectionDuplicateAtomic": true,
+        "buttonOnlySamePageRetainsSource": true,
+        "crossPageCollisionRejected": true,
+        "crossPageRejectedWrites": 0,
+        "clipboardSurvivesRejection": true,
+        "crossPagePairTargetsFreshLocalCopy": true,
+        "crossPagePairPasteWrites": 1,
+        "crossPagePairUndoWrites": 1,
+        "crossPageCollisionObjectUnchanged": true,
+        "originalPageUnchanged": true,
+        "publishedAndPoliciesUnchanged": true,
+        "noActionDispatch": true
+      },
+      "resultSha256": "7cd2b22f06ced706da282bfaad0049f34acff980c9a5e752dba3f9416fb88927"
+    },
+    {
+      "build": "candidate",
+      "width": 375,
+      "height": 812,
+      "action": "excel",
+      "folder": "candidate/copied-button-references-e-3f0fb-own-local-button-references-chromium-375",
+      "states": [
+        {
+          "stage": "original-ready",
+          "original": "candidate/copied-button-references-e-3f0fb-own-local-button-references-chromium-375/original-ready.png",
+          "sha256": "25c330840af34b646edb05f1bdc76acba850eb646ac12270cf07e13514de002e",
+          "measurementSha256": "a8960e0097f9d593b03663483938e8bd2aff0c0505f1048c3e61edd1d7cd0e94",
+          "box": {
+            "x": 99,
+            "y": 527.5625,
+            "width": 256,
+            "height": 36
+          },
+          "text": "配置已齐已选本页明细表；下载仍需读者的导出权限。",
+          "visible": true,
+          "rootOverflow": 0,
+          "paneOverflow": 0
+        },
+        {
+          "stage": "page-copy-ready",
+          "original": "candidate/copied-button-references-e-3f0fb-own-local-button-references-chromium-375/page-copy-ready.png",
+          "sha256": "603834616a46d98a30fa64d95bf5eba2653d2f898a317d24368284f0adb17b5e",
+          "measurementSha256": "a8960e0097f9d593b03663483938e8bd2aff0c0505f1048c3e61edd1d7cd0e94",
+          "box": {
+            "x": 99,
+            "y": 527.5625,
+            "width": 256,
+            "height": 36
+          },
+          "text": "配置已齐已选本页明细表；下载仍需读者的导出权限。",
+          "visible": true,
+          "rootOverflow": 0,
+          "paneOverflow": 0
+        },
+        {
+          "stage": "page-copy-reopened",
+          "original": "candidate/copied-button-references-e-3f0fb-own-local-button-references-chromium-375/page-copy-reopened.png",
+          "sha256": "277be3952eaf2205dc961c1d9a44e83523a318c9934756bbecabd8ddf0738164",
+          "measurementSha256": "a8960e0097f9d593b03663483938e8bd2aff0c0505f1048c3e61edd1d7cd0e94",
+          "box": {
+            "x": 99,
+            "y": 527.5625,
+            "width": 256,
+            "height": 36
+          },
+          "text": "配置已齐已选本页明细表；下载仍需读者的导出权限。",
+          "visible": true,
+          "rootOverflow": 0,
+          "paneOverflow": 0
+        },
+        {
+          "stage": "selection-copy-ready",
+          "original": "candidate/copied-button-references-e-3f0fb-own-local-button-references-chromium-375/selection-copy-ready.png",
+          "sha256": "209232ed90d8777aa84b3c8164f3d8ba73da017b2a8a40535ae418d228da48ac",
+          "measurementSha256": "a8960e0097f9d593b03663483938e8bd2aff0c0505f1048c3e61edd1d7cd0e94",
+          "box": {
+            "x": 99,
+            "y": 527.5625,
+            "width": 256,
+            "height": 36
+          },
+          "text": "配置已齐已选本页明细表；下载仍需读者的导出权限。",
+          "visible": true,
+          "rootOverflow": 0,
+          "paneOverflow": 0
+        },
+        {
+          "stage": "cross-page-paste-rejected",
+          "original": "candidate/copied-button-references-e-3f0fb-own-local-button-references-chromium-375/cross-page-paste-rejected.png",
+          "sha256": "128317143567af8f2a6763c8fbce3e70343909c360860e38e75d3186e8596185",
+          "measurementSha256": "004999e2a61fb651b88b5e2c952cb52e87c5a34138ffcae812de2272d9efa0e7",
+          "box": {
+            "x": 24,
+            "y": 272.234375,
+            "width": 327,
+            "height": 267.53125
+          },
+          "text": "未粘贴组件没有粘贴。跨页复制交互按钮时，请同时复制它引用的来源切片器或目标明细表。草稿和剪贴板未更改。返回编辑",
+          "visible": true,
+          "rootOverflow": 0,
+          "paneOverflow": 0
+        },
+        {
+          "stage": "button-only-original-source",
+          "original": "candidate/copied-button-references-e-3f0fb-own-local-button-references-chromium-375/button-only-original-source.png",
+          "sha256": "0a1318336539b8814e1f107717c876d3311ffc34cdd0a39e11028860767effb7",
+          "measurementSha256": "a8960e0097f9d593b03663483938e8bd2aff0c0505f1048c3e61edd1d7cd0e94",
+          "box": {
+            "x": 99,
+            "y": 527.5625,
+            "width": 256,
+            "height": 36
+          },
+          "text": "配置已齐已选本页明细表；下载仍需读者的导出权限。",
+          "visible": true,
+          "rootOverflow": 0,
+          "paneOverflow": 0
+        },
+        {
+          "stage": "cross-page-pair-ready",
+          "original": "candidate/copied-button-references-e-3f0fb-own-local-button-references-chromium-375/cross-page-pair-ready.png",
+          "sha256": "d54b381e1855027f03d49a5cc7cc08aa7629bb62a2708cb3deca082e19c3a3c8",
+          "measurementSha256": "a8960e0097f9d593b03663483938e8bd2aff0c0505f1048c3e61edd1d7cd0e94",
+          "box": {
+            "x": 99,
+            "y": 527.5625,
+            "width": 256,
+            "height": 36
+          },
+          "text": "配置已齐已选本页明细表；下载仍需读者的导出权限。",
+          "visible": true,
+          "rootOverflow": 0,
+          "paneOverflow": 0
+        }
+      ],
+      "result": {
+        "kind": "exportExcel",
+        "viewport": {
+          "width": 375,
+          "height": 812
+        },
+        "referenceField": "targetVisualId",
+        "pageCopy": {
+          "originalSourceId": "customer_key",
+          "copiedSourceId": "v_lsq6vk55",
+          "copiedButtonId": "v_37ea1a1l"
+        },
+        "pageCopyWrites": 1,
+        "undoRedoExact": true,
+        "reopenedReady": true,
+        "groupPasteAtomic": true,
+        "groupIdentitiesFresh": true,
+        "selectionDuplicateAtomic": true,
+        "buttonOnlySamePageRetainsSource": true,
+        "crossPageCollisionRejected": true,
+        "crossPageRejectedWrites": 0,
+        "clipboardSurvivesRejection": true,
+        "crossPagePairTargetsFreshLocalCopy": true,
+        "crossPagePairPasteWrites": 1,
+        "crossPagePairUndoWrites": 1,
+        "crossPageCollisionObjectUnchanged": true,
+        "originalPageUnchanged": true,
+        "publishedAndPoliciesUnchanged": true,
+        "noActionDispatch": true
+      },
+      "resultSha256": "f1bed1184710a888a3b18e73466c413d83e7e44438b48b3c3fd09304ca07d1ed"
+    },
+    {
+      "build": "candidate",
+      "width": 1366,
+      "height": 768,
+      "action": "parameter",
+      "folder": "candidate/copied-button-references-r-0f0cc-own-local-button-references-chromium-1366",
+      "states": [
+        {
+          "stage": "original-ready",
+          "original": "candidate/copied-button-references-r-0f0cc-own-local-button-references-chromium-1366/original-ready.png",
+          "sha256": "6e56c8f1564c69018d6252b33efecf8ae49a2651d7afaf5305a541d41110b39c",
+          "measurementSha256": "c2479e2cd3fcf5b3b5883921312e13e042b8ad26f5d53b95b854e61d9c01b03b",
+          "box": {
+            "x": 1138,
+            "y": 440.078125,
+            "width": 136,
+            "height": 90
+          },
+          "text": "配置已齐来源与受理字段类型一致；阅读时仍须有唯一值，并通过双方权限检查。",
+          "visible": true,
+          "rootOverflow": 0,
+          "paneOverflow": 0
+        },
+        {
+          "stage": "page-copy-ready",
+          "original": "candidate/copied-button-references-r-0f0cc-own-local-button-references-chromium-1366/page-copy-ready.png",
+          "sha256": "c641b90847fa3224cd42098662cb7ecc7724bad2655987bf3d6e92e3212e05f4",
+          "measurementSha256": "c2479e2cd3fcf5b3b5883921312e13e042b8ad26f5d53b95b854e61d9c01b03b",
+          "box": {
+            "x": 1138,
+            "y": 440.078125,
+            "width": 136,
+            "height": 90
+          },
+          "text": "配置已齐来源与受理字段类型一致；阅读时仍须有唯一值，并通过双方权限检查。",
+          "visible": true,
+          "rootOverflow": 0,
+          "paneOverflow": 0
+        },
+        {
+          "stage": "page-copy-reopened",
+          "original": "candidate/copied-button-references-r-0f0cc-own-local-button-references-chromium-1366/page-copy-reopened.png",
+          "sha256": "927b79078d36c5aa39263ebe5f239f3f78aa5d9feb844966b198ebd6b402023f",
+          "measurementSha256": "c2479e2cd3fcf5b3b5883921312e13e042b8ad26f5d53b95b854e61d9c01b03b",
+          "box": {
+            "x": 1138,
+            "y": 440.078125,
+            "width": 136,
+            "height": 90
+          },
+          "text": "配置已齐来源与受理字段类型一致；阅读时仍须有唯一值，并通过双方权限检查。",
+          "visible": true,
+          "rootOverflow": 0,
+          "paneOverflow": 0
+        },
+        {
+          "stage": "selection-copy-ready",
+          "original": "candidate/copied-button-references-r-0f0cc-own-local-button-references-chromium-1366/selection-copy-ready.png",
+          "sha256": "7e940435581167e607d51e77b3ebc5826ea9005fcfa11e9006da39a21243f3a7",
+          "measurementSha256": "c2479e2cd3fcf5b3b5883921312e13e042b8ad26f5d53b95b854e61d9c01b03b",
+          "box": {
+            "x": 1138,
+            "y": 440.078125,
+            "width": 136,
+            "height": 90
+          },
+          "text": "配置已齐来源与受理字段类型一致；阅读时仍须有唯一值，并通过双方权限检查。",
+          "visible": true,
+          "rootOverflow": 0,
+          "paneOverflow": 0
+        },
+        {
+          "stage": "cross-page-paste-rejected",
+          "original": "candidate/copied-button-references-r-0f0cc-own-local-button-references-chromium-1366/cross-page-paste-rejected.png",
+          "sha256": "70b233f8eb8eb2c3f2841222d4b15d74038e59841eca2976580970915ff51b37",
+          "measurementSha256": "a7de0006afc2ce4706801893aeee77755c4d0ab509b81748f9754db0f2d904a3",
+          "box": {
+            "x": 463,
+            "y": 250.234375,
+            "width": 440,
+            "height": 267.53125
+          },
+          "text": "未粘贴组件没有粘贴。跨页复制交互按钮时，请同时复制它引用的来源切片器或目标明细表。草稿和剪贴板未更改。返回编辑",
+          "visible": true,
+          "rootOverflow": 0,
+          "paneOverflow": 0
+        },
+        {
+          "stage": "button-only-original-source",
+          "original": "candidate/copied-button-references-r-0f0cc-own-local-button-references-chromium-1366/button-only-original-source.png",
+          "sha256": "5428788aa99c6389ff39abdb1cdb77ce0a24c03f383e6bee10276454d2f00d36",
+          "measurementSha256": "c2479e2cd3fcf5b3b5883921312e13e042b8ad26f5d53b95b854e61d9c01b03b",
+          "box": {
+            "x": 1138,
+            "y": 440.078125,
+            "width": 136,
+            "height": 90
+          },
+          "text": "配置已齐来源与受理字段类型一致；阅读时仍须有唯一值，并通过双方权限检查。",
+          "visible": true,
+          "rootOverflow": 0,
+          "paneOverflow": 0
+        },
+        {
+          "stage": "cross-page-pair-ready",
+          "original": "candidate/copied-button-references-r-0f0cc-own-local-button-references-chromium-1366/cross-page-pair-ready.png",
+          "sha256": "86cc2d5366384bf1f5df844136a80acc9402016dbf660b44c918776b486faff4",
+          "measurementSha256": "c2479e2cd3fcf5b3b5883921312e13e042b8ad26f5d53b95b854e61d9c01b03b",
+          "box": {
+            "x": 1138,
+            "y": 440.078125,
+            "width": 136,
+            "height": 90
+          },
+          "text": "配置已齐来源与受理字段类型一致；阅读时仍须有唯一值，并通过双方权限检查。",
+          "visible": true,
+          "rootOverflow": 0,
+          "paneOverflow": 0
+        }
+      ],
+      "result": {
+        "kind": "reportParameter",
+        "viewport": {
+          "width": 1366,
+          "height": 768
+        },
+        "referenceField": "sourceVisualId",
+        "pageCopy": {
+          "originalSourceId": "customer_key",
+          "copiedSourceId": "v_o9hngbb9",
+          "copiedButtonId": "v_muons3eh"
+        },
+        "pageCopyWrites": 1,
+        "undoRedoExact": true,
+        "reopenedReady": true,
+        "groupPasteAtomic": true,
+        "groupIdentitiesFresh": true,
+        "selectionDuplicateAtomic": true,
+        "buttonOnlySamePageRetainsSource": true,
+        "crossPageCollisionRejected": true,
+        "crossPageRejectedWrites": 0,
+        "clipboardSurvivesRejection": true,
+        "crossPagePairTargetsFreshLocalCopy": true,
+        "crossPagePairPasteWrites": 1,
+        "crossPagePairUndoWrites": 1,
+        "crossPageCollisionObjectUnchanged": true,
+        "originalPageUnchanged": true,
+        "publishedAndPoliciesUnchanged": true,
+        "noActionDispatch": true
+      },
+      "resultSha256": "9d9c563d1fe21551dd972ed6ef09fb05c1ec6612b0ae980b5fb029058bd7b34f"
+    },
+    {
+      "build": "candidate",
+      "width": 1440,
+      "height": 900,
+      "action": "parameter",
+      "folder": "candidate/copied-button-references-r-0f0cc-own-local-button-references-chromium-1440",
+      "states": [
+        {
+          "stage": "original-ready",
+          "original": "candidate/copied-button-references-r-0f0cc-own-local-button-references-chromium-1440/original-ready.png",
+          "sha256": "4f9aecf332ea076098e0f808b5188180f3432776a3eec136324846f6d561316c",
+          "measurementSha256": "675695e8af14711c02564b6aad20092e6fe354b325428e949344fdc0f57b43c3",
+          "box": {
+            "x": 1212,
+            "y": 440.078125,
+            "width": 136,
+            "height": 90
+          },
+          "text": "配置已齐来源与受理字段类型一致；阅读时仍须有唯一值，并通过双方权限检查。",
+          "visible": true,
+          "rootOverflow": 0,
+          "paneOverflow": 0
+        },
+        {
+          "stage": "page-copy-ready",
+          "original": "candidate/copied-button-references-r-0f0cc-own-local-button-references-chromium-1440/page-copy-ready.png",
+          "sha256": "dc78878bcce1cb390608952ae536487654121bfe3ee5bb336843486c3127f34f",
+          "measurementSha256": "675695e8af14711c02564b6aad20092e6fe354b325428e949344fdc0f57b43c3",
+          "box": {
+            "x": 1212,
+            "y": 440.078125,
+            "width": 136,
+            "height": 90
+          },
+          "text": "配置已齐来源与受理字段类型一致；阅读时仍须有唯一值，并通过双方权限检查。",
+          "visible": true,
+          "rootOverflow": 0,
+          "paneOverflow": 0
+        },
+        {
+          "stage": "page-copy-reopened",
+          "original": "candidate/copied-button-references-r-0f0cc-own-local-button-references-chromium-1440/page-copy-reopened.png",
+          "sha256": "f743d872de22d1a177e6bbecfa3a82991cc88605a8ccf8f3df60898ec429064a",
+          "measurementSha256": "675695e8af14711c02564b6aad20092e6fe354b325428e949344fdc0f57b43c3",
+          "box": {
+            "x": 1212,
+            "y": 440.078125,
+            "width": 136,
+            "height": 90
+          },
+          "text": "配置已齐来源与受理字段类型一致；阅读时仍须有唯一值，并通过双方权限检查。",
+          "visible": true,
+          "rootOverflow": 0,
+          "paneOverflow": 0
+        },
+        {
+          "stage": "selection-copy-ready",
+          "original": "candidate/copied-button-references-r-0f0cc-own-local-button-references-chromium-1440/selection-copy-ready.png",
+          "sha256": "f74283105b7c4487c024e79afae50d827454319eba887587ec49b7cff2c3e4d9",
+          "measurementSha256": "675695e8af14711c02564b6aad20092e6fe354b325428e949344fdc0f57b43c3",
+          "box": {
+            "x": 1212,
+            "y": 440.078125,
+            "width": 136,
+            "height": 90
+          },
+          "text": "配置已齐来源与受理字段类型一致；阅读时仍须有唯一值，并通过双方权限检查。",
+          "visible": true,
+          "rootOverflow": 0,
+          "paneOverflow": 0
+        },
+        {
+          "stage": "cross-page-paste-rejected",
+          "original": "candidate/copied-button-references-r-0f0cc-own-local-button-references-chromium-1440/cross-page-paste-rejected.png",
+          "sha256": "59718e4fe9971a46bbab589ec498319be16200ef89b9c0105a20b2f484e4eb04",
+          "measurementSha256": "2e7b8afe9ef48dfd2d98edc77ba3be8b4dd0b6da7682367a2437e8e7714fdf37",
+          "box": {
+            "x": 500,
+            "y": 316.234375,
+            "width": 440,
+            "height": 267.53125
+          },
+          "text": "未粘贴组件没有粘贴。跨页复制交互按钮时，请同时复制它引用的来源切片器或目标明细表。草稿和剪贴板未更改。返回编辑",
+          "visible": true,
+          "rootOverflow": 0,
+          "paneOverflow": 0
+        },
+        {
+          "stage": "button-only-original-source",
+          "original": "candidate/copied-button-references-r-0f0cc-own-local-button-references-chromium-1440/button-only-original-source.png",
+          "sha256": "d1f058b520937e348a2455f3d36966852a1bb3faa306480a4b3bb33c4b50591a",
+          "measurementSha256": "675695e8af14711c02564b6aad20092e6fe354b325428e949344fdc0f57b43c3",
+          "box": {
+            "x": 1212,
+            "y": 440.078125,
+            "width": 136,
+            "height": 90
+          },
+          "text": "配置已齐来源与受理字段类型一致；阅读时仍须有唯一值，并通过双方权限检查。",
+          "visible": true,
+          "rootOverflow": 0,
+          "paneOverflow": 0
+        },
+        {
+          "stage": "cross-page-pair-ready",
+          "original": "candidate/copied-button-references-r-0f0cc-own-local-button-references-chromium-1440/cross-page-pair-ready.png",
+          "sha256": "77b6d0e34f919aef95581b63f0307415a2c23c76398086298f2ebfa1fab79643",
+          "measurementSha256": "675695e8af14711c02564b6aad20092e6fe354b325428e949344fdc0f57b43c3",
+          "box": {
+            "x": 1212,
+            "y": 440.078125,
+            "width": 136,
+            "height": 90
+          },
+          "text": "配置已齐来源与受理字段类型一致；阅读时仍须有唯一值，并通过双方权限检查。",
+          "visible": true,
+          "rootOverflow": 0,
+          "paneOverflow": 0
+        }
+      ],
+      "result": {
+        "kind": "reportParameter",
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "referenceField": "sourceVisualId",
+        "pageCopy": {
+          "originalSourceId": "customer_key",
+          "copiedSourceId": "v_4qwjih15",
+          "copiedButtonId": "v_er9hd309"
+        },
+        "pageCopyWrites": 1,
+        "undoRedoExact": true,
+        "reopenedReady": true,
+        "groupPasteAtomic": true,
+        "groupIdentitiesFresh": true,
+        "selectionDuplicateAtomic": true,
+        "buttonOnlySamePageRetainsSource": true,
+        "crossPageCollisionRejected": true,
+        "crossPageRejectedWrites": 0,
+        "clipboardSurvivesRejection": true,
+        "crossPagePairTargetsFreshLocalCopy": true,
+        "crossPagePairPasteWrites": 1,
+        "crossPagePairUndoWrites": 1,
+        "crossPageCollisionObjectUnchanged": true,
+        "originalPageUnchanged": true,
+        "publishedAndPoliciesUnchanged": true,
+        "noActionDispatch": true
+      },
+      "resultSha256": "d25e26ad2eee0a034bd543ba625a0153fe325c3b0e149d1ee619f417613dcc45"
+    },
+    {
+      "build": "candidate",
+      "width": 375,
+      "height": 812,
+      "action": "parameter",
+      "folder": "candidate/copied-button-references-r-0f0cc-own-local-button-references-chromium-375",
+      "states": [
+        {
+          "stage": "original-ready",
+          "original": "candidate/copied-button-references-r-0f0cc-own-local-button-references-chromium-375/original-ready.png",
+          "sha256": "86fd7b95115ea21b98b33e1cb1623a121314da099fc956e633a747b0a41c7d0b",
+          "measurementSha256": "5f2df6136e5b32d6799de9034473cd5569688d1b5a95f36101945fa0f41d861e",
+          "box": {
+            "x": 99,
+            "y": 527.5625,
+            "width": 184,
+            "height": 72
+          },
+          "text": "配置已齐来源与受理字段类型一致；阅读时仍须有唯一值，并通过双方权限检查。",
+          "visible": true,
+          "rootOverflow": 0,
+          "paneOverflow": 0
+        },
+        {
+          "stage": "page-copy-ready",
+          "original": "candidate/copied-button-references-r-0f0cc-own-local-button-references-chromium-375/page-copy-ready.png",
+          "sha256": "0fe1ac03c826e63c77d8f5c18ef8965a14c18089629405951f930f8da3410758",
+          "measurementSha256": "5f2df6136e5b32d6799de9034473cd5569688d1b5a95f36101945fa0f41d861e",
+          "box": {
+            "x": 99,
+            "y": 527.5625,
+            "width": 184,
+            "height": 72
+          },
+          "text": "配置已齐来源与受理字段类型一致；阅读时仍须有唯一值，并通过双方权限检查。",
+          "visible": true,
+          "rootOverflow": 0,
+          "paneOverflow": 0
+        },
+        {
+          "stage": "page-copy-reopened",
+          "original": "candidate/copied-button-references-r-0f0cc-own-local-button-references-chromium-375/page-copy-reopened.png",
+          "sha256": "2c0accea3fc1df2220575629fe090e463f4319afe097d5467392ae1eb2c5f1fd",
+          "measurementSha256": "5f2df6136e5b32d6799de9034473cd5569688d1b5a95f36101945fa0f41d861e",
+          "box": {
+            "x": 99,
+            "y": 527.5625,
+            "width": 184,
+            "height": 72
+          },
+          "text": "配置已齐来源与受理字段类型一致；阅读时仍须有唯一值，并通过双方权限检查。",
+          "visible": true,
+          "rootOverflow": 0,
+          "paneOverflow": 0
+        },
+        {
+          "stage": "selection-copy-ready",
+          "original": "candidate/copied-button-references-r-0f0cc-own-local-button-references-chromium-375/selection-copy-ready.png",
+          "sha256": "6b06df319b261a8f2c5960405ffec3c865a51ef9ebd5620ce15babfd30e67433",
+          "measurementSha256": "5f2df6136e5b32d6799de9034473cd5569688d1b5a95f36101945fa0f41d861e",
+          "box": {
+            "x": 99,
+            "y": 527.5625,
+            "width": 184,
+            "height": 72
+          },
+          "text": "配置已齐来源与受理字段类型一致；阅读时仍须有唯一值，并通过双方权限检查。",
+          "visible": true,
+          "rootOverflow": 0,
+          "paneOverflow": 0
+        },
+        {
+          "stage": "cross-page-paste-rejected",
+          "original": "candidate/copied-button-references-r-0f0cc-own-local-button-references-chromium-375/cross-page-paste-rejected.png",
+          "sha256": "a1edfbec71bd4be7bbe351e9557bfc0ba20c9e06b3be6022c27bbd5108cb8f25",
+          "measurementSha256": "004999e2a61fb651b88b5e2c952cb52e87c5a34138ffcae812de2272d9efa0e7",
+          "box": {
+            "x": 24,
+            "y": 272.234375,
+            "width": 327,
+            "height": 267.53125
+          },
+          "text": "未粘贴组件没有粘贴。跨页复制交互按钮时，请同时复制它引用的来源切片器或目标明细表。草稿和剪贴板未更改。返回编辑",
+          "visible": true,
+          "rootOverflow": 0,
+          "paneOverflow": 0
+        },
+        {
+          "stage": "button-only-original-source",
+          "original": "candidate/copied-button-references-r-0f0cc-own-local-button-references-chromium-375/button-only-original-source.png",
+          "sha256": "c964211d24701b83b9385880b37e394a2e087650f0306f431343eced5c27453b",
+          "measurementSha256": "5f2df6136e5b32d6799de9034473cd5569688d1b5a95f36101945fa0f41d861e",
+          "box": {
+            "x": 99,
+            "y": 527.5625,
+            "width": 184,
+            "height": 72
+          },
+          "text": "配置已齐来源与受理字段类型一致；阅读时仍须有唯一值，并通过双方权限检查。",
+          "visible": true,
+          "rootOverflow": 0,
+          "paneOverflow": 0
+        },
+        {
+          "stage": "cross-page-pair-ready",
+          "original": "candidate/copied-button-references-r-0f0cc-own-local-button-references-chromium-375/cross-page-pair-ready.png",
+          "sha256": "c97208c61bd2b9270014211796568ecf1d81af50f3cd4649c3cb0598b28fa669",
+          "measurementSha256": "5f2df6136e5b32d6799de9034473cd5569688d1b5a95f36101945fa0f41d861e",
+          "box": {
+            "x": 99,
+            "y": 527.5625,
+            "width": 184,
+            "height": 72
+          },
+          "text": "配置已齐来源与受理字段类型一致；阅读时仍须有唯一值，并通过双方权限检查。",
+          "visible": true,
+          "rootOverflow": 0,
+          "paneOverflow": 0
+        }
+      ],
+      "result": {
+        "kind": "reportParameter",
+        "viewport": {
+          "width": 375,
+          "height": 812
+        },
+        "referenceField": "sourceVisualId",
+        "pageCopy": {
+          "originalSourceId": "customer_key",
+          "copiedSourceId": "v_ygglnd4n",
+          "copiedButtonId": "v_2bhumugk"
+        },
+        "pageCopyWrites": 1,
+        "undoRedoExact": true,
+        "reopenedReady": true,
+        "groupPasteAtomic": true,
+        "groupIdentitiesFresh": true,
+        "selectionDuplicateAtomic": true,
+        "buttonOnlySamePageRetainsSource": true,
+        "crossPageCollisionRejected": true,
+        "crossPageRejectedWrites": 0,
+        "clipboardSurvivesRejection": true,
+        "crossPagePairTargetsFreshLocalCopy": true,
+        "crossPagePairPasteWrites": 1,
+        "crossPagePairUndoWrites": 1,
+        "crossPageCollisionObjectUnchanged": true,
+        "originalPageUnchanged": true,
+        "publishedAndPoliciesUnchanged": true,
+        "noActionDispatch": true
+      },
+      "resultSha256": "4f1f58a849710512bef8c06d72ec692a81830326009c32621f9114a8f88a9c6e"
+    }
+  ],
+  "selectedOriginals": [
+    {
+      "name": "1440-parameter-page-copy-stale.png",
+      "archivePath": "baseline/copied-button-references-b-5d8bd-own-local-button-references-chromium-1440/page-copy-stale.png",
+      "sha256": "dbbc079b749aeb49d974242d8d4077aa6c209d0fc5dae7087b36033e5a27e212"
+    },
+    {
+      "name": "1440-parameter-page-copy-ready.png",
+      "archivePath": "candidate/copied-button-references-r-0f0cc-own-local-button-references-chromium-1440/page-copy-ready.png",
+      "sha256": "dc78878bcce1cb390608952ae536487654121bfe3ee5bb336843486c3127f34f"
+    },
+    {
+      "name": "1440-excel-button-only-original-source.png",
+      "archivePath": "candidate/copied-button-references-e-3f0fb-own-local-button-references-chromium-1440/button-only-original-source.png",
+      "sha256": "403334bfee946b69c6bde4da12e845ab1d8a590370dbd8639bd72fb65aea50cd"
+    },
+    {
+      "name": "1440-excel-cross-page-pair-ready.png",
+      "archivePath": "candidate/copied-button-references-e-3f0fb-own-local-button-references-chromium-1440/cross-page-pair-ready.png",
+      "sha256": "f20be4cd0208aefa980814486449b47e350411d1af21937f01dcea071e92658a"
+    },
+    {
+      "name": "1366-excel-page-copy-stale.png",
+      "archivePath": "baseline/copied-button-references-b-0674a-own-local-button-references-chromium-1366/page-copy-stale.png",
+      "sha256": "01735aca6216182e476abfda87e433b51a7f90f69116b095e37dc24b0e84712a"
+    },
+    {
+      "name": "1366-excel-page-copy-reopened.png",
+      "archivePath": "candidate/copied-button-references-e-3f0fb-own-local-button-references-chromium-1366/page-copy-reopened.png",
+      "sha256": "a6a4facef3ae95f1bffefe5d28ee0ad8242bc32e03048b9d866cfb84ce7abfe7"
+    },
+    {
+      "name": "1366-parameter-selection-copy-ready.png",
+      "archivePath": "candidate/copied-button-references-r-0f0cc-own-local-button-references-chromium-1366/selection-copy-ready.png",
+      "sha256": "7e940435581167e607d51e77b3ebc5826ea9005fcfa11e9006da39a21243f3a7"
+    },
+    {
+      "name": "1366-parameter-cross-page-pair-ready.png",
+      "archivePath": "candidate/copied-button-references-r-0f0cc-own-local-button-references-chromium-1366/cross-page-pair-ready.png",
+      "sha256": "86cc2d5366384bf1f5df844136a80acc9402016dbf660b44c918776b486faff4"
+    },
+    {
+      "name": "375-parameter-page-copy-stale.png",
+      "archivePath": "baseline/copied-button-references-b-5d8bd-own-local-button-references-chromium-375/page-copy-stale.png",
+      "sha256": "5fd446b0808d5b39eb191e6a3d163c34074666a3f91aa94fb65618d083412d87"
+    },
+    {
+      "name": "375-parameter-page-copy-ready.png",
+      "archivePath": "candidate/copied-button-references-r-0f0cc-own-local-button-references-chromium-375/page-copy-ready.png",
+      "sha256": "0fe1ac03c826e63c77d8f5c18ef8965a14c18089629405951f930f8da3410758"
+    },
+    {
+      "name": "375-excel-cross-page-paste-rejected.png",
+      "archivePath": "candidate/copied-button-references-e-3f0fb-own-local-button-references-chromium-375/cross-page-paste-rejected.png",
+      "sha256": "128317143567af8f2a6763c8fbce3e70343909c360860e38e75d3186e8596185"
+    },
+    {
+      "name": "375-excel-cross-page-pair-ready.png",
+      "archivePath": "candidate/copied-button-references-e-3f0fb-own-local-button-references-chromium-375/cross-page-pair-ready.png",
+      "sha256": "d54b381e1855027f03d49a5cc7cc08aa7629bb62a2708cb3deca082e19c3a3c8"
+    }
+  ],
+  "testResults": {
+    "native": {
+      "passed": 436,
+      "failed": 0,
+      "skipped": 0,
+      "job": "https://github.com/WangZiDan/customcharts-next-generation/actions/runs/44396154208/job/135126450497"
+    },
+    "focused": {
+      "candidateCopyPassed": 6,
+      "adjacentSlicerPassed": 3,
+      "candidateTotalPassed": 9,
+      "candidateDuration": "2.8m",
+      "baselineReproductionsPassed": 6,
+      "baselineDuration": "37.5s",
+      "job": "https://github.com/WangZiDan/customcharts-next-generation/actions/runs/44396154204/job/135126448782"
+    },
+    "auditableArtifact": "https://github.com/WangZiDan/customcharts-next-generation/actions/runs/44396154204/artifacts/14471956106"
+  },
+  "review": {
+    "verifiedPng": 54,
+    "baselinePng": 12,
+    "candidatePng": 42,
+    "geometryJson": 54,
+    "caseResultLedgers": 6,
+    "selectedOriginals": 12,
+    "allNamedControlsVisible": true,
+    "geometryUnit": "CSS px",
+    "visibleDefinition": "矩形在视口内；中心及四个内侧采样点均命中该控件或后代。",
+    "maximumHorizontalOverflow": {
+      "root": 0,
+      "panelOrModalBody": 0
+    }
+  }
+}

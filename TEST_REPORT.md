@@ -7,6 +7,14 @@
 - 两版深色已实际切换；窄屏 Chromium 393 CSS px 检查，页面根无横向溢出，菜单可操作。未声称手机真机、所有交互浏览器自动化、多人生产负载或本机 LLM 测试。
 - 截图是与测试数据库链接的实际页面。浏览器修复回归：SQLite 过载红错改为队列后全部就绪，B 读者条件触发取数后销售额与内置切片器相同。
 
+## 2026-11-18 · 复制页面与组件时保持本地按钮引用
+
+- 精确候选 `62b0f2b4ace6318496cf60875827ec58363ba389` 的[真实 Chromium 专项](https://github.com/WangZiDan/customcharts-next-generation/actions/runs/44396154204/job/135126448782)通过 **9 项**：新增两类按钮 × 1440×900、1366×768、375×812 共 6 项，另含切片器绑定提醒 3 项。真实旧基线另有 **6 项**复现未重映射引用。使用隔离 Fastify、SQLite 和临时合成账号；[三尺寸原图与逐项测量](docs/screenshots/2026-11-18/next/copied-button-references/README.md)，来源为[同次证据包 14471956106](https://github.com/WangZiDan/customcharts-next-generation/actions/runs/44396154204/artifacts/14471956106)。
+- 页面复制、组合复制、选择复制、跨页完整配对均核对新按钮引用新副本；同页只复制按钮仍保留有效原来源。跨页仅带按钮、目的页已有同 ID 对象时明确拒绝，保存 **0 次**，返回原页后剪贴板仍可使用。完整配对跨页粘贴保存 **1 次**，单次撤销还原；原页面、碰撞对象、跨看板受理目标、发布与权限策略不变。保存／撤销／重做和刷新后的真实就绪状态均已检查，没有执行按钮动作或下载。
+- [同一候选的 lint、服务端和 Web 类型检查、构建与原生集成](https://github.com/WangZiDan/customcharts-next-generation/actions/runs/44396154208/job/135126450497)：**436/436**，0 失败、0 跳过。包含 10 项本次原生回归：整批不完整粘贴拒绝、歧义／错误类型引用、跨看板剪贴板隔离、右键定位与锁定布局的一步撤销，以及真实 Fastify 路由和磁盘 SQLite 保存／回读。只读账号草稿 GET／PUT 均为 403；未授权远端动作仍从发布读者响应中移除，原始发布记录和 ACL 字节不变。
+- [完整浏览器回归 44396154223 / 135126450567](https://github.com/WangZiDan/customcharts-next-generation/actions/runs/44396154223/job/135126450567)：Chromium 全量 UI **185 通过、4 按既有环境条件跳过、0 失败**；组件目录浏览器测试 **4 通过**，桌面／移动像素基线 **2 通过**。仅失败时上传差异图的步骤按预期跳过。
+- [同一候选的原范围高危依赖审计](https://github.com/WangZiDan/customcharts-next-generation/actions/runs/44396154208/job/135126451157)通过；[仓库全历史安全检查](https://github.com/WangZiDan/customcharts-next-generation/actions/runs/44396154219/job/135126450448)仍因已知历史校验摘要命中失败。未新增扫描豁免，不将专项、构建和依赖审计通过描述为全部门禁通过。
+
 ## 2026-11-18 · 更换切片器字段前提示跨看板参数影响
 
 - [同一候选 541589e 实际 Chromium 专项](https://github.com/WangZiDan/customcharts-next-generation/actions/runs/44380541457/job/135071222710)通过 9 项（新增 3 项、相邻删除流程 6 项），真实旧版基线 af8753d 3 项复现原无提醒写入；1440×900、1366×900、375×812（该行是新切片器用例，旧删除用例仍按各自尺寸）。[原图、测量与来源](docs/screenshots/2026-11-18/next/slicer-binding-dependencies/README.md)。

@@ -118,6 +118,7 @@ import {
   selectedVisuals,
   updateVisual,
   useEditor,
+  type ClipboardOrigin,
   type AlignMode,
   type EditorView,
 } from "./store.ts";
@@ -350,7 +351,7 @@ function PublishDialog({ onClose }: { onClose: () => void }) {
 }
 
 // ------------------------------------------------------------ 看板视图
-let clipboard: { visuals: Visual[]; links: LinkDef[] } | null = null;
+let clipboard: { visuals: Visual[]; links: LinkDef[]; origin: ClipboardOrigin } | null = null;
 
 function PageTabs() {
   const pages = useEditor((s) => s.doc.pages);
@@ -466,13 +467,19 @@ function linksAmong(ids: Set<string>): LinkDef[] {
 }
 
 function copySelection(): boolean {
-  const vs = selectedVisuals(useEditor.getState());
+  const s = useEditor.getState(), vs = selectedVisuals(s);
   if (!vs.length) return false;
   clipboard = {
+    origin: {reportId:s.reportId, pageId:s.pageId},
     visuals: structuredClone(vs),
     links: structuredClone(linksAmong(new Set(vs.map((v) => v.id)))),
   };
   return true;
+}
+
+function pasteClipboard(offset = 24, at?: {x: number; y: number}): string[] {
+  if (!clipboard) return [];
+  return pasteVisuals(clipboard.visuals, clipboard.links, offset, clipboard.origin, at);
 }
 
 function duplicateSelection(): void {
@@ -1005,38 +1012,7 @@ function ReportView({deleteSelection}: {deleteSelection: () => void}) {
                   hint="Ctrl+V"
                   onClick={() => {
                     closeMenu();
-                    if (!clipboard) return;
-                    const ids = pasteVisuals(
-                      clipboard.visuals,
-                      clipboard.links,
-                      0,
-                    );
-                    if (menu.kind === "blank" && ids.length) {
-                      const p = currentPage(useEditor.getState())!;
-                      const copies = p.visuals.filter((v) =>
-                        ids.includes(v.id),
-                      );
-                      const left = Math.min(...copies.map((v) => v.x));
-                      const top = Math.min(...copies.map((v) => v.y));
-                      const dx = Math.max(
-                        -left,
-                        Math.min(
-                          menu.at.x - left,
-                          p.width - Math.max(...copies.map((v) => v.x + v.w)),
-                        ),
-                      );
-                      const dy = Math.max(
-                        -top,
-                        Math.min(
-                          menu.at.y - top,
-                          p.height - Math.max(...copies.map((v) => v.y + v.h)),
-                        ),
-                      );
-                      moveVisuals(
-                        copies.map((v) => ({ ...v, x: v.x + dx, y: v.y + dy })),
-                        "context-paste",
-                      );
-                    }
+                    pasteClipboard(0, menu.kind === "blank" ? menu.at : undefined);
                   }}
                 >
                   粘贴到这里
@@ -1147,6 +1123,7 @@ const VIEWS: { key: EditorView; label: string; icon: React.ReactNode }[] = [
 
 export function Editor() {
   const {request: deleteSelection, dialog: deleteReview} = useVisualDeletion();
+  const pasteNotice = useEditor(s => s.pasteNotice);
   const { prefs } = usePortalPreferences();
   const [devicePreview,setDevicePreview] = useState(false);
   const { user } = useAuth();
@@ -1174,7 +1151,8 @@ export function Editor() {
   useEffect(() => {
     if (!id) return;
     let cancelled = false;
-    useEditor.setState({ loaded: false });
+    clipboard = null; // A previous report/session is not an authorized clipboard source.
+    useEditor.setState({ loaded: false, pasteNotice: null });
     clearDataCache();
     api.report(id).then(
       (r) => {
@@ -1242,6 +1220,7 @@ export function Editor() {
     )
       return;
     const s = useEditor.getState();
+    if (!s.loaded) return;
     const mod = e.ctrlKey || e.metaKey;
     const key = e.key.toLowerCase();
     if (mod && key === "z") {
@@ -1255,7 +1234,7 @@ export function Editor() {
     if (s.view !== "report") return;
     if (mod && key === "v" && clipboard) {
       e.preventDefault();
-      pasteVisuals(clipboard.visuals, clipboard.links);
+      if (!pasteClipboard().length) return;
       // 连续粘贴时一个比一个再错开一点，不叠在同一个位置
       clipboard = {
         ...clipboard,
@@ -1439,6 +1418,10 @@ export function Editor() {
         <div className="studio-workflow-status"><span className="studio-live-dot"/>{tableCount} 张表已连接</div>
       </div>
       {deleteReview}
+      {pasteNotice && <Modal title="未粘贴组件" width={440} onClose={() => set({pasteNotice:null})}
+        footer={<Button autoFocus onClick={() => set({pasteNotice:null})}>返回编辑</Button>}>
+        <p>{pasteNotice}</p><p>草稿和剪贴板未更改。</p>
+      </Modal>}
       <SlicerBindingDialog />
       <div className="editor-body">
         <nav className="rail studio-secondary-rail">

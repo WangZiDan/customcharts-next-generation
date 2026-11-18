@@ -1,4 +1,5 @@
 // 编辑器的状态：当前报表（模型 + 页面）、选中项、撤销/重做。
+import { planCopiedButtons, remapCopiedButtons } from "./copied-button-references.ts";
 import { affectedSlicerBindings } from "./slicer-binding.ts";
 import { create } from "zustand";
 import { produce } from "immer";
@@ -42,6 +43,7 @@ export interface Snapshot {
 export type EditorView = "report" | "data" | "model";
 
 interface EditorState extends Snapshot {
+  pasteNotice: string | null;
   pendingSlicerBinding: SlicerBindingReview | null;
   publicationMenu?: import("../../../shared/publications.ts").PublicationMenuOptions;
   loaded: boolean;
@@ -84,6 +86,7 @@ interface EditorState extends Snapshot {
 const HISTORY = 80;
 
 export const useEditor = create<EditorState>((set, get) => ({
+  pasteNotice: null,
   pendingSlicerBinding: null,
   loaded: false,
   reportId: "",
@@ -115,6 +118,7 @@ export const useEditor = create<EditorState>((set, get) => ({
 
   load(r) {
     set({
+      pasteNotice: null,
       pendingSlicerBinding: null,
       publicationMenu: r.publicationMenu,
       loaded: true,
@@ -637,34 +641,55 @@ function cloneVisual(src: Visual): Visual {
   return copy;
 }
 
+export interface ClipboardOrigin { reportId: string; pageId: string }
+
 /** 粘贴一组视觉对象到当前页，它们之间的连线一起带上。相对位置保持不变。 */
 export function pasteVisuals(
   srcs: Visual[],
   links: LinkDef[] = [],
   offset = 24,
+  origin?: ClipboardOrigin,
+  at?: {x: number; y: number},
 ): string[] {
   const s = useEditor.getState();
   const page = currentPage(s);
   if (!page || !srcs.length) return [];
+  const refuse = (message: string): string[] => { s.set({pasteNotice:message}); return []; };
+  // Snapshots must carry their originating report/page; only live local selections may omit it.
+  let sourcePage: Page | undefined;
+  if (origin) {
+    if (origin.reportId === s.reportId) sourcePage = s.doc.pages.find(p => p.id === origin.pageId);
+  } else {
+    const live = new Set(page.visuals);
+    if (srcs.every(v => live.has(v))) sourcePage = page;
+  }
+  if (!sourcePage) return refuse("没有粘贴。请在当前看板中重新复制要粘贴的组件。");
+  const sorted = [...srcs].sort((a, b) => a.z - b.z);
+  const plan = planCopiedButtons(sorted, sourcePage.visuals);
+  if (sourcePage.id !== page.id && (plan.missingFromSelection || plan.missingFromOrigin))
+    return refuse("没有粘贴。跨页复制交互按钮时，请同时复制它引用的来源切片器或目标明细表。");
+  if (plan.missingFromOrigin)
+    return refuse("没有粘贴。按钮原先引用的本页组件已不可用，请先恢复或重新选择来源或目标。");
   const left = Math.min(...srcs.map((v) => v.x));
   const top = Math.min(...srcs.map((v) => v.y));
   const right = Math.max(...srcs.map((v) => v.x + v.w));
   const bottom = Math.max(...srcs.map((v) => v.y + v.h));
-  const dx = Math.max(-left, Math.min(offset, page.width - right));
-  const dy = Math.max(-top, Math.min(offset, page.height - bottom));
+  // Context-menu placement belongs to this same undo step. Keep existing locked-position behavior.
+  const anchor = srcs.some(v => v.positionLocked) ? undefined : at;
+  const dx = Math.max(-left, Math.min(anchor ? anchor.x - left : offset, page.width - right));
+  const dy = Math.max(-top, Math.min(anchor ? anchor.y - top : offset, page.height - bottom));
   let z = Math.max(0, ...page.visuals.map((v) => v.z));
   const idMap = new Map<string, string>();
-  const copies = [...srcs]
-    .sort((a, b) => a.z - b.z)
-    .map((src) => {
-      const copy = cloneVisual(src);
-      copy.x = src.x + dx;
-      copy.y = src.y + dy;
-      copy.z = ++z;
-      idMap.set(src.id, copy.id);
-      return copy;
-    });
-  remapGroups([...srcs].sort((a,b) => a.z-b.z), copies, () => uid("group"));
+  const copies = sorted.map((src) => {
+    const copy = cloneVisual(src);
+    copy.x = src.x + dx;
+    copy.y = src.y + dy;
+    copy.z = ++z;
+    idMap.set(src.id, copy.id);
+    return copy;
+  });
+  remapGroups(sorted, copies, () => uid("group"));
+  remapCopiedButtons(copies, plan.pairs);
   const newLinks = links
     .filter((l) => idMap.has(l.from.id) && idMap.has(l.to.id))
     .map((l): LinkDef => ({
@@ -679,7 +704,7 @@ export function pasteVisuals(
     if (newLinks.length) (p.links ??= []).push(...newLinks);
   });
   const ids = copies.map((c) => c.id);
-  s.set({ selectedIds: ids });
+  s.set({ selectedIds: ids, pasteNotice: null });
   return ids;
 }
 
@@ -1192,6 +1217,7 @@ export function duplicatePage(id: string): void {
     return c;
   });
   remapGroups(src.visuals, copy.visuals, () => uid("group"));
+  remapCopiedButtons(copy.visuals, planCopiedButtons(src.visuals, src.visuals).pairs);
   copy.links = (copy.links ?? []).flatMap((l) =>
     idMap.has(l.from.id) && idMap.has(l.to.id)
       ? [
