@@ -1,0 +1,7 @@
+.chart-conversion-review { overflow-wrap: anywhere; }
+.chart-conversion-review p { margin: 0; }
+.chart-conversion-review section { margin-top: 16px; }
+.chart-conversion-review h3 { margin: 0 0 6px; font-size: 14px; }
+.chart-conversion-review ul { margin: 0; padding-inline-start: 20px; }
+.chart-conversion-review li + li { margin-top: 5px; }
+.chart-conversion-review li small { display: block; color: var(--text-2); }

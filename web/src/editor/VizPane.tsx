@@ -2,7 +2,7 @@
 import { statusMetricFields } from "../../../shared/status-card.ts";
 import { replaceMissingMeasure } from "./measure-recovery.ts";
 import { ButtonActionEditor } from "./ButtonActionEditor.tsx";
-import { COMPONENT_TYPES } from "./component-library.ts";
+import { ChartTypePicker } from "./ChartTypePicker.tsx";
 import { useMemo, useRef, useState } from "react";
 import "../styles/viz-actions.css";
 import type { DragEvent as ReactDragEvent } from "react";
@@ -46,7 +46,6 @@ import { DirectRelationshipSelect } from "./DirectRelationshipSelect.tsx";
 import {
   addField,
   type DragPayload,
-  changeType,
   columnOf,
   getDrag,
   removeItem,
@@ -555,13 +554,7 @@ export function VizPane() {
         <FormatPane />
       ) : tab === "build" ? (
         <div className="pane-scroll">
-          {visual && <label className="component-type-select">
-            更改当前类型
-            <select aria-label="更改当前类型" value={visual.type} onChange={e => changeType(visual.id, e.target.value as VisualType)}>
-              {COMPONENT_TYPES.map(type => <option key={type} value={type}>{VISUAL_LABELS[type]}</option>)}
-            </select>
-            <small>仅更改选中对象，沿用现有字段适配规则。</small>
-          </label>}
+          {visual && <ChartTypePicker key={visual.id} visual={visual} model={model} />}
           {visual ? (
             <>
               <div className="viz-type-name">当前对象字段 · {VISUAL_LABELS[visual.type]}</div>

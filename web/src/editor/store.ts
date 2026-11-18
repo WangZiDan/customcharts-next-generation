@@ -25,6 +25,7 @@ import {
   isDimItem,
   type WellDef,
 } from "../../../shared/visuals.ts";
+import { planChartConversion, type ChartConversion } from "./chart-conversion.ts";
 import { statusMetricFields } from "../../../shared/status-card.ts";
 import { expandGroups, groupOf, hasGroups, remapGroups, validGroupMove } from "./visual-groups.ts";
 import { layoutFlow } from "../canvas/flowLayout.ts";
@@ -1024,55 +1025,37 @@ export function removeItem(
   });
 }
 
-/** 换图表类型：尽量保留已有字段，按「分组 / 数值」重新分配到新类型的字段井里 */
-export function changeType(visualId: string, type: VisualType): void {
-  updateVisual(visualId, (v) => {
-    if (v.type === type) return;
-    const oldWells = VISUAL_WELLS[v.type];
-    const newWells = VISUAL_WELLS[type];
-    const dims: WellItem[] = [];
-    const measures: WellItem[] = [];
-    for (const w of oldWells)
-      for (const item of v.wells[w.key] ?? [])
-        (isDimItem(item, w) ? dims : measures).push(item);
-    const sameKeys = oldWells.every(
-      (w) =>
-        !v.wells[w.key]?.length ||
-        newWells.some(
-          (n) =>
-            n.key === w.key &&
-            n.accepts === w.accepts &&
-            (!n.max || (v.wells[w.key]?.length ?? 0) <= n.max),
-        ),
-    );
-    if (!sameKeys) {
-      const next: Record<string, WellItem[]> = {};
-      const put = (item: WellItem, kind: "dim" | "measure") => {
-        const target = newWells.find(
-          (w) =>
-            (w.accepts === kind || w.accepts === "any") &&
-            (!w.max || (next[w.key]?.length ?? 0) < w.max),
-        );
-        if (!target) return;
-        const copy = { ...item };
-        if (kind === "dim")
-          copy.agg = target.accepts === "any" ? "none" : undefined;
-        (next[target.key] ??= []).push(copy);
-      };
-      dims.forEach((i) => put(i, "dim"));
-      measures.forEach((i) => put(i, "measure"));
-      v.wells = next;
-    }
-    const kept = new Set(
-      Object.values(v.wells)
-        .flat()
-        .map((i) => i.id),
-    );
-    if (v.sort && !kept.has(v.sort.itemId)) v.sort = undefined;
-    if (v.topN && !kept.has(v.topN.itemId)) v.topN = undefined;
-    v.type = type;
+/** A pending review belongs to this exact selection and model, not just a matching visual ID. */
+export interface ChartTypeReview {
+  reportId: string;
+  pageId: string;
+  source: Visual;
+  model: ModelDoc;
+  plan: ChartConversion;
+}
+
+export function prepareChartTypeChange(visualId: string, target: VisualType): ChartTypeReview | null {
+  const s = useEditor.getState();
+  const source = s.doc.pages.find(p => p.id === s.pageId)?.visuals.find(v => v.id === s.selectedId);
+  if (s.view !== "report" || !source || source.id !== visualId || source.type === target) return null;
+  return {reportId: s.reportId, pageId: s.pageId, source, model: s.model, plan: planChartConversion(source, target)};
+}
+
+export function applyChartTypeChange(review: ChartTypeReview): boolean {
+  const s = useEditor.getState();
+  if (s.view !== "report" || s.pageId !== review.pageId || s.reportId !== review.reportId ||
+      s.selectedId !== review.source.id || s.model !== review.model ||
+      s.doc.pages.find(p => p.id === s.pageId)?.visuals.find(v => v.id === s.selectedId) !== review.source) return false;
+  const {plan, source} = review;
+  s.change(d => {
+    const v = d.doc.pages.find(p => p.id === review.pageId)!.visuals.find(v => v.id === source.id)!;
+    if (plan.wells !== source.wells) v.wells = plan.wells;
+    if (plan.clearSort) v.sort = undefined;
+    if (plan.clearTopN) v.topN = undefined;
+    v.type = plan.target;
     v.slicer = undefined;
   });
+  return true;
 }
 
 // ------------------------------------------------------------ 页面
