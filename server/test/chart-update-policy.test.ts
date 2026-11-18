@@ -12,7 +12,13 @@ test('Sankey option transitions keep edge stores and rendered graph synchronous'
   assert.equal(sync(null,{series:{type:'sankey'}}),true);
   assert.equal(sync({series:[{type:'line'},{type:'sankey'}]},bar),true);
 });
-test('ordinary charts retain lazy updates without changing or mutating options',()=>{
+test('pie and donut redraws keep hovered slices paired with live series data', () => {
+  const pie = { series: [{ type: 'pie', data: [{ name: 'East', value: 12 }] }] };
+  assert.equal(sync(null, pie), true);
+  assert.equal(sync(pie, pie), true);
+  assert.equal(sync(pie, { series: [{ type: 'bar' }] }), true);
+});
+test('other charts retain lazy updates without changing or mutating options',()=>{
   const bar=Object.freeze({series:Object.freeze([Object.freeze({type:'bar'})])});
   assert.equal(sync(bar,{series:[{type:'line'}]}),false);
   assert.equal(sync(null,null),false);

@@ -1,0 +1,243 @@
+{
+  "baseCommit": "f34ddf12bcd2d05cbbf920ceb2687073c45a5e9a",
+  "synthetic": true,
+  "sourceDirectory": "scripts/ui-tests/pie-filter.spec.mjs",
+  "node": "v24.22.1",
+  "playwright": "1.65.1",
+  "chromium": "Chromium 156.0.8078.79 built on Debian GNU/Linux 13 (trixie)",
+  "widths": {
+    "1440": {
+      "baseline": {
+        "commit": "f34ddf12bcd2d05cbbf920ceb2687073c45a5e9a",
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "department": 1,
+        "sqlOrderCount": 991,
+        "renderedChart": "sales_region",
+        "canvasBounds": {
+          "x": 982.1078491210938,
+          "y": 406.3578186035156,
+          "width": 393.64691162109375,
+          "height": 205.21878051757812
+        },
+        "tabWalk": [
+          [
+            "sales_trend",
+            "下钻"
+          ],
+          [
+            "sales_region",
+            "图表说明"
+          ]
+        ],
+        "chartAccessibleTree": "- text: 客户地区销售构成\n- button \"图表说明\"",
+        "nextAfterChart": {
+          "visual": "sales_products",
+          "control": "图表说明"
+        },
+        "singleColumn": false
+      },
+      "candidate": {
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "department": 1,
+        "choices": [
+          "华东",
+          "西南",
+          "华北",
+          "华南",
+          "海外",
+          "（空白）"
+        ],
+        "total": 991,
+        "east": 196,
+        "eastAndSouthwest": 385,
+        "blank": 74,
+        "pointerEast": 196,
+        "restored": 991,
+        "comparedTableColumns": [
+          "orderId",
+          "customer",
+          "units"
+        ],
+        "checkedEveryOrder": true,
+        "authoredFrame": [
+          "800px",
+          "294px",
+          "456px",
+          "280px"
+        ],
+        "publishedDefinitionUnchanged": true,
+        "singleColumnTested": false
+      }
+    },
+    "1366": {
+      "baseline": {
+        "commit": "f34ddf12bcd2d05cbbf920ceb2687073c45a5e9a",
+        "viewport": {
+          "width": 1366,
+          "height": 768
+        },
+        "department": 1,
+        "sqlOrderCount": 991,
+        "renderedChart": "sales_region",
+        "canvasBounds": {
+          "x": 934.875,
+          "y": 386.875,
+          "width": 369.25,
+          "height": 192.5
+        },
+        "tabWalk": [
+          [
+            "sales_trend",
+            "下钻"
+          ],
+          [
+            "sales_region",
+            "图表说明"
+          ]
+        ],
+        "chartAccessibleTree": "- text: 客户地区销售构成\n- button \"图表说明\"",
+        "nextAfterChart": {
+          "visual": "sales_products",
+          "control": "图表说明"
+        },
+        "singleColumn": false
+      },
+      "candidate": {
+        "viewport": {
+          "width": 1366,
+          "height": 768
+        },
+        "department": 1,
+        "choices": [
+          "华东",
+          "西南",
+          "华北",
+          "华南",
+          "海外",
+          "（空白）"
+        ],
+        "total": 991,
+        "east": 196,
+        "eastAndSouthwest": 385,
+        "blank": 74,
+        "pointerEast": 196,
+        "restored": 991,
+        "comparedTableColumns": [
+          "orderId",
+          "customer",
+          "units"
+        ],
+        "checkedEveryOrder": true,
+        "authoredFrame": [
+          "800px",
+          "294px",
+          "456px",
+          "280px"
+        ],
+        "publishedDefinitionUnchanged": true,
+        "singleColumnTested": false
+      }
+    },
+    "375": {
+      "baseline": {
+        "commit": "f34ddf12bcd2d05cbbf920ceb2687073c45a5e9a",
+        "viewport": {
+          "width": 375,
+          "height": 812
+        },
+        "department": 1,
+        "sqlOrderCount": 991,
+        "renderedChart": "sales_region",
+        "canvasBounds": {
+          "x": 37,
+          "y": 574.578125,
+          "width": 291,
+          "height": 220
+        },
+        "tabWalk": [
+          [
+            "sales_trend",
+            "下钻"
+          ],
+          [
+            "sales_region",
+            "图表说明"
+          ]
+        ],
+        "chartAccessibleTree": "- text: 客户地区销售构成\n- button \"图表说明\"",
+        "nextAfterChart": {
+          "visual": "sales_products",
+          "control": "图表说明"
+        },
+        "singleColumn": true
+      },
+      "candidate": {
+        "viewport": {
+          "width": 375,
+          "height": 812
+        },
+        "department": 1,
+        "choices": [
+          "华东",
+          "西南",
+          "华北",
+          "华南",
+          "海外",
+          "（空白）"
+        ],
+        "total": 991,
+        "east": 196,
+        "eastAndSouthwest": 385,
+        "blank": 74,
+        "pointerEast": 196,
+        "restored": 991,
+        "comparedTableColumns": [
+          "orderId",
+          "customer",
+          "units"
+        ],
+        "checkedEveryOrder": true,
+        "authoredFrame": [
+          "800px",
+          "294px",
+          "456px",
+          "280px"
+        ],
+        "publishedDefinitionUnchanged": true,
+        "singleColumnTested": true
+      }
+    }
+  },
+  "productionExport": {
+    "pixelDimensions": [
+      2560,
+      1920
+    ],
+    "slicesPainted": true,
+    "readerPickerPresentDuringCapture": false,
+    "authoredFrame": [
+      800,
+      294,
+      456,
+      280
+    ]
+  },
+  "sha256": {
+    "before-1366.jpg": "260684ce40f65db846230412fbdbb5afc40230c7a4a6bc540f3169c2d21e6f07",
+    "before-1440.jpg": "f130b9a9f8c71211ed658746545f0ed00583f22e7f9399513c3ba6369d0bfce6",
+    "before-375.jpg": "d95c81ab711396daf84d31e803663f65ef87b617ef2bb2d3f2126ebc6a5b0014",
+    "checked-1366.png": "ea530da35943bd7309e06e47778fba0e79486d3d50b184ba396e09b7eae45584",
+    "checked-1440.png": "bfbd7c5e0f057c98ea5a25745180db1924b9c429d8348837dd08f88352518e11",
+    "checked-375.png": "c793d23fe155630292a30112803283cb0a988117d983c30d14b0537d18e336dd",
+    "mobile-orders-375.png": "111dc52a5501947f3841bde5a17bd9587ac26372fcc1e071a0ebecd77550bf2c",
+    "pointer-1440.png": "5315771a12181a1df073d829c2b0a98342970da1755e2503dc7631cda5f6e461",
+    "production-export.png": "6aa5c438f884e7459ef675cd65b08b71b7b978ef4d44f7174266abf21c72fb2d",
+    "restored-1366.png": "aa3733e9669437984140bc054c6efc6ed2a76b8d7e6dbc772a4412b072ad5704"
+  }
+}

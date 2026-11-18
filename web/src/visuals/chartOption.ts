@@ -16,7 +16,13 @@ export interface SeriesInfo {
   color: string;
 }
 
+export interface PieSlice {
+  name: string;
+  sel: PointSel;
+}
+
 export interface ChartBuild {
+  pieSlices?: PieSlice[];
   option: any | null;
   /** 给格式面板「数据颜色」用：当前图里有哪些系列/类别 */
   series: SeriesInfo[];
@@ -732,7 +738,13 @@ export function buildChart(visual: Visual, fmt: VisualFormat, data: VisualData, 
       },
       series,
     };
-    return { option, series: items.slice(0, 40).map((x) => ({ name: x.name, color: x.color })) };
+    const singleCategory = visual.wells.axis?.length === 1 && ai.length === 1 && fields[ai[0]!]!.field &&
+      fields.filter(f => f.role === 'dim').length === 1;
+    return {
+      option,
+      series: items.slice(0, 40).map(x => ({ name: x.name, color: x.color })),
+      pieSlices: singleCategory ? items.flatMap(({ name, sel }) => sel ? [{ name, sel }] : []) : undefined,
+    };
   }
 
   // ------------------------------------------------------------ 漏斗图

@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useImperativeHandle, useRef, type Ref } from 'react';
 // 只装用到的图表类型和组件，整个图表库不必都打进来
 import { BoxplotChart, SankeyChart, CustomChart, RadarChart, HeatmapChart, BarChart, FunnelChart, GaugeChart, LineChart, PieChart, ScatterChart, TreemapChart } from 'echarts/charts';
 import { RadarComponent, VisualMapComponent, DataZoomComponent, GridComponent, LegendComponent, TooltipComponent } from 'echarts/components';
@@ -10,7 +10,10 @@ import { requiresSynchronousChartUpdate } from './chart-update-policy.ts';
 
 echarts.use([BoxplotChart, SankeyChart, CustomChart, RadarChart, RadarComponent, HeatmapChart, VisualMapComponent, BarChart, LineChart, PieChart, ScatterChart, FunnelChart, TreemapChart, GaugeChart, GridComponent, TooltipComponent, LegendComponent, DataZoomComponent, LabelLayout, CanvasRenderer]);
 
+export type ReadLegend = () => Record<string, boolean>;
+
 interface Props {
+  readLegendRef?: Ref<ReadLegend>;
   option: any;
   /** 画布缩放后的像素比，保证放大后仍然清晰 */
   dpr: number;
@@ -18,9 +21,13 @@ interface Props {
   onBlank?: () => void;
 }
 
-export function EChart({ option, dpr, onPoint, onBlank }: Props) {
+export function EChart({ option, dpr, onPoint, onBlank, readLegendRef }: Props) {
   const el = useRef<HTMLDivElement>(null);
   const chart = useRef<ReturnType<typeof echarts.init> | null>(null);
+  useImperativeHandle(readLegendRef, () => () => {
+    const legends = chart.current?.getOption().legend as { selected?: Record<string, boolean> }[] | undefined;
+    return legends?.[0]?.selected ?? {};
+  }, []);
   const handlers = useRef({ onPoint, onBlank });
   handlers.current = { onPoint, onBlank };
   const appliedOption = useRef<unknown>(null);
@@ -55,8 +62,7 @@ export function EChart({ option, dpr, onPoint, onBlank }: Props) {
   useEffect(() => {
     const c = chart.current;
     if (!c) return;
-    // lazyUpdate mutates the ECharts model before its graph stores are rebuilt.
-    // A pointer event during that gap can reference an old edge in the new model.
+    // Keep rendered slices and edges paired with their data during pointer events.
     c.setOption(option, { replaceMerge: ['series', 'xAxis', 'yAxis', 'grid', 'legend', 'dataZoom', 'visualMap'], lazyUpdate: !requiresSynchronousChartUpdate(appliedOption.current, option) });
     appliedOption.current = option;
   }, [option]);

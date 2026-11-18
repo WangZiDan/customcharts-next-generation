@@ -32,7 +32,8 @@ import {
   drillLevels,
 } from "../../../shared/visuals.ts";
 import { Checkbox, Dropdown, cx, toast } from "../ui.tsx";
-import { EChart } from "./EChart.tsx";
+import { EChart, type ReadLegend } from "./EChart.tsx";
+import { PieFilter } from "./PieFilter.tsx";
 import { ActionButton } from "./ActionButton.tsx";
 import { PlainText } from "./PlainText.tsx";
 import { RankingCard } from "./RankingCard.tsx";
@@ -508,6 +509,7 @@ export const VisualView = memo(function VisualView({
     retry,
   );
   const [bodyRef, size] = useSize<HTMLDivElement>();
+  const readLegend = useRef<ReadLegend>(null);
   const selected = host.selectedKeys(visual.id);
   const onPoint = (sel: PointSel, additive: boolean) => {
     // Tuple selection cannot use the host's per-field union without selecting extra cells.
@@ -674,6 +676,7 @@ export const VisualView = memo(function VisualView({
     body = chart?.option ? (
       <EChart
         key={visual.type}
+        readLegendRef={chart.pieSlices ? readLegend : undefined}
         option={chart.option}
         dpr={host.chartDpr ?? (window.devicePixelRatio || 1) * host.scale}
         onPoint={onPoint}
@@ -764,6 +767,11 @@ export const VisualView = memo(function VisualView({
           <span className="ellipsis" title={title}>
             {title}
           </span>
+          {host.mode === "published" && !host.editable && !host.chartDpr &&
+            !error && chart?.pieSlices && (
+              <PieFilter title={title || autoTitle(host.model, visual)} slices={chart.pieSlices}
+                busy={loading} readLegend={readLegend} selected={selected} onPoint={onPoint} onClear={onBlank} />
+            )}
           <VisualExplanation visual={visual} />
           {slicerActive && (
             <button
