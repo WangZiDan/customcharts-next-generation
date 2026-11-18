@@ -1,3 +1,4 @@
+import { useVisualDeletion } from "./VisualDeletion.tsx";
 import { DevicePreview } from "./DevicePreview.tsx";
 import { requestedStudioView } from "./studio-structure.ts";
 import { StudioOutline } from "./StudioOutline.tsx";
@@ -112,7 +113,6 @@ import {
   pasteVisuals,
   removeLink,
   removePage,
-  removeVisuals,
   reorderVisuals,
   selectedVisuals,
   updateVisual,
@@ -479,12 +479,6 @@ function duplicateSelection(): void {
   if (vs.length) pasteVisuals(vs, linksAmong(new Set(vs.map((v) => v.id))));
 }
 
-function deleteSelection(): void {
-  const s = useEditor.getState();
-  if (s.selectedLinkId) removeLink(s.selectedLinkId);
-  else removeVisuals(s.selectedIds);
-}
-
 // ------------------------------------------------------------ 「排列」菜单：对齐、等距、层级、整理流程
 const ALIGNS: { mode: AlignMode; label: string; icon: React.ReactNode }[] = [
   { mode: "left", label: "左对齐", icon: <AlignStartVertical size={15} /> },
@@ -618,7 +612,7 @@ function revealInViewport(viewport: HTMLElement, target: HTMLElement, rightEdge 
   });
 }
 
-function ReportView() {
+function ReportView({deleteSelection}: {deleteSelection: () => void}) {
   const { user } = useAuth();
   const navigate = useNavigate();
   const reportId = useEditor((s) => s.reportId);
@@ -945,6 +939,7 @@ function ReportView() {
             </span>
           )}
           <IconButton
+            data-delete-selection=""
             label="删除（Delete）"
             disabled={!count && !selectedLinkId}
             onClick={deleteSelection}
@@ -1150,6 +1145,7 @@ const VIEWS: { key: EditorView; label: string; icon: React.ReactNode }[] = [
 ];
 
 export function Editor() {
+  const {request: deleteSelection, dialog: deleteReview} = useVisualDeletion();
   const { prefs } = usePortalPreferences();
   const [devicePreview,setDevicePreview] = useState(false);
   const { user } = useAuth();
@@ -1286,7 +1282,7 @@ export function Editor() {
     if (!vs.length) return;
     if (e.key === "Delete" || e.key === "Backspace") {
       e.preventDefault();
-      removeVisuals(vs.map((v) => v.id));
+      deleteSelection();
     } else if (mod && key === "c") {
       copySelection();
     } else if (mod && key === "d") {
@@ -1304,7 +1300,7 @@ export function Editor() {
         `nudge:${vs.map((v) => v.id).join(",")}`,
       );
     }
-  }, []);
+  }, [deleteSelection]);
   useEffect(() => {
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
@@ -1374,6 +1370,7 @@ export function Editor() {
         )}
         <span className="grow" />
         <IconButton
+          data-editor-undo=""
           label="撤销（Ctrl+Z）"
           disabled={!canUndo}
           onClick={() => useEditor.getState().undo()}
@@ -1440,6 +1437,7 @@ export function Editor() {
         </nav>
         <div className="studio-workflow-status"><span className="studio-live-dot"/>{tableCount} 张表已连接</div>
       </div>
+      {deleteReview}
       <div className="editor-body">
         <nav className="rail studio-secondary-rail">
           {VIEWS.filter(
@@ -1460,7 +1458,7 @@ export function Editor() {
         <div className="editor-main">
           {view === "report" &&
             (tableCount ? (
-              <ReportView />
+              <ReportView deleteSelection={deleteSelection} />
             ) : (
               <div className="boot">
                 <span>模型里还没有表。</span>
