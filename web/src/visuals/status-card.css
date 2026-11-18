@@ -1,0 +1,44 @@
+.status-card {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow: auto;
+  overflow-wrap: anywhere;
+}
+.status-card-content { margin-block: auto; padding: 4px 8px; }
+.status-metric-name { margin-bottom: 3px; }
+.status-card .card-value { line-height: 1.2; white-space: normal; }
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 100%;
+  margin-top: 10px;
+  padding: 4px 9px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.4;
+  text-align: start;
+  color: #424851;
+  background: #eef0f3;
+}
+.status-badge svg { flex: none; }
+.status-badge[data-icon="good"] { color: #176044; background: #e4f5eb; }
+.status-badge[data-icon="warning"] { color: #714200; background: #fff1ca; }
+.status-badge[data-icon="critical"] { color: #942e37; background: #ffeaec; }
+.status-badge[data-icon="info"] { color: #235588; background: #e7f1ff; }
+.status-card[data-theme="dark"] .status-badge { color: #dbe0e8; background: #303740; }
+.status-card[data-theme="dark"] [data-icon="good"] { color: #a3e4ba; background: #1f3b2c; }
+.status-card[data-theme="dark"] [data-icon="warning"] { color: #f7d58e; background: #443619; }
+.status-card[data-theme="dark"] [data-icon="critical"] { color: #ffc0c2; background: #48282e; }
+.status-card[data-theme="dark"] [data-icon="info"] { color: #b5d9ff; background: #213950; }
+.status-rules fieldset { margin: 0; min-width: 0; }
+.status-rules legend { padding-inline: 4px; font-weight: 600; }
+.status-rules label { display: grid; min-width: 0; gap: 3px; }
+.status-rules .input { width: 100%; min-width: 0; }
+.status-rule-fields { display: grid; grid-template-columns: 3fr 2fr; gap: 6px; }
+@media (max-width: 700px) {
+  .status-rules :is(button, input, select) { min-height: 40px; }
+  .status-rules .icon-btn { min-width: 40px; }
+}

@@ -164,6 +164,7 @@ const ICONS: Record<VisualType, ReactNode> = {
       />
     </>
   ),
+  statusCard: (<g fill="none" stroke="currentColor" strokeWidth="1.7"><rect x="2" y="4" width="20" height="16" rx="3"/><circle cx="8.5" cy="12" r="3.5"/><path d="m6.6 12 1.3 1.3 2.5-2.7M14 10h5m-5 4h3"/></g>),
   rankingCard: (<g><path d="M9 5h13M9 12h13M9 19h13" stroke="currentColor" strokeWidth="2"/><text x="1" y="7" fontSize="7">1</text><text x="1" y="14" fontSize="7">2</text><text x="1" y="21" fontSize="7">3</text></g>),
   progressCard: (<g><rect x="3" y="14" width="18" height="6" rx="2" fill="none" stroke="currentColor"/><path d="M4 17h11M4 6h8M4 10h13" stroke="currentColor" strokeWidth="2"/></g>),
   trendKpi: (<g><path d="M3 18 8 12 13 15 21 5" fill="none" stroke="currentColor" strokeWidth="2"/><path d="M3 22h18" stroke="currentColor"/></g>),

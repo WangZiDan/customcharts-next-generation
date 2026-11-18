@@ -415,3 +415,11 @@ UI5-08 新视觉整合精确36b13caca原生复验通过：真实Chromium/Fastify
 - 真实 SQLite 的销售订单状态分组与保存重开后的三个柱形提示逐项相符，已完成 2,509，待交付 418，已取消 73。三尺寸覆盖实际绑定、聚合、样式、撤销、自动保存、重新打开和设备预览。[实拍与查询](docs/screenshots/2026-11-18/next/chart-authoring/README.md)
 - 完整 `npm run audit:dependencies` 返回 1，`picomatch@4.0.7` 的依赖链共报告 13 个 high。官方 `npm run test:ui:visual` 返回 1，两项均在启动时缺少 Playwright 1255 浏览器。当前主机为 Debian 13，官方像素对比要求 Ubuntu 24.04 与 Chromium 159.0.8154.6，像素结果待验证。
 - 执行：Codex 云端完成实现与浏览器验证（请求 GPT-6.2 Astra、最大推理、标准速度）；Dot 复核改动、证据和 GitHub 交付。未另调用 Work 或购买额外 Credits。
+
+
+## 2026-11-18 · CH-10 状态卡
+
+- `npm run ci` 通过 ESLint、服务端与 Web TypeScript、生产构建、388 项本地测试、SQLite 就绪和静态资源检查。另跑 `npm test` 通过 388 项，33 项外部数据库实例测试按配置跳过。
+- 真实 Chromium 156.0.8078.79 在 1440、1366、375 px 的专项共 3 项通过。全量浏览器回归 70 项通过，既有的仅 1440 px 创作冒烟用例在另两个尺寸跳过。Python 浏览器回归 7 项检查通过。Storybook 类型、构建、静态服务单测和 4 项目录浏览器测试通过，产物索引含状态卡的 5 个示例。
+- 专项从组件库插入，核对有序规则的撤销与重做、保存重开、独立发布和授权读者。固定 2026-01-01 快照后，真实 SQLite 库存为 1,069、928 和 0 件，空集显示「无数据」。字段或页面被拒绝时返回 HTTP 404。11 张原始截图与散列均已核对。[实拍、SQL 和运行环境](docs/screenshots/2026-11-18/next/status-card/README.md)
+- `npm run audit:dependencies` 返回 1，picomatch 依赖链仍报告 13 项 high。正式像素比较两项均在启动时缺少锁定的 Chromium 159。请求的 Chromium 160 系列也未在本机安装。AI 分支交付不等同 dev 晋升，后者仍待全部门禁。本次通过 Dot 云端 Codex 执行，请求 GPT-6.2 Astra / max，标准额度。会话未提供实际模型与推理档位标识，未发起额外 Credits 购买。

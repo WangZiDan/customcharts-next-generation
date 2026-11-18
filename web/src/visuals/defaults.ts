@@ -1,6 +1,7 @@
 // 每种视觉对象的默认格式，以及格式面板里有哪些可调项。
 // 报表里只保存和默认值不同的部分，所以以后调整默认值不会破坏已有报表。
 import type { FlowRule, Visual, VisualType } from '../../../shared/types.ts';
+import type { StatusRule } from '../../../shared/status-card.ts';
 import { deepMerge } from './format.ts';
 
 export const CARTESIAN: VisualType[] = ['columnClustered', 'columnStacked', 'column100', 'barClustered', 'barStacked', 'bar100', 'line', 'area', 'areaStacked', 'combo'];
@@ -37,6 +38,7 @@ const BASE = {
   treemap: { gap: 2, labels: true },
   gauge: { min: 0, max: null as number | null, width: 16 },
   card: { fontSize: 36, color: undefined as string | undefined, align: 'left', labelShow: true, labelSize: 12 },
+  status: { rules: [] as StatusRule[] },
   ranking: { direction: 'desc', count: 5, fontSize: 18, accent: undefined as string | undefined },
   multiCard: { columns: 0, fontSize: 22 },
   table: {
@@ -86,6 +88,7 @@ const PER_TYPE: Partial<Record<VisualType, Record<string, any>>> = {
   line: { line: { symbols: 'auto' } },
   areaStacked: { area: { opacity: 0.32 } },
   card: { title: { show: false } },
+  statusCard: { title: { show: false } },
   multiCard: { title: { show: false } },
   text: { title: { show: false }, background: { show: false }, border: { show: false } },
   gauge: { legend: { show: false } },
@@ -116,6 +119,7 @@ export type Ctl =
   | { t: 'condFormat' }
   | { t: 'icon' }
   | { t: 'flowRules' }
+  | { t: 'statusRules' }
   | { t: 'pageLink' };
 
 export interface FField {
@@ -452,6 +456,10 @@ export const FORMAT_SECTIONS: FSection[] = [
     fields: [{ path: 'treemap.gap', label: '间隙', ctl: num({ min: 0, max: 10, suffix: 'px' }) }],
   },
   {
+    id: 'statusRules', label: '状态规则', types: ['statusCard'],
+    fields: [{ path: 'status.rules', label: '', ctl: { t: 'statusRules' } }],
+  },
+  {
     id: 'ranking', label: '排名', types: ['rankingCard'], fields: [
       { path: 'ranking.direction', label: '方向', ctl: { t: 'select', options: [['desc', 'TOP · 从高到低'], ['asc', 'BOTTOM · 从低到高']] } },
       { path: 'ranking.count', label: '最多显示', ctl: num({ min: 1, max: 20, step: 1 }) },
@@ -499,9 +507,9 @@ export const FORMAT_SECTIONS: FSection[] = [
   {
     id: 'card',
     label: '数值',
-    types: ['card', 'multiCard', 'trendKpi', 'progressCard'],
+    types: ['card', 'multiCard', 'trendKpi', 'progressCard', 'statusCard'],
     fields: [
-      { path: 'card.fontSize', label: '数值字号', ctl: num({ min: 12, max: 160, suffix: 'px' }), when: (_f, v) => ['card', 'trendKpi', 'progressCard'].includes(v.type) },
+      { path: 'card.fontSize', label: '数值字号', ctl: num({ min: 12, max: 160, suffix: 'px' }), when: (_f, v) => ['card', 'trendKpi', 'progressCard', 'statusCard'].includes(v.type) },
       { path: 'multiCard.fontSize', label: '数值字号', ctl: num({ min: 12, max: 80, suffix: 'px' }), when: (_f, v) => v.type === 'multiCard' },
       { path: 'multiCard.columns', label: '每行几个', ctl: auto({ min: 1, max: 12 }), when: (_f, v) => v.type === 'multiCard' },
       { path: 'card.color', label: '数值颜色', ctl: { t: 'color' } },

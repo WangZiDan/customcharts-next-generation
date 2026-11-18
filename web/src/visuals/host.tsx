@@ -411,8 +411,8 @@ export function useVisualData(
     };
   }, [key]);
 
-  // 父子表不能在新请求开始前的一帧中使用旧父键展开子表。
-  return visual.type === "parentChildTable" && state.queryKey !== key
+  // 父键和指标状态只属于其原始查询上下文，切换筛选或权限时先清空旧结果。
+  return (visual.type === "parentChildTable" || visual.type === "statusCard") && state.queryKey !== key
     ? { data: null, loading: !!key, error: null }
     : state;
 }

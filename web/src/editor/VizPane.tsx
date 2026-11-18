@@ -1,4 +1,5 @@
 // 右侧「可视化」面板：选图表类型、把字段放进字段井、排序和前 N 项；另一个页签是格式。
+import { statusMetricFields } from "../../../shared/status-card.ts";
 import { replaceMissingMeasure } from "./measure-recovery.ts";
 import { ButtonActionEditor } from "./ButtonActionEditor.tsx";
 import { COMPONENT_TYPES } from "./component-library.ts";
@@ -227,7 +228,8 @@ function WellFieldSelect({ visual, well }: { visual: Visual; well: WellDef }) {
   const [choice, setChoice] = useState("");
   const allowMeasures = well.accepts !== "dim" && visual.type !== "rankingCard";
   const dateAxis = visual.type === "trendKpi" && well.key === "axis";
-  const numericSamples = visual.type === "boxplot" && well.key === "samples";
+  const status = visual.type === "statusCard";
+  const numericColumns = status || (visual.type === "boxplot" && well.key === "samples");
   const pairedTable = visual.type === "boxplot"
     ? visual.wells[well.key === "samples" ? "axis" : "samples"]?.[0]?.field?.table
     : undefined;
@@ -242,8 +244,8 @@ function WellFieldSelect({ visual, well }: { visual: Visual; well: WellDef }) {
     const groups = model.tables.flatMap(table => {
       if (pairedTable && pairedTable !== table.id) return [];
       const columns = table.columns.filter(c => !c.hidden &&
-        (!dateAxis || isDateType(c.dataType)) && (!numericSamples || c.dataType === "number"));
-      const measures = allowMeasures ? model.measures.filter(m => m.table === table.id) : [];
+        (!dateAxis || isDateType(c.dataType)) && (!numericColumns || c.dataType === "number"));
+      const measures = allowMeasures ? model.measures.filter(m => m.table === table.id && (!status || statusMetricFields(m.expr, model).length > 0)) : [];
       if (!columns.length && !measures.length) return [];
       return [(
         <optgroup key={table.id} label={table.label || table.name}>
@@ -253,7 +255,7 @@ function WellFieldSelect({ visual, well }: { visual: Visual; well: WellDef }) {
       )];
     });
     return { groups, fields };
-  }, [model.tables, model.measures, allowMeasures, dateAxis, numericSamples, pairedTable]);
+  }, [model, allowMeasures, dateAxis, numericColumns, pairedTable, status]);
 
   const count = visual.wells[well.key]?.length ?? 0;
   const full = well.max !== undefined && count >= well.max;

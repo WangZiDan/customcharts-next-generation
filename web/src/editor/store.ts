@@ -25,6 +25,7 @@ import {
   isDimItem,
   type WellDef,
 } from "../../../shared/visuals.ts";
+import { statusMetricFields } from "../../../shared/status-card.ts";
 import { expandGroups, groupOf, hasGroups, remapGroups, validGroupMove } from "./visual-groups.ts";
 import { layoutFlow } from "../canvas/flowLayout.ts";
 import type { SeriesInfo } from "../visuals/chartOption.ts";
@@ -298,13 +299,17 @@ export function makeItem(
   well: WellDef,
   type: VisualType,
 ): WellItem | null {
+  if (type === "statusCard" && payload.kind === "measure") {
+    const def = model.measures.find(m => m.id === payload.measureId);
+    if (!def || !statusMetricFields(def.expr, model).length) return null;
+  }
   if (payload.kind === "measure")
     return well.accepts === "dim"
       ? null
       : { id: uid("i"), kind: "measure", measureId: payload.measureId };
   if (payload.kind !== "column") return null;
   const hit = columnOf(model, payload);
-  if (!hit) return null;
+  if (!hit || (type === "statusCard" && hit.column.dataType !== "number")) return null;
   const item: WellItem = {
     id: uid("i"),
     kind: "column",
@@ -349,6 +354,7 @@ const DEFAULT_SIZE: Partial<Record<VisualType, [number, number]>> = {
   trendKpi: [320, 220],
   rankingCard: [420, 440],
   progressCard: [360, 240],
+  statusCard: [320, 192],
   card: [220, 120],
   multiCard: [420, 120],
   slicer: [200, 260],

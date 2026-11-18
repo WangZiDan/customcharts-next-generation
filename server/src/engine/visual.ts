@@ -34,7 +34,8 @@ import {
   type RunSpec,
 } from "./run.ts";
 
-import { QueryError } from "./sql.ts";
+import { QueryError, validateMeasureExpr } from "./sql.ts";
+import { statusMetricFields } from "../../../shared/status-card.ts";
 import { itemFields } from "../../../shared/access.ts";
 
 interface RDim {
@@ -553,6 +554,31 @@ export async function queryVisual(
         rows: res.rows,
         truncated: res.truncated,
       };
+      break;
+    }
+
+    case "statusCard": {
+      const ms = measuresOf("values");
+      const metric = ms[0];
+      const item = visual.wells.values?.[0];
+      const invalid = () => new QueryError("状态卡需要一个有数据字段的数值指标");
+      if (!item || !metric || visual.wells.values!.length !== 1 || ms.length !== 1 ||
+          metric.dataType !== "number" || Object.entries(visual.wells).some(([key, items]) => key !== "values" && items.length)) throw invalid();
+      if (item.kind === "column") {
+        const column = ctx.model.tables.find(t => t.id === item.field?.table)?.columns.find(c => c.name === item.field?.column);
+        if (column?.dataType !== "number" || metric.expr.t !== "agg" || (item.agg && item.agg !== metric.expr.agg)) throw invalid();
+      } else if (item.kind !== "measure") throw invalid();
+      validateMeasureExpr(metric.expr);
+      const fields = statusMetricFields(metric.expr, ctx.model);
+      if (!fields.length) throw invalid();
+      const spec = specOf([], ms, filters, [], 1);
+      // COUNT can return zero even without any non-NULL inputs. Check observations
+      // in the same authorized aggregate, and expose only the requested metric.
+      for (const field of fields) spec.measures.push({key: "observed:" + spec.measures.length, expr: {t: "agg", agg: "count", field}});
+      const result = await runSpec(ctx, spec);
+      out.main = {fields: fieldsOf([], ms), truncated: false, rows: result.rows.map(([value, ...counts]) => [
+        counts.some(n => typeof n === "number" && n > 0) && typeof value === "number" && Number.isFinite(value) ? value : null,
+      ])};
       break;
     }
 

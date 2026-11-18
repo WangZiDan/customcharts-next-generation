@@ -36,6 +36,7 @@ import { EChart } from "./EChart.tsx";
 import { ActionButton } from "./ActionButton.tsx";
 import { PlainText } from "./PlainText.tsx";
 import { RankingCard } from "./RankingCard.tsx";
+import { StatusCard } from "./StatusCard.tsx";
 import { ProgressCard } from "./ProgressCard.tsx";
 import { TrendKpi } from "./TrendKpi.tsx";
 import { FlowCard } from "./FlowCard.tsx";
@@ -658,6 +659,8 @@ export const VisualView = memo(function VisualView({
     );
   } else if (!data) {
     body = <div className="vz-skeleton" style={{ background: theme.wash }} />;
+  } else if (visual.type === "statusCard") {
+    body = <StatusCard data={data} fmt={fmt} theme={theme} />;
   } else if (!data.main.rows.length && visual.type !== "slicer" &&
     !(visual.type === "table" && data.main.fields.length > 0)) {
     body = (

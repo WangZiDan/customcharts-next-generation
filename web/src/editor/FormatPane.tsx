@@ -1,3 +1,4 @@
+import { StatusRulesEditor } from "./StatusRulesEditor.tsx";
 import { StyleTemplatePanel } from "./StyleTemplatePanel.tsx";
 // 「格式」页签：选中视觉对象时调它的格式；什么都没选时调整页面和整份看板的主题。
 import { useId, useState } from "react";
@@ -185,6 +186,8 @@ function Control({
           onChange={(v) => set(v, false)}
         />
       );
+    case "statusRules":
+      return <StatusRulesEditor key={visual.id} value={value} onChange={rules => set(rules, false)} />;
     case "flowRules":
       return <FlowRules visual={visual} rules={(value ?? []) as FlowRule[]} />;
     case "pageLink":
@@ -288,6 +291,7 @@ function Section({
               f.ctl.t === "condFormat" ||
               f.ctl.t === "icon" ||
               f.ctl.t === "flowRules" ||
+              f.ctl.t === "statusRules" ||
               (f.ctl.t === "text" && f.label.length > 0);
             return wide ? (
               <div key={f.path} className="prop-col">
@@ -452,6 +456,7 @@ function PageFormat() {
 
 /** 恢复默认格式时，手写的文字留着 */
 function keepText(v: Visual): Record<string, any> {
+  if (v.type === "statusCard" && v.format?.status) return { status: v.format.status };
   if (v.type === "text") return { text: { content: v.format?.text?.content } };
   if (v.type === "flowCard") {
     const f = v.format?.flow ?? {};
@@ -472,7 +477,7 @@ export function FormatPane() {
   const link = useEditor(selectedLink);
   const count = useEditor((s) => s.selectedIds.length);
   const [open, setOpen] = useState<Set<string>>(
-    new Set(["title", "text", "card", "slicer", "flowShape", "flowTitle"]),
+    new Set(["title", "text", "card", "statusRules", "slicer", "flowShape", "flowTitle"]),
   );
   if (link) return <LinkFormat link={link} />;
   if (count > 1) return <MultiHint count={count} />;

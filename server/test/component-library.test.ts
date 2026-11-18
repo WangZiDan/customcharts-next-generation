@@ -11,9 +11,9 @@ import { addVisual, addLibraryComponent, currentPage, useEditor, getDrag, setDra
 import type { ReportFull } from '../../shared/types.ts';
 
 test('library exposes only existing semantic renderers, with unique types and complete categories', () => {
-  const custom = ['rankingCard', 'actionButton', 'progressCard', 'trendKpi', 'card', 'multiCard', 'table', 'matrix', 'parentChildTable', 'slicer', 'text', 'flowCard', 'colorCards'];
-  assert.equal(library.COMPONENT_TYPES.length, 35);
-  assert.equal(new Set(library.COMPONENT_TYPES).size, 35);
+  const custom = ['statusCard', 'rankingCard', 'actionButton', 'progressCard', 'trendKpi', 'card', 'multiCard', 'table', 'matrix', 'parentChildTable', 'slicer', 'text', 'flowCard', 'colorCards'];
+  assert.equal(library.COMPONENT_TYPES.length, 36);
+  assert.equal(new Set(library.COMPONENT_TYPES).size, 36);
   for (const type of library.COMPONENT_TYPES) {
     assert.ok(isChart(type) || custom.includes(type), type);
     assert.ok(visuals.VISUAL_WELLS[type]);
@@ -90,7 +90,7 @@ test('library search and category clicks insert real store objects without conve
   assert.deepEqual(render().filter(n=>n.props['data-component-type']).map(n=>n.props['data-component-type']),['slicer','actionButton'],'Escape preserves category');
   key('Enter'); assert.equal(currentPage(useEditor.getState())!.visuals.length,3,'search Enter never inserts a component');
   render().find(n=>n.type==='button' && n.props.children==='重置筛选').props.onClick();
-  assert.equal(render().filter(n=>n.props['data-component-type']).length,35,'reset restores all categories');
+  assert.equal(render().filter(n=>n.props['data-component-type']).length,36,'reset restores all categories');
 
 });
 

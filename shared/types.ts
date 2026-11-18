@@ -199,6 +199,7 @@ export type VisualType =
   | "trendKpi"
   | "rankingCard"
   | "progressCard"
+  | "statusCard"
   | "heatmap"
   | "scatter"
   | "bubble"

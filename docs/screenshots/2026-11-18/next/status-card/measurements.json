@@ -1,0 +1,345 @@
+{
+  "baseCommit": "0cb29a26737540b0be5f7157b5756f09fd132891",
+  "baseTree": "346fc02a027848c5464384b8300026288350be36",
+  "browserTest": "scripts/ui-tests/status-card.spec.mjs",
+  "source": "Unaltered PNG output from the passing native Chromium run using a fresh, owned manufacturing SQLite fixture for each case.",
+  "environment": {
+    "os": "Debian 13",
+    "browserPath": "/usr/bin/chromium",
+    "playwright": "1.65.1",
+    "node": "v24.22.1",
+    "browser": "156.0.8078.79",
+    "browserSource": "explicit system executable",
+    "synthetic": true
+  },
+  "webBuildSha256": {
+    "assets/Editor-CFnCzt7Z.js": "ded791b4a5250066e38e2e89a7082fee8e149ec44edba109efa3f2369ea4e805",
+    "assets/Editor-CkKKppJE.css": "7cabb331aa21bfb939526dce915ddd10130ce1eae56b99a858c61f4f1d4407a5",
+    "assets/ExportMenu-D5a0DHFp.css": "81fb12202894dfac40e50d09004d3db2ae730e7c82ade9767fdd70c52f71bb90",
+    "assets/ExportMenu-DjuTj1E2.js": "328bf8859baa4a1866db991e7bbbb35fa169f3937a3ca5aaf344c536a7257ffb",
+    "assets/ModelView--7ZboUoG.css": "74e4fd1e4468f3cb5c0da25086b1e6b9a648336607b832f817c29294593b1676",
+    "assets/ModelView-BF4rtotG.js": "db413426caf0b69861d10ad1fb73ba27cdd46ba74cdc46dc6433fde905e1f723",
+    "assets/Viewer-B6wtf6pN.css": "6f3d57ac0ddd383803e14c45a65849aaea79dc58c6cc583570a59a7d92d90ef3",
+    "assets/Viewer-CTaVL2aq.js": "cbf49fae74c649651ac688a2f711a815c12e9e5d6fc3fc8c9d20c2526b8626f0",
+    "assets/api-Ajlrvua7.js": "2106b535ed27d5083f8963f66589fd9bf5d6afd8b36f875d644632b0567c7a86",
+    "assets/auth--Pt578vn.js": "1e6d534a3ad36f1f406a3899425d5eb2bb3b19322871cbb342ed3bd30c1f1e6a",
+    "assets/button-pdf-BAuKlgis.js": "c78f472b359b1dee92f8b9a548c9be02cb109fa12b04012356c9bd32cc3ca133",
+    "assets/capture-B52WgugX.js": "d34bb7b4f28dcbac3d9df7e769ab0220c7abde7221ef5478ae68a4bb5cb82d9f",
+    "assets/excel-tIe0LtdB.js": "5ef2292f672398e787cba1cb13fa68be3b67f55b48c1c304c995010540dc21f2",
+    "assets/index-DYNiXszt.js": "d2ef4c2f885eb15cbbd8a2f71b395fa5c7777168a892c1f9134d20620a6c93a3",
+    "assets/index-oMzbvPzX.css": "78c2f9ad49243faa60303a6035698ceeba227cd0a5f170748673dd24c77021df",
+    "assets/parameter-transfer-QhU3XHM7.js": "ce09722d612694d36084a711cfd1905f7990fbfd592cc623e21f73fa937b3d77",
+    "assets/publications-DHL_ZpT1.css": "2b0ccb56de3f690d3d43f6ed5033f5b9f8fb8e8e1bac9c9d0af4a3d10bfc7a29",
+    "assets/publications-DVgntc_y.js": "9f0857f315c46c359e356fce8855c04a49dbc380243df7f49fa25769395fe996",
+    "assets/report-link-B6NpdTw6.js": "7191d0ce8aa8404d093a2bebe31328fc314239048fc0da53d61cdd44c9348309",
+    "assets/search-TCAsd7xH.js": "42634de4ab547eee8179fe6dd6e8fc9bc6a1e72aba8c2a35b465e558c33c0558",
+    "assets/users-BP2NQdI4.js": "1b395ab698a643dbd29f517a3a8a5d1bfa8dac5de3f202a2a560aa218d04cf5c",
+    "assets/visuals-DqKE5k-r.js": "148708ce65dec2333a80ca79b339f789027bd6ce22f4cf2334c41a467264b3b8",
+    "index.html": "10c2fb04a639ec53debb69fb4ce0ad7534a3c83acf727402c5f809c9f8fb228d"
+  },
+  "results": [
+    {
+      "project": "chromium-1440",
+      "startedUtc": "2026-11-18T04:52:48.177Z",
+      "durationMs": 12791,
+      "result": "passed",
+      "width": 1440,
+      "height": 900,
+      "theme": "light",
+      "browser": "156.0.8078.79",
+      "snapshot": "2026-01-01",
+      "sql": [
+        {
+          "product": 1,
+          "department": 4,
+          "n": 1,
+          "stock": 1069
+        },
+        {
+          "product": 1,
+          "department": 5,
+          "n": 1,
+          "stock": 928
+        },
+        {
+          "product": 13,
+          "department": 5,
+          "n": 1,
+          "stock": 0
+        },
+        {
+          "product": 1,
+          "department": 1,
+          "n": 0,
+          "stock": null
+        }
+      ],
+      "measure": {
+        "table": "inventory",
+        "column": "on_hand"
+      },
+      "aggregate": "sum",
+      "rules": [
+        {
+          "op": "gte",
+          "value": 1069,
+          "label": "库存达标",
+          "icon": "good"
+        },
+        {
+          "op": "gt",
+          "value": 0,
+          "label": "低于目标",
+          "icon": "warning"
+        },
+        {
+          "op": "eq",
+          "value": 0,
+          "label": "缺货",
+          "icon": "critical"
+        }
+      ],
+      "rowScopeDepartment": 5,
+      "columnDenial": 404,
+      "pageDenial": 404,
+      "badgeTextContrast": {
+        "good": 6.644844630397427,
+        "warning": 7.530733365237895,
+        "critical": 6.739880008254186,
+        "missing": 8.07656868247782
+      }
+    },
+    {
+      "project": "chromium-1366",
+      "startedUtc": "2026-11-18T04:53:01.578Z",
+      "durationMs": 11599,
+      "result": "passed",
+      "width": 1366,
+      "height": 768,
+      "theme": "dark",
+      "browser": "156.0.8078.79",
+      "snapshot": "2026-01-01",
+      "sql": [
+        {
+          "product": 1,
+          "department": 4,
+          "n": 1,
+          "stock": 1069
+        },
+        {
+          "product": 1,
+          "department": 5,
+          "n": 1,
+          "stock": 928
+        },
+        {
+          "product": 13,
+          "department": 5,
+          "n": 1,
+          "stock": 0
+        },
+        {
+          "product": 1,
+          "department": 1,
+          "n": 0,
+          "stock": null
+        }
+      ],
+      "measure": {
+        "table": "inventory",
+        "column": "on_hand"
+      },
+      "aggregate": "sum",
+      "rules": [
+        {
+          "op": "gte",
+          "value": 1069,
+          "label": "库存达标",
+          "icon": "good"
+        },
+        {
+          "op": "gt",
+          "value": 0,
+          "label": "低于目标",
+          "icon": "warning"
+        },
+        {
+          "op": "eq",
+          "value": 0,
+          "label": "缺货",
+          "icon": "critical"
+        }
+      ],
+      "rowScopeDepartment": 5,
+      "columnDenial": 404,
+      "pageDenial": 404,
+      "badgeTextContrast": {
+        "good": 8.34993587894466,
+        "warning": 8.315071189356795,
+        "critical": 8.384779751839668,
+        "missing": 9.070930600737011
+      }
+    },
+    {
+      "project": "chromium-375",
+      "startedUtc": "2026-11-18T04:53:13.622Z",
+      "durationMs": 11568,
+      "result": "passed",
+      "width": 375,
+      "height": 812,
+      "theme": "light",
+      "browser": "156.0.8078.79",
+      "snapshot": "2026-01-01",
+      "sql": [
+        {
+          "product": 1,
+          "department": 4,
+          "n": 1,
+          "stock": 1069
+        },
+        {
+          "product": 1,
+          "department": 5,
+          "n": 1,
+          "stock": 928
+        },
+        {
+          "product": 13,
+          "department": 5,
+          "n": 1,
+          "stock": 0
+        },
+        {
+          "product": 1,
+          "department": 1,
+          "n": 0,
+          "stock": null
+        }
+      ],
+      "measure": {
+        "table": "inventory",
+        "column": "on_hand"
+      },
+      "aggregate": "sum",
+      "rules": [
+        {
+          "op": "gte",
+          "value": 1069,
+          "label": "库存达标",
+          "icon": "good"
+        },
+        {
+          "op": "gt",
+          "value": 0,
+          "label": "低于目标",
+          "icon": "warning"
+        },
+        {
+          "op": "eq",
+          "value": 0,
+          "label": "缺货",
+          "icon": "critical"
+        }
+      ],
+      "rowScopeDepartment": 5,
+      "columnDenial": 404,
+      "pageDenial": 404,
+      "badgeTextContrast": {
+        "good": 6.644844630397427,
+        "warning": 7.530733365237895,
+        "critical": 6.739880008254186,
+        "missing": 8.07656868247782
+      }
+    }
+  ],
+  "screenshots": [
+    {
+      "file": "library-1440.png",
+      "sourceScreenshot": "library.png",
+      "project": "chromium-1440",
+      "width": 1440,
+      "height": 900,
+      "sha256": "73542543cd0d01034fca801ae2e2bdba8442400c92ffe55bbfacaa54c8f6b37b"
+    },
+    {
+      "file": "rules-1440.png",
+      "sourceScreenshot": "rules.png",
+      "project": "chromium-1440",
+      "width": 1440,
+      "height": 900,
+      "sha256": "733266178655e62c877aaeab50778b7f241fd34ff2919624535b22ac62f8fd66"
+    },
+    {
+      "file": "published-1440.png",
+      "sourceScreenshot": "published.png",
+      "project": "chromium-1440",
+      "width": 1440,
+      "height": 900,
+      "sha256": "40ff0b6284585244e642a419d41ed95ef948486819f33cc5cda668aa319c3f09"
+    },
+    {
+      "file": "column-denied-1440.png",
+      "sourceScreenshot": "column-denied.png",
+      "project": "chromium-1440",
+      "width": 1440,
+      "height": 900,
+      "sha256": "689550a486ac1e4ae830d67d7514e2312c71efdd6f94595ea82629178787e9a2"
+    },
+    {
+      "file": "published-1366.png",
+      "sourceScreenshot": "published.png",
+      "project": "chromium-1366",
+      "width": 1366,
+      "height": 768,
+      "sha256": "f73b728c3bef39059b45dbc0ed9cda884973183546cef8ae8455542896704fdc"
+    },
+    {
+      "file": "filtered-1366.png",
+      "sourceScreenshot": "filtered.png",
+      "project": "chromium-1366",
+      "width": 1366,
+      "height": 768,
+      "sha256": "e7d2cc84e96a8f0ae4cd024d86efc739bba272c5127d32d3c6482d27775e0101"
+    },
+    {
+      "file": "empty-1366.png",
+      "sourceScreenshot": "empty.png",
+      "project": "chromium-1366",
+      "width": 1366,
+      "height": 768,
+      "sha256": "f90e134bbcc899b3c8aa768ff7dc314e41ff1da94c6d963bc0640b028540e43c"
+    },
+    {
+      "file": "library-375.png",
+      "sourceScreenshot": "library.png",
+      "project": "chromium-375",
+      "width": 375,
+      "height": 812,
+      "sha256": "34e9b1b667161f1105a19a3bb49658cdc6e922d37b5f3d4c09d8d7eb7ac819eb"
+    },
+    {
+      "file": "rules-375.png",
+      "sourceScreenshot": "rules.png",
+      "project": "chromium-375",
+      "width": 375,
+      "height": 812,
+      "sha256": "0e8ed402c9619566d99aff904e4f4056fadba300b2bb79e9d25f7137f3cc885e"
+    },
+    {
+      "file": "published-375.png",
+      "sourceScreenshot": "published.png",
+      "project": "chromium-375",
+      "width": 375,
+      "height": 812,
+      "sha256": "8b4cc26ce90017c34eef7c12a2b8fe6e04afe267cd669d15ba7e4785df2a1235"
+    },
+    {
+      "file": "zero-375.png",
+      "sourceScreenshot": "zero.png",
+      "project": "chromium-375",
+      "width": 375,
+      "height": 812,
+      "sha256": "63266179c716db0572e62be092ee5346f7275e31778c959b05b27a86bf3425bd"
+    }
+  ]
+}

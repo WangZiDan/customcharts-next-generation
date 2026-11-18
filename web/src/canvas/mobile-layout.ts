@@ -2,7 +2,7 @@ import { resolveFormat } from '../visuals/defaults.ts';
 import type { Page, Visual, VisualType } from '../../../shared/types.ts';
 
 // Conservative first slice: no freeform/connector composition or overlapping objects.
-const supported = new Set<VisualType>(['text', 'rankingCard', 'card', 'progressCard', 'trendKpi', 'table', 'slicer', 'actionButton', 'columnClustered', 'barClustered', 'line', 'pie', 'donut']);
+const supported = new Set<VisualType>(['text', 'rankingCard', 'card', 'statusCard', 'progressCard', 'trendKpi', 'table', 'slicer', 'actionButton', 'columnClustered', 'barClustered', 'line', 'pie', 'donut']);
 export function mobilePageReason(page: Page): string | null {
   if (page.links?.length) return '此页包含连线，请使用原始画布。';
   if (!page.visuals.length) return '此页没有可重排的组件。';
@@ -34,7 +34,7 @@ export function mobileLayout(page: Page, width: number) {
   let y = 12;
   const frames = new Map<string, { x:number; y:number; w:number; h:number }>();
   for (const v of ordered) {
-    const h = v.type === 'text' ? mobileTextHeight(v, width - 24) : v.type === 'actionButton' ? 64 : v.type === 'rankingCard' ? 360 : v.type === 'card' ? 144 : v.type === 'progressCard' ? 260 : v.type === 'trendKpi' ? 220 : v.type === 'table' ? 400 : v.type === 'slicer' ? 260 : 280;
+    const h = v.type === 'text' ? mobileTextHeight(v, width - 24) : v.type === 'actionButton' ? 64 : v.type === 'rankingCard' ? 360 : v.type === 'card' ? 144 : v.type === 'statusCard' ? 188 : v.type === 'progressCard' ? 260 : v.type === 'trendKpi' ? 220 : v.type === 'table' ? 400 : v.type === 'slicer' ? 260 : 280;
     frames.set(v.id, { x:12, y, w:width-24, h });
     y += h + 12;
   }

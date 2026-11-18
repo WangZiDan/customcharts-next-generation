@@ -23,7 +23,7 @@ test('component search hands off focus without inserting and recovers filtered e
   if(process.env.CC_SEARCH_BASELINE)return;
   await library.getByRole('button',{name:'重置筛选',exact:true}).click();
   await expect(search).toBeFocused();await expect(search).toHaveValue('');
-  await expect(library.locator('[data-component-type]')).toHaveCount(35);
+  await expect(library.locator('[data-component-type]')).toHaveCount(36);
   await search.fill('line');
   const count=await page.locator('[data-visual]').count();
   const first=library.locator('[data-component-type="line"]');
@@ -36,12 +36,12 @@ test('component search hands off focus without inserting and recovers filtered e
   // Existing narrow-screen insertion opens properties and closes the library. Reopen normally.
   if(page.viewportSize().width===375) await page.getByRole('button',{name:'组件与图层',exact:true}).click();
   await search.focus();await search.press('Escape');await expect(search).toHaveValue('');
-  await expect(library.locator('[data-component-type]')).toHaveCount(35);
+  await expect(library.locator('[data-component-type]')).toHaveCount(36);
   await search.fill('不存在');await library.getByRole('button',{name:'清除组件搜索',exact:true}).click();await expect(search).toBeFocused();
   await library.getByRole('button',{name:'收藏',exact:true}).click();
   await expect(library.getByText('还没有收藏组件。切换到所有组件，点击星标收藏。')).toBeVisible();
   await library.getByRole('button',{name:'重置筛选',exact:true}).click();
-  await expect(library.locator('[data-component-type]')).toHaveCount(35);
+  await expect(library.locator('[data-component-type]')).toHaveCount(36);
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);
   await page.screenshot({path:info.outputPath('recovered-inserted.png'),animations:'disabled'});
 });
