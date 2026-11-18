@@ -1,3 +1,4 @@
+import {fixturePassword} from './fixture.mjs';
 import {test,expect} from './fixture.mjs';
 async function login(page,app,user,password,path='/workspace?section=catalog'){
   await page.goto(app+path);
@@ -6,7 +7,7 @@ async function login(page,app,user,password,path='/workspace?section=catalog'){
   await page.getByRole('button',{name:'登录',exact:true}).click();
 }
 test('new metric is located without clearing search; draft survives reload, publication and viewer stay protected',async({auditedPage:page,app,browser},info)=>{
-  await login(page,app,'manufacturing_admin','SyntheticAdmin2026!');
+  await login(page,app,'manufacturing_admin',fixturePassword(app,'manufacturing_admin'));
   await expect(page.getByRole('heading',{name:'数据图谱',exact:true})).toBeVisible();
   const report=app+'/api/reports/r_manufacturing_review';
   const before=await (await page.request.get(report)).json();
@@ -48,7 +49,7 @@ test('new metric is located without clearing search; draft survives reload, publ
     const viewer=await viewerContext.newPage();
     const viewerErrors=[];viewer.on('pageerror',error=>viewerErrors.push(String(error)));
     viewer.on('console',message=>{if(message.type()==='error')viewerErrors.push(message.text());});
-    await login(viewer,app,'manufacturing_viewer','SyntheticViewer2026!','/');
+    await login(viewer,app,'manufacturing_viewer',fixturePassword(app,'manufacturing_viewer'),'/');
     await expect(viewer.getByRole('navigation',{name:'已发布看板',exact:true})).toBeAttached();
     await expect(viewer.getByRole('button',{name:'新建指标',exact:true})).toHaveCount(0);
     const restricted=await viewer.request.post(app+'/api/data-library/r_manufacturing_review/measures',{data:{revision:saved.revision,name:'不应保存的查看者指标',left:{table:before.model.tables[0].id,column:before.model.tables[0].columns[0].name,agg:'count'}}});

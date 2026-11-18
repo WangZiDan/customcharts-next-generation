@@ -49,3 +49,6 @@ screenshots/
 
 # Local component catalog build; never deploy with the production app
 web/storybook-static/
+
+# Per-run synthetic fixture credentials
+fixture-credentials.json

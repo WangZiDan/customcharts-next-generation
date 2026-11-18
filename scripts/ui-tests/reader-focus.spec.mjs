@@ -1,8 +1,9 @@
+import {fixturePassword} from './fixture.mjs';
 import {test, expect} from './fixture.mjs';
 test('reader rail keyboard entry, immediate Escape and nonmodal Tab preserve page selection', async ({auditedPage:page,app}) => {
   await page.goto(app+'/view/r_manufacturing_review');
   await page.locator('input[name=username]').fill('manufacturing_viewer');
-  await page.locator('input[name=password]').fill('SyntheticViewer2026!');
+  await page.locator('input[name=password]').fill(fixturePassword(app,'manufacturing_viewer'));
   await page.getByRole('button',{name:'登录',exact:true}).click();
   const open=page.getByRole('button',{name:/^目录与筛选/});
   const close=page.getByRole('button',{name:'关闭目录与筛选',exact:true});

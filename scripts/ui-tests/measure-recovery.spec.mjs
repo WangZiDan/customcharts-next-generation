@@ -1,8 +1,9 @@
+import {fixturePassword} from './fixture.mjs';
 import {test,expect} from './fixture.mjs';
 async function saved(page){await expect(page.locator('.save-state')).toHaveText('已保存');}
 test('explicit missing metric recovery preserves item settings, draft and publication boundaries',async({auditedPage:page,app},info)=>{
  await page.goto(app+'/workspace?section=catalog');
- await page.locator('input[name=username]').fill('manufacturing_admin');await page.locator('input[name=password]').fill('SyntheticAdmin2026!');await page.getByRole('button',{name:'登录',exact:true}).click();
+ await page.locator('input[name=username]').fill('manufacturing_admin');await page.locator('input[name=password]').fill(fixturePassword(app,'manufacturing_admin'));await page.getByRole('button',{name:'登录',exact:true}).click();
  await expect(page.getByRole('heading',{name:'数据图谱',exact:true})).toBeVisible();
  const url=app+'/api/reports/r_manufacturing_review';const read=async()=>(await page.request.get(url)).json();
  const initial=await read(), published=await(await page.request.get(url+'/published')).json();

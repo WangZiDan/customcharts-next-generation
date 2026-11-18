@@ -1,3 +1,4 @@
+import {fixturePassword} from './fixture.mjs';
 import { test, expect } from './fixture.mjs';
 import AxeBuilder from '@axe-core/playwright';
 
@@ -25,7 +26,7 @@ const railSelectors = '.next-space > span:nth-child(2) > small, .next-primary-na
 test('stable shell text contrast in both themes without changing authored report', async ({auditedPage:page,app}, info) => {
   await page.goto(app+'/view/r_manufacturing_review');
   await page.locator('input[name=username]').fill('manufacturing_viewer');
-  await page.locator('input[name=password]').fill('SyntheticViewer2026!');
+  await page.locator('input[name=password]').fill(fixturePassword(app,'manufacturing_viewer'));
   await page.getByRole('button',{name:'登录',exact:true}).click();
   await expect(page.getByText('3,000',{exact:true}).first()).toBeVisible();
   const readPublished = async () => { const response = await page.request.get(app+'/api/reports/r_manufacturing_review/published'); expect(response.ok()).toBe(true); return response.json(); };

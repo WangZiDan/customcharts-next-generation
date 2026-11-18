@@ -52,7 +52,7 @@ try {
   assert.ok(started && child.exitCode === null, 'Owned server did not confirm listening; no requests sent');
   const base = `http://127.0.0.1:${port}`;
   const request = (path: string, init?: RequestInit) => fetch(base + path, { ...init, redirect: 'error', signal: AbortSignal.timeout(timeoutMs) });
-  const login = await request('/api/auth/login', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ username: 'manufacturing_viewer', password: 'SyntheticViewer2026!' }) });
+  const login = await request('/api/auth/login', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ username: 'manufacturing_viewer', password: JSON.parse(readFileSync(join(fixture,'fixture-credentials.json'),'utf8')).manufacturing_viewer }) });
   assert.equal(login.status, 200);
   const cookie = login.headers.get('set-cookie')?.split(';')[0];
   assert.ok(cookie);

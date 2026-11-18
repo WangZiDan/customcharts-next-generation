@@ -1,3 +1,5 @@
+import { randomBytes } from 'node:crypto';
+import { unlinkSync } from 'node:fs';
 /** Synthetic acceptance fixture only. Never reads or writes an inherited production data directory. */
 import assert from 'node:assert/strict';
 import { existsSync, lstatSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
@@ -313,9 +315,12 @@ if (excel) {
 if (pdf) {
   for (const pageId of ['button_source','button_target']) doc.pages.find(p=>p.id===pageId)!.visuals.push(visual(`pdf_${pageId}`,'actionButton','',920,110,320,64,{}, {buttonAction:{kind:'exportPdf',label:'导出授权整份 PDF（已保存筛选）',icon:'none'}}));
 }
-const credentials=[{username:'manufacturing_admin',password:'SyntheticAdmin2026!',displayName:'合成验收管理员',role:'editor' as const},{username:'manufacturing_viewer',password:'SyntheticViewer2026!',displayName:'合成验收查看者',role:'viewer' as const},{username:'manufacturing_department',password:'SyntheticDept2026!',displayName:'事业部 1 验收查看者',role:'viewer' as const}];
-if (libraryPrefs) credentials.push({username:'manufacturing_editor_two',password:'SyntheticEditorTwo2026!',displayName:'合成验收第二编辑员',role:'editor'});
-if (pdf) credentials.push({username:'manufacturing_pdf_scoped',password:'SyntheticPdfScoped2026!',displayName:'合成PDF范围验收',role:'viewer'});
+const credentials=[{username:'manufacturing_admin',password:randomBytes(32).toString('base64url'),displayName:'合成验收管理员',role:'editor' as const},{username:'manufacturing_viewer',password:randomBytes(32).toString('base64url'),displayName:'合成验收查看者',role:'viewer' as const},{username:'manufacturing_department',password:randomBytes(32).toString('base64url'),displayName:'事业部 1 验收查看者',role:'viewer' as const}];
+if (libraryPrefs) credentials.push({username:'manufacturing_editor_two',password:randomBytes(32).toString('base64url'),displayName:'合成验收第二编辑员',role:'editor'});
+if (pdf) credentials.push({username:'manufacturing_pdf_scoped',password:randomBytes(32).toString('base64url'),displayName:'合成PDF范围验收',role:'viewer'});
+const credentialFile=join(fixture,'fixture-credentials.json');
+if(existsSync(credentialFile)){assert.ok(lstatSync(credentialFile).isFile()&&!lstatSync(credentialFile).isSymbolicLink(),'Unsafe credential file');unlinkSync(credentialFile);}
+writeFileSync(credentialFile,JSON.stringify(Object.fromEntries(credentials.map(c=>[c.username,c.password]))),{flag:'wx',mode:0o600});
 const users=credentials.map(({password,...u})=>{const old=store.getUserByName(u.username); if(old){store.updateUser(old.id,{...u,disabled:false,passwordHash:hashPassword(password)});store.deleteUserSessions(old.id);return store.getUser(old.id)!;}return store.createUser({...u,passwordHash:hashPassword(password)});});
 const menu={name:'制造企业经营分析 · 合成验收',startPageId:'sales',order:0};
 const rev=(store.getReport(reportId)?.rev??0)+1;
@@ -467,7 +472,7 @@ for(const [i,credential] of credentials.entries()){
 const evidence={synthetic:true,reportId,tables:tables.length,relationships:fks.length,pages:doc.pages.length,verifiedVisuals:results,checks:progress ? ['login','published snapshot','external SQLite two-measure aggregate','independent SQL reconciliation','group row restriction','zero and unavailable target'] : ['login','published snapshot','external SQLite queries','calculated metrics','filter','drill','group row restriction','page denial'],verifiedAt:new Date().toISOString()};
 const evidenceFile=join(fixture,'verification.json');assert.ok(!existsSync(evidenceFile)||!lstatSync(evidenceFile).isSymbolicLink());writeFileSync(evidenceFile,JSON.stringify(evidence,null,2));
 console.log(JSON.stringify(evidence,null,2));
-for(const c of credentials)console.log(`Synthetic account: ${c.username} / ${c.password}`);
+console.log(`Private fixture credentials: ${credentialFile} (do not log or archive)`);
 console.log(`Start: node --env-file=${env} server/src/index.ts`);
 console.log(`Open: http://127.0.0.1:${port}/view/${reportId}?page=${boxplot ? 'boxplot_review' : sankey ? 'sankey_review' : reportParameter ? 'parameter_source' : pageFilter ? 'page_filter_review' : groups ? 'groups_review' : ranking ? 'ranking_review' : waterfall ? 'waterfall_review' : radar ? 'radar_review' : progress ? 'progress_review' : bubble ? 'bubble_review' : buttons ? 'button_source' : drillthrough ? 'jump_source' : 'sales'}`);
 }finally{await app.close();}

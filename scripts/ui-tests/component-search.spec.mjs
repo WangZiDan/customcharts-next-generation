@@ -1,8 +1,9 @@
+import {fixturePassword} from './fixture.mjs';
 import {test,expect} from './fixture.mjs';
 test('component search hands off focus without inserting and recovers filtered empty lists',async({auditedPage:page,app},info)=>{
   await page.goto(app+'/edit/r_manufacturing_review');
   await page.getByRole('textbox',{name:'用户名',exact:true}).fill('manufacturing_admin');
-  await page.getByLabel('密码',{exact:true}).fill('SyntheticAdmin2026!');
+  await page.getByLabel('密码',{exact:true}).fill(fixturePassword(app,'manufacturing_admin'));
   await page.getByRole('button',{name:'登录',exact:true}).click();
   const library=page.getByRole('region',{name:'组件库',exact:true});
   await expect(page.locator('.editor')).toBeAttached();

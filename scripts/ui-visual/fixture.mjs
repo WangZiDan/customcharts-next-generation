@@ -1,3 +1,4 @@
+import {fixturePassword} from '../ui-tests/fixture.mjs';
 import {test as appTest,expect} from '../ui-tests/fixture.mjs';
 import {readFileSync,existsSync,mkdirSync,writeFileSync} from 'node:fs';
 import {dirname,join} from 'node:path';
@@ -44,7 +45,7 @@ export {expect};
 export async function login(page,app,path){
   await page.goto(app+path);
   await page.getByRole('textbox',{name:'用户名',exact:true}).fill('manufacturing_viewer');
-  await page.getByLabel('密码',{exact:true}).fill('SyntheticViewer2026!');
+  await page.getByLabel('密码',{exact:true}).fill(fixturePassword(app,'manufacturing_viewer'));
   await page.getByRole('button',{name:'登录',exact:true}).click();
 }
 export async function settleFonts(page){await page.evaluate(()=>document.fonts.ready);}

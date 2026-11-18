@@ -1,3 +1,5 @@
+import {randomBytes} from 'node:crypto';
+import {fixturePassword} from './fixture.mjs';
 import {test,expect} from './fixture.mjs';
 import AxeBuilder from '@axe-core/playwright';
 test('visible authentication labels focus their real controls and keyboard login succeeds',async({auditedPage:page,app},info)=>{
@@ -23,7 +25,7 @@ test('visible authentication labels focus their real controls and keyboard login
   await info.attach('login-axe',{body:JSON.stringify({violations:axe.violations,incomplete:axe.incomplete}),contentType:'application/json'});
   // Keep credentials out of screenshots; capture genuine label focus before filling.
   await page.screenshot({path:info.outputPath('password-label-focus.png'),animations:'disabled'});
-  await username.fill('manufacturing_viewer');await password.fill('SyntheticViewer2026!');
+  await username.fill('manufacturing_viewer');await password.fill(fixturePassword(app,'manufacturing_viewer'));
   await password.press('Enter');
   await expect(page.getByRole('navigation',{name:'已发布看板',exact:true})).toBeAttached();
   await page.screenshot({path:info.outputPath('signed-in.png'),animations:'disabled'});
@@ -44,11 +46,12 @@ test.describe('first-run labels in a new throwaway platform database',()=>{
     await page.screenshot({path:info.outputPath(process.env.CC_LABEL_BASELINE?'setup-before.png':'setup-after.png'),animations:'disabled'});
     if(process.env.CC_LABEL_BASELINE)return;
     const username=page.getByLabel('用户名',{exact:true}),password=page.getByLabel('密码',{exact:true}),confirm=page.getByLabel('再输入一次密码',{exact:true});
+    const setupPassword=randomBytes(32).toString('base64url');
     await username.fill('synthetic_label_setup');
-    await password.fill('SyntheticSetup2026!');await confirm.fill('SyntheticMismatch2026!');
+    await password.fill(setupPassword);await confirm.fill(randomBytes(32).toString('base64url'));
     await confirm.press('Enter');await expect(page.getByRole('alert')).toHaveText('两次输入的密码不一样');
     expect((await (await page.request.get(app+'/api/auth/state')).json()).needsSetup).toBe(true);
-    await confirm.fill('SyntheticSetup2026!');
+    await confirm.fill(setupPassword);
     const response=page.waitForResponse(r=>r.url().endsWith('/api/auth/setup')&&r.request().method()==='POST');
     await confirm.press('Enter');expect((await response).status()).toBe(200);
     await expect(page.getByRole('heading',{name:'创建第一个账号',exact:true})).toHaveCount(0);

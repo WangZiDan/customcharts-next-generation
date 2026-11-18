@@ -16,7 +16,7 @@ node --env-file=.tmp/manufacturing-review/.env server/src/index.ts
 - A：`http://127.0.0.1:8799/?overview=1`
 - B：`http://127.0.0.1:8800/`
 - 同一已发布销售看板：在各自端口访问 `/view/r_manufacturing_review?page=sales`。
-- 合成管理员：`manufacturing_admin` / `SyntheticAdmin2026!`。限制事业部 1 的合成查看者：`manufacturing_department` / `SyntheticDept2026!`。这些是本地夹具账号，不能用于生产。
+- 合成管理员：`manufacturing_admin`。限制事业部 1 的合成查看者：`manufacturing_department`。这些是本地夹具账号，不能用于生产。
 - 两版分别使用各自的内部库、外部测试文件、端口和会话 cookie 名。真实数据使用单独的 `CC_DATA_DIR`，不要运行合成初始化。
 
 ## 功能差异
@@ -58,3 +58,5 @@ Chrome 图表从真实本地 SQLite 渲染。两版实测图表创建和保存�
 ## 截图目录
 
 附件里的 A/B 前缀对应版本。主要证据包括首页、目录、看板/图表设计、模型、已发布看板及数据源；B 还包括语义图谱／指标／读者筛选／协作。窄屏图用 Chromium 普通页面缩放触发 393 CSS px 断点，已测无页面横向溢出和抽屉开关；不是 iOS/Android 真机验证。截图全部是测试数据。
+
+每次种子运行生成全新加密随机密码，保存在夹具目录 `fixture-credentials.json`（仅文件所有者可读写，Git 忽略）。手工登录请在本地私下打开该文件并按用户名取值；不要复制到日志、截图、服务环境或归档。重跑默认夹具会轮换密码并撤销旧会话。自动化使用同次运行的文件，临时目录在完成后删除。

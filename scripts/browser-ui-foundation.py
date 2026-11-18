@@ -24,7 +24,7 @@ with tempfile.TemporaryDirectory(prefix='ui-foundation-') as f:
   else: raise RuntimeError('Synthetic server did not become ready')
   with sync_playwright() as pw:
    b=pw.chromium.launch(executable_path=os.environ.get('CC_BROWSER_CHROMIUM','/usr/bin/chromium'),args=['--no-sandbox']);page=b.new_page();errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
-   page.goto(base+'/');page.locator('input[name=username]').fill('manufacturing_admin');page.locator('input[name=password]').fill('SyntheticAdmin2026!');page.get_by_role('button',name='登录',exact=True).click();expect(page.locator('.next-shell')).to_be_visible()
+   page.goto(base+'/');page.locator('input[name=username]').fill('manufacturing_admin');page.locator('input[name=password]').fill(json.loads((Path(f)/'fixture-credentials.json').read_text())['manufacturing_admin']);page.get_by_role('button',name='登录',exact=True).click();expect(page.locator('.next-shell')).to_be_visible()
    for width in [1440,1366,375]:
     page.set_viewport_size({'width':width,'height':900});page.goto(base+'/');expect(page.locator('.next-explore-card').first).to_be_visible();page.screenshot(path=str(out/f'{stage}-{width}.png'))
     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'),f'overflow {width}'

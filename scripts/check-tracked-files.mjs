@@ -6,6 +6,7 @@ const forbidden = tracked.filter((path) => {
   const segments = path.toLowerCase().split('/');
   const name = segments.at(-1);
   return segments.some((segment) => ['node_modules', 'data', '.tmp'].includes(segment))
+    || name === 'fixture-credentials.json'
     || /^\.env(?:\.|$)/.test(name)
     || /^(?:id_rsa|id_dsa|id_ecdsa|id_ed25519)(?:$|\.)/.test(name)
     || /\.(?:(?:sqlite3?|db)(?:-(?:wal|shm|journal))?|bak|dump|sql\.gz|pem|key|p12|pfx)$/.test(name);

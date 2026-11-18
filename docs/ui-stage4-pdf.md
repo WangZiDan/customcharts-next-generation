@@ -20,7 +20,7 @@ Start: `node --env-file=.tmp/pdf-review/.env server/src/index.ts`, **8818**.
 Report `r_manufacturing_review`, pages `button_source` / `button_target`, buttons `pdf_button_source` / `pdf_button_target`.
 
 - Standard synthetic viewer can export its whole scoped report. Validate PDF page count matches freshly scoped snapshot, original1280×960 CSS page =>960×720pt PDF page, readable rendered pages and real downloaded bytes.
-- `manufacturing_pdf_scoped` (synthetic password printed by seed) has view/export for **button_source only**, mandatory department1 scope. Snapshot and PDF must contain exactly1 page and query rows are991. Never export finance or target pages for this actor.
+- `manufacturing_pdf_scoped` (password in the fixture’s private `fixture-credentials.json`) has view/export for **button_source only**, mandatory department1 scope. Snapshot and PDF must contain exactly1 page and query rows are991. Never export finance or target pages for this actor.
 - `manufacturing_department` can see source but lacks export; button must emit no query/download. Draft preview likewise.
 - Test author action/save/reopen/publish, repeated click, published toolbar reuse, temporary dept/navigation filter not included per explicitly saved-filter semantics, permission revocation while capture is pending and no download.
 - Inspect1440/1366/375 button states and download evidence. No screenshot result is inferred from unit tests.

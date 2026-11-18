@@ -1,6 +1,6 @@
 import { test as base, expect } from '@playwright/test';
 import { mkdtemp, rm } from 'node:fs/promises';
-import { existsSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -15,6 +15,12 @@ async function execute(args, env) {
     child.on('error', reject); child.on('exit', code => code === 0 ? resolve() : reject(new Error(`Fixture command exited ${code}`)));
   });
 }
+const credentialsByApp = new Map();
+export function fixturePassword(app, username) {
+  const password=credentialsByApp.get(app)?.[username];
+  if(!password) throw new Error('No credential for this owned fixture account');
+  return password;
+}
 export const test = base.extend({
   seedMode: ['', {option:true}],
   randomEditorCredential: [false, {option:true}],
@@ -23,7 +29,7 @@ export const test = base.extend({
     if (!existsSync(resolve(root, 'web/dist/index.html'))) throw new Error('Run npm run build first');
     const fixture = await mkdtemp(join(tmpdir(), 'customcharts-ui-owned-'));
     const env = Object.fromEntries(Object.entries(process.env).filter(([key]) => !/^(CC_|CUSTOMCHARTS_TEST_)/.test(key)));
-    let child;
+    let child, appUrl;
     try {
       if (!['', '--report-parameter', '--page-filter', '--sankey', '--first-setup'].includes(seedMode)) throw new Error('Unsupported owned UI fixture mode');
       if (seedMode !== '--first-setup') await execute(['scripts/seed-manufacturing-review.ts', ...(seedMode ? [seedMode] : []), fixture], env);
@@ -33,7 +39,12 @@ export const test = base.extend({
           const port = server.address().port; server.close(() => resolve(port));
         });
       });
-      const url = `http://127.0.0.1:${port}`;
+      const url = `http://127.0.0.1:${port}`; appUrl=url;
+      if(seedMode!=='--first-setup'){
+        const credentials=JSON.parse(readFileSync(join(fixture,'fixture-credentials.json'),'utf8'));
+        if(editorPassword) credentials.manufacturing_admin=editorPassword;
+        credentialsByApp.set(url,credentials);
+      }
       Object.assign(env, {CC_HOST:'127.0.0.1', CC_PORT:String(port), CC_DATA_DIR:join(fixture,'data'), CC_EXTERNAL_SQLITE_DIR:join(fixture,'external'), CC_LOG_LEVEL:'silent', CC_SESSION_COOKIE_NAME:'cc_session_uitest'});
       if ('CC_TEST_EDITOR_PASSWORD' in env) throw new Error('Seed credential leaked into server environment');
       child = spawn(process.execPath, ['server/src/index.ts'], {cwd:root, env, stdio:['ignore','ignore','pipe']});
@@ -45,6 +56,7 @@ export const test = base.extend({
       }, {timeout:20000}).toBe(200);
       await provide(url);
     } finally {
+      credentialsByApp.delete(appUrl);
       if (child && child.exitCode === null) {
         child.kill('SIGTERM');
         await new Promise(resolve => { const timer=setTimeout(() => {child.kill('SIGKILL');resolve();},5000); child.once('exit',()=>{clearTimeout(timer);resolve();}); });

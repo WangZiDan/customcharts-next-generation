@@ -382,3 +382,9 @@ UI5-08 新视觉整合精确36b13caca原生复验通过：真实Chromium/Fastify
 - 使用与该基线一致的已安装依赖缓存后完整 `npm run ci`：368通过、0失败、0跳过，lint/双端类型/Vite构建及真实后端SQLite启动通过。初次旧依赖缓存缺Storybook类型的失败没有算通过。
 - 新CLI `--boxplot .tmp/boxplot-integration-review` 在空目录实际生成并对账；8855未启动，新原生runner拒绝占用并只停止自身PID。旧efeb3592截图仍是历史证据，组合后实拍须根任务另验，不自动沿用为新SHA成功。
 - 当前集成代码296e998已由根任务原生完整复验：独立SQLite频数与摘要、1440/1366/375、A/B指针6/3、C鼠标/Enter2、D空组不伪造、清除11、未分组11、已登录部门箱线404及pageerror0全部通过。当前6张实拍及白名单来源摘要已更新；自动化仍为同runtime的368通过。没有把旧efeb截图当新版本证据，也未宣称GitHub/dev发布。
+
+## 2026-11-18 · Synthetic manufacturing credential migration
+
+- `npm run ci`: 382 passed, zero failures/skips. Lint, typechecks, build and real Fastify assets/SQLite runtime passed. Manufacturing load test with fresh viewer credentials: 2,300 successful dashboard loads.
+- Node Playwright on native Chromium at 1440/1366/375: 40 passed, two intentional non-desktop skips for the authoring-only smoke case. Python Playwright: six existing browser flows ran and passed, including shipped login, viewer, datasource/model, initial workspace and keyboard/filter checks. [Screenshots and provenance](docs/screenshots/2026-11-18/random-fixture-credentials/README.md).
+- `picomatch@4.0.7` is dev-only in the lockfile but the full high/critical audit remains mandatory. Local registry requests did not complete; prior hosted audit failure remains a release hold. No official pixel comparison or external database regression pass claimed here. No production credentials or data were used.

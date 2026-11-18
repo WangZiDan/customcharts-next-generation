@@ -4,7 +4,7 @@ from pathlib import Path
 from urllib.request import build_opener, ProxyHandler
 from playwright.sync_api import sync_playwright,expect
 ROOT=Path(__file__).resolve().parents[1]
-out=ROOT/'docs/screenshots/2026-11-17/ui-a11y';out.mkdir(parents=True,exist_ok=True)
+out=Path(os.environ.get('CC_A11Y_EVIDENCE', str(ROOT/'docs/screenshots/2026-11-17/ui-a11y')));out.mkdir(parents=True,exist_ok=True)
 env={k:v for k,v in os.environ.items() if not k.startswith(('CC_','CUSTOMCHARTS_TEST_'))}
 checks=[]
 with tempfile.TemporaryDirectory(prefix='ui-a11y-') as fixture:
@@ -24,7 +24,7 @@ with tempfile.TemporaryDirectory(prefix='ui-a11y-') as fixture:
   with sync_playwright() as pw:
    browser=pw.chromium.launch(executable_path=os.environ.get('CC_BROWSER_CHROMIUM','/usr/bin/chromium'),headless=True,args=['--no-sandbox'])
    page=browser.new_page(viewport={'width':1440,'height':900});errors=[];page.on('pageerror',lambda error:errors.append(str(error)))
-   page.goto(base+'/');page.locator('input[name=username]').fill('manufacturing_admin');page.locator('input[name=password]').fill('SyntheticAdmin2026!');page.get_by_role('button',name='登录',exact=True).click();expect(page.locator('.next-shell')).to_be_visible()
+   page.goto(base+'/');page.locator('input[name=username]').fill('manufacturing_admin');page.locator('input[name=password]').fill(json.loads((Path(fixture)/'fixture-credentials.json').read_text())['manufacturing_admin']);page.get_by_role('button',name='登录',exact=True).click();expect(page.locator('.next-shell')).to_be_visible()
    report='/api/reports/r_manufacturing_review';before=page.request.get(base+report).json()
    search=page.get_by_role('textbox',name='全局搜索已发布看板');search.focus();expect(search).not_to_have_attribute('aria-expanded');expect(search).to_have_attribute('aria-describedby','global-search-help')
    toggle=page.get_by_role('button',name='收起搜索结果',exact=True);expect(toggle).to_have_attribute('aria-expanded','true');toggle.click();expect(page.get_by_role('button',name='显示搜索结果',exact=True)).to_have_attribute('aria-expanded','false')

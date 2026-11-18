@@ -1,3 +1,4 @@
+import {fixturePassword} from './fixture.mjs';
 import {test, expect} from './fixture.mjs';
 const visual=(page,id)=>page.locator(`[data-visual="${id}"]`);
 const flow=page=>visual(page,'sankey_flow');
@@ -58,7 +59,7 @@ test.describe('actual chart pointer linkage',()=>{
   test('rendered Sankey edge pointer filters real linked card and clears correctly',async({auditedPage:page,app},info)=>{
     await page.goto(app+'/view/r_manufacturing_review?page=sankey_review');
     await page.getByRole('textbox',{name:'用户名',exact:true}).fill('manufacturing_viewer');
-    await page.getByLabel('密码',{exact:true}).fill('SyntheticViewer2026!');
+    await page.getByLabel('密码',{exact:true}).fill(fixturePassword(app,'manufacturing_viewer'));
     await page.getByRole('button',{name:'登录',exact:true}).click();
     const summary=visual(page,'sankey_selected');
     await expect(summary.getByText('69',{exact:true})).toBeVisible();

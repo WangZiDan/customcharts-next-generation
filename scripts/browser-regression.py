@@ -311,7 +311,7 @@ def run():
                     def login():
                         page.goto(base + EDITOR)
                         page.locator('input[name=username]').fill('manufacturing_admin')
-                        page.locator('input[name=password]').fill('SyntheticAdmin2026!')
+                        page.locator('input[name=password]').fill(json.loads((Path(fixture)/'fixture-credentials.json').read_text())['manufacturing_admin'])
                         page.get_by_role('button', name='登录', exact=True).click()
                         expect(page.get_by_label('看板名称')).to_be_visible()
 
@@ -335,7 +335,7 @@ def run():
                             phase = 'Stage 1 navigation'
                             page.goto(base + '/')
                             page.locator('input[name=username]').fill('manufacturing_viewer')
-                            page.locator('input[name=password]').fill('SyntheticViewer2026!')
+                            page.locator('input[name=password]').fill(json.loads((Path(fixture)/'fixture-credentials.json').read_text())['manufacturing_viewer'])
                             page.get_by_role('button', name='登录', exact=True).click()
                             expect(page.get_by_role('navigation', name='已发布看板')).to_be_visible()
                             navigation_smoke(page, base, evidence, passed)

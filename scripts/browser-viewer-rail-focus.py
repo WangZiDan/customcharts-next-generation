@@ -26,7 +26,7 @@ with tempfile.TemporaryDirectory(prefix='cc-viewer-rail-focus-') as f:
    browser=pw.chromium.launch(executable_path=os.environ.get('CC_BROWSER_CHROMIUM','/usr/bin/chromium'),headless=True,args=['--no-sandbox'])
    page=browser.new_page(viewport={'width':1440,'height':900});errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
    report='/api/reports/r_manufacturing_review/published'
-   page.goto(base+'/view/r_manufacturing_review');page.locator('input[name=username]').fill('manufacturing_viewer');page.locator('input[name=password]').fill('SyntheticViewer2026!');page.get_by_role('button',name='登录',exact=True).click();expect(page.locator('.reader-navigation-toggle')).to_be_visible()
+   page.goto(base+'/view/r_manufacturing_review');page.locator('input[name=username]').fill('manufacturing_viewer');page.locator('input[name=password]').fill(json.loads((Path(f)/'fixture-credentials.json').read_text())['manufacturing_viewer']);page.get_by_role('button',name='登录',exact=True).click();expect(page.locator('.reader-navigation-toggle')).to_be_visible()
    original=page.request.get(base+report).json();writes=[]
    page.on('request',lambda request:writes.append(request.method+' '+request.url) if request.method in ('PUT','PATCH','DELETE') else None)
    for width in [1440,1366,375]:

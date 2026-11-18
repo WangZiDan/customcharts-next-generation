@@ -35,7 +35,7 @@ with tempfile.TemporaryDirectory(prefix='cc-model-relationship-') as f:
    browser=pw.chromium.launch(executable_path=os.environ.get('CC_BROWSER_CHROMIUM','/usr/bin/chromium'),headless=True,args=['--no-sandbox'])
    page=browser.new_page(viewport={'width':1440,'height':900});errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
    report='/api/reports/r_manufacturing_review'
-   page.goto(base+'/edit/r_manufacturing_review');page.locator('input[name=username]').fill('manufacturing_admin');page.locator('input[name=password]').fill('SyntheticAdmin2026!');page.get_by_role('button',name='登录',exact=True).click();expect(page.get_by_label('看板名称')).to_be_visible()
+   page.goto(base+'/edit/r_manufacturing_review');page.locator('input[name=username]').fill('manufacturing_admin');page.locator('input[name=password]').fill(json.loads((Path(f)/'fixture-credentials.json').read_text())['manufacturing_admin']);page.get_by_role('button',name='登录',exact=True).click();expect(page.get_by_label('看板名称')).to_be_visible()
    original=page.request.get(base+report).json();model=original['model'];assert len(model['relationships'])>1
    # Fixture preparation: inactive authored relationship, no production or external data.
    model['relationships'][0]['active']=False

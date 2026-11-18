@@ -243,3 +243,7 @@ Dot native only. Isolated per-test crypto credential rekeys the existing synthet
 
 - Dot自身云端及内部工程代理，未另发Work/Codex任务或购买Credits。以已清理凭据的本地数据集候选f0d983b为基线；新浏览器测试复用受路径/标记约束的临时编辑员重置工具，运行时随机凭据不落盘/日志。
 - 实际CI381通过；先纠正NULL维度显示文本的测试预期，再通过截图发现并修复局部焦点轮廓被裁切，精确63164e7全量重跑后三尺寸及3项Playwright通过。仅归档真实最终JPG、脱敏结果和范围说明；无自行推送/生产操作。[证据](screenshots/2026-11-17/table-sort/README.md)。
+
+## 2026-11-18 · Codex delegated fixture credential hardening
+
+Actual parent-delegated Codex cloud task on verified abcc796 archive, in a new isolated checkout. Generated per-run manufacturing credentials and updated Node/Python/visual/benchmark consumers and manual instructions; no authentication product changes. CI382 and real benchmark pass. Chromium startup denied by environment, official pinned browser absent, audit registry stalled; no new screenshots or hosted-gate pass claimed. No push/dev/main/production action. [Exact scope and evidence](fixture-credentials.md).

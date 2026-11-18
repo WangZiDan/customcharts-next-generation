@@ -411,3 +411,9 @@ UI5-08 新视觉候选整合实拍归档：真实设计器保存竞争有界恢�
 
 - 原有排序表头改为具名原生按钮，支持 Enter/空格，活动列提供 aria-sort；焦点轮廓位于单元格内部，避免被现有裁切隐藏。
 - 保留作者颜色/字体、原有比较器、NULL/合计/排序方向和回调，不改 SQL、接口或数据结构。CI381 及真实三尺寸/3项 Playwright 通过。[实拍与验证范围](docs/screenshots/2026-11-17/table-sort/README.md)。作者保存路径未在本任务另行认证。
+
+## 2026-11-18 · Random manufacturing test logins
+
+- Replace fixed credentials in the synthetic manufacturing seed, benchmark, and Node/Python browser fixtures. Runtime auth and test role scopes are unchanged. A private generated file is Git-ignored and the tracked-file gate rejects it.
+- 382 core checks, 40 Node browser checks (2 planned desktop-only skips), and six Python browser scripts passed. [Actual screenshots](docs/screenshots/2026-11-18/random-fixture-credentials/README.md).
+- The `picomatch` dependency audit is unchanged and blocks promotion to `dev`. [Dependency and exposure assessment](docs/security/picomatch-dependency-assessment.md).

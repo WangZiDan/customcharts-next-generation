@@ -1,3 +1,4 @@
+import {fixturePassword} from './fixture.mjs';
 import {test, expect} from './fixture.mjs';
 import AxeBuilder from '@axe-core/playwright';
 
@@ -15,7 +16,7 @@ test('real synthetic dashboard login, responsive viewer and accessibility baseli
   await audit(page,info,'login');
   await page.screenshot({path:info.outputPath('login.png'),animations:'disabled'});
   await page.locator('input[name=username]').fill('manufacturing_viewer');
-  await page.locator('input[name=password]').fill('SyntheticViewer2026!');
+  await page.locator('input[name=password]').fill(fixturePassword(app,'manufacturing_viewer'));
   await page.getByRole('button',{name:'登录',exact:true}).click();
   const nav=page.getByRole('navigation',{name:'已发布看板',exact:true});
   await expect(nav).toBeAttached();
@@ -39,7 +40,7 @@ test('create real bound chart and reopen persisted configuration', async ({audit
   test.skip(info.project.name !== 'chromium-1440', 'Authoring slice at desktop; viewer responsive coverage is separate');
   await page.goto(app+'/edit/r_manufacturing_review');
   await page.locator('input[name=username]').fill('manufacturing_admin');
-  await page.locator('input[name=password]').fill('SyntheticAdmin2026!');
+  await page.locator('input[name=password]').fill(fixturePassword(app,'manufacturing_admin'));
   await page.getByRole('button',{name:'登录',exact:true}).click();
   await expect(page.getByLabel('看板名称')).toBeVisible();
   const read=async()=> (await (await page.request.get(app+'/api/reports/r_manufacturing_review')).json()).doc.pages.flatMap(p=>p.visuals);
