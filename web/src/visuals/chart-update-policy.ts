@@ -6,6 +6,9 @@ function hasInteractiveSeriesRequiringSync(option: unknown): boolean {
     item?.type === 'sankey' || item?.type === 'pie');
 }
 
-export function requiresSynchronousChartUpdate(previous: unknown, next: unknown): boolean {
-  return hasInteractiveSeriesRequiringSync(previous) || hasInteractiveSeriesRequiringSync(next);
+export function requiresSynchronousChartUpdate(
+  previous: unknown, next: unknown, previousCategoryPicker = false, nextCategoryPicker = false,
+): boolean {
+  return previousCategoryPicker || nextCategoryPicker ||
+    hasInteractiveSeriesRequiringSync(previous) || hasInteractiveSeriesRequiringSync(next);
 }

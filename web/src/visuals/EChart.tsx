@@ -31,6 +31,8 @@ export function EChart({ option, dpr, onPoint, onBlank, readLegendRef }: Props) 
   const handlers = useRef({ onPoint, onBlank });
   handlers.current = { onPoint, onBlank };
   const appliedOption = useRef<unknown>(null);
+  const appliedCategoryPicker = useRef(false);
+  const categoryPicker = Boolean(readLegendRef);
   const latestOption = useRef(option);
   latestOption.current = option;
   // 像素比按 0.25 一档取整，窗口大小微调时不必反复重建
@@ -62,10 +64,14 @@ export function EChart({ option, dpr, onPoint, onBlank, readLegendRef }: Props) 
   useEffect(() => {
     const c = chart.current;
     if (!c) return;
-    // Keep rendered slices and edges paired with their data during pointer events.
-    c.setOption(option, { replaceMerge: ['series', 'xAxis', 'yAxis', 'grid', 'legend', 'dataZoom', 'visualMap'], lazyUpdate: !requiresSynchronousChartUpdate(appliedOption.current, option) });
+    // Keep pointer targets paired with their current series during category linkage.
+    c.setOption(option, {
+      replaceMerge: ['series', 'xAxis', 'yAxis', 'grid', 'legend', 'dataZoom', 'visualMap'],
+      lazyUpdate: !requiresSynchronousChartUpdate(appliedOption.current, option, appliedCategoryPicker.current, categoryPicker),
+    });
     appliedOption.current = option;
-  }, [option]);
+    appliedCategoryPicker.current = categoryPicker;
+  }, [option, categoryPicker]);
 
   return <div ref={el} className="echart" />;
 }
