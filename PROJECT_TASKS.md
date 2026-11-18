@@ -22,6 +22,12 @@
 
 执行方式和可核实的用量见 [执行记录](docs/execution-log.md)。
 
+## 2026-11-18 · 纺织预览夹具凭据
+
+- [x] 两种模式的每次运行、每个账号独立生成密码，保留角色、发布菜单及筛选数据。CI 383 项与真实后端登录、轮换和查询通过。[验证记录](docs/screenshots/2026-11-18/next/textile-viewer-credentials/README.md)
+- [x] 云桌面 Chromium 登录及两个发布页面筛选实测通过，三张实拍已归档。
+- [ ] 完整远端审计仍是 `dev` 的发布门禁。
+
 ## 2026-11-17 · 可视化设计器阶段四
 
 - [x] UI4-01：同看板交互按钮与唯一筛选参数。269 本地测试、真实 Chromium 1440/1366/375 px、991→3,000 和页面权限通过；[截图](docs/screenshots/2026-11-17/next/buttons/README.md)。GitHub AI/dev 已验证为 `7e1251b2d8e59a5050f03a0651178e6fd6ac86b6`，main 未修改。

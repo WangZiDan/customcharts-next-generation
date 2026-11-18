@@ -247,3 +247,7 @@ Dot native only. Isolated per-test crypto credential rekeys the existing synthet
 ## 2026-11-18 · Codex delegated fixture credential hardening
 
 Actual parent-delegated Codex cloud task on verified abcc796 archive, in a new isolated checkout. Generated per-run manufacturing credentials and updated Node/Python/visual/benchmark consumers and manual instructions; no authentication product changes. CI382 and real benchmark pass. Chromium startup denied by environment, official pinned browser absent, audit registry stalled; no new screenshots or hosted-gate pass claimed. No push/dev/main/production action. [Exact scope and evidence](fixture-credentials.md).
+
+## 2026-11-18 · 纺织预览夹具凭据
+
+- 父任务已实际委派独立 Codex 云端任务。启动任务时明确请求 GPT-6.2 Astra、max 推理及 Standard 速度；任务回执未报告底层模型快照。本地隔离检出基于交接树 `cdf7b220906403882d617a65ec9cf1e6bcb35d42`，从锁文件 SHA-256 相同的本地检出复制已有依赖。CI、两个模式的 HTTP 验证和父任务的真实云桌面 Chromium 截图均通过。[验收记录](screenshots/2026-11-18/next/textile-viewer-credentials/README.md)

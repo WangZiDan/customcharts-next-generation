@@ -42,7 +42,9 @@
 node --disable-warning=ExperimentalWarning scripts/seed-viewer-review.ts --dashboard
 ```
 
-使用 `.tmp/textile-dashboard/data`，与原业务库及旧查看端验收库分开。通过预览配置 `customcharts-textile-dashboard` 在 8798 端口运行，页面为 `/view/r_viewer_review_dashboard?page=overview`。预览数据为虚构数据，菜单名称含「演示」。
+在仓库根目录运行 `npm run build`，然后执行 `node --env-file=.tmp/textile-dashboard/.env server/src/index.ts`。打开 `http://127.0.0.1:8798/view/r_viewer_review_dashboard?page=overview`。已有的 `customcharts-textile-dashboard` 预览配置也可读取同一份 `.env`。预览使用 `.tmp/textile-dashboard/data` 中的虚构订单，菜单名称含「演示」。
+
+在本机私下打开 `.tmp/textile-dashboard/fixture-credentials.json`，用 `review_viewer` 的当次密码查看已发布看板。编辑者账号为 `review_admin`。重跑 `--dashboard` 会轮换这两个密码并撤销旧会话。用完后停止服务并删除自己的夹具目录，勿将凭据文件放进日志、截图或归档。中断后的处理见[查看端验收说明](viewer-experience.md#可重复的隔离验收)。
 
 模板代码：`server/src/textile/dashboard-template.ts`。查询、权限、保存、发布、导出仍走既有报表机制。
 

@@ -43,7 +43,17 @@ node --disable-warning=ExperimentalWarning scripts/seed-viewer-review.ts
 npm run build
 ```
 
-通过预览配置 `customcharts-viewer-review` 启动 8797 端口，读取 `.tmp/viewer-review/data` 和脚本生成的 `.tmp/viewer-review/.env`。脚本打印测试账号，并验证管理员/查看者登录、发布菜单及带筛选的取数结果。它不会写入原 `data/`。
+从仓库根目录启动预览，打开脚本输出的 8797 端口入口：
+
+```bash
+node --env-file=.tmp/viewer-review/.env server/src/index.ts
+```
+
+已有的 `customcharts-viewer-review` 预览配置也可读取同一份 `.env`。生成脚本会验证两种账号的登录、发布菜单及筛选取数。
+
+在本机私下打开 `.tmp/viewer-review/fixture-credentials.json`，按用户名取用本次密码。用 `review_viewer` 阅读，或用 `review_admin` 以编辑者身份进入工作台。每次重新运行脚本都会更换两个密码，旧会话随之失效。账号库及虚构订单位于 `.tmp/viewer-review/data`。验收结束后停止服务并删除自己的夹具目录。凭据文件应留在本机私有目录，避免放进日志、截图或归档。
+
+如果进程中断，下次运行遇到 `.seed-viewer-credentials` 临时目录已存在，先确认同一夹具的生成进程已经退出，再移除该夹具中的这个临时目录并重新运行。两个预览模式的恢复步骤相同。
 
 原查看端样例包括 2 个发布菜单、每菜单 3 个页面、订单表、平铺/下拉切片器、颜色卡片及 3200px 长页面；脚本现另附一个 4 页纺织驾驶舱菜单：
 

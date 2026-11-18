@@ -417,3 +417,7 @@ UI5-08 新视觉候选整合实拍归档：真实设计器保存竞争有界恢�
 - Replace fixed credentials in the synthetic manufacturing seed, benchmark, and Node/Python browser fixtures. Runtime auth and test role scopes are unchanged. A private generated file is Git-ignored and the tracked-file gate rejects it.
 - 382 core checks, 40 Node browser checks (2 planned desktop-only skips), and six Python browser scripts passed. [Actual screenshots](docs/screenshots/2026-11-18/random-fixture-credentials/README.md).
 - The `picomatch` dependency audit is unchanged and blocks promotion to `dev`. [Dependency and exposure assessment](docs/security/picomatch-dependency-assessment.md).
+
+## 2026-11-18 · 纺织查看端验收账号
+
+- 两种纺织预览每次运行分别为编辑者和查看者生成随机密码。命令行输出私有 JSON 的路径，重跑后需要重新登录。手工预览说明已更新。[验证记录](docs/screenshots/2026-11-18/next/textile-viewer-credentials/README.md)

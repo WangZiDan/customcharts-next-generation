@@ -1,10 +1,11 @@
 // Run from any directory: node --disable-warning=ExperimentalWarning scripts/seed-viewer-review.ts
 // Only this script's marked, isolated fixture directory is writable. No server is started.
 import assert from "node:assert/strict";
-import { existsSync, lstatSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
+import { randomBytes } from "node:crypto";
+import { existsSync, lstatSync, mkdirSync, readFileSync, readdirSync, renameSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import type { Role, Visual } from "../shared/types.ts";
+import type { Visual } from "../shared/types.ts";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const dashboardPreview = process.argv.includes("--dashboard");
@@ -24,7 +25,7 @@ if (existsSync(marker)) {
 } else {
   assert.ok(!existsSync(fixture) || readdirSync(fixture).length === 0,
     `Refusing to use an unmarked, nonempty directory: ${fixture}`);
-  mkdirSync(fixture, { recursive: true });
+  mkdirSync(fixture, { recursive: true, mode: 0o700 });
   writeFileSync(marker, signature, { flag: "wx" });
 }
 mkdirSync(dataDir, { recursive: true });
@@ -52,15 +53,27 @@ const { publishedHref } = await import("../shared/publications.ts");
 const accounts = new SqliteStore(join(dataDir, "app.db"));
 const business = new TextileStore(join(dataDir, "textile.db"));
 const access = new AccessStore(join(dataDir, "access.db"));
-const credentials = [
-  { username: "review_admin", password: "ReviewAdmin2026!", displayName: "隔离测试管理员", role: "editor" as Role },
-  { username: "review_viewer", password: "ReviewViewer2026!", displayName: "隔离测试查看者", role: "viewer" as Role },
-];
+const credentials = ([
+  { username: "review_admin", displayName: "隔离测试管理员", role: "editor" },
+  { username: "review_viewer", displayName: "隔离测试查看者", role: "viewer" },
+] as const).map(user => ({ ...user, password: randomBytes(32).toString("base64url") }));
+const credentialName = "fixture-credentials.json";
+const credentialFile = join(fixture, credentialName);
+const staging = join(fixture, ".seed-viewer-credentials");
 const reports = [
   { id: "r_viewer_review_orders", name: "虚构订单 · 查看端验收", startPageId: "orders" },
   { id: "r_viewer_review_colors", name: "虚构色样 · 长看板验收", startPageId: "colors" },
 ];
+let ownsStaging = false;
 try {
+  const existing = lstatSync(credentialFile, { throwIfNoEntry: false });
+  assert.ok(!existing || existing.isFile(), "Fixture credentials must be a regular file");
+  // Keep this rotation exclusive through the real login and publication checks below.
+  mkdirSync(staging, { mode: 0o700 });
+  ownsStaging = true;
+  const pending = join(staging, credentialName);
+  const passwords = Object.fromEntries(credentials.map(({ username, password }) => [username, password]));
+  writeFileSync(pending, JSON.stringify(passwords, null, 2) + "\n", { flag: "wx", mode: 0o600 });
   const users = credentials.map(({ password, ...user }) => {
     const old = accounts.getUserByName(user.username);
     const passwordHash = hashPassword(password);
@@ -69,6 +82,7 @@ try {
     accounts.deleteUserSessions(old.id);
     return accounts.getUser(old.id)!;
   });
+  renameSync(pending, credentialFile);
   const admin = users[0]!, viewer = users[1]!;
   for (let i = 1; i <= 8; i++) {
     const orderNo = `REVIEW-FICTION-${String(i).padStart(3, "0")}`;
@@ -146,7 +160,7 @@ try {
   try {
     for (const { username, password } of credentials) {
       const login = await app.inject({ method: "POST", url: "/api/auth/login", payload: { username, password } });
-      assert.equal(login.statusCode, 200, login.body);
+      assert.equal(login.statusCode, 200, `Login failed for ${username}`);
       const session = login.cookies.find((c) => c.name === "cc_session");
       assert.ok(session, "Login must issue a session cookie");
       const cookies = { cc_session: session.value };
@@ -198,12 +212,13 @@ try {
   }
   console.log(`Verified isolated data: ${dataDir}`);
   console.log(`Fictional orders: ${business.orders.all().length}; flows: ${business.all().length}; menus: 3; legacy pages: 3 each; dashboard pages: 4`);
-  for (const user of credentials) console.log(`${user.role}: ${user.username} / ${user.password}`);
+  console.log(`Private fixture credentials: ${credentialFile} (do not log or archive)`);
   console.log(`Backend environment: CC_DATA_DIR=${dataDir} CC_PORT=${port} CC_HOST=127.0.0.1`);
   for (const report of reports) console.log(`http://127.0.0.1:${port}${publishedHref(report.id, report.startPageId)}`);
   console.log(`http://127.0.0.1:${port}${publishedHref(dashboardId, "overview")}`);
   console.log("No server started. Serve an up-to-date web/dist build with the above backend environment.");
 } finally {
+  if (ownsStaging) rmSync(staging, { recursive: true, force: true });
   access.close();
   business.close();
   accounts.close();

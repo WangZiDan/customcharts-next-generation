@@ -388,3 +388,9 @@ UI5-08 新视觉整合精确36b13caca原生复验通过：真实Chromium/Fastify
 - `npm run ci`: 382 passed, zero failures/skips. Lint, typechecks, build and real Fastify assets/SQLite runtime passed. Manufacturing load test with fresh viewer credentials: 2,300 successful dashboard loads.
 - Node Playwright on native Chromium at 1440/1366/375: 40 passed, two intentional non-desktop skips for the authoring-only smoke case. Python Playwright: six existing browser flows ran and passed, including shipped login, viewer, datasource/model, initial workspace and keyboard/filter checks. [Screenshots and provenance](docs/screenshots/2026-11-18/random-fixture-credentials/README.md).
 - `picomatch@4.0.7` is dev-only in the lockfile but the full high/critical audit remains mandatory. Local registry requests did not complete; prior hosted audit failure remains a release hold. No official pixel comparison or external database regression pass claimed here. No production credentials or data were used.
+
+## 2026-11-18 · 纺织查看端凭据轮换
+
+- 本地 CI 383 项通过。两个隔离预览均通过真实 HTTP 登录、重跑后旧密码及旧会话 401、三项发布菜单及筛选取数验证。壳内 Chromium 在首次导航前因套接字权限终止，桌面实拍待复核。[命令、结果与截图目录](docs/screenshots/2026-11-18/next/textile-viewer-credentials/README.md)
+
+- Parent native Chromium 156.0.8078.79 rerun: actual login, menu selection and both published dashboard filter flows passed at 1440 × 1000. Three genuine screenshots archived; no page/API error in either scoped browser flow. No external database or official visual pixel-comparison assertion is added.
