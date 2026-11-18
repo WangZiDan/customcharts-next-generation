@@ -1,4 +1,5 @@
 import { DatabaseSync } from 'node:sqlite';
+import { isDeepStrictEqual } from 'node:util';
 import { join } from 'node:path';
 import { writeFileSync } from 'node:fs';
 import { test, expect, fixturePassword } from './fixture.mjs';
@@ -103,38 +104,105 @@ async function prepare(page, app, fixtureDir) {
   await expect(page.locator('.save-state')).toHaveText('已保存');
   await expect(undo(page)).toBeDisabled();
   await expect(redo(page)).toBeDisabled();
-  return {width, url, original: structuredClone(original), model: report.model,
+  return {width, url, app, frames: new Map(), seen: new Set(), checks: [], original: structuredClone(original), model: report.model,
     initial, protectedBefore, published, requests, queries, sql: reference(fixtureDir)};
 }
 
-async function checkQuery(page, state, pie) {
-  const expectedItems = [state.original.wells.axis[0].id, state.original.wells.values[0].id,
+// Host caches complete query results for 60s. Revisiting a conversion can repaint
+// its old result correctly without any new HTTP response. Inspect each proof separately.
+function queryShape(v) {
+  return {type: v.type, wells: v.wells, filters: v.filters, sort: v.sort ?? null, topN: v.topN ?? null};
+}
+function dataRows(data, ids) {
+  const fields = data.main?.fields ?? [];
+  const indices = ids.map(id => fields.findIndex(f => f.itemId === id));
+  if (fields.length !== ids.length || indices.some(i => i < 0)) return {observedFieldIds: fields.map(f => f.itemId)};
+  return data.main.rows.map(r => indices.map(i => r[i])).sort((a, b) => a[0].localeCompare(b[0]));
+}
+
+// Measure only the real, painted chromatic marks on the ECharts canvas. Exclude
+// neutral text/grid and sample occupancy by position AND hue. This distinguishes
+// horizontal bars, vertical bars and the circle even on the narrow authoring tray.
+async function paintProfile(canvas) {
+  return canvas.evaluate(c => {
+    const w = c.width, h = c.height, rgba = c.getContext('2d').getImageData(0, 0, w, h).data;
+    const bins = Array(32 * 20 * 3).fill(0);
+    let ink = 0;
+    for (let y = 0; y < h; y += 2) for (let x = 0; x < w; x += 2) {
+      const at = (y * w + x) * 4, r = rgba[at], g = rgba[at + 1], b = rgba[at + 2];
+      if (rgba[at + 3] <= 180 || Math.max(r, g, b) - Math.min(r, g, b) < 55) continue;
+      const hue = r >= g && r >= b ? 0 : g >= b ? 1 : 2;
+      bins[3 * (32 * Math.floor(20 * y / h) + Math.floor(32 * x / w)) + hue]++;
+      ink++;
+    }
+    return {w, h, ink, bins};
+  });
+}
+function paintDifference(a, b) {
+  const aa = Math.ceil(a.w / 2) * Math.ceil(a.h / 2), bb = Math.ceil(b.w / 2) * Math.ceil(b.h / 2);
+  return a.bins.reduce((n, v, i) => n + Math.abs(v / aa - b.bins[i] / bb), 0) /
+    Math.max(a.ink / aa, b.ink / bb, Number.EPSILON);
+}
+async function checkPaint(page, state, type, phase) {
+  const canvas = chart(page).locator('.echart canvas').first(), prior = state.frames.get(type);
+  await expect(canvas).toBeVisible();
+  await expect(chart(page).locator('.vz-loading')).toHaveCount(0);
+  await page.evaluate(() => document.fonts.ready);
+  let last, frame, stable = 0;
+  const diagnostics = () => !frame ? {} : {size: [frame.w, frame.h], ink: frame.ink, stable,
+    differences: Object.fromEntries([...state.frames].map(([k, f]) => [k, paintDifference(frame, f)]))};
+  await expect.poll(async () => {
+    frame = await paintProfile(canvas);
+    stable = frame.ink > 25 && last && paintDifference(frame, last) < .001 ? stable + 1 : 0;
+    last = frame;
+    return {stable: stable >= 3,
+      matchesPrior: !prior || paintDifference(frame, prior) <= .035,
+      differsFromOtherTypes: [...state.frames].every(([other, seen]) => other === type || paintDifference(frame, seen) >= .15)};
+  }, {message: phase + ': settled painted marks must match the same type and differ from every other type', intervals: [120], timeout: 10000})
+    .toEqual({stable: true, matchesPrior: true, differsFromOtherTypes: true}).catch(e => {
+      throw new Error(phase + ': ' + JSON.stringify(diagnostics()) + '\n' + e.message, {cause: e});
+    });
+  if (!prior) state.frames.set(type, frame);
+  return {canvas: [frame.w, frame.h], coloredSamples: frame.ink, priorDifference: prior ? paintDifference(frame, prior) : null,
+    otherDifferences: Object.fromEntries([...state.frames].filter(([k]) => k !== type).map(([k, v]) => [k, paintDifference(frame, v)]))};
+}
+
+async function checkQuery(page, state, type, phase) {
+  const report = await read(page.request, state.url), v = savedVisual(report.doc);
+  const label = phase + ' type=' + type + ' revision=' + report.revision;
+  expect(v.type, label).toBe(type);
+  const pie = type === 'pie', ids = [state.original.wells.axis[0].id, state.original.wells.values[0].id,
     ...pie ? [] : [state.original.wells.values[1].id]];
   const expected = (pie ? state.sql.rows : state.sql.top).map(r =>
     [r.month, r.planned, ...pie ? [] : [r.completed]]).sort((a, b) => a[0].localeCompare(b[0]));
-  let observed;
+  const shape = queryShape(v), sheet = report.doc.pages.find(p => p.id === 'production');
+  const matches = response => {
+    const sent = response.request().postDataJSON();
+    return response.status() === 200 && sent.mode === 'draft' && sent.visualId === visualId &&
+      sent.pageId === sheet.id && sent.reportId === reportId && isDeepStrictEqual(queryShape(sent.visual), shape) &&
+      isDeepStrictEqual(sent.pageFilters, sheet.filters) && isDeepStrictEqual(sent.reportFilters, report.doc.filters) &&
+      isDeepStrictEqual(sent.extra, []);
+  };
+  let captured;
   await expect.poll(async () => {
-    const response = state.queries.at(-1);
-    if (!response) return false;
-    if (response.status() !== 200) return false;
-    const body = await response.json();
-    if (!body.main || body.main.fields.length !== expectedItems.length) return false;
-    const indices = expectedItems.map(id => body.main.fields.findIndex(f => f.itemId === id));
-    if (indices.some(i => i < 0)) return false;
-    observed = body.main.rows.map(r => indices.map(i => r[i])).sort((a, b) => a[0].localeCompare(b[0]));
-    return JSON.stringify(observed) === JSON.stringify(expected);
-  }, {timeout: 15000}).toBe(true);
-  await expect(chart(page).locator('canvas').first()).toBeAttached();
-  await expect.poll(() => chart(page).locator('.echart canvas').first().evaluate(c => {
-    const data = c.getContext('2d').getImageData(0, 0, c.width, c.height).data;
-    let count = 0;
-    for (let i = 0; i < data.length; i += 16) {
-      if (data[i + 3] > 100 && Math.max(data[i], data[i + 1], data[i + 2]) - Math.min(data[i], data[i + 1], data[i + 2]) > 45) count++;
-    }
-    return count;
-  })).toBeGreaterThan(25);
-  expect(observed).toEqual(expected);
-  return observed;
+    captured = state.queries.filter(matches).at(-1);
+    return captured ? dataRows(await captured.json(), ids) : {
+      matchingEditorResponse: false, observed: state.queries.map(r => [r.status(), r.request().postDataJSON()?.visual?.type])};
+  }, {message: label + ': editor response for this exact binding/sort/Top N must equal SQLite', timeout: 15000}).toEqual(expected);
+  const sameResponse = state.seen.has(captured);
+  state.seen.add(captured);
+
+  // A fresh, independent authorized query under this same fixture session checks
+  // the *persisted* current draft after undo/redo, not merely a past valid result.
+  const direct = await page.request.post(state.app + '/api/query', {data: {
+    mode: 'draft', reportId, pageId: sheet.id, visualId, model: report.model, visual: v,
+    extra: [], pageFilters: sheet.filters, reportFilters: report.doc.filters}});
+  expect(direct.status(), label + ': fresh query status').toBe(200);
+  expect(dataRows(await direct.json(), ids), label + ': fresh current-draft rows').toEqual(expected);
+  const paint = await checkPaint(page, state, type, label);
+  state.checks.push({phase, type, revision: report.revision, matchedEarlierEditorResponse: sameResponse,
+    rowCount: expected.length, fieldIds: ids, ...paint});
+  return expected;
 }
 
 async function saved(page, state, expected) {
@@ -169,7 +237,7 @@ async function propose(page) {
 if (process.env.CC_CHART_CONVERSION_CAPTURE === 'baseline') {
   test('baseline: choosing a one-value chart silently removes the completed series', async ({auditedPage: page, app, fixtureDir}, info) => {
     const state = await prepare(page, app, fixtureDir);
-    await checkQuery(page, state, false);
+    await checkQuery(page, state, 'columnClustered', 'baseline-before');
     await capture(page, info, 'before');
     await selector(page).focus();
     await selector(page).selectOption('pie');
@@ -179,12 +247,12 @@ if (process.env.CC_CHART_CONVERSION_CAPTURE === 'baseline') {
     expect(changed.wells.values).toEqual([state.original.wells.values[0]]);
     expect(changed.sort).toBeUndefined();
     expect(changed.topN).toBeUndefined();
-    const rows = await checkQuery(page, state, true);
+    const rows = await checkQuery(page, state, 'pie', 'baseline-unguarded');
     await capture(page, info, 'unguarded-conversion');
     expect(protectedState(fixtureDir)).toEqual(state.protectedBefore);
     writeFileSync(info.outputPath('baseline.json'), JSON.stringify({
       viewport: page.viewportSize(), original: state.original, converted: changed,
-      sql: state.sql, rows, warningCount: await dialog(page).count(),
+      sql: state.sql, rows, checks: state.checks, warningCount: await dialog(page).count(),
       publishedAndAclUnchanged: true,
     }, null, 2) + '\n');
   });
@@ -192,7 +260,7 @@ if (process.env.CC_CHART_CONVERSION_CAPTURE === 'baseline') {
 
 test('chart conversion discloses lost bindings, cancels without writes and preserves undo plus publication', async ({auditedPage: page, app, fixtureDir}, info) => {
   const state = await prepare(page, app, fixtureDir);
-  const beforeRows = await checkQuery(page, state, false);
+  const beforeRows = await checkQuery(page, state, 'columnClustered', 'before');
   await capture(page, info, 'before');
   let warning = await propose(page);
   const geometry = await warning.evaluate(el => {
@@ -224,11 +292,12 @@ test('chart conversion discloses lost bindings, cancels without writes and prese
   await expect(dialog(page)).toHaveCount(0);
   const horizontal = {...state.original, type: 'barClustered'};
   await saved(page, state, horizontal);
-  await checkQuery(page, state, false);
+  await checkQuery(page, state, 'barClustered', 'lossless');
   await undo(page).press('Enter');
   await saved(page, state, state.original);
   await expect(undo(page)).toBeDisabled();
   await expect(redo(page)).toBeEnabled();
+  await checkQuery(page, state, 'columnClustered', 'undo-lossless');
 
   warning = await propose(page);
   const committedBefore = state.requests.length;
@@ -244,32 +313,33 @@ test('chart conversion discloses lost bindings, cancels without writes and prese
   delete converted.topN;
   await saved(page, state, converted);
   await expect.poll(() => state.requests.length).toBe(committedBefore + 1);
-  const afterRows = await checkQuery(page, state, true);
+  const afterRows = await checkQuery(page, state, 'pie', 'converted');
   await capture(page, info, 'converted');
   expect(protectedState(fixtureDir)).toEqual(state.protectedBefore);
   await undo(page).press('Enter');
   await saved(page, state, state.original);
   await expect(selector(page)).toHaveValue('columnClustered');
   await expect(undo(page)).toBeDisabled();
-  expect(await checkQuery(page, state, false)).toEqual(beforeRows);
+  expect(await checkQuery(page, state, 'columnClustered', 'undo-destructive')).toEqual(beforeRows);
   await capture(page, info, 'undo');
   await redo(page).press('Enter');
   await saved(page, state, converted);
   await expect(redo(page)).toBeDisabled();
-  expect(await checkQuery(page, state, true)).toEqual(afterRows);
+  expect(await checkQuery(page, state, 'pie', 'redo-destructive')).toEqual(afterRows);
+  state.queries.length = 0; // A full navigation must capture a fresh editor response.
   await page.reload();
   await expect(chart(page)).toHaveClass(/selected/);
   await openBuild(page);
   await expect(selector(page)).toHaveValue('pie');
   await expect(undo(page)).toBeDisabled();
   await saved(page, state, converted);
-  await checkQuery(page, state, true);
+  await checkQuery(page, state, 'pie', 'reopened');
   await capture(page, info, 'reopened');
   expect((await read(page.request, state.url + '/published')).doc).toEqual(state.published);
   expect(protectedState(fixtureDir)).toEqual(state.protectedBefore);
   writeFileSync(info.outputPath('measurements.json'), JSON.stringify({
     viewport: page.viewportSize(), synthetic: true, geometry, original: state.original, converted,
-    sql: state.sql, beforeRows, afterRows, reportWrites: state.requests.length,
+    sql: state.sql, beforeRows, afterRows, checks: state.checks, reportWrites: state.requests.length,
     cancelWrites: 0, singleDestructiveAction: true, undoRestoredOriginalBindingIds: true,
     publishedAndAclUnchanged: true,
   }, null, 2) + '\n');
