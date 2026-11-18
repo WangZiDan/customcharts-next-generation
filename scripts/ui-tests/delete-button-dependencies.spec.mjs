@@ -23,9 +23,20 @@ async function build(page){
   if(await button.getAttribute('aria-pressed')!=='true')await button.press('Enter');
 }
 async function selectLayer(page,name,id){
-  if(!await page.getByRole('complementary',{name:'组件与图层',exact:true}).isVisible())await page.getByRole('button',{name:'组件与图层',exact:true}).press('Enter');
-  await page.getByRole('button',{name:'页面与图层',exact:true}).click();
-  const outline=page.getByRole('complementary',{name:'页面与图层',exact:true});
+  // Reload briefly shows the editor boot screen. An immediate isVisible() there
+  // is false even on desktop, whose dock mounts OPEN: never toggle from that guess.
+  const view=page.locator('.studio-report');
+  const toggle=view.getByRole('button',{name:'组件与图层',exact:true});
+  await expect(toggle).toHaveAttribute('aria-controls','studio-library-dock');
+  await expect(toggle).toHaveAttribute('aria-expanded',/^(true|false)$/);
+  if(await toggle.getAttribute('aria-expanded')==='false')await toggle.press('Enter');
+  await expect(toggle).toHaveAttribute('aria-expanded','true');
+  const dock=view.getByRole('complementary',{name:'组件与图层',exact:true});
+  await expect(dock).toBeVisible();
+  const tab=dock.getByRole('group',{name:'组件与图层切换',exact:true}).getByRole('button',{name:'页面与图层',exact:true});
+  if(await tab.getAttribute('aria-pressed')==='false')await tab.press('Enter');
+  await expect(tab).toHaveAttribute('aria-pressed','true');
+  const outline=dock.getByRole('complementary',{name:'页面与图层',exact:true});
   await outline.getByRole('textbox',{name:'查找页面或组件',exact:true}).fill(name);
   // Search spans all report pages. A second real button deliberately shares the
   // title on Sales; select the item under the *current* page, never a global first().
