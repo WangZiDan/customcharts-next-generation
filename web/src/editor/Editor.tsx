@@ -13,6 +13,7 @@ import {
   useRef,
   useState,
 } from "react";
+import { flushSync } from "react-dom";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import {
   AlignCenterHorizontal,
@@ -47,7 +48,7 @@ import {
   Undo2,
   Workflow,
 } from "lucide-react";
-import type { LinkDef, Visual } from "../../../shared/types.ts";
+import type { LinkDef, Visual, VisualType } from "../../../shared/types.ts";
 import { api } from "../api.ts";
 import { AccountPermissionsDialog } from "../pages/AccountPermissions.tsx";
 import { publishedHref } from "../../../shared/publications.ts";
@@ -604,6 +605,30 @@ function ReportView() {
     if (window.innerWidth <= 900) setOutline(false);
     if (next !== "data") set({ rightTab: next });
   };
+  const libraryDock = useRef<HTMLElement>(null);
+  const inspector = useRef<HTMLElement>(null);
+  function insertComponent(type: VisualType, at?: { x: number; y: number }) {
+    const inserted = at ? addLibraryComponent(type, at) : addVisual(type);
+    if (!inserted) return;
+    updateComponentPreference(user?.id, "insert", type);
+    const narrow = window.innerWidth <= 900;
+    if (!narrow && dock === null) return;
+    // Only transfer focus if this activation is about to hide its owner.
+    if (narrow && !at && libraryDock.current?.contains(document.activeElement)) {
+      flushSync(() => setDockMode("build"));
+      const target = inspector.current?.querySelector<HTMLSelectElement>(".well-field-select:not(:disabled)")
+        ?? inspector.current?.querySelector<HTMLSelectElement>(".component-type-select select");
+      target?.focus();
+    } else setDockMode("build");
+  }
+  function toggleLibrary(event: React.MouseEvent<HTMLButtonElement>) {
+    if (window.innerWidth > 900) {
+      setOutline(!outline);
+      return;
+    }
+    flushSync(() => { setOutline(!outline); setDock(null); });
+    if (!outline && event.detail === 0) libraryDock.current?.querySelector<HTMLInputElement>(".studio-library-body:not([hidden]) input")?.focus();
+  }
   const [zoom, setZoom] = useState<number | "fit">("fit");
   const [scale, setScale] = useState(1);
   const [menu, setMenu] = useState<CanvasContext | null>(null);
@@ -649,8 +674,7 @@ function ReportView() {
     onMove: (changes, key) => moveVisuals(changes, key),
     onDrop(payload, target) {
       if (payload.kind === "component") {
-        if (addLibraryComponent(payload.type, target)) updateComponentPreference(user?.id, "insert", payload.type);
-        setDockMode("build");
+        insertComponent(payload.type, target);
         return;
       }
       if (payload.kind === "item") return;
@@ -786,17 +810,17 @@ function ReportView() {
 
   return (
     <div className="report-view studio-report">
-      <aside className="studio-library-dock" hidden={!outline} aria-label="组件与图层">
+      <aside id="studio-library-dock" ref={libraryDock} className="studio-library-dock" hidden={!outline} aria-label="组件与图层">
         <div className="studio-library-tabs" role="group" aria-label="组件与图层切换">
           <button type="button" aria-pressed={leftTab === "library"} onClick={() => setLeftTab("library")}>组件库</button>
           <button type="button" aria-pressed={leftTab === "outline"} onClick={() => setLeftTab("outline")}>页面与图层</button>
         </div>
-        <div className="studio-library-body" hidden={leftTab !== "library"}><ComponentLibrary key={user?.id ?? "anonymous"} userId={user?.id} onInsert={type => { if (addVisual(type)) updateComponentPreference(user?.id, "insert", type); setDockMode("build"); }}/></div>
+        <div className="studio-library-body" hidden={leftTab !== "library"}><ComponentLibrary key={user?.id ?? "anonymous"} userId={user?.id} onInsert={insertComponent}/></div>
         <div className="studio-library-body" hidden={leftTab !== "outline"}><StudioOutline /></div>
       </aside>
       <div className="report-main">
         <div className="ribbon">
-          <button type="button" className="studio-compact-toggle" aria-expanded={outline} onClick={() => { setOutline(v => !v); if (window.innerWidth <= 900) setDock(null); }}>组件与图层</button>
+          <button type="button" className="studio-compact-toggle" aria-expanded={outline} aria-controls="studio-library-dock" onClick={toggleLibrary}>组件与图层</button>
           <span className="ribbon-sep" />
           <button type="button" className="position-lock-toggle" disabled={selectedIds.length < 2 || !!page && selectedIds.every(id => groupOf(page.visuals,id) === groupOf(page.visuals,selectedIds[0]!)) && !!groupOf(page.visuals,selectedIds[0]!)} onClick={groupSelection} title="将所选组件作为一组选择和移动，不改变数据和布局">组合</button>
           <button type="button" className="position-lock-toggle" disabled={!page || !selectedIds.some(id=>groupOf(page.visuals,id))} onClick={ungroupSelection} title="解除所选组合，保留组件和位置">取消组合</button>
@@ -1007,7 +1031,7 @@ function ReportView() {
         </div>
       </div>
       <FiltersPane />
-      <aside className="studio-inspector" hidden={dock === null} aria-label="分析工具">
+      <aside ref={inspector} className="studio-inspector" hidden={dock === null} aria-label="分析工具">
         <div className="studio-inspector-tabs" role="group" aria-label="分析工具类型">
           {(["data", "build", "format"] as const).map((mode, i) => <button type="button" key={mode} aria-pressed={dock === mode} onClick={() => setDockMode(mode)}><small>0{i + 1}</small>{mode === "data" ? "选择数据" : mode === "build" ? "构建图表" : "精调样式"}</button>)}
         </div>

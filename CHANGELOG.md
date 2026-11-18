@@ -434,3 +434,8 @@ UI5-08 新视觉候选整合实拍归档：真实设计器保存竞争有界恢�
 
 - 把授权发布目录移到侧栏顶部，每个看板只保留一个直达入口；默认、当前、收藏及最近访问按优先级排序。保留深链接、全局搜索、账号偏好、移动端键盘焦点及授权边界。
 - 真实 Chromium 对比：[1440 改前](docs/screenshots/2026-11-18/next/p0-dashboard-navigation/before-1440.jpg)／[改后](docs/screenshots/2026-11-18/next/p0-dashboard-navigation/after-1440.jpg) · [375 改前](docs/screenshots/2026-11-18/next/p0-dashboard-navigation/before-375.jpg)／[改后](docs/screenshots/2026-11-18/next/p0-dashboard-navigation/after-375.jpg)。详见 UI_TEST_REPORT。
+
+## 2026-11-18 · 从组件库插入并配置图表
+
+- 选择报表组件后，可在「构建图表」各字段槽浏览当前角色可用的字段和指标，再确认添加或替换。原有聚合、样式和拖放入口继续使用同一份草稿。
+- 窄屏从键盘插入时，焦点交给打开的构建面板。键盘返回组件库会恢复搜索焦点和搜索词。桌面可连续插入或在收起检查器时拖入组件。[三个尺寸的实际操作](docs/screenshots/2026-11-18/next/chart-authoring/README.md)

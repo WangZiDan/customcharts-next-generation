@@ -3,7 +3,7 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import type { Page, ReportFull, Visual } from '../../shared/types.ts';
-import { alignVisuals, autoLayoutFlow, currentPage, distributeVisuals, reorderVisuals, useEditor } from '../../web/src/editor/store.ts';
+import { addField, alignVisuals, autoLayoutFlow, currentPage, distributeVisuals, reorderVisuals, useEditor } from '../../web/src/editor/store.ts';
 
 const card = (id: string, x: number, y: number, z: number, w = 180, h = 90): Visual => ({ id, type: 'flowCard', x, y, w, h, z, wells: {}, filters: [], format: {} });
 const load = (page: Page) =>
@@ -117,4 +117,22 @@ describe('编辑器：排版', () => {
       [1, 2, 3, 4],
     );
   });
+});
+
+it('replacing a full field well removes only the displaced item settings in the same undo step', () => {
+  const visual = card('purchases', 0, 0, 1);
+  visual.type = 'pie';
+  visual.wells.values = [{ id: 'old', kind: 'measure', measureId: 'revenue' }];
+  visual.sort = { itemId: 'old', dir: 'desc' };
+  visual.topN = { itemId: 'old', dir: 'top', n: 5 };
+  load({ id: 'p', name: 'Orders', width: 800, height: 500, filters: [], visuals: [visual] });
+  addField(visual.id, { kind: 'measure', measureId: 'cost' }, 'values');
+  const changed = at(visual.id);
+  assert.deepEqual(changed.wells.values!.map(item => item.measureId), ['cost']);
+  assert.equal(changed.sort, undefined);
+  assert.equal(changed.topN, undefined);
+  useEditor.getState().undo();
+  assert.deepEqual(at(visual.id), visual);
+  useEditor.getState().redo();
+  assert.deepEqual(at(visual.id), changed);
 });

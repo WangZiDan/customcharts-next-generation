@@ -1,0 +1,208 @@
+{
+  "baseline": {
+    "commit": "0eb95b5922c3e23e6ad083d7881e6f5f280ac43e",
+    "tree": "f57f51d69a3fcc2462c9bfe962fa595e996b4ac5",
+    "readonly": true,
+    "builtFilesSha256": {
+      "index.html": "fd48fb28ab7511f32e98bbd15f6f88a2a73366e8b5c11a2892f3214ded14ad9f",
+      "assets/Editor-BDMacoAd.js": "336773b0d2766145c7509f17255b6b7bb91da0afbf778fe3ed7cdcf64e241f22",
+      "assets/Editor-CtHdM8gP.css": "c170f9c1f7d58246ac4ffd4b45a06d289e23c1ce2806add778b42a6240e490b4"
+    }
+  },
+  "candidate": {
+    "builtFilesSha256": {
+      "index.html": "d51f2a5a6775840c874d7cfd99506bad0e492724467ab6ec8163f77df03493e4",
+      "assets/Editor-BeDg0lfN.js": "07514ee112c8089b00ca2d5233bf92e884a9b1348295d5660a1c3db4cb8b2fee",
+      "assets/Editor-CkKKppJE.css": "7cabb331aa21bfb939526dce915ddd10130ce1eae56b99a858c61f4f1d4407a5"
+    }
+  },
+  "runtime": {
+    "node": "v24.22.1",
+    "browser": "156.0.8078.79",
+    "browserSource": "explicit system executable",
+    "synthetic": true,
+    "playwright": "1.65.1",
+    "os": "Debian 13",
+    "deviceScaleFactor": 1
+  },
+  "fixture": {
+    "report": "r_manufacturing_review",
+    "startPage": "sales",
+    "dataset": "manufacturing-v2.sqlite",
+    "table": "sales_orders",
+    "sql": "SELECT status, COUNT(DISTINCT id) AS orders FROM sales_orders GROUP BY status ORDER BY status",
+    "savedTitle": "各状态销售订单数",
+    "showDataLabels": true,
+    "source": "disposable loopback service and read-only check against its seeded SQLite file"
+  },
+  "runs": {
+    "before": {
+      "startTime": "2026-11-18T04:04:25.909Z",
+      "expected": 3,
+      "unexpected": 0,
+      "skipped": 0,
+      "flaky": 0
+    },
+    "full": {
+      "startTime": "2026-11-18T04:17:14.581Z",
+      "expected": 67,
+      "unexpected": 0,
+      "skipped": 2,
+      "flaky": 0
+    },
+    "focused": {
+      "startTime": "2026-11-18T04:24:57.260Z",
+      "expected": 3,
+      "unexpected": 0,
+      "skipped": 0,
+      "flaky": 0
+    }
+  },
+  "viewports": {
+    "1440": {
+      "size": [
+        1440,
+        900
+      ],
+      "beforeFocus": {
+        "tag": "BUTTON",
+        "label": "新增簇状柱形图",
+        "inBuild": false,
+        "inLibrary": true
+      },
+      "afterFocus": {
+        "tag": "BUTTON",
+        "label": "新增簇状柱形图",
+        "inBuild": false,
+        "inLibrary": true
+      },
+      "chart": {
+        "sql": {
+          "已取消": 73,
+          "已完成": 2509,
+          "待交付": 418
+        },
+        "tooltips": {
+          "已完成": 2509,
+          "待交付": 418,
+          "已取消": 73
+        },
+        "width": 1440,
+        "chart": "columnClustered",
+        "x": {
+          "table": "sales_orders",
+          "column": "status"
+        },
+        "y": {
+          "table": "sales_orders",
+          "column": "id"
+        },
+        "aggregation": "countDistinct"
+      },
+      "pngSha256": {
+        "insert-before-1440.png": "549b5f3c0ba8939a7b79cf53aba0fb7891bae2d22ef6bd71022cdbb42ba4305c",
+        "library-1440.png": "aa981cb6477a7c62c226ed3c2e2d28c08faefaa5a8c5ee3baefc549116fb58c3",
+        "insert-after-1440.png": "b5e4cddfe5a86dd389f19151cdbf1d9c57604fee8df01562f50aa8cbb37fdfc5",
+        "bound-1440.png": "02a01cdf92ce26784adeb7ab4e2785114d19cd31d563b1ec59c565f38ce91afe",
+        "reopened-1440.png": "c811cb8a1266d0d521d8e2267692c59b7b9c386b89b21b90f1767eebb98fcced"
+      }
+    },
+    "1366": {
+      "size": [
+        1366,
+        768
+      ],
+      "beforeFocus": {
+        "tag": "BUTTON",
+        "label": "新增簇状柱形图",
+        "inBuild": false,
+        "inLibrary": true
+      },
+      "afterFocus": {
+        "tag": "BUTTON",
+        "label": "新增簇状柱形图",
+        "inBuild": false,
+        "inLibrary": true
+      },
+      "chart": {
+        "sql": {
+          "已取消": 73,
+          "已完成": 2509,
+          "待交付": 418
+        },
+        "tooltips": {
+          "已完成": 2509,
+          "待交付": 418,
+          "已取消": 73
+        },
+        "width": 1366,
+        "chart": "columnClustered",
+        "x": {
+          "table": "sales_orders",
+          "column": "status"
+        },
+        "y": {
+          "table": "sales_orders",
+          "column": "id"
+        },
+        "aggregation": "countDistinct"
+      },
+      "pngSha256": {
+        "insert-before-1366.png": "849fd99f6dae82b6db16dd09687d78f86a31f2e4e45c71ced5ca5d116dee3370",
+        "library-1366.png": "617ee1fc5bf9cec40eb1eb933b6d6d36cd282c8b3005a48a719fbd5d5c547201",
+        "insert-after-1366.png": "a778786ad05074c2ab003abdcf0d7d56f4994257895e023c4d888d9bd908a05c",
+        "bound-1366.png": "06fddd451b06f952d4216332a8ab4629e79463dfae3abe8cda6d0167ae85aab4",
+        "reopened-1366.png": "6256888bff03de3c53634ddc3be22b1783ffed3f8d3483fd1796b36143c55877"
+      }
+    },
+    "375": {
+      "size": [
+        375,
+        812
+      ],
+      "beforeFocus": {
+        "tag": "BODY",
+        "label": null,
+        "inBuild": false,
+        "inLibrary": false
+      },
+      "afterFocus": {
+        "tag": "SELECT",
+        "label": "X 轴 · 选择字段",
+        "inBuild": true,
+        "inLibrary": false
+      },
+      "chart": {
+        "sql": {
+          "已取消": 73,
+          "已完成": 2509,
+          "待交付": 418
+        },
+        "tooltips": {
+          "已完成": 2509,
+          "待交付": 418,
+          "已取消": 73
+        },
+        "width": 375,
+        "chart": "columnClustered",
+        "x": {
+          "table": "sales_orders",
+          "column": "status"
+        },
+        "y": {
+          "table": "sales_orders",
+          "column": "id"
+        },
+        "aggregation": "countDistinct"
+      },
+      "pngSha256": {
+        "insert-before-375.png": "6fc477d53f87f81eefa08e111073bfa41b3b243e7ece2ad0228b18295cc80e1a",
+        "library-375.png": "89d5eac1300a17f8e799cd582293632bcd2e77c7927a3ec5c55981c0c5677c23",
+        "insert-after-375.png": "20489636528346dd57881166d78425accfb369273b4b2dfb982b9a1a448b4754",
+        "bound-375.png": "0fb0042e3bf87e3efcc52108d63dd0b5de0b276a13fccd1b6b5aeb18d3380ef2",
+        "reopened-375.png": "bd4793ea9a286ca18a1cdd01d10e7cb7a9950fda8931fe22d68607c9a9f1627c",
+        "return-library-375.png": "4eede5b375f65ef350682dcedb94e86b5f3b8b3aa8656693ebe3b0c7e2361d2b"
+      }
+    }
+  }
+}

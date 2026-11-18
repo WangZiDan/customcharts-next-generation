@@ -407,3 +407,11 @@ UI5-08 新视觉整合精确36b13caca原生复验通过：真实Chromium/Fastify
 - 原有 `npm run audit:dependencies` 返回 1，报告 13 个 high，涉及 picomatch。官方逐像素比较命令已执行，两个用例在启动浏览器时终止。本机为 Debian 13／系统 Chromium 156，缺少基准要求的 Ubuntu 24.04／Playwright Chromium 159 环境。发布门禁仍待满足。
 
 - 执行：本任务由 Codex 云端实现并执行验证（请求 GPT-6.2 Astra、最大推理、标准速度，运行端未单独提供模型遥测）；Dot 复核关键截图、日志和提交内容并进行 GitHub 交付。未另调用 Work 或购买额外 Credits。
+
+## 2026-11-18 · 组件库到图表字段绑定
+
+- ESLint、服务端和 Web 类型检查、生产构建、SQLite 与静态资源运行时检查分别通过。`npm run test:ci` 通过 386 项，0 跳过。`npm test` 通过 386 项，另有 33 项外部数据库实例测试按配置跳过。
+- 只读基线在 375 px 复现了键盘插入图表后焦点落到 `body`。本版焦点进入「X 轴 · 选择字段」，1440 和 1366 px 仍在组件库图块。基线与本版专项各通过 3 项。全量 Chromium 通过 67 项，既有仅 1440 px 的创作用例在其他两个尺寸跳过。两套 Python 浏览器回归分别通过 7 和 5 项。Storybook 类型与构建通过，静态服务测试 1 项、浏览器测试 4 项通过。
+- 真实 SQLite 的销售订单状态分组与保存重开后的三个柱形提示逐项相符，已完成 2,509，待交付 418，已取消 73。三尺寸覆盖实际绑定、聚合、样式、撤销、自动保存、重新打开和设备预览。[实拍与查询](docs/screenshots/2026-11-18/next/chart-authoring/README.md)
+- 完整 `npm run audit:dependencies` 返回 1，`picomatch@4.0.7` 的依赖链共报告 13 个 high。官方 `npm run test:ui:visual` 返回 1，两项均在启动时缺少 Playwright 1255 浏览器。当前主机为 Debian 13，官方像素对比要求 Ubuntu 24.04 与 Chromium 159.0.8154.6，像素结果待验证。
+- 执行：Codex 云端完成实现与浏览器验证（请求 GPT-6.2 Astra、最大推理、标准速度）；Dot 复核改动、证据和 GitHub 交付。未另调用 Work 或购买额外 Credits。

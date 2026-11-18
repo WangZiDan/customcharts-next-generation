@@ -2,7 +2,7 @@
 import { replaceMissingMeasure } from "./measure-recovery.ts";
 import { ButtonActionEditor } from "./ButtonActionEditor.tsx";
 import { COMPONENT_TYPES } from "./component-library.ts";
-import { useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import "../styles/viz-actions.css";
 import type { DragEvent as ReactDragEvent } from "react";
 import { ChevronDown, X } from "lucide-react";
@@ -44,6 +44,7 @@ import { FormatPane } from "./FormatPane.tsx";
 import { DirectRelationshipSelect } from "./DirectRelationshipSelect.tsx";
 import {
   addField,
+  type DragPayload,
   changeType,
   columnOf,
   getDrag,
@@ -218,6 +219,69 @@ function ItemChip({
   );
 }
 
+// Keep the field catalogue in the report's authorized model. The store applies the
+// same aggregation, grain, capacity and undo semantics as a drop into this well.
+function WellFieldSelect({ visual, well }: { visual: Visual; well: WellDef }) {
+  const model = useEditor(s => s.model);
+  const select = useRef<HTMLSelectElement>(null);
+  const [choice, setChoice] = useState("");
+  const allowMeasures = well.accepts !== "dim" && visual.type !== "rankingCard";
+  const dateAxis = visual.type === "trendKpi" && well.key === "axis";
+  const numericSamples = visual.type === "boxplot" && well.key === "samples";
+  const pairedTable = visual.type === "boxplot"
+    ? visual.wells[well.key === "samples" ? "axis" : "samples"]?.[0]?.field?.table
+    : undefined;
+  const { groups, fields } = useMemo(() => {
+    type Field = Extract<DragPayload, {kind: "column" | "measure"}>;
+    const fields = new Map<string, Field>();
+    const option = (label: string, field: Field) => {
+      const key = JSON.stringify(field);
+      fields.set(key, field);
+      return <option key={key} value={key}>{label}</option>;
+    };
+    const groups = model.tables.flatMap(table => {
+      if (pairedTable && pairedTable !== table.id) return [];
+      const columns = table.columns.filter(c => !c.hidden &&
+        (!dateAxis || isDateType(c.dataType)) && (!numericSamples || c.dataType === "number"));
+      const measures = allowMeasures ? model.measures.filter(m => m.table === table.id) : [];
+      if (!columns.length && !measures.length) return [];
+      return [(
+        <optgroup key={table.id} label={table.label || table.name}>
+          {measures.map(m => option(`${m.name}（指标）`, {kind: "measure", measureId: m.id}))}
+          {columns.map(c => option(c.label ? `${c.label}（${c.name}）` : c.name, {kind: "column", table: table.id, column: c.name}))}
+        </optgroup>
+      )];
+    });
+    return { groups, fields };
+  }, [model.tables, model.measures, allowMeasures, dateAxis, numericSamples, pairedTable]);
+
+  const count = visual.wells[well.key]?.length ?? 0;
+  const full = well.max !== undefined && count >= well.max;
+  const action = full ? (count === 1 ? "替换" : "替换末项") : "添加";
+  const field = fields.get(choice);
+  return (
+    <div className="well-field-binding">
+      <select
+        ref={select}
+        className="well-field-select"
+        aria-label={`${well.label} · 选择字段`}
+        value={field ? choice : ""}
+        disabled={!groups.length}
+        onChange={event => setChoice(event.currentTarget.value)}
+      >
+        <option value="">{groups.length ? "选择或拖入字段" : "没有可选字段"}</option>
+        {groups}
+      </select>
+      <button type="button" disabled={!field} aria-label={`${well.label} · ${action}字段`} onClick={() => {
+        if (!field) return;
+        addField(visual.id, field, well.key);
+        setChoice("");
+        select.current?.focus();
+      }}>{action}</button>
+    </div>
+  );
+}
+
 function Well({ visual, well }: { visual: Visual; well: WellDef }) {
   const items = visual.wells[well.key] ?? [];
   const [over, setOver] = useState(false);
@@ -274,7 +338,7 @@ function Well({ visual, well }: { visual: Visual; well: WellDef }) {
         {items.map((item) => (
           <ItemChip key={item.id} visual={visual} well={well} item={item} />
         ))}
-        {!items.length && <span className="well-hint">把字段拖到这里</span>}
+        <WellFieldSelect visual={visual} well={well} />
       </div>
     </div>
   );
@@ -500,7 +564,7 @@ export function VizPane() {
             <>
               <div className="viz-type-name">当前对象字段 · {VISUAL_LABELS[visual.type]}</div>
               {VISUAL_WELLS[visual.type].map((w) => (
-                <Well key={w.key} visual={visual} well={w} />
+                <Well key={JSON.stringify([visual.id, visual.type, w.key])} visual={visual} well={w} />
               ))}
               {visual.type === "parentChildTable" && (
                 <DirectRelationshipSelect

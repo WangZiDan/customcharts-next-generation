@@ -932,6 +932,12 @@ export function autoLayoutFlow(dir: "LR" | "TB"): "ok" | "grown" | false {
   return fits ? "ok" : "grown";
 }
 
+function clearItemSettings(v: Visual, itemId: string): void {
+  if (v.sort?.itemId === itemId) v.sort = undefined;
+  if (v.topN?.itemId === itemId) v.topN = undefined;
+  if (v.format?.table?.cond) delete v.format.table.cond[itemId];
+}
+
 export function addField(
   visualId: string,
   payload: DragPayload,
@@ -974,7 +980,7 @@ export function addField(
       }
       const list = (v.wells[wellKey] ??= []);
       if (target.max && list.length >= target.max && wellKey !== payload.well)
-        list.pop();
+        clearItemSettings(v, list.pop()!.id);
       list.splice(Math.min(index ?? list.length, list.length), 0, item);
     });
     return;
@@ -989,7 +995,7 @@ export function addField(
   updateVisual(visualId, (v) => {
     const list = (v.wells[well.key] ??= []);
     // 这个井已满时，替换掉最后一项
-    if (well.max && list.length >= well.max) list.pop();
+    if (well.max && list.length >= well.max) clearItemSettings(v, list.pop()!.id);
     list.splice(Math.min(index ?? list.length, list.length), 0, item);
   });
 }
@@ -1001,9 +1007,7 @@ export function removeItem(
 ): void {
   updateVisual(visualId, (v) => {
     v.wells[wellKey] = (v.wells[wellKey] ?? []).filter((i) => i.id !== itemId);
-    if (v.sort?.itemId === itemId) v.sort = undefined;
-    if (v.topN?.itemId === itemId) v.topN = undefined;
-    if (v.format?.table?.cond) delete v.format.table.cond[itemId];
+    clearItemSettings(v, itemId);
   });
 }
 

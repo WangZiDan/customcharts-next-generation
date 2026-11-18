@@ -70,6 +70,22 @@
 .next-studio .studio-inspector .gallery-item { height:45px; border:1px solid var(--studio-line); border-radius:7px; }
 .next-studio .studio-inspector .gallery-item.active { background:var(--studio-soft); border-color:var(--studio-accent); color:var(--studio-accent); }
 .next-studio .studio-inspector .well-box { border-radius:7px; }
+.well-field-binding { display: flex; align-items: stretch; gap: 4px; }
+.well-field-binding button {
+  flex: none; border: 1px solid var(--studio-line); border-radius: 4px; padding: 0 8px;
+  background: var(--studio-surface); color: var(--studio-accent); font: inherit; font-size: 12px;
+}
+.well-field-binding button:disabled { color: var(--studio-muted); opacity: .65; }
+.well-field-select {
+  flex: 1; min-width: 0; min-height: 30px; padding: 3px 6px;
+  border: 0; border-radius: 4px; background: var(--studio-surface); color: var(--studio-accent);
+  font: inherit; font-size: 12px; cursor: pointer;
+}
+.well-field-select:focus-visible { outline: 2px solid var(--studio-accent); outline-offset: -2px; }
+@media (max-width: 620px), (pointer: coarse) {
+  .well-field-select, .well-field-binding button { min-height: 44px; }
+  .well-field-binding button { min-width: 44px; }
+}
 .next-studio .editor-footer { background:var(--studio-surface); border-top-color:var(--studio-line); }
 .next-studio .editor-panel-switches button { border-radius:4px; }
 .next-studio .model-navigator { width:238px; background:var(--studio-surface); border-color:var(--studio-line); }

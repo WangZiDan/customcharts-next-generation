@@ -214,6 +214,12 @@ test('restricted designer analyzes, previews and undoes a saved chart without so
   const saved = await read(admin, url);
   const chart = salesPage(saved.doc).visuals.find(v => !original.some(old => old.id === v.id));
   expect(chart).toMatchObject({ type: 'line', wells: output.plan.visual.wells });
+  // The inspector offers bindings from this designer's scoped report model.
+  const choices = page.locator('.well-field-select option');
+  await expect(choices.first()).toBeAttached();
+  const available = await choices.evaluateAll(options => options.map(option => option.value));
+  expect(available).toContain(JSON.stringify({kind: 'measure', measureId: 'sales_yuan'}));
+  expect(available).not.toContain(JSON.stringify({kind: 'column', ...deniedField}));
   const expected = structuredClone(fullDraft.doc);
   salesPage(expected).visuals.push(chart);
   expect(saved.doc).toEqual(expected);
