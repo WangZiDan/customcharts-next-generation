@@ -230,20 +230,38 @@ test('local navigation Excel and required page-filter mappings become configured
     expect((await getReport(page,app)).doc).toEqual(expectedDoc);
     unchangedPublications(initial,snapshot(fixtureDir));
   }
+  // The stored fixture and the authorized editor response are intentionally different:
+  // scopedDoc removes a navigate action with no accessible destination, including a blank one.
+  const seedAction={kind:'navigate',label:'本地动作配置验收',pageId:'',carry:[]};
+  expect(actionOf({doc:expectedDoc},'parameter_go')).toEqual(seedAction);
+  expect(actionOf(await getReport(page,app),'parameter_go')).toBeUndefined();
   await open(page,app,'parameter_go');
+  const label=form(page).getByRole('textbox',{name:'按钮文字',exact:true}), icon=combo('按钮图标');
+  await expect(label).toHaveValue('查看详情');
+  await expect(icon).toHaveValue('arrow');
   await expect(status(page)).toHaveAttribute('data-state','missing');
   await expect(combo('按钮参数来源').locator('option:checked')).toHaveText('不传递参数');
   await combo('按钮目标页面').selectOption('sales');
   await expect(status(page)).toHaveAttribute('data-state','ready');
-  await savedAction({kind:'navigate',label:'本地动作配置验收',pageId:'sales',carry:[]});
+  await savedAction({kind:'navigate',label:'查看详情',icon:'arrow',pageId:'sales',carry:[]});
+  // Author distinct appearance through the UI only after the target is valid.
+  const appearance={label:'本地动作配置验收',icon:'none'};
+  await label.fill(appearance.label);
+  await icon.selectOption(appearance.icon);
+  await savedAction({kind:'navigate',...appearance,pageId:'sales',carry:[]});
+  await open(page,app,'parameter_go');
+  await expect(label).toHaveValue(appearance.label);
+  await expect(icon).toHaveValue(appearance.icon);
 
   await combo('按钮点击动作').selectOption('exportExcel');
   await expect(status(page)).toHaveAttribute('data-state','missing');
   await combo('Excel 目标明细表').selectOption('authoring_detail');
   await expect(status(page)).toHaveAttribute('data-state','ready');
-  await savedAction({kind:'exportExcel',label:'本地动作配置验收',targetVisualId:'authoring_detail'});
+  await savedAction({kind:'exportExcel',...appearance,targetVisualId:'authoring_detail'});
   await open(page,app,'parameter_go');
   await expect(combo('Excel 目标明细表')).toHaveValue('authoring_detail');
+  await expect(label).toHaveValue(appearance.label);
+  await expect(icon).toHaveValue(appearance.icon);
   await expect(status(page)).toHaveAttribute('data-state','ready');
 
   await combo('按钮点击动作').selectOption('applyPageFilter');
@@ -256,10 +274,12 @@ test('local navigation Excel and required page-filter mappings become configured
   await source.selectOption(value);
   await expect(combo('按钮参数目标')).toHaveValue(value);
   await expect(status(page)).toHaveAttribute('data-state','ready');
-  const action={kind:'applyPageFilter',label:'本地动作配置验收',carry:[{source:field,target:field}]};
+  const action={kind:'applyPageFilter',...appearance,carry:[{source:field,target:field}]};
   await savedAction(action);
   await open(page,app,'parameter_go');
   await expect(combo('按钮点击动作')).toHaveValue('applyPageFilter');
+  await expect(label).toHaveValue(appearance.label);
+  await expect(icon).toHaveValue(appearance.icon);
   await expect(source).toHaveValue(value);
   await expect(combo('按钮参数目标')).toHaveValue(value);
   await expect(status(page)).toHaveAttribute('data-state','ready');

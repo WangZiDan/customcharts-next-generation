@@ -6,6 +6,20 @@ import { buttonTargetSetup, receiverKey, type Directory, type TargetAction } fro
 
 const headings = {loading:'正在核对', denied:'无法读取', error:'读取失败', empty:'暂无可选项', stale:'需重新核对', missing:'待配置', ready:'配置已齐'};
 
+// Native focus reveals the select, but its wrapped receiver name lives below it.
+// Scroll only the phone inspector and leave an inset for fractional scrollport edges.
+function revealReceiverGroup(select:HTMLSelectElement) {
+  if (document.activeElement !== select || !window.matchMedia('(max-width: 620px)').matches) return;
+  const label = select.closest('label'), pane = label?.closest<HTMLElement>('.pane-scroll');
+  if (!label || !pane) return;
+  const top = pane.getBoundingClientRect().top + pane.clientTop;
+  const group = label.getBoundingClientRect(), inset = 8;
+  if (group.height + 2*inset > pane.clientHeight) return;
+  const below = group.bottom - (top + pane.clientHeight - inset), above = top + inset - group.top;
+  if (below > 0) pane.scrollTop += Math.ceil(below);
+  else if (above > 0) pane.scrollTop -= Math.ceil(above);
+}
+
 export function ButtonTargetEditor({action, model, pages, pageId, reportId, invalidStored, onChange}: {
   action:TargetAction; model: ModelDoc; pages:Page[]; pageId:string; reportId:string; invalidStored:boolean;
   onChange:(action:TargetAction) => void;
@@ -50,6 +64,10 @@ export function ButtonTargetEditor({action, model, pages, pageId, reportId, inva
       const unlisted = picker.value !== empty && !picker.options.some(o => o.value === picker.value);
       return <label key={picker.name}>{picker.label}
         <select aria-label={picker.name} value={picker.value} disabled={picker.disabled} aria-describedby={picker.detail ? detailId : undefined}
+          onFocus={picker.detail ? e => {
+            const select = e.currentTarget;
+            requestAnimationFrame(() => revealReceiverGroup(select));
+          } : undefined}
           onChange={e => {
             const value = e.target.value;
             if (value !== empty && !picker.options.some(o => o.value === value)) return;
