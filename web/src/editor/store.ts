@@ -26,6 +26,7 @@ import {
   type WellDef,
 } from "../../../shared/visuals.ts";
 import { affectedPageButtons, planChartConversion, type ChartConversion } from "./chart-conversion.ts";
+import { planVisualDeletion, type VisualDeletionPlan } from "./visual-deletion.ts";
 import { statusMetricFields } from "../../../shared/status-card.ts";
 import { expandGroups, groupOf, hasGroups, remapGroups, validGroupMove } from "./visual-groups.ts";
 import { layoutFlow } from "../canvas/flowLayout.ts";
@@ -484,25 +485,64 @@ export function updateVisual(
   }, coalesce);
 }
 
-export function removeVisuals(ids: string[]): void {
-  if (!ids.length) return;
-  const s = useEditor.getState();
-  const dead = new Set(expandGroups(currentPage(s),ids));
-  s.change((d) => {
-    for (const p of d.doc.pages) {
-      if (!p.visuals.some((v) => dead.has(v.id))) continue;
-      p.visuals = p.visuals.filter((v) => !dead.has(v.id));
-      // 连在被删对象上的线一起删掉
-      if (p.links)
-        p.links = p.links.filter(
-          (l) => !dead.has(l.from.id) && !dead.has(l.to.id),
-        );
-    }
-  });
-  if (s.selectedIds.some((id) => dead.has(id)))
-    s.set({ selectedIds: s.selectedIds.filter((id) => !dead.has(id)) });
+export interface VisualDeletionReview {
+  reportId: string;
+  page: Page;
+  selection: string[];
+  picked: string[];
+  plan: VisualDeletionPlan;
 }
 
+export function prepareVisualDeletion(ids: string[]): VisualDeletionReview | null {
+  const s = useEditor.getState(), page = s.doc.pages.find(p => p.id === s.pageId);
+  if (s.view !== "report" || !page || s.selectedLinkId || !ids.length) return null;
+  const plan = planVisualDeletion(page, ids);
+  return plan.ids.length ? {reportId: s.reportId, page, selection: s.selectedIds, picked: [...ids], plan} : null;
+}
+
+/** Recheck the exact deletion and its surviving dependencies, not unrelated edits on the same page. */
+export function visualDeletionIsCurrent(review: VisualDeletionReview, s = useEditor.getState()): boolean {
+  if (s.view !== "report" || s.selectedLinkId || s.reportId !== review.reportId || s.pageId !== review.page.id ||
+      s.selectedIds.length !== review.selection.length || !s.selectedIds.every((id, i) => id === review.selection[i])) return false;
+  const live = s.doc.pages.find(p => p.id === s.pageId);
+  if (!live || live === review.page) return live === review.page;
+  const next = planVisualDeletion(live, review.picked), old = review.plan;
+  if (next.ids.length !== old.ids.length || !next.ids.every((id, i) => id === old.ids[i]) ||
+      next.affected.length !== old.affected.length || !next.affected.every((item, i) => item.buttonId === old.affected[i]!.buttonId)) return false;
+  const seen = new Set([...old.ids, ...old.affected.map(b => b.buttonId)]);
+  const oldObjects = review.page.visuals.filter(v => seen.has(v.id)), objects = live.visuals.filter(v => seen.has(v.id));
+  if (objects.length !== oldObjects.length || !objects.every((item, i) => item === oldObjects[i])) return false;
+  const removed = new Set(old.ids), attached = (page: Page) => (page.links ?? []).filter(l => removed.has(l.from.id) || removed.has(l.to.id));
+  const oldLinks = attached(review.page), links = attached(live);
+  return links.length === oldLinks.length && links.every((l, i) => l === oldLinks[i]);
+}
+
+function deletePageVisuals(s: EditorState, pageId: string, ids: string[]): void {
+  const dead = new Set(ids);
+  s.change(d => {
+    // A copied/imported raw ID on a different page is not part of this selection.
+    const page = d.doc.pages.find(p => p.id === pageId)!;
+    page.visuals = page.visuals.filter(v => !dead.has(v.id));
+    if (page.links) page.links = page.links.filter(l => !dead.has(l.from.id) && !dead.has(l.to.id));
+    // Surviving buttons retain their authored references so that undo restores readiness.
+  });
+  if (s.selectedIds.some(id => dead.has(id))) s.set({selectedIds: s.selectedIds.filter(id => !dead.has(id))});
+}
+
+export function applyVisualDeletion(review: VisualDeletionReview): boolean {
+  const s = useEditor.getState();
+  if (!visualDeletionIsCurrent(review, s)) return false;
+  deletePageVisuals(s, review.page.id, review.plan.ids);
+  return true;
+}
+
+/** Low-level callers may remove an unreferenced visual; affected buttons require a separate, explicit UI review. */
+export function removeVisuals(ids: string[]): void {
+  const s = useEditor.getState(), page = s.doc.pages.find(p => p.id === s.pageId);
+  if (!page) return;
+  const plan = planVisualDeletion(page, ids);
+  if (plan.ids.length && !plan.affected.length) deletePageVisuals(s, page.id, plan.ids);
+}
 export const removeVisual = (id: string): void => removeVisuals([id]);
 
 /** 复制一个视觉对象：换新的 id，排序、前 N、条件格式里指向字段项的地方跟着改 */

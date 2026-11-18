@@ -7,12 +7,21 @@
 - 两版深色已实际切换；窄屏 Chromium 393 CSS px 检查，页面根无横向溢出，菜单可操作。未声称手机真机、所有交互浏览器自动化、多人生产负载或本机 LLM 测试。
 - 截图是与测试数据库链接的实际页面。浏览器修复回归：SQLite 过载红错改为队列后全部就绪，B 读者条件触发取数后销售额与内置切片器相同。
 
+## 2026-11-18 · 删除组件前检查会失效的同页按钮
+
+- [准确候选 af8753d 的真实 Chromium 专项](https://github.com/WangZiDan/customcharts-next-generation/actions/runs/44372371141/job/135042317820)：候选 12 项通过（新增两种依赖 × 1440/1366/375，另含前一任务 6 项），旧版 27b07d2 的 6 项均通过旧行为复现。1440 检查右键菜单、1366 工具栏、375 键盘；同时实际按 Backspace、Escape。先前两次执行先后因不同页面同名图层和重载时误关桌面默认展开图层失效；只修测试的当前页定位和挂载等待，没有去掉断言或改动产品行为。[未经修改的原图、测量和来源](docs/screenshots/2026-11-18/next/delete-button-dependencies/README.md)。
+- 实际 Fastify/SQLite 验证取消两次不写、确认一次写入、单次撤销、重做及重载后的真实就绪状态；无关组件或与所有依赖按钮一起删除不打断操作。现有发布及 ACL 不变，读者草稿写入 403。隔离合成数据，无权限或后端逻辑修改。
+- [同一候选的类型检查、lint、生产构建、HTTP/SQLite](https://github.com/WangZiDan/customcharts-next-generation/actions/runs/44372371128/job/135042319158)：421/421 通过，0 失败、0 跳过。
+- [完整托管浏览器回归](https://github.com/WangZiDan/customcharts-next-generation/actions/runs/44372371004/job/135042499921)：同一候选 176 项真实 Chromium 检查通过，4 项预定跳过；组件目录 4 项、桌面及手机像素检查 2 项通过。
+- [未改变范围的高危依赖审计](https://github.com/WangZiDan/customcharts-next-generation/actions/runs/44372371128/job/135042319370)本次通过：[GitHub 公告](https://github.com/advisories/GHSA-fc5q-39xc-vjpf)已撤回，不是本项目更新了 picomatch，也不宣称 CVE 已撤销。[全历史扫描](https://github.com/WangZiDan/customcharts-next-generation/actions/runs/44372371063/job/135042317488)仍失败；使用同版本扫描器单独复现旧构建校验文件中的两项命中，未新增豁免或改写历史，未合并 dev 或部署。
+
 ## 2026-11-18 · 切换组件类型前提示依赖它的同页按钮
 
 - [实际 Chromium 聚焦执行](https://github.com/WangZiDan/customcharts-next-generation/actions/runs/44361438563/job/135003604007)：候选 `27b07d2` 9 项通过（1 个上一任务场景和 2 个按钮场景分别在三个尺寸验证），基线 `9e82625` 6 项通过，验证旧版静默改变。宽度分别为 1440、1366、375 px。[原图、测量与来源](docs/screenshots/2026-11-18/next/chart-button-dependencies/README.md)。
 - 实际 Fastify + SQLite：跨看板参数按钮的同页切片器，以及 Excel 按钮的同页明细表，两类无字段损失的转换也显示具体按钮。取消为 0 写入，确认 1 写入，撤销还原「配置已齐」。保存的按钮动作保持原样，现有发布记录、访问规则均保持原样；未执行跳转、导出或发布，无关组件转换仍然不弹窗。
 - [同一候选的验证任务](https://github.com/WangZiDan/customcharts-next-generation/actions/runs/44361438591/job/135003604890)：真实 HTTP／SQLite、lint、类型检查、生产构建与 415/415 项测试通过，0 失败。
 - [完整托管 UI](https://github.com/WangZiDan/customcharts-next-generation/actions/runs/44361438467/job/135003604816)在同一候选通过：真实 Chromium 170 项通过、4 项预定跳过；独立组件目录 4 项、桌面／手机像素检查 2 项通过。
+- 正式 AI 提交 78b1ec1 的[完整浏览器回归](https://github.com/WangZiDan/customcharts-next-generation/actions/runs/44368270761/job/135027790324)另通过 170 项（4 项预定跳过）、4 项目录检查和 2 项像素检查。
 - [高危依赖审计的这次执行](https://github.com/WangZiDan/customcharts-next-generation/actions/runs/44361438591/job/135003604257)原样运行并返回 0；锁文件未改，[公开公告](https://github.com/advisories/GHSA-fc5q-39xc-vjpf)仍列在用版本且无已发布修补版，不据此标注已修复。[Git 历史扫描](https://github.com/WangZiDan/customcharts-next-generation/actions/runs/44361438476/job/135003603973)仍命中原有两条。未修改门禁、未合并 dev 或发布生产。
 
 ## 2026-11-18 · 转换图表类型：损失说明、取消和可逆保存

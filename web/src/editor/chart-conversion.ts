@@ -8,8 +8,8 @@ interface ButtonUse {
   kind: 'reportParameter' | 'exportExcel';
 }
 
-/** Inspect only the current authorized page. A local reference is not evidence of reader access. */
-export function affectedPageButtons(source: Visual, target: VisualType, pageVisuals: readonly Visual[]): ButtonUse[] {
+/** A null target means removal. Inspect only the supplied, authorized page buttons; never infer reader access. */
+export function affectedPageButtons(source: Visual, target: VisualType | null, pageVisuals: readonly Visual[]): ButtonUse[] {
   if (source.type === target || (source.type !== 'slicer' && source.type !== 'table')) return [];
   const uses: ButtonUse[] = [];
   for (const button of pageVisuals) {

@@ -1,0 +1,943 @@
+{
+  "subject": "删除组件之前，提示仍会保留的本页可见参数按钮或 Excel 按钮",
+  "source": {
+    "baselineCommit": "27b07d2aa8aa1700ce1d0b50fae3aa0acdcf10de",
+    "candidateCommit": "af8753d1e0f7a40f33d48aad3325bba54d418f2b",
+    "candidateTree": "96a115228b9f17b1f2959786f6acfaf84946dbb0",
+    "focusedJob": "https://github.com/WangZiDan/customcharts-next-generation/actions/runs/44372371141/job/135042317820",
+    "artifact": {
+      "id": "14459857204",
+      "url": "https://github.com/WangZiDan/customcharts-next-generation/actions/runs/44372371141/artifacts/14459857204",
+      "zipBytes": 7061298,
+      "zipSha256": "426b6a96685c4b6580b2045c969cad7ac4ce0d8076858764eba967b7b70bbeac",
+      "innerManifestSha256": "5364eb1c8fe4b2a166172ef6c030cde64375550e02acbb69a13687c8876d5808",
+      "verifiedInnerManifestEntries": 114,
+      "allPng": 54,
+      "allJson": 60,
+      "deletionPng": 36,
+      "deletionGeometryJson": 36,
+      "deletionCaseLedgers": 6,
+      "adjacentConversionPng": 18,
+      "adjacentConversionJson": 18
+    }
+  },
+  "testResults": {
+    "buildAndIntegrationJob": "https://github.com/WangZiDan/customcharts-next-generation/actions/runs/44372371128/job/135042319158",
+    "nodeTests": {
+      "total": 421,
+      "passed": 421,
+      "failed": 0,
+      "skipped": 0
+    },
+    "focusedChromium": {
+      "candidateDeletionPassed": 6,
+      "candidatePreviousConversionPassed": 6,
+      "candidateTotalPassed": 12,
+      "candidateDuration": "3.3m",
+      "baselineLegacyReproduced": 6,
+      "baselineDuration": "53.7s"
+    },
+    "scope": "隔离 Fastify、SQLite、临时测试帐号与托管 Chromium；不等同于全量 UI 测试、实体设备或生产验证。"
+  },
+  "geometryDefinition": {
+    "unit": "CSS px",
+    "visible": "控件矩形在视口内；中心及四个内侧采样点命中控件或其后代。",
+    "rootOverflow": "documentElement.scrollWidth − innerWidth",
+    "paneOverflow": "对应面板或对话框正文的 scrollWidth − clientWidth",
+    "focus": "确认框内默认焦点为「取消」。这个结果来自独立键盘断言，并非要求对话框容器本身获取焦点。"
+  },
+  "cases": [
+    {
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "actionKind": "reportParameter",
+      "primaryDeleteInput": "context",
+      "candidateCaseLedger": {
+        "archivePath": "candidate/delete-button-dependencies-0a7ce-rviving-button-dependencies-chromium-1440/deletion-results.json",
+        "sha256": "cf940d4d9ead632463f234ef6cf4aaf8dbef754aeda2e1ea367779d9ad0d0065"
+      },
+      "results": {
+        "cancelWrites": 0,
+        "confirmWrites": 1,
+        "undoRedo": true,
+        "reopened": true,
+        "unrelatedImmediate": true,
+        "allDependentsDeletedImmediate": true,
+        "viewerWriteDenied": true,
+        "publishedAndPoliciesUnchanged": true
+      },
+      "stages": [
+        {
+          "build": "baseline",
+          "stage": "before",
+          "originalImage": "baseline/delete-button-dependencies-1f42b-rviving-button-dependencies-chromium-1440/before.png",
+          "imageSha256": "c2ff8c1c2085b925f7f6638dfbbf61c37867770a4f7f78272b1a14237aa57815",
+          "originalMeasurement": "baseline/delete-button-dependencies-1f42b-rviving-button-dependencies-chromium-1440/before.json",
+          "measurementSha256": "6ebf2f0a12bf7caaa23026b214cb9eeb399a8d65f229874209bfa01b9c15ee2a",
+          "box": {
+            "x": 645,
+            "y": 88.5,
+            "width": 28,
+            "height": 28
+          },
+          "visible": true,
+          "rootOverflow": 0,
+          "paneOverflow": 0
+        },
+        {
+          "build": "baseline",
+          "stage": "deleted-without-review",
+          "originalImage": "baseline/delete-button-dependencies-1f42b-rviving-button-dependencies-chromium-1440/deleted-without-review.png",
+          "imageSha256": "d0d5ead41ea668a8d1bfa034ea94d808ebd92104ef000db6af409d22248a4253",
+          "originalMeasurement": "baseline/delete-button-dependencies-1f42b-rviving-button-dependencies-chromium-1440/deleted-without-review.json",
+          "measurementSha256": "6fc29af75b7ac1513fabcbb7103407ace9916ef94e7130cff713360196ed332b",
+          "box": {
+            "x": 1212,
+            "y": 440.078125,
+            "width": 136,
+            "height": 72
+          },
+          "visible": true,
+          "rootOverflow": 0,
+          "paneOverflow": 0,
+          "controlText": "需重新核对原来源切片器已不可用。请改选本页未分组的数值或文字字段切片器。",
+          "includedAs": "1440-parameter-legacy-stale.png"
+        },
+        {
+          "build": "candidate",
+          "stage": "before",
+          "originalImage": "candidate/delete-button-dependencies-0a7ce-rviving-button-dependencies-chromium-1440/before.png",
+          "imageSha256": "c8f4903a91f884c2c0dd55ee1288ce384dd829c5f09fa5a162daddcd96695a22",
+          "originalMeasurement": "candidate/delete-button-dependencies-0a7ce-rviving-button-dependencies-chromium-1440/before.json",
+          "measurementSha256": "6ebf2f0a12bf7caaa23026b214cb9eeb399a8d65f229874209bfa01b9c15ee2a",
+          "box": {
+            "x": 645,
+            "y": 88.5,
+            "width": 28,
+            "height": 28
+          },
+          "visible": true,
+          "rootOverflow": 0,
+          "paneOverflow": 0
+        },
+        {
+          "build": "candidate",
+          "stage": "dependency-review",
+          "originalImage": "candidate/delete-button-dependencies-0a7ce-rviving-button-dependencies-chromium-1440/dependency-review.png",
+          "imageSha256": "ed8990272081a414c7cb66e2d73b5cf58f966f67927ad28090c4ed92fa99c7d0",
+          "originalMeasurement": "candidate/delete-button-dependencies-0a7ce-rviving-button-dependencies-chromium-1440/dependency-review.json",
+          "measurementSha256": "50e630c8842746ec960392bad6e94b9c8cded7f7c1ff84a62ba9c98fa954b6fc",
+          "box": {
+            "x": 490,
+            "y": 306.734375,
+            "width": 460,
+            "height": 286.515625
+          },
+          "visible": true,
+          "rootOverflow": 0,
+          "paneOverflow": 0,
+          "controlText": "删除选中的组件将删除 1 个选中组件。下面的按钮会保留，但需要重新选择来源或目标；不会执行按钮，也不会改动已发布版本。受影响的本页按钮（1）检查客户参数按钮跨看板参数：将失去来源切片器「依赖检查源组件」。取消仍然删除",
+          "includedAs": "1440-parameter-warning.png"
+        },
+        {
+          "build": "candidate",
+          "stage": "button-stale",
+          "originalImage": "candidate/delete-button-dependencies-0a7ce-rviving-button-dependencies-chromium-1440/button-stale.png",
+          "imageSha256": "e9458facc8f277b24ee4ac5c9c1bca7c34e2a75e6b7488a5ade587a194251c69",
+          "originalMeasurement": "candidate/delete-button-dependencies-0a7ce-rviving-button-dependencies-chromium-1440/button-stale.json",
+          "measurementSha256": "6fc29af75b7ac1513fabcbb7103407ace9916ef94e7130cff713360196ed332b",
+          "box": {
+            "x": 1212,
+            "y": 440.078125,
+            "width": 136,
+            "height": 72
+          },
+          "visible": true,
+          "rootOverflow": 0,
+          "paneOverflow": 0,
+          "controlText": "需重新核对原来源切片器已不可用。请改选本页未分组的数值或文字字段切片器。"
+        },
+        {
+          "build": "candidate",
+          "stage": "restored-reopened",
+          "originalImage": "candidate/delete-button-dependencies-0a7ce-rviving-button-dependencies-chromium-1440/restored-reopened.png",
+          "imageSha256": "3adb773c986eb3bae0ffc427cf39b4cfa205d7720e0cb0054c8e62e7a66c7957",
+          "originalMeasurement": "candidate/delete-button-dependencies-0a7ce-rviving-button-dependencies-chromium-1440/restored-reopened.json",
+          "measurementSha256": "17c72363576c9011d7bdaf714549853c1e8b77b932d968f877cc0690d322ca68",
+          "box": {
+            "x": 1212,
+            "y": 440.078125,
+            "width": 136,
+            "height": 90
+          },
+          "visible": true,
+          "rootOverflow": 0,
+          "paneOverflow": 0,
+          "controlText": "配置已齐来源与受理字段类型一致；阅读时仍须有唯一值，并通过双方权限检查。",
+          "includedAs": "1440-parameter-restored.png"
+        }
+      ]
+    },
+    {
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "actionKind": "exportExcel",
+      "primaryDeleteInput": "context",
+      "candidateCaseLedger": {
+        "archivePath": "candidate/delete-button-dependencies-bed5d-rviving-button-dependencies-chromium-1440/deletion-results.json",
+        "sha256": "dfbd1d04c7755bad4028c8b9b192e4406f3b60a95aa65386f24bd6bc5680ac06"
+      },
+      "results": {
+        "cancelWrites": 0,
+        "confirmWrites": 1,
+        "undoRedo": true,
+        "reopened": true,
+        "unrelatedImmediate": true,
+        "allDependentsDeletedImmediate": true,
+        "viewerWriteDenied": true,
+        "publishedAndPoliciesUnchanged": true
+      },
+      "stages": [
+        {
+          "build": "baseline",
+          "stage": "before",
+          "originalImage": "baseline/delete-button-dependencies-b9449-rviving-button-dependencies-chromium-1440/before.png",
+          "imageSha256": "6084ea7763652436f99996c9b6b1e5abe92acdc86f730d69128996751010a3ce",
+          "originalMeasurement": "baseline/delete-button-dependencies-b9449-rviving-button-dependencies-chromium-1440/before.json",
+          "measurementSha256": "6ebf2f0a12bf7caaa23026b214cb9eeb399a8d65f229874209bfa01b9c15ee2a",
+          "box": {
+            "x": 645,
+            "y": 88.5,
+            "width": 28,
+            "height": 28
+          },
+          "visible": true,
+          "rootOverflow": 0,
+          "paneOverflow": 0
+        },
+        {
+          "build": "baseline",
+          "stage": "deleted-without-review",
+          "originalImage": "baseline/delete-button-dependencies-b9449-rviving-button-dependencies-chromium-1440/deleted-without-review.png",
+          "imageSha256": "97446587c01a8dd11ccf288a6aa0a4f0d9d588b2686c3a09a9e2a41c75ccbf3d",
+          "originalMeasurement": "baseline/delete-button-dependencies-b9449-rviving-button-dependencies-chromium-1440/deleted-without-review.json",
+          "measurementSha256": "bc51548cd41cf73e450e33204cb06ddc6759e74f94c45e5b26bca4ea1be0964e",
+          "box": {
+            "x": 1212,
+            "y": 440.078125,
+            "width": 208,
+            "height": 54
+          },
+          "visible": true,
+          "rootOverflow": 0,
+          "paneOverflow": 0,
+          "controlText": "需重新核对本页找不到原明细表。请重新选择目标。"
+        },
+        {
+          "build": "candidate",
+          "stage": "before",
+          "originalImage": "candidate/delete-button-dependencies-bed5d-rviving-button-dependencies-chromium-1440/before.png",
+          "imageSha256": "936149971a7e99aa0225e038ac5fdb885768521c93cb8d4f5a8d68b97fe8c180",
+          "originalMeasurement": "candidate/delete-button-dependencies-bed5d-rviving-button-dependencies-chromium-1440/before.json",
+          "measurementSha256": "6ebf2f0a12bf7caaa23026b214cb9eeb399a8d65f229874209bfa01b9c15ee2a",
+          "box": {
+            "x": 645,
+            "y": 88.5,
+            "width": 28,
+            "height": 28
+          },
+          "visible": true,
+          "rootOverflow": 0,
+          "paneOverflow": 0
+        },
+        {
+          "build": "candidate",
+          "stage": "dependency-review",
+          "originalImage": "candidate/delete-button-dependencies-bed5d-rviving-button-dependencies-chromium-1440/dependency-review.png",
+          "imageSha256": "8057163d3ced9f845ce03729b4af0d7db420bae799ce955dc1093e19a4e1b8aa",
+          "originalMeasurement": "candidate/delete-button-dependencies-bed5d-rviving-button-dependencies-chromium-1440/dependency-review.json",
+          "measurementSha256": "cf769ba74006d10c6bd2f0a79efcd3495403c7bd71e3989d1cd3ca32c45f3560",
+          "box": {
+            "x": 490,
+            "y": 306.734375,
+            "width": 460,
+            "height": 286.515625
+          },
+          "visible": true,
+          "rootOverflow": 0,
+          "paneOverflow": 0,
+          "controlText": "删除选中的组件将删除 1 个选中组件。下面的按钮会保留，但需要重新选择来源或目标；不会执行按钮，也不会改动已发布版本。受影响的本页按钮（1）检查明细导出按钮Excel 导出：将失去目标明细表「依赖检查源组件」。取消仍然删除",
+          "includedAs": "1440-excel-warning.png"
+        },
+        {
+          "build": "candidate",
+          "stage": "button-stale",
+          "originalImage": "candidate/delete-button-dependencies-bed5d-rviving-button-dependencies-chromium-1440/button-stale.png",
+          "imageSha256": "97446587c01a8dd11ccf288a6aa0a4f0d9d588b2686c3a09a9e2a41c75ccbf3d",
+          "originalMeasurement": "candidate/delete-button-dependencies-bed5d-rviving-button-dependencies-chromium-1440/button-stale.json",
+          "measurementSha256": "bc51548cd41cf73e450e33204cb06ddc6759e74f94c45e5b26bca4ea1be0964e",
+          "box": {
+            "x": 1212,
+            "y": 440.078125,
+            "width": 208,
+            "height": 54
+          },
+          "visible": true,
+          "rootOverflow": 0,
+          "paneOverflow": 0,
+          "controlText": "需重新核对本页找不到原明细表。请重新选择目标。"
+        },
+        {
+          "build": "candidate",
+          "stage": "restored-reopened",
+          "originalImage": "candidate/delete-button-dependencies-bed5d-rviving-button-dependencies-chromium-1440/restored-reopened.png",
+          "imageSha256": "b876f7b09c20206a44243be22b757c1b13ee11e1b2d7928d992781522ceafde8",
+          "originalMeasurement": "candidate/delete-button-dependencies-bed5d-rviving-button-dependencies-chromium-1440/restored-reopened.json",
+          "measurementSha256": "0418fa9a69e26edbae1eaeeba38b62086327cf27ff653f48a204ea8561f4150f",
+          "box": {
+            "x": 1212,
+            "y": 440.078125,
+            "width": 208,
+            "height": 54
+          },
+          "visible": true,
+          "rootOverflow": 0,
+          "paneOverflow": 0,
+          "controlText": "配置已齐已选本页明细表；下载仍需读者的导出权限。"
+        }
+      ]
+    },
+    {
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "actionKind": "reportParameter",
+      "primaryDeleteInput": "toolbar",
+      "candidateCaseLedger": {
+        "archivePath": "candidate/delete-button-dependencies-0a7ce-rviving-button-dependencies-chromium-1366/deletion-results.json",
+        "sha256": "7f6291ff7883cb7ec6586d444ee12f6d13f3b7b4f824b05519bad9e6739bafde"
+      },
+      "results": {
+        "cancelWrites": 0,
+        "confirmWrites": 1,
+        "undoRedo": true,
+        "reopened": true,
+        "unrelatedImmediate": true,
+        "allDependentsDeletedImmediate": true,
+        "viewerWriteDenied": true,
+        "publishedAndPoliciesUnchanged": true
+      },
+      "stages": [
+        {
+          "build": "baseline",
+          "stage": "before",
+          "originalImage": "baseline/delete-button-dependencies-1f42b-rviving-button-dependencies-chromium-1366/before.png",
+          "imageSha256": "6ebfa0a50fc4d6d7fa3367ad8427b6256251e887cf03d342086c18323e2507e2",
+          "originalMeasurement": "baseline/delete-button-dependencies-1f42b-rviving-button-dependencies-chromium-1366/before.json",
+          "measurementSha256": "923e05125c7be0d39845f0dea0d16db8d10fc3a581e15caa872530d0ff3f58e6",
+          "box": {
+            "x": 645,
+            "y": 88.5,
+            "width": 28,
+            "height": 28
+          },
+          "visible": true,
+          "rootOverflow": 0,
+          "paneOverflow": 0
+        },
+        {
+          "build": "baseline",
+          "stage": "deleted-without-review",
+          "originalImage": "baseline/delete-button-dependencies-1f42b-rviving-button-dependencies-chromium-1366/deleted-without-review.png",
+          "imageSha256": "ef9436b84cbace97ad7951726f4b48f46e4e967a7009186b8c92c22996971336",
+          "originalMeasurement": "baseline/delete-button-dependencies-1f42b-rviving-button-dependencies-chromium-1366/deleted-without-review.json",
+          "measurementSha256": "9b2325f26586acc1f9f0102fa2ee8a6e1e00fad5f17dca4d028c8cd3107a5e78",
+          "box": {
+            "x": 1138,
+            "y": 440.078125,
+            "width": 136,
+            "height": 72
+          },
+          "visible": true,
+          "rootOverflow": 0,
+          "paneOverflow": 0,
+          "controlText": "需重新核对原来源切片器已不可用。请改选本页未分组的数值或文字字段切片器。"
+        },
+        {
+          "build": "candidate",
+          "stage": "before",
+          "originalImage": "candidate/delete-button-dependencies-0a7ce-rviving-button-dependencies-chromium-1366/before.png",
+          "imageSha256": "bb23d73dad06b970b661b491a4bab9ec3f538f9554d4c1092a1eda9540b8921a",
+          "originalMeasurement": "candidate/delete-button-dependencies-0a7ce-rviving-button-dependencies-chromium-1366/before.json",
+          "measurementSha256": "923e05125c7be0d39845f0dea0d16db8d10fc3a581e15caa872530d0ff3f58e6",
+          "box": {
+            "x": 645,
+            "y": 88.5,
+            "width": 28,
+            "height": 28
+          },
+          "visible": true,
+          "rootOverflow": 0,
+          "paneOverflow": 0
+        },
+        {
+          "build": "candidate",
+          "stage": "dependency-review",
+          "originalImage": "candidate/delete-button-dependencies-0a7ce-rviving-button-dependencies-chromium-1366/dependency-review.png",
+          "imageSha256": "fae298717ea03996ff8bbee1b247df53b13fe3852a0ded84b3e3080e6cf6f743",
+          "originalMeasurement": "candidate/delete-button-dependencies-0a7ce-rviving-button-dependencies-chromium-1366/dependency-review.json",
+          "measurementSha256": "1e175a2e433ef571e66860bfb32b800ad5c6edfa9f148cbe24160e832130c55b",
+          "box": {
+            "x": 453,
+            "y": 240.734375,
+            "width": 460,
+            "height": 286.515625
+          },
+          "visible": true,
+          "rootOverflow": 0,
+          "paneOverflow": 0,
+          "controlText": "删除选中的组件将删除 1 个选中组件。下面的按钮会保留，但需要重新选择来源或目标；不会执行按钮，也不会改动已发布版本。受影响的本页按钮（1）检查客户参数按钮跨看板参数：将失去来源切片器「依赖检查源组件」。取消仍然删除",
+          "includedAs": "1366-parameter-warning.png"
+        },
+        {
+          "build": "candidate",
+          "stage": "button-stale",
+          "originalImage": "candidate/delete-button-dependencies-0a7ce-rviving-button-dependencies-chromium-1366/button-stale.png",
+          "imageSha256": "e0f650f39cded7e66e73170387aa844c2e1abc941216d3e5566cfc5221625681",
+          "originalMeasurement": "candidate/delete-button-dependencies-0a7ce-rviving-button-dependencies-chromium-1366/button-stale.json",
+          "measurementSha256": "9b2325f26586acc1f9f0102fa2ee8a6e1e00fad5f17dca4d028c8cd3107a5e78",
+          "box": {
+            "x": 1138,
+            "y": 440.078125,
+            "width": 136,
+            "height": 72
+          },
+          "visible": true,
+          "rootOverflow": 0,
+          "paneOverflow": 0,
+          "controlText": "需重新核对原来源切片器已不可用。请改选本页未分组的数值或文字字段切片器。"
+        },
+        {
+          "build": "candidate",
+          "stage": "restored-reopened",
+          "originalImage": "candidate/delete-button-dependencies-0a7ce-rviving-button-dependencies-chromium-1366/restored-reopened.png",
+          "imageSha256": "d7a16c3741727a8091cf361002a23f0eb038e29e81eb857357b002c1937f525b",
+          "originalMeasurement": "candidate/delete-button-dependencies-0a7ce-rviving-button-dependencies-chromium-1366/restored-reopened.json",
+          "measurementSha256": "899bfd85b0d4192124a8d17ba19a17f46329989b55efa5a28016b82b74a3de6e",
+          "box": {
+            "x": 1138,
+            "y": 440.078125,
+            "width": 136,
+            "height": 90
+          },
+          "visible": true,
+          "rootOverflow": 0,
+          "paneOverflow": 0,
+          "controlText": "配置已齐来源与受理字段类型一致；阅读时仍须有唯一值，并通过双方权限检查。"
+        }
+      ]
+    },
+    {
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "actionKind": "exportExcel",
+      "primaryDeleteInput": "toolbar",
+      "candidateCaseLedger": {
+        "archivePath": "candidate/delete-button-dependencies-bed5d-rviving-button-dependencies-chromium-1366/deletion-results.json",
+        "sha256": "23402f77268c366c282964bf419a5b0128b041081210ce8e19a6b38657a5dc4c"
+      },
+      "results": {
+        "cancelWrites": 0,
+        "confirmWrites": 1,
+        "undoRedo": true,
+        "reopened": true,
+        "unrelatedImmediate": true,
+        "allDependentsDeletedImmediate": true,
+        "viewerWriteDenied": true,
+        "publishedAndPoliciesUnchanged": true
+      },
+      "stages": [
+        {
+          "build": "baseline",
+          "stage": "before",
+          "originalImage": "baseline/delete-button-dependencies-b9449-rviving-button-dependencies-chromium-1366/before.png",
+          "imageSha256": "e8978c0bda2a9c649f016ba9713a33c0432e2b3c10b82457702d1d6613728dd7",
+          "originalMeasurement": "baseline/delete-button-dependencies-b9449-rviving-button-dependencies-chromium-1366/before.json",
+          "measurementSha256": "923e05125c7be0d39845f0dea0d16db8d10fc3a581e15caa872530d0ff3f58e6",
+          "box": {
+            "x": 645,
+            "y": 88.5,
+            "width": 28,
+            "height": 28
+          },
+          "visible": true,
+          "rootOverflow": 0,
+          "paneOverflow": 0
+        },
+        {
+          "build": "baseline",
+          "stage": "deleted-without-review",
+          "originalImage": "baseline/delete-button-dependencies-b9449-rviving-button-dependencies-chromium-1366/deleted-without-review.png",
+          "imageSha256": "5b4ad8e027d73201abe71a7a6dd80441150ed7a826ce957ff511b232d1710199",
+          "originalMeasurement": "baseline/delete-button-dependencies-b9449-rviving-button-dependencies-chromium-1366/deleted-without-review.json",
+          "measurementSha256": "a224ebc41037fd98a97df823823bfb33295210e278cdcd9d9eab12d08bd8c54e",
+          "box": {
+            "x": 1138,
+            "y": 440.078125,
+            "width": 208,
+            "height": 54
+          },
+          "visible": true,
+          "rootOverflow": 0,
+          "paneOverflow": 0,
+          "controlText": "需重新核对本页找不到原明细表。请重新选择目标。",
+          "includedAs": "1366-excel-legacy-stale.png"
+        },
+        {
+          "build": "candidate",
+          "stage": "before",
+          "originalImage": "candidate/delete-button-dependencies-bed5d-rviving-button-dependencies-chromium-1366/before.png",
+          "imageSha256": "9e4d5474454e90317e3e1937cd26d42fa1a529a87603321fc612ef41493bc052",
+          "originalMeasurement": "candidate/delete-button-dependencies-bed5d-rviving-button-dependencies-chromium-1366/before.json",
+          "measurementSha256": "923e05125c7be0d39845f0dea0d16db8d10fc3a581e15caa872530d0ff3f58e6",
+          "box": {
+            "x": 645,
+            "y": 88.5,
+            "width": 28,
+            "height": 28
+          },
+          "visible": true,
+          "rootOverflow": 0,
+          "paneOverflow": 0
+        },
+        {
+          "build": "candidate",
+          "stage": "dependency-review",
+          "originalImage": "candidate/delete-button-dependencies-bed5d-rviving-button-dependencies-chromium-1366/dependency-review.png",
+          "imageSha256": "8cb404f10fef7643688cae40c24300f3de4233cab4d950a95b7b48cccfdfbc73",
+          "originalMeasurement": "candidate/delete-button-dependencies-bed5d-rviving-button-dependencies-chromium-1366/dependency-review.json",
+          "measurementSha256": "e64387829f12b59adea188b334cd8ff87febc11f3a6ea94ddc4ea2d40d18acd9",
+          "box": {
+            "x": 453,
+            "y": 240.734375,
+            "width": 460,
+            "height": 286.515625
+          },
+          "visible": true,
+          "rootOverflow": 0,
+          "paneOverflow": 0,
+          "controlText": "删除选中的组件将删除 1 个选中组件。下面的按钮会保留，但需要重新选择来源或目标；不会执行按钮，也不会改动已发布版本。受影响的本页按钮（1）检查明细导出按钮Excel 导出：将失去目标明细表「依赖检查源组件」。取消仍然删除",
+          "includedAs": "1366-excel-warning.png"
+        },
+        {
+          "build": "candidate",
+          "stage": "button-stale",
+          "originalImage": "candidate/delete-button-dependencies-bed5d-rviving-button-dependencies-chromium-1366/button-stale.png",
+          "imageSha256": "5b4ad8e027d73201abe71a7a6dd80441150ed7a826ce957ff511b232d1710199",
+          "originalMeasurement": "candidate/delete-button-dependencies-bed5d-rviving-button-dependencies-chromium-1366/button-stale.json",
+          "measurementSha256": "a224ebc41037fd98a97df823823bfb33295210e278cdcd9d9eab12d08bd8c54e",
+          "box": {
+            "x": 1138,
+            "y": 440.078125,
+            "width": 208,
+            "height": 54
+          },
+          "visible": true,
+          "rootOverflow": 0,
+          "paneOverflow": 0,
+          "controlText": "需重新核对本页找不到原明细表。请重新选择目标。"
+        },
+        {
+          "build": "candidate",
+          "stage": "restored-reopened",
+          "originalImage": "candidate/delete-button-dependencies-bed5d-rviving-button-dependencies-chromium-1366/restored-reopened.png",
+          "imageSha256": "49e54abbe73d8e687d30bf0a653781831c6fde92b1df31f6ce2ddd1948e5fd1a",
+          "originalMeasurement": "candidate/delete-button-dependencies-bed5d-rviving-button-dependencies-chromium-1366/restored-reopened.json",
+          "measurementSha256": "a33748d61daa0c32ef9aca23a2a3a03ed9492d51591ce023377e7edc338d3b99",
+          "box": {
+            "x": 1138,
+            "y": 440.078125,
+            "width": 208,
+            "height": 54
+          },
+          "visible": true,
+          "rootOverflow": 0,
+          "paneOverflow": 0,
+          "controlText": "配置已齐已选本页明细表；下载仍需读者的导出权限。",
+          "includedAs": "1366-excel-restored.png"
+        }
+      ]
+    },
+    {
+      "viewport": {
+        "width": 375,
+        "height": 812
+      },
+      "actionKind": "reportParameter",
+      "primaryDeleteInput": "Delete",
+      "candidateCaseLedger": {
+        "archivePath": "candidate/delete-button-dependencies-0a7ce-rviving-button-dependencies-chromium-375/deletion-results.json",
+        "sha256": "e10c5f85626e5d14085a82d4e66aef522f6c22e78f79c26a82e301b8f986a842"
+      },
+      "results": {
+        "cancelWrites": 0,
+        "confirmWrites": 1,
+        "undoRedo": true,
+        "reopened": true,
+        "unrelatedImmediate": true,
+        "allDependentsDeletedImmediate": true,
+        "viewerWriteDenied": true,
+        "publishedAndPoliciesUnchanged": true
+      },
+      "stages": [
+        {
+          "build": "baseline",
+          "stage": "before",
+          "originalImage": "baseline/delete-button-dependencies-1f42b-rviving-button-dependencies-chromium-375/before.png",
+          "imageSha256": "620525dc574e33d5505c84d567d9969c8f9d012dddbd03ba21cca25a6b004fea",
+          "originalMeasurement": "baseline/delete-button-dependencies-1f42b-rviving-button-dependencies-chromium-375/before.json",
+          "measurementSha256": "84588e0fed05e053c71a8de399ec647214da8b7deb3537e4d6656060fe159138",
+          "box": {
+            "x": 90,
+            "y": 331.375,
+            "width": 271,
+            "height": 34
+          },
+          "visible": true,
+          "rootOverflow": 0,
+          "paneOverflow": 0,
+          "controlText": "簇状柱形图堆积柱形图百分比堆积柱形图簇状条形图堆积条形图百分比堆积条形图折线图面积图堆积面积图柱线组合图饼图环形图趋势指标卡目标进度卡状态卡排名卡热力图散点图气泡图雷达图箱线图两阶段桑基图瀑布图漏斗图树状图仪表卡片多行卡表格矩阵切片器交互按钮文本框流程卡片自定义颜色卡片父子展开表"
+        },
+        {
+          "build": "baseline",
+          "stage": "deleted-without-review",
+          "originalImage": "baseline/delete-button-dependencies-1f42b-rviving-button-dependencies-chromium-375/deleted-without-review.png",
+          "imageSha256": "3ed47e2ce1359b8fde3b05c9874ed3fa61f116864e887360ae0de3ba98cf838b",
+          "originalMeasurement": "baseline/delete-button-dependencies-1f42b-rviving-button-dependencies-chromium-375/deleted-without-review.json",
+          "measurementSha256": "a08db2cca8de72c941c6457f704b9fa7b577203c4a5b9d0fd2b98792b075754c",
+          "box": {
+            "x": 99,
+            "y": 527.5625,
+            "width": 184,
+            "height": 72
+          },
+          "visible": true,
+          "rootOverflow": 0,
+          "paneOverflow": 0,
+          "controlText": "需重新核对原来源切片器已不可用。请改选本页未分组的数值或文字字段切片器。",
+          "includedAs": "375-parameter-legacy-stale.png"
+        },
+        {
+          "build": "candidate",
+          "stage": "before",
+          "originalImage": "candidate/delete-button-dependencies-0a7ce-rviving-button-dependencies-chromium-375/before.png",
+          "imageSha256": "620525dc574e33d5505c84d567d9969c8f9d012dddbd03ba21cca25a6b004fea",
+          "originalMeasurement": "candidate/delete-button-dependencies-0a7ce-rviving-button-dependencies-chromium-375/before.json",
+          "measurementSha256": "84588e0fed05e053c71a8de399ec647214da8b7deb3537e4d6656060fe159138",
+          "box": {
+            "x": 90,
+            "y": 331.375,
+            "width": 271,
+            "height": 34
+          },
+          "visible": true,
+          "rootOverflow": 0,
+          "paneOverflow": 0,
+          "controlText": "簇状柱形图堆积柱形图百分比堆积柱形图簇状条形图堆积条形图百分比堆积条形图折线图面积图堆积面积图柱线组合图饼图环形图趋势指标卡目标进度卡状态卡排名卡热力图散点图气泡图雷达图箱线图两阶段桑基图瀑布图漏斗图树状图仪表卡片多行卡表格矩阵切片器交互按钮文本框流程卡片自定义颜色卡片父子展开表"
+        },
+        {
+          "build": "candidate",
+          "stage": "dependency-review",
+          "originalImage": "candidate/delete-button-dependencies-0a7ce-rviving-button-dependencies-chromium-375/dependency-review.png",
+          "imageSha256": "8c4987ae4b5c2ddb6fb428118bf52ea41de9073774a2f8d709dc90de340b6c11",
+          "originalMeasurement": "candidate/delete-button-dependencies-0a7ce-rviving-button-dependencies-chromium-375/dependency-review.json",
+          "measurementSha256": "976af26f96537b4894aa01ed199bc3de222a4d3f432045f77723019f3eab4aa3",
+          "box": {
+            "x": 24,
+            "y": 245.46875,
+            "width": 327,
+            "height": 321.046875
+          },
+          "visible": true,
+          "rootOverflow": 0,
+          "paneOverflow": 0,
+          "controlText": "删除选中的组件将删除 1 个选中组件。下面的按钮会保留，但需要重新选择来源或目标；不会执行按钮，也不会改动已发布版本。受影响的本页按钮（1）检查客户参数按钮跨看板参数：将失去来源切片器「依赖检查源组件」。取消仍然删除",
+          "includedAs": "375-parameter-warning.png"
+        },
+        {
+          "build": "candidate",
+          "stage": "button-stale",
+          "originalImage": "candidate/delete-button-dependencies-0a7ce-rviving-button-dependencies-chromium-375/button-stale.png",
+          "imageSha256": "3ed47e2ce1359b8fde3b05c9874ed3fa61f116864e887360ae0de3ba98cf838b",
+          "originalMeasurement": "candidate/delete-button-dependencies-0a7ce-rviving-button-dependencies-chromium-375/button-stale.json",
+          "measurementSha256": "a08db2cca8de72c941c6457f704b9fa7b577203c4a5b9d0fd2b98792b075754c",
+          "box": {
+            "x": 99,
+            "y": 527.5625,
+            "width": 184,
+            "height": 72
+          },
+          "visible": true,
+          "rootOverflow": 0,
+          "paneOverflow": 0,
+          "controlText": "需重新核对原来源切片器已不可用。请改选本页未分组的数值或文字字段切片器。"
+        },
+        {
+          "build": "candidate",
+          "stage": "restored-reopened",
+          "originalImage": "candidate/delete-button-dependencies-0a7ce-rviving-button-dependencies-chromium-375/restored-reopened.png",
+          "imageSha256": "86295e9d63253e0412e7bb495ae354a32f1c855041d70691f8a012f7de8da969",
+          "originalMeasurement": "candidate/delete-button-dependencies-0a7ce-rviving-button-dependencies-chromium-375/restored-reopened.json",
+          "measurementSha256": "321e9fa780ef6285bc34212874875256982a9eb33d6211ed3899cae93a1df269",
+          "box": {
+            "x": 99,
+            "y": 527.5625,
+            "width": 184,
+            "height": 72
+          },
+          "visible": true,
+          "rootOverflow": 0,
+          "paneOverflow": 0,
+          "controlText": "配置已齐来源与受理字段类型一致；阅读时仍须有唯一值，并通过双方权限检查。",
+          "includedAs": "375-parameter-restored.png"
+        }
+      ]
+    },
+    {
+      "viewport": {
+        "width": 375,
+        "height": 812
+      },
+      "actionKind": "exportExcel",
+      "primaryDeleteInput": "Delete",
+      "candidateCaseLedger": {
+        "archivePath": "candidate/delete-button-dependencies-bed5d-rviving-button-dependencies-chromium-375/deletion-results.json",
+        "sha256": "ae2d21731b26696580314d4b07d3a6b64b213b3070abfa6008af316ced9f12f4"
+      },
+      "results": {
+        "cancelWrites": 0,
+        "confirmWrites": 1,
+        "undoRedo": true,
+        "reopened": true,
+        "unrelatedImmediate": true,
+        "allDependentsDeletedImmediate": true,
+        "viewerWriteDenied": true,
+        "publishedAndPoliciesUnchanged": true
+      },
+      "stages": [
+        {
+          "build": "baseline",
+          "stage": "before",
+          "originalImage": "baseline/delete-button-dependencies-b9449-rviving-button-dependencies-chromium-375/before.png",
+          "imageSha256": "b678a7fd8f8bc0ff0d004722d0d41e15c910f30584c80135c4f0a29e7f8683ef",
+          "originalMeasurement": "baseline/delete-button-dependencies-b9449-rviving-button-dependencies-chromium-375/before.json",
+          "measurementSha256": "84588e0fed05e053c71a8de399ec647214da8b7deb3537e4d6656060fe159138",
+          "box": {
+            "x": 90,
+            "y": 331.375,
+            "width": 271,
+            "height": 34
+          },
+          "visible": true,
+          "rootOverflow": 0,
+          "paneOverflow": 0,
+          "controlText": "簇状柱形图堆积柱形图百分比堆积柱形图簇状条形图堆积条形图百分比堆积条形图折线图面积图堆积面积图柱线组合图饼图环形图趋势指标卡目标进度卡状态卡排名卡热力图散点图气泡图雷达图箱线图两阶段桑基图瀑布图漏斗图树状图仪表卡片多行卡表格矩阵切片器交互按钮文本框流程卡片自定义颜色卡片父子展开表"
+        },
+        {
+          "build": "baseline",
+          "stage": "deleted-without-review",
+          "originalImage": "baseline/delete-button-dependencies-b9449-rviving-button-dependencies-chromium-375/deleted-without-review.png",
+          "imageSha256": "45d57a205cab6aa0490d3a32199c44520db06ef5f9e1f95c2a659ea300257006",
+          "originalMeasurement": "baseline/delete-button-dependencies-b9449-rviving-button-dependencies-chromium-375/deleted-without-review.json",
+          "measurementSha256": "a0685a8e12fba3ea2cb24491a387e79b4b1f04338dc9bfd9abdbd7e943fe3942",
+          "box": {
+            "x": 99,
+            "y": 527.5625,
+            "width": 256,
+            "height": 36
+          },
+          "visible": true,
+          "rootOverflow": 0,
+          "paneOverflow": 0,
+          "controlText": "需重新核对本页找不到原明细表。请重新选择目标。"
+        },
+        {
+          "build": "candidate",
+          "stage": "before",
+          "originalImage": "candidate/delete-button-dependencies-bed5d-rviving-button-dependencies-chromium-375/before.png",
+          "imageSha256": "b678a7fd8f8bc0ff0d004722d0d41e15c910f30584c80135c4f0a29e7f8683ef",
+          "originalMeasurement": "candidate/delete-button-dependencies-bed5d-rviving-button-dependencies-chromium-375/before.json",
+          "measurementSha256": "84588e0fed05e053c71a8de399ec647214da8b7deb3537e4d6656060fe159138",
+          "box": {
+            "x": 90,
+            "y": 331.375,
+            "width": 271,
+            "height": 34
+          },
+          "visible": true,
+          "rootOverflow": 0,
+          "paneOverflow": 0,
+          "controlText": "簇状柱形图堆积柱形图百分比堆积柱形图簇状条形图堆积条形图百分比堆积条形图折线图面积图堆积面积图柱线组合图饼图环形图趋势指标卡目标进度卡状态卡排名卡热力图散点图气泡图雷达图箱线图两阶段桑基图瀑布图漏斗图树状图仪表卡片多行卡表格矩阵切片器交互按钮文本框流程卡片自定义颜色卡片父子展开表"
+        },
+        {
+          "build": "candidate",
+          "stage": "dependency-review",
+          "originalImage": "candidate/delete-button-dependencies-bed5d-rviving-button-dependencies-chromium-375/dependency-review.png",
+          "imageSha256": "89e4dbb1516aa646d9b448b5c372c07d9af65009fb7ea59b8ab8f3d88be695bf",
+          "originalMeasurement": "candidate/delete-button-dependencies-bed5d-rviving-button-dependencies-chromium-375/dependency-review.json",
+          "measurementSha256": "cf386b6b8b914033a085d2763bd8d54b8e8ad010eb66be97213df173118ebd11",
+          "box": {
+            "x": 24,
+            "y": 245.46875,
+            "width": 327,
+            "height": 321.046875
+          },
+          "visible": true,
+          "rootOverflow": 0,
+          "paneOverflow": 0,
+          "controlText": "删除选中的组件将删除 1 个选中组件。下面的按钮会保留，但需要重新选择来源或目标；不会执行按钮，也不会改动已发布版本。受影响的本页按钮（1）检查明细导出按钮Excel 导出：将失去目标明细表「依赖检查源组件」。取消仍然删除",
+          "includedAs": "375-excel-warning.png"
+        },
+        {
+          "build": "candidate",
+          "stage": "button-stale",
+          "originalImage": "candidate/delete-button-dependencies-bed5d-rviving-button-dependencies-chromium-375/button-stale.png",
+          "imageSha256": "45d57a205cab6aa0490d3a32199c44520db06ef5f9e1f95c2a659ea300257006",
+          "originalMeasurement": "candidate/delete-button-dependencies-bed5d-rviving-button-dependencies-chromium-375/button-stale.json",
+          "measurementSha256": "a0685a8e12fba3ea2cb24491a387e79b4b1f04338dc9bfd9abdbd7e943fe3942",
+          "box": {
+            "x": 99,
+            "y": 527.5625,
+            "width": 256,
+            "height": 36
+          },
+          "visible": true,
+          "rootOverflow": 0,
+          "paneOverflow": 0,
+          "controlText": "需重新核对本页找不到原明细表。请重新选择目标。"
+        },
+        {
+          "build": "candidate",
+          "stage": "restored-reopened",
+          "originalImage": "candidate/delete-button-dependencies-bed5d-rviving-button-dependencies-chromium-375/restored-reopened.png",
+          "imageSha256": "106f3d54ad5e44f1fcafc4e2d2f4e1c33fbce0b83a4459eb48126257039ebf0a",
+          "originalMeasurement": "candidate/delete-button-dependencies-bed5d-rviving-button-dependencies-chromium-375/restored-reopened.json",
+          "measurementSha256": "edf33f6bbc0c833f4df187e788442ac56bcae6fc751dd811aaa730a17fd635ae",
+          "box": {
+            "x": 99,
+            "y": 527.5625,
+            "width": 256,
+            "height": 36
+          },
+          "visible": true,
+          "rootOverflow": 0,
+          "paneOverflow": 0,
+          "controlText": "配置已齐已选本页明细表；下载仍需读者的导出权限。"
+        }
+      ]
+    }
+  ],
+  "selectedOriginals": [
+    {
+      "filename": "1366-excel-legacy-stale.png",
+      "build": "baseline",
+      "archivePath": "baseline/delete-button-dependencies-b9449-rviving-button-dependencies-chromium-1366/deleted-without-review.png",
+      "sha256": "5b4ad8e027d73201abe71a7a6dd80441150ed7a826ce957ff511b232d1710199",
+      "bytes": 150611
+    },
+    {
+      "filename": "1366-excel-restored.png",
+      "build": "candidate",
+      "archivePath": "candidate/delete-button-dependencies-bed5d-rviving-button-dependencies-chromium-1366/restored-reopened.png",
+      "sha256": "49e54abbe73d8e687d30bf0a653781831c6fde92b1df31f6ce2ddd1948e5fd1a",
+      "bytes": 153597
+    },
+    {
+      "filename": "1366-excel-warning.png",
+      "build": "candidate",
+      "archivePath": "candidate/delete-button-dependencies-bed5d-rviving-button-dependencies-chromium-1366/dependency-review.png",
+      "sha256": "8cb404f10fef7643688cae40c24300f3de4233cab4d950a95b7b48cccfdfbc73",
+      "bytes": 160044
+    },
+    {
+      "filename": "1366-parameter-warning.png",
+      "build": "candidate",
+      "archivePath": "candidate/delete-button-dependencies-0a7ce-rviving-button-dependencies-chromium-1366/dependency-review.png",
+      "sha256": "fae298717ea03996ff8bbee1b247df53b13fe3852a0ded84b3e3080e6cf6f743",
+      "bytes": 167331
+    },
+    {
+      "filename": "1440-excel-warning.png",
+      "build": "candidate",
+      "archivePath": "candidate/delete-button-dependencies-bed5d-rviving-button-dependencies-chromium-1440/dependency-review.png",
+      "sha256": "8057163d3ced9f845ce03729b4af0d7db420bae799ce955dc1093e19a4e1b8aa",
+      "bytes": 168438
+    },
+    {
+      "filename": "1440-parameter-legacy-stale.png",
+      "build": "baseline",
+      "archivePath": "baseline/delete-button-dependencies-1f42b-rviving-button-dependencies-chromium-1440/deleted-without-review.png",
+      "sha256": "d0d5ead41ea668a8d1bfa034ea94d808ebd92104ef000db6af409d22248a4253",
+      "bytes": 199183
+    },
+    {
+      "filename": "1440-parameter-restored.png",
+      "build": "candidate",
+      "archivePath": "candidate/delete-button-dependencies-0a7ce-rviving-button-dependencies-chromium-1440/restored-reopened.png",
+      "sha256": "3adb773c986eb3bae0ffc427cf39b4cfa205d7720e0cb0054c8e62e7a66c7957",
+      "bytes": 210548
+    },
+    {
+      "filename": "1440-parameter-warning.png",
+      "build": "candidate",
+      "archivePath": "candidate/delete-button-dependencies-0a7ce-rviving-button-dependencies-chromium-1440/dependency-review.png",
+      "sha256": "ed8990272081a414c7cb66e2d73b5cf58f966f67927ad28090c4ed92fa99c7d0",
+      "bytes": 176774
+    },
+    {
+      "filename": "375-excel-warning.png",
+      "build": "candidate",
+      "archivePath": "candidate/delete-button-dependencies-bed5d-rviving-button-dependencies-chromium-375/dependency-review.png",
+      "sha256": "89e4dbb1516aa646d9b448b5c372c07d9af65009fb7ea59b8ab8f3d88be695bf",
+      "bytes": 71398
+    },
+    {
+      "filename": "375-parameter-legacy-stale.png",
+      "build": "baseline",
+      "archivePath": "baseline/delete-button-dependencies-1f42b-rviving-button-dependencies-chromium-375/deleted-without-review.png",
+      "sha256": "3ed47e2ce1359b8fde3b05c9874ed3fa61f116864e887360ae0de3ba98cf838b",
+      "bytes": 83027
+    },
+    {
+      "filename": "375-parameter-restored.png",
+      "build": "candidate",
+      "archivePath": "candidate/delete-button-dependencies-0a7ce-rviving-button-dependencies-chromium-375/restored-reopened.png",
+      "sha256": "86295e9d63253e0412e7bb495ae354a32f1c855041d70691f8a012f7de8da969",
+      "bytes": 89912
+    },
+    {
+      "filename": "375-parameter-warning.png",
+      "build": "candidate",
+      "archivePath": "candidate/delete-button-dependencies-0a7ce-rviving-button-dependencies-chromium-375/dependency-review.png",
+      "sha256": "8c4987ae4b5c2ddb6fb428118bf52ea41de9073774a2f8d709dc90de340b6c11",
+      "bytes": 72848
+    }
+  ],
+  "reviewTotals": {
+    "deletionScreenshotStates": 36,
+    "widthsPx": [
+      1440,
+      1366,
+      375
+    ],
+    "visibleNoRootOrPanelHorizontalOverflow": 36,
+    "selectedUnmodifiedPng": 12
+  }
+}
