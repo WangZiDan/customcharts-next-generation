@@ -1,3 +1,4 @@
+import { SlicerBindingDialog } from "./SlicerBindingDialog.tsx";
 import { useVisualDeletion } from "./VisualDeletion.tsx";
 import { DevicePreview } from "./DevicePreview.tsx";
 import { requestedStudioView } from "./studio-structure.ts";
@@ -1438,6 +1439,7 @@ export function Editor() {
         <div className="studio-workflow-status"><span className="studio-live-dot"/>{tableCount} 张表已连接</div>
       </div>
       {deleteReview}
+      <SlicerBindingDialog />
       <div className="editor-body">
         <nav className="rail studio-secondary-rail">
           {VIEWS.filter(

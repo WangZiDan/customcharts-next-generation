@@ -58,9 +58,19 @@ test('parameter transfer proves authorized source and injects fixed target inter
   const latest=await prepare(1);const report=store.getReport('target')!;store.saveReport({...report,publishedRev:2});assert.notEqual((await query({navigationContext:latest.json().token})).statusCode,200);
   const originalSource=store.getReport('source')!, blockedSource=structuredClone(originalSource.published!);blockedSource.doc.filters.push({id:'closed_range',field:{table:'sales_orders',column:'id'},op:'lt',values:[0]});store.saveReport({...originalSource,published:blockedSource,publishedRev:2});
   assert.equal((await prepare(1,[])).statusCode,403,'omitting authored range from client must not remove server mandatory restriction');store.saveReport({...originalSource,publishedRev:3});
+ // An unchanged slicer id is not a stable parameter contract: missing/raw/type checks
+ // still reject the button. The designer must warn before causing this state.
+ for (const axis of [[], [{...sourceDoc.pages[0]!.visuals[0]!.wells.axis![0]!,grain:'year' as const}]]) {
+  const saved=store.getReport('source')!, invalid=structuredClone(saved.published!);
+  invalid.doc.pages[0]!.visuals[0]!.wells.axis=axis;
+  store.saveReport({...saved,published:invalid});
+  assert.equal((await prepare(1)).statusCode,403);
+  store.saveReport(saved);
+ }
   const stringField={table:'departments',column:'name'}, stringValue=(await driver.query('SELECT name FROM departments WHERE id=1')).rows[0]![0] as string;
   const sourceStored=store.getReport('source')!, sourceString=structuredClone(sourceStored.published!);sourceString.doc.pages[0]!.visuals[0]!.wells.axis![0]!.field=stringField;
   store.saveReport({...sourceStored,published:sourceString,publishedRev:sourceStored.publishedRev!+1});
+ assert.equal((await prepare(stringValue,[{id:'s',field:stringField,op:'eq',values:[stringValue]}])).statusCode,403,'source numeric-to-text binding breaks unchanged numeric target');
   const targetString=structuredClone(report.published!);targetString.doc.pages[0]!.acceptParameter=stringField;store.saveReport({...report,published:targetString,publishedRev:3});
   const stringLease=await prepare(stringValue,[{id:'s',field:stringField,op:'eq',values:[stringValue]}]);assert.equal(stringLease.statusCode,200,stringLease.body);assert.equal((await query({navigationContext:stringLease.json().token})).json().main.rows[0][0],670);
   assert.equal((await prepare(1,[{id:'s',field:stringField,op:'eq',values:[1]}])).statusCode,400);
