@@ -1,8 +1,12 @@
 name: UI quality
 on:
-  push:
-  pull_request:
   workflow_dispatch:
+    inputs:
+      explicit_hosted_runner_authorization:
+        description: 'Explicit authorization to use GitHub-hosted runner quota for this run'
+        required: false
+        type: boolean
+        default: false
 permissions:
   contents: read
 concurrency:
@@ -10,6 +14,7 @@ concurrency:
   cancel-in-progress: true
 jobs:
   browser-regression:
+    if: ${{ github.event_name == 'workflow_dispatch' && inputs.explicit_hosted_runner_authorization == true }}
     runs-on: ubuntu-24.04
     # Three isolated viewport suites now need more than the original 20-minute job budget.
     timeout-minutes: 35

@@ -1,8 +1,12 @@
 name: Verify source
 on:
-  push:
-  pull_request:
   workflow_dispatch:
+    inputs:
+      explicit_hosted_runner_authorization:
+        description: 'Explicit authorization to use GitHub-hosted runner quota for this run'
+        required: false
+        type: boolean
+        default: false
 permissions:
   contents: read
 concurrency:
@@ -10,6 +14,7 @@ concurrency:
   cancel-in-progress: true
 jobs:
   unit-and-build:
+    if: ${{ github.event_name == 'workflow_dispatch' && inputs.explicit_hosted_runner_authorization == true }}
     name: TypeScript, lint, build and local integration
     runs-on: ubuntu-24.04
     timeout-minutes: 20
@@ -32,6 +37,7 @@ jobs:
       - name: Verify real native-TypeScript backend and built assets
         run: npm run verify:runtime
   dependency-security:
+    if: ${{ github.event_name == 'workflow_dispatch' && inputs.explicit_hosted_runner_authorization == true }}
     name: Dependency security (high and critical)
     runs-on: ubuntu-24.04
     timeout-minutes: 10
