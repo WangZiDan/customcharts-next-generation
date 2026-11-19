@@ -1,0 +1,360 @@
+{
+  "candidate_sha": "885dbdc4b6fde99c27be410660741f5fa9ccab62",
+  "candidate_tree": "4be19a9ad67ae981bdc4474a5b63c67184c1f7df",
+  "baseline_sha": "62b0f2b4ace6318496cf60875827ec58363ba389",
+  "run_id": 44437993524,
+  "job_id": 135271565252,
+  "artifact_id": "14489757176",
+  "artifact_sha256": "e552520f78dd7880b468b14f5ebf0e58d265541c149dcd452bc2939309373e31",
+  "archive_bytes": 2418157,
+  "archive_pngs": 15,
+  "archive_original_geometry_files": 15,
+  "included_pngs": 12,
+  "rows": [
+    {
+      "file": "1440-baseline-silent-removal.png",
+      "included": false,
+      "phase": "baseline",
+      "original": "baseline/page-parameter-change-base-57973-d-makes-one-undoable-change-chromium-1440/baseline-silent-removal.png",
+      "sha256": "4d7e26613f1fb1c6d4922ae6be5e371be6a393f6f1b57c986df55998d9aaf1c3",
+      "bytes": 184279,
+      "geometry_original": "baseline/page-parameter-change-base-57973-d-makes-one-undoable-change-chromium-1440/baseline-silent-removal.json",
+      "geometry_sha256": "01740f47703ad559143e919d9a69941e58befc5fa631688f61728bc437d7ace8",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "control_box": {
+        "x": 1201,
+        "y": 681.59375,
+        "width": 227,
+        "height": 19
+      },
+      "visible_by_5_point_hit_test": true,
+      "root_horizontal_overflow_px": 0,
+      "pane_horizontal_overflow_px": 0
+    },
+    {
+      "file": "1440-baseline-silent-replacement.png",
+      "included": true,
+      "phase": "baseline",
+      "original": "baseline/page-parameter-change-base-57973-d-makes-one-undoable-change-chromium-1440/baseline-silent-replacement.png",
+      "sha256": "423f1ec509c03c3ba1ffa6c87529b931bf9ed7275c473b4cecd1c1499796834f",
+      "bytes": 185212,
+      "geometry_original": "baseline/page-parameter-change-base-57973-d-makes-one-undoable-change-chromium-1440/baseline-silent-replacement.json",
+      "geometry_sha256": "01740f47703ad559143e919d9a69941e58befc5fa631688f61728bc437d7ace8",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "control_box": {
+        "x": 1201,
+        "y": 681.59375,
+        "width": 227,
+        "height": 19
+      },
+      "visible_by_5_point_hit_test": true,
+      "root_horizontal_overflow_px": 0,
+      "pane_horizontal_overflow_px": 0
+    },
+    {
+      "file": "1440-receiver-removal-warning.png",
+      "included": true,
+      "phase": "candidate",
+      "original": "candidate/page-parameter-change-cand-bcdc7-d-makes-one-undoable-change-chromium-1440/receiver-removal-warning.png",
+      "sha256": "a0a1bb8c64b668ba61e68f45c2710f91a0510018bb4e37617be3ae6b2c7a4550",
+      "bytes": 234880,
+      "geometry_original": "candidate/page-parameter-change-cand-bcdc7-d-makes-one-undoable-change-chromium-1440/receiver-removal-warning.json",
+      "geometry_sha256": "134269b93cef07b9ac1e4b3b57de85f0a0924768fc4c22cbfa74ca2d6a9e067f",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "control_box": {
+        "x": 490,
+        "y": 267.46875,
+        "width": 460,
+        "height": 365.046875
+      },
+      "visible_by_5_point_hit_test": true,
+      "root_horizontal_overflow_px": 0,
+      "pane_horizontal_overflow_px": 0
+    },
+    {
+      "file": "1440-receiver-restored.png",
+      "included": true,
+      "phase": "candidate",
+      "original": "candidate/page-parameter-change-cand-bcdc7-d-makes-one-undoable-change-chromium-1440/receiver-restored.png",
+      "sha256": "ad7127d8fb9d15466a7b9329e5e1d6cb4c285bf8f6ff61e8fcf0d9a95e0e4d67",
+      "bytes": 185166,
+      "geometry_original": "candidate/page-parameter-change-cand-bcdc7-d-makes-one-undoable-change-chromium-1440/receiver-restored.json",
+      "geometry_sha256": "01740f47703ad559143e919d9a69941e58befc5fa631688f61728bc437d7ace8",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "control_box": {
+        "x": 1201,
+        "y": 681.59375,
+        "width": 227,
+        "height": 19
+      },
+      "visible_by_5_point_hit_test": true,
+      "root_horizontal_overflow_px": 0,
+      "pane_horizontal_overflow_px": 0
+    },
+    {
+      "file": "1440-same-type-receiver-warning.png",
+      "included": true,
+      "phase": "candidate",
+      "original": "candidate/page-parameter-change-cand-bcdc7-d-makes-one-undoable-change-chromium-1440/same-type-receiver-warning.png",
+      "sha256": "17e4c9cc2994d95bc292fb36775897fcc10e4f273e567897191d933c5022f7de",
+      "bytes": 239450,
+      "geometry_original": "candidate/page-parameter-change-cand-bcdc7-d-makes-one-undoable-change-chromium-1440/same-type-receiver-warning.json",
+      "geometry_sha256": "569b0dfe7e98890128ed696be8c19ad9b89d8398dbe06da7d738af64b51b0326",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "control_box": {
+        "x": 490,
+        "y": 258.046875,
+        "width": 460,
+        "height": 383.890625
+      },
+      "visible_by_5_point_hit_test": true,
+      "root_horizontal_overflow_px": 0,
+      "pane_horizontal_overflow_px": 0
+    },
+    {
+      "file": "1366-baseline-silent-removal.png",
+      "included": true,
+      "phase": "baseline",
+      "original": "baseline/page-parameter-change-base-57973-d-makes-one-undoable-change-chromium-1366/baseline-silent-removal.png",
+      "sha256": "70df006005a340f04a06b7158fbb202d748ca0519c3109fbfc45cd10567de286",
+      "bytes": 180659,
+      "geometry_original": "baseline/page-parameter-change-base-57973-d-makes-one-undoable-change-chromium-1366/baseline-silent-removal.json",
+      "geometry_sha256": "1695ffbc5220ecfda44d64cc3fdabc38c40fb65ba5be1301d51d46af6c67bbbd",
+      "viewport": {
+        "width": 1366,
+        "height": 900
+      },
+      "control_box": {
+        "x": 1127,
+        "y": 681.59375,
+        "width": 227,
+        "height": 19
+      },
+      "visible_by_5_point_hit_test": true,
+      "root_horizontal_overflow_px": 0,
+      "pane_horizontal_overflow_px": 0
+    },
+    {
+      "file": "1366-baseline-silent-replacement.png",
+      "included": false,
+      "phase": "baseline",
+      "original": "baseline/page-parameter-change-base-57973-d-makes-one-undoable-change-chromium-1366/baseline-silent-replacement.png",
+      "sha256": "62737f47084a65abe853fe53cedd7a624242b2cbbf9d8c8103ca6953b890d22d",
+      "bytes": 181591,
+      "geometry_original": "baseline/page-parameter-change-base-57973-d-makes-one-undoable-change-chromium-1366/baseline-silent-replacement.json",
+      "geometry_sha256": "1695ffbc5220ecfda44d64cc3fdabc38c40fb65ba5be1301d51d46af6c67bbbd",
+      "viewport": {
+        "width": 1366,
+        "height": 900
+      },
+      "control_box": {
+        "x": 1127,
+        "y": 681.59375,
+        "width": 227,
+        "height": 19
+      },
+      "visible_by_5_point_hit_test": true,
+      "root_horizontal_overflow_px": 0,
+      "pane_horizontal_overflow_px": 0
+    },
+    {
+      "file": "1366-receiver-removal-warning.png",
+      "included": true,
+      "phase": "candidate",
+      "original": "candidate/page-parameter-change-cand-bcdc7-d-makes-one-undoable-change-chromium-1366/receiver-removal-warning.png",
+      "sha256": "f3a3780c256e7163503138ad8d3416af1b12b837f983382760b8977cb122a624",
+      "bytes": 231196,
+      "geometry_original": "candidate/page-parameter-change-cand-bcdc7-d-makes-one-undoable-change-chromium-1366/receiver-removal-warning.json",
+      "geometry_sha256": "c25021fa75f8ff1012ea8e4a032d4efbcf115ba9158a05e51b844527d449f4cd",
+      "viewport": {
+        "width": 1366,
+        "height": 900
+      },
+      "control_box": {
+        "x": 453,
+        "y": 267.46875,
+        "width": 460,
+        "height": 365.046875
+      },
+      "visible_by_5_point_hit_test": true,
+      "root_horizontal_overflow_px": 0,
+      "pane_horizontal_overflow_px": 0
+    },
+    {
+      "file": "1366-receiver-restored.png",
+      "included": true,
+      "phase": "candidate",
+      "original": "candidate/page-parameter-change-cand-bcdc7-d-makes-one-undoable-change-chromium-1366/receiver-restored.png",
+      "sha256": "e33543943be57661dcc3120d97b6d1287c2686abacc97ec201cba9b7ff2fae72",
+      "bytes": 181561,
+      "geometry_original": "candidate/page-parameter-change-cand-bcdc7-d-makes-one-undoable-change-chromium-1366/receiver-restored.json",
+      "geometry_sha256": "1695ffbc5220ecfda44d64cc3fdabc38c40fb65ba5be1301d51d46af6c67bbbd",
+      "viewport": {
+        "width": 1366,
+        "height": 900
+      },
+      "control_box": {
+        "x": 1127,
+        "y": 681.59375,
+        "width": 227,
+        "height": 19
+      },
+      "visible_by_5_point_hit_test": true,
+      "root_horizontal_overflow_px": 0,
+      "pane_horizontal_overflow_px": 0
+    },
+    {
+      "file": "1366-same-type-receiver-warning.png",
+      "included": true,
+      "phase": "candidate",
+      "original": "candidate/page-parameter-change-cand-bcdc7-d-makes-one-undoable-change-chromium-1366/same-type-receiver-warning.png",
+      "sha256": "3ddac7c6e3e7c5c7f6434a566ccc0cff3534012a77b50e8d7659666eb02b0a58",
+      "bytes": 235754,
+      "geometry_original": "candidate/page-parameter-change-cand-bcdc7-d-makes-one-undoable-change-chromium-1366/same-type-receiver-warning.json",
+      "geometry_sha256": "ce8ae36d7265d70eccf6cc79baf7985156e8ad90497cd0a92621b43549a58127",
+      "viewport": {
+        "width": 1366,
+        "height": 900
+      },
+      "control_box": {
+        "x": 453,
+        "y": 258.046875,
+        "width": 460,
+        "height": 383.890625
+      },
+      "visible_by_5_point_hit_test": true,
+      "root_horizontal_overflow_px": 0,
+      "pane_horizontal_overflow_px": 0
+    },
+    {
+      "file": "375-baseline-silent-removal.png",
+      "included": false,
+      "phase": "baseline",
+      "original": "baseline/page-parameter-change-base-57973-d-makes-one-undoable-change-chromium-375/baseline-silent-removal.png",
+      "sha256": "2d780dca614edfbe7494a62bc4a04ef1b7b042b74cf0820817be4fb600419df3",
+      "bytes": 71539,
+      "geometry_original": "baseline/page-parameter-change-base-57973-d-makes-one-undoable-change-chromium-375/baseline-silent-removal.json",
+      "geometry_sha256": "f3736bf2ba3533459b291e539c5332605b539349b889ce97417139c623514236",
+      "viewport": {
+        "width": 375,
+        "height": 812
+      },
+      "control_box": {
+        "x": 88,
+        "y": 522.578125,
+        "width": 275,
+        "height": 19
+      },
+      "visible_by_5_point_hit_test": true,
+      "root_horizontal_overflow_px": 0,
+      "pane_horizontal_overflow_px": 0
+    },
+    {
+      "file": "375-baseline-silent-replacement.png",
+      "included": true,
+      "phase": "baseline",
+      "original": "baseline/page-parameter-change-base-57973-d-makes-one-undoable-change-chromium-375/baseline-silent-replacement.png",
+      "sha256": "c594d31ea50d9fd41daad8902dbebac0476ed505141958d91c9b446ef7d9374c",
+      "bytes": 72786,
+      "geometry_original": "baseline/page-parameter-change-base-57973-d-makes-one-undoable-change-chromium-375/baseline-silent-replacement.json",
+      "geometry_sha256": "f3736bf2ba3533459b291e539c5332605b539349b889ce97417139c623514236",
+      "viewport": {
+        "width": 375,
+        "height": 812
+      },
+      "control_box": {
+        "x": 88,
+        "y": 522.578125,
+        "width": 275,
+        "height": 19
+      },
+      "visible_by_5_point_hit_test": true,
+      "root_horizontal_overflow_px": 0,
+      "pane_horizontal_overflow_px": 0
+    },
+    {
+      "file": "375-receiver-removal-warning.png",
+      "included": true,
+      "phase": "candidate",
+      "original": "candidate/page-parameter-change-cand-bcdc7-d-makes-one-undoable-change-chromium-375/receiver-removal-warning.png",
+      "sha256": "f01330b159278593e6d7b900fe36dc9d61dc612db670a64ddb9011c5f2ed750c",
+      "bytes": 94440,
+      "geometry_original": "candidate/page-parameter-change-cand-bcdc7-d-makes-one-undoable-change-chromium-375/receiver-removal-warning.json",
+      "geometry_sha256": "4b894e0fea9fc593e9c514f8e7bafcd3ab372c0920f272a52b254c512900702d",
+      "viewport": {
+        "width": 375,
+        "height": 812
+      },
+      "control_box": {
+        "x": 24,
+        "y": 204.625,
+        "width": 327,
+        "height": 402.734375
+      },
+      "visible_by_5_point_hit_test": true,
+      "root_horizontal_overflow_px": 0,
+      "pane_horizontal_overflow_px": 0
+    },
+    {
+      "file": "375-receiver-restored.png",
+      "included": true,
+      "phase": "candidate",
+      "original": "candidate/page-parameter-change-cand-bcdc7-d-makes-one-undoable-change-chromium-375/receiver-restored.png",
+      "sha256": "b54dbfd7df9cf62b841ab9c6078c04363ba8c9ec38c8024ae03461b8b23df314",
+      "bytes": 72700,
+      "geometry_original": "candidate/page-parameter-change-cand-bcdc7-d-makes-one-undoable-change-chromium-375/receiver-restored.json",
+      "geometry_sha256": "f3736bf2ba3533459b291e539c5332605b539349b889ce97417139c623514236",
+      "viewport": {
+        "width": 375,
+        "height": 812
+      },
+      "control_box": {
+        "x": 88,
+        "y": 522.578125,
+        "width": 275,
+        "height": 19
+      },
+      "visible_by_5_point_hit_test": true,
+      "root_horizontal_overflow_px": 0,
+      "pane_horizontal_overflow_px": 0
+    },
+    {
+      "file": "375-same-type-receiver-warning.png",
+      "included": true,
+      "phase": "candidate",
+      "original": "candidate/page-parameter-change-cand-bcdc7-d-makes-one-undoable-change-chromium-375/same-type-receiver-warning.png",
+      "sha256": "e13ee2f8602dcce64981dfa5809af1779aa45a844843d6041cd659bc72a42e51",
+      "bytes": 97300,
+      "geometry_original": "candidate/page-parameter-change-cand-bcdc7-d-makes-one-undoable-change-chromium-375/same-type-receiver-warning.json",
+      "geometry_sha256": "309cacb383a20f3dd43a7cebef015224fa61d9834680728f845846139af85174",
+      "viewport": {
+        "width": 375,
+        "height": 812
+      },
+      "control_box": {
+        "x": 24,
+        "y": 204.625,
+        "width": 327,
+        "height": 402.734375
+      },
+      "visible_by_5_point_hit_test": true,
+      "root_horizontal_overflow_px": 0,
+      "pane_horizontal_overflow_px": 0
+    }
+  ]
+}
