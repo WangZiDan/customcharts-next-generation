@@ -1,12 +1,17 @@
 name: Private UI browser evidence
 on:
-  push:
-    branches: [feature/cartesian-ui-evidence]
+  workflow_dispatch:
+    inputs:
+      explicit_hosted_runner_authorization:
+        description: 'Explicit authorization to use GitHub-hosted runner quota for this run'
+        required: false
+        type: boolean
+        default: false
 permissions:
   contents: read
 jobs:
   evidence:
-    if: github.ref == 'refs/heads/feature/cartesian-ui-evidence'
+    if: ${{ github.event_name == 'workflow_dispatch' && inputs.explicit_hosted_runner_authorization == true && (github.ref == 'refs/heads/feature/cartesian-ui-evidence') }}
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     env:

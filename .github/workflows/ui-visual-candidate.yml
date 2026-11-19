@@ -1,7 +1,12 @@
 name: UI visual baseline candidate
 on:
-  push:
-    branches: [feature/ui-visual-baseline]
+  workflow_dispatch:
+    inputs:
+      explicit_hosted_runner_authorization:
+        description: 'Explicit authorization to use GitHub-hosted runner quota for this run'
+        required: false
+        type: boolean
+        default: false
 permissions:
   contents: read
 concurrency:
@@ -9,7 +14,7 @@ concurrency:
   cancel-in-progress: true
 jobs:
   generate-candidate:
-    if: github.event_name == 'push' && github.ref == 'refs/heads/feature/ui-visual-baseline'
+    if: ${{ github.event_name == 'workflow_dispatch' && inputs.explicit_hosted_runner_authorization == true && (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/feature/ui-visual-baseline') }}
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     env:
