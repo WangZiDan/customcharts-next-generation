@@ -1,3 +1,4 @@
+import { usePageDeletion } from "./PageDeletionReview.tsx";
 import { SlicerBindingDialog } from "./SlicerBindingDialog.tsx";
 import { useVisualDeletion } from "./VisualDeletion.tsx";
 import { DevicePreview } from "./DevicePreview.tsx";
@@ -113,7 +114,6 @@ import {
   setVisualPositionLock,
   pasteVisuals,
   removeLink,
-  removePage,
   reorderVisuals,
   selectedVisuals,
   updateVisual,
@@ -354,6 +354,8 @@ function PublishDialog({ onClose }: { onClose: () => void }) {
 let clipboard: { visuals: Visual[]; links: LinkDef[]; origin: ClipboardOrigin } | null = null;
 
 function PageTabs() {
+  const deletion = usePageDeletion();
+  const pageMenu = useRef<HTMLButtonElement>(null);
   const pages = useEditor((s) => s.doc.pages);
   const pageId = useEditor((s) => s.pageId);
   const set = useEditor((s) => s.set);
@@ -361,6 +363,7 @@ function PageTabs() {
   const [renaming, setRenaming] = useState<string | null>(null);
   return (
     <div className="page-tabs">
+      {deletion.dialog}
       {pages.map((p) => (
         <div
           key={p.id}
@@ -398,6 +401,7 @@ function PageTabs() {
                   <button
                     type="button"
                     className="page-tab-more"
+                    ref={pageMenu}
                     onClick={onClick}
                     aria-label="页面操作"
                   >
@@ -428,19 +432,10 @@ function PageTabs() {
                       danger
                       icon={<Trash2 size={14} />}
                       disabled={pages.length <= 1}
-                      onClick={async () => {
+                      onClick={() => {
                         close();
-                        if (
-                          p.visuals.length &&
-                          !(await confirmDialog({
-                            title: `删除「${p.name}」？`,
-                            body: `这一页上的 ${p.visuals.length} 个视觉对象会一起删除。可以用撤销恢复。`,
-                            okText: "删除",
-                            danger: true,
-                          }))
-                        )
-                          return;
-                        removePage(p.id);
+                        pageMenu.current?.focus();
+                        deletion.request(p.id);
                       }}
                     >
                       删除这一页
