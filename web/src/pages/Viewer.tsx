@@ -1,3 +1,4 @@
+import { composeViewerFilters } from '../../../shared/navigation-filter-range.ts';
 import { readParameterTransfer, validateParameterTransfer } from '../visuals/parameter-transfer.ts';
 // 查看端只改变呈现方式，不写入已发布的看板设计。
 import { useCallback, useEffect, useRef, useState } from "react";
@@ -280,6 +281,7 @@ export function Viewer({devicePreview = false}: {devicePreview?:boolean} = {}) {
   const page = report.doc.pages.find((p) => p.id === pageId) ?? report.doc.pages[0];
   const buttonConditions = review ? [] : activeButtonFilters(page,report.model,buttonFilters[page?.id ?? ""] ?? []);
   const readerConditions = [...(readerFilters[page?.id ?? ""] ?? []).map(filter=>({filter,source:"我的页面筛选"})),...buttonConditions];
+  const viewerFilters = composeViewerFilters(report.doc.filters ?? [], pageContext[page?.id ?? ''] ?? [], readerConditions.map(c=>c.filter));
   const removeCondition = (filterId:string) => { if(page) {
     setReaderFilters(old=>({...old,[page.id]:(old[page.id]??[]).filter(filter=>filter.id!==filterId)}));
     setButtonFilters(old=>({...old,[page.id]:removeButtonFilter(old[page.id]??[],filterId)}));
@@ -389,7 +391,7 @@ export function Viewer({devicePreview = false}: {devicePreview?:boolean} = {}) {
           readOnlyPreview={devicePreview} reportId={report.id} page={page} pageIds={report.doc.pages.map(p => p.id)} model={report.model} themeDef={report.doc.theme}
           navigationContext={needsParameter?incomingParameter?.token:undefined}
           parameterFilters={[...(pageContext[page.id]??[]),...(readerFilters[page.id]??[]),...buttonConditions.map(c=>c.filter)]}
-          reportFilters={[...(report.doc.filters ?? []), ...(pageContext[page.id] ?? []), ...readerConditions.map(item=>item.filter)]} refreshToken={token}
+          reportFilters={viewerFilters.filters} navigationFilterRange={viewerFilters.range} refreshToken={token}
           readerConditions={readerConditions} onRemoveReaderCondition={removeCondition}
           onApplyPageFilter={review ? undefined : (visualId,filters)=>setButtonFilters(old=>({...old,[page.id]:applyButtonFilters(page,report.model,old[page.id]??[],visualId,filters)}))}
           onResetPageFilters={review ? undefined : () => {

@@ -2,6 +2,8 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import vm from 'node:vm';
+import * as navigationRange from '../../shared/navigation-filter-range.ts';
+import * as readerState from '../../web/src/pages/reader-state.ts';
 import * as buttonFilters from '../../web/src/pages/button-filter-state.ts';
 import { mobilePageReason } from '../../web/src/canvas/mobile-layout.ts';
 import { transformWithOxc } from 'vite';
@@ -55,6 +57,8 @@ function harness(review = false, devicePreview = false, parameter = false, valid
       };
       if (name === '../canvas/mobile-layout.ts') return { mobilePageReason };
       if (name === './button-filter-state.ts') return buttonFilters;
+      if (name === '../../../shared/navigation-filter-range.ts') return navigationRange;
+      if (name === './reader-state.ts') return readerState;
       if (name === '../visuals/parameter-transfer.ts') return {readParameterTransfer:()=>{if(devicePreview)throw new Error("device must not read transfer");return validParameter?transfer:undefined;},validateParameterTransfer:async()=>{if(validParameter)return transfer;throw new Error('临时跳转上下文已丢失');}};
       if (name === '../api.ts') return { api: { published: () => {endpoints.push("published");return load();}, review: () => {endpoints.push("review");return load();} } };
       if (name === '../auth.tsx') return { useAuth: () => ({ user: null }) };
@@ -75,7 +79,7 @@ function harness(review = false, devicePreview = false, parameter = false, valid
     intent:(value:boolean)=>{browser.history.state.usr.requiresParameter=value;const tree=render();const nextEffect=effects.find(fn=>fn.toString().includes('Initial load, polling'))!;return {tree,start:nextEffect};},
     setCatalog: (next: { reportId: string }[] | null) => { menus = next; },
     recordVisit: () => { render(); effects.find(fn => fn.toString().includes('recordRecent(report.id)'))!(); },
-    resolve: () => succeed(report), reject: (status?: number) => fail({ status, message: 'temporary failure' }),
+    resolve: (fixture = report) => succeed(fixture), reject: (status?: number) => fail({ status, message: 'temporary failure' }),
     poll: () => poll(), retry: () => refs[0]!.current(), calls: () => calls,
   };
 }
@@ -185,4 +189,23 @@ test('Viewer same-report typed/ordinary intent switch blocks painting until matc
  const h=harness(false,false,false,true);h.resolve();await flush();assert.equal(h.states[REPORT],report);
  const typed=h.intent(true);assert.equal(typed.tree.props.className,'boot');h.cleanup();const typedCleanup=typed.start();await flush();h.resolve();await flush();assert.equal(h.states[REPORT],report);
  const ordinary=h.intent(false);assert.equal(ordinary.tree.props.className,'boot');typedCleanup();const ordinaryCleanup=ordinary.start();h.resolve();await flush();assert.equal(h.states[REPORT],report);ordinaryCleanup();
+});
+
+
+test('actual published Viewer marks only the carried slice, including when saved, reader and carried filters are identical',async()=>{
+  const h=harness();
+  const same={id:'same',field:{table:'customers',column:'code'},op:'eq',values:['A']};
+  const fixture={...report,doc:{...report.doc,filters:[same]}};
+  const nodes=(node:any):any[]=>Array.isArray(node)?node.flatMap(nodes):node?.props?[node,...nodes(node.props.children)]:[];
+  const control=(prop:string)=>{const hits=nodes(h.render()).filter(n=>typeof n.props[prop]==='function');assert.equal(hits.length,1,prop);return hits[0]!.props;};
+  h.resolve(fixture);await flush();
+  assert.equal(control('onGotoPage').navigationFilterRange,undefined);
+  control('addFilter').addFilter(structuredClone(same));
+  control('onGotoPage').onGotoPage('p',[structuredClone(same)]);
+  const c=control('onGotoPage');assert.deepEqual(JSON.parse(JSON.stringify(c.reportFilters)),[same,same,same]);
+  assert.deepEqual(JSON.parse(JSON.stringify(c.navigationFilterRange)),{start:1,count:1});
+  control('clearContext').clearContext();
+  assert.equal(control('onGotoPage').navigationFilterRange,undefined);
+  assert.deepEqual(JSON.parse(JSON.stringify(control('onGotoPage').reportFilters)),[same,same]);
+  h.cleanup();
 });

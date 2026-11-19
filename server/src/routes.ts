@@ -24,6 +24,7 @@ import type {
   User,
   Visual,
 } from "../../shared/types.ts";
+import { validNavigationFilterRange } from "../../shared/navigation-filter-range.ts";
 import { commonColumnNames, isSensitiveColumn } from "../../shared/naming.ts";
 import { catalogMeasure, outlineModel, type LibraryModel, type MetricInput } from "../../shared/data-library.ts";
 import { config } from "./config.ts";
@@ -1566,10 +1567,15 @@ export function registerRoutes(
     req: FastifyRequest, u: StoredUser, r: StoredReport, datasourceId: string,
     effective: EffectiveAccess, model: ModelDoc, visual: Visual, filters: FilterDef[],
     verifyResponse: () => void, search?: string, opts?: QueryOpts, refreshPartition?: string,
+    carriedForNotice?: ReadonlySet<FilterDef>,
   ) => {
     const ds = datasourceId === TEXTILE_SOURCE.id ? systemSource() : store.getDataSource(datasourceId);
     if (!ds) throw new HttpError(400, "这个报表的数据源已被删除");
+    let skippedCarry = false;
     const ctx = {
+      observeSkipped: carriedForNotice ? (skipped: readonly FilterDef[]) => {
+        if (skipped.some(f => carriedForNotice.has(f))) skippedCarry = true;
+      } : undefined,
       dsId: ds.id,
       model,
       driver: null as any,
@@ -1623,6 +1629,7 @@ export function registerRoutes(
       );
     }
     verifyResponse();
+    if (skippedCarry) data.navigationFilterSkipped = true;
     if (u.role === "editor" && visual.type !== "boxplot") data.sql = ctx.sql;
     return data;
   };
@@ -1760,6 +1767,10 @@ export function registerRoutes(
         ? b.drill
         : undefined;
     const extra = sanitizeFilters(b.extra);
+    // sanitizeFilters validates one input -> one output, in order. Match actual objects,
+    // not IDs/fields/values shared with ordinary, stored or mandatory filters.
+    const range = mode === "published" && visual.type === "card" && !exportRows
+      ? validNavigationFilterRange(b.navigationFilterRange, extra.length) : undefined;
     if ([...base, ...extra].some((f) => deniedField(effective, f.field)))
       throw new HttpError(403, "不能使用无权限字段筛选");
     return executeReportQuery(req, u, r,
@@ -1769,6 +1780,7 @@ export function registerRoutes(
       typeof b.search === "string" ? b.search.slice(0, 200) : undefined,
       { drill, exportRows, childParent: b.childParent },
       b.refreshContext,
+      range ? new Set(extra.slice(range.start, range.start + range.count)) : undefined,
     );
   });
 }

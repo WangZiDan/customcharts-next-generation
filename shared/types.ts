@@ -460,7 +460,11 @@ export interface MatrixSet {
   rows: Cell[][];
 }
 
+export interface NavigationFilterRange { start: number; count: number; }
+
 export interface VisualData {
+  /** A carried page filter was actually skipped; display-only, no identities or values. */
+  navigationFilterSkipped?: true;
   /** 父查询的原始关系键，与 main.rows 同序。子查询不返回此项。 */
   parentChild?: { parentKeys: Cell[] };
   main: ResultSet;
@@ -478,6 +482,8 @@ export interface VisualData {
 }
 
 export interface QueryRequest {
+  /** Display provenance within extra. Never used to add, remove, alter or authorize filters. */
+  navigationFilterRange?: NavigationFilterRange;
   navigationContext?: string;
   refreshContext?: string;
   /** Optional opaque authority binding for guarded PDF queries; never grants access. */

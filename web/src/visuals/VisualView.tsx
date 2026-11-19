@@ -794,6 +794,11 @@ export const VisualView = memo(function VisualView({
           onClick={event=>{event.stopPropagation();onPoint(sel,event.ctrlKey||event.metaKey);}}
           style={{minHeight:32,padding:"4px 8px",border:`1px solid ${selected?.has(sel.key)?theme.accent:theme.border}`,borderRadius:5,background:theme.surface,color:theme.text,fontSize:12,cursor:host.editable?"default":"pointer"}}>{label} · n={n}</button>)}
       </div>}
+      {visual.type === "card" && host.mode === "published" && !host.editable && !host.readOnlyPreview && !error && data?.navigationFilterSkipped === true && (
+        <div role="status" style={{flexShrink:0, fontSize:12, lineHeight:1.4, color:theme.text2}}>
+          部分跳转筛选未应用于此指标；此数值未完全按所选记录筛选。
+        </div>
+      )}
       {visual.type === "boxplot" && data && <div role="status" style={{flexShrink:0,fontSize:11,color:theme.text2}}>原始样本精确频数 · R7分位数 · 1.5×IQR须线 · 异常仅计数、不绘制原始样本 · {data.main.rows.filter(r=>r[6]===0).length} 组无有效样本{data.warnings.length ? " · "+data.warnings.join("；") : ""}</div>}
       {visual.type === "sankey" && data && <div role="status" style={{flexShrink:0,fontSize:11,color:theme.text2}}>两阶段 · 仅正数权重 · 缺失类别/非正或缺失权重不绘制（不补零）{data.main.truncated ? " · 仅前100组，不是完整流量" : ""} · 已略去 {data.main.rows.filter(r => r[0] == null || r[1] == null || typeof r[2] !== "number" || !Number.isFinite(r[2]) || r[2] <= 0).length} 组</div>}
       {visual.type === "waterfall" && data && <div role="status" style={{ flexShrink: 0, fontSize: 11, color: theme.text2, paddingTop: 3 }}>

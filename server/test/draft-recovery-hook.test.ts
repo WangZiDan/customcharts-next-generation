@@ -17,8 +17,8 @@ function harness(patch:Record<string,unknown>={}) {
  const requests:{resolve:(x:any)=>void;reject:(e:any)=>void;body:any}[]=[];
  const modules:any={react:{...react,useContext:()=>host,useState:(initial:any)=>{state??=initial;return [state,(next:any)=>{state=typeof next==='function'?next(state):next;}];},useMemo:(f:()=>unknown)=>f(),useRef:(current:any)=>refs[ri++]??(refs[ri-1]={current}),useEffect:(fn:any)=>{effect=fn;}},'../../../shared/visuals.ts':sharedVisuals,'./query-identity.ts':identity,'../api.ts':{api:{query:(body:any)=>new Promise((resolve,reject)=>requests.push({resolve,reject,body}))}}};
  const exports:any={};vm.runInNewContext(code,{exports,require:(name:string)=>{assert.ok(modules[name],name);return modules[name];},setTimeout:(fn:()=>void)=>{timer=fn;return 1;},clearTimeout:()=>{}});
- const render=()=>{ri=0;exports.useVisualData(visual);};render();const cleanup=effect();timer();
- return {host,requests,state:()=>state,cleanup,render,changeKey:()=>{visual={...visual,filters:[{id:'f',field:{table:'t',column:'x'},op:'eq',values:[2]}]};render();}};
+ const render=()=>{ri=0;return exports.useVisualData(visual);};render();let cleanup=effect();timer();
+ return {host,requests,state:()=>state,cleanup:()=>cleanup(),render,restart:()=>{cleanup();cleanup=effect();timer();},changeKey:()=>{visual={...visual,filters:[{id:'f',field:{table:'t',column:'x'},op:'eq',values:[2]}]};render();}};
 }
 const conflict={status:409,code:'draft_revision_changed',message:'changed'};
 test('actual editable draft hook retries revision-only rejection once and displays fresh result',async()=>{
@@ -32,4 +32,21 @@ test('actual hook bounds retry and never retries permission errors, viewer, devi
 });
 test('actual hook cannot retry after unmount, changed query identity or loss of edit context',async()=>{
  for(const action of ['cleanup','changeKey','noedit'] as const){const h=harness();if(action==='cleanup')h.cleanup();else if(action==='changeKey')h.changeKey();else{h.host.editable=false;h.render();}h.requests[0]!.reject(conflict);await flush();assert.equal(h.requests.length,1);}
+});
+
+
+test('published summary pairs number and skipped-navigation notice with the exact request, even when ordinary filters are byte-identical',async()=>{
+ const same={id:'one',field:{table:'customers',column:'code'},op:'eq',values:['A']};
+ const h=harness({mode:'published',editable:false,reportFilters:[same],navigationFilterRange:{start:0,count:1}});
+ const result={main:{rows:[[660]]},warnings:[]};
+ assert.deepEqual(JSON.parse(JSON.stringify(h.requests[0]!.body.navigationFilterRange)),{start:0,count:1});
+ h.requests[0]!.resolve({...result,navigationFilterSkipped:true});await flush();
+ assert.equal(h.render().data.navigationFilterSkipped,true);
+ delete h.host.navigationFilterRange; // Same filter remains, but it is now an ordinary condition.
+ assert.equal(h.render().data,null,'do not show a stale numbered card or notice in another context');
+ h.restart();assert.equal(h.requests.length,2);assert.equal(h.requests[1]!.body.navigationFilterRange,undefined);
+ h.requests[1]!.resolve(result);await flush();assert.equal(h.render().data.main.rows[0][0],660);assert.equal(h.render().data.navigationFilterSkipped,undefined);
+ h.host.navigationFilterRange={start:0,count:1};assert.equal(h.render().data,null);h.restart();await flush();
+ assert.equal(h.requests.length,2,'same carried query can reuse its own cached response');assert.equal(h.render().data.navigationFilterSkipped,true);
+ h.cleanup();
 });

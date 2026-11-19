@@ -40,6 +40,8 @@ export interface RunSpec {
 
 export interface RunCtx {
   mandatoryFilters?: FilterDef[];
+  /** Observation only: the SQL builder already decided which optional filters were skipped. */
+  observeSkipped?: (filters: readonly FilterDef[]) => void;
   dsId: string;
   model: ModelDoc;
   driver: Driver;
@@ -191,8 +193,10 @@ export async function runSpec(ctx: RunCtx, spec: RunSpec): Promise<RunResult> {
     if (built.skipped.some(f => f.id.startsWith("nav_button_")))
       throw new QueryError("当前图表无法应用按钮筛选，请移除该条件或检查目标字段关系", "filter");
     ctx.sql.push(built.sql);
-    if (built.skipped.length)
+    if (built.skipped.length) {
       ctx.warnings.add("有筛选条件所在的表和这张图用到的表没有关联，已忽略");
+      ctx.observeSkipped?.(built.skipped);
+    }
     const res = await cachedQuery(ctx, built.sql, built.params);
     return res.rows;
   };

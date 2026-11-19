@@ -1,4 +1,4 @@
-import { queryInteractionIdentity, rankingQueryConfig } from "./query-identity.ts";
+import { cardNavigationRange, queryInteractionIdentity, rankingQueryConfig } from "./query-identity.ts";
 // 视觉对象运行时需要的上下文（报表、主题、联动状态）和取数钩子。编辑器画布和只读查看页各自提供一份。
 import {
   createContext,
@@ -13,6 +13,7 @@ import type {
   FilterDef,
   ModelDoc,
   QueryRequest,
+  NavigationFilterRange,
   Visual,
   VisualData,
   WellItem,
@@ -58,6 +59,7 @@ export interface VisualHost {
   readOnlyPreview?: boolean;
   exportContext?: string;
   navigationContext?: string;
+  navigationFilterRange?: NavigationFilterRange;
   parameterFilters?:FilterDef[];
   sourceSlicer?(id:string):Visual|undefined;
   refreshContext?: string;
@@ -251,7 +253,9 @@ export function queryRequest(
   extra: FilterDef[],
   opts: { search?: string; drill?: number; exportRows?: boolean; childParent?: Cell } = {},
 ): QueryRequest {
+  const range = cardNavigationRange(h, v, opts.exportRows);
   const common = {
+    ...(range ? {navigationFilterRange: range} : {}),
     reportId: h.reportId,
     exportContext: h.exportContext,
     refreshContext: h.refreshContext,
@@ -349,7 +353,8 @@ export function useVisualData(
           }
         : undefined,
   });
-  const rest = queryInteractionIdentity(host.mode, host.reportFilters, host.pageFilters, extra, drill, search);
+  const range = cardNavigationRange(host, visual);
+  const rest = queryInteractionIdentity(host.mode, host.reportFilters, host.pageFilters, extra, drill, search, range);
   const modelKey = host.mode === "draft" ? slimModel(host.model).key : "";
   const key = active
     ? [
@@ -412,7 +417,9 @@ export function useVisualData(
   }, [key]);
 
   // 父键和指标状态只属于其原始查询上下文，切换筛选或权限时先清空旧结果。
-  return (visual.type === "parentChildTable" || visual.type === "statusCard") && state.queryKey !== key
+  // Keep the value and its coverage note with the same request when navigation is changed or cleared.
+  const navigationCard = visual.type === "card" && (!!range || state.data?.navigationFilterSkipped === true);
+  return (navigationCard || visual.type === "parentChildTable" || visual.type === "statusCard") && state.queryKey !== key
     ? { data: null, loading: !!key, error: null }
     : state;
 }

@@ -23,6 +23,7 @@ import type {
   LinkEnd,
   LinkSide,
   ModelDoc,
+  NavigationFilterRange,
   Page,
   ReportTheme,
   Visual,
@@ -107,6 +108,7 @@ interface Props {
   model: ModelDoc;
   themeDef: ReportTheme;
   reportFilters: FilterDef[];
+  navigationFilterRange?: NavigationFilterRange;
   refreshToken: number;
   edit?: CanvasEdit;
   /** 'fit' 自动适应宽度（编辑时适应整页），'page' 始终适应整页 */
@@ -236,6 +238,7 @@ export function ReportCanvas({
   onGotoPage,
   onGotoReport,
   navigationContext,
+  navigationFilterRange,
   parameterFilters,
   onResetPageFilters,
   readerConditions = [],
@@ -396,6 +399,7 @@ export function ReportCanvas({
       exportContext,
       refreshContext: fresh?.token,
       navigationContext:readOnlyPreview?undefined:navigationContext,
+      navigationFilterRange,
       parameterFilters:readOnlyPreview?[]:parameterFilters,
       sourceSlicer:(id)=>latestVisuals.current.find(v=>v.id===id&&v.type==="slicer"),
       refreshPageData: mode === "published" && !edit && !bare && !navigationContext ? id => latestFresh.current(id) : undefined,
@@ -586,6 +590,7 @@ export function ReportCanvas({
     hasGoto,
     hasReportGoto,
     navigationContext,
+    navigationFilterRange,
     parameterFilters,
     canResetPage,
     canApplyFilter,
