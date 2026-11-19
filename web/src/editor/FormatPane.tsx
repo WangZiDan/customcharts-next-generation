@@ -40,7 +40,8 @@ import {
   updateVisual,
   useEditor,
 } from "./store.ts";
-import { CardTemplatePanel, RowLinkEditor } from "./CardDesigner.tsx";
+import { CardTemplatePanel } from "./CardDesigner.tsx";
+import { RowLinkEditor } from "./RowLinkEditor.tsx";
 
 function Control({
   visual,

@@ -9,13 +9,20 @@ function visual(): Visual { return { id: "v", type: "table", x: 0, y: 0, w: 100,
 const fields = [{ itemId: "key" }];
 function load() { useEditor.setState({ pageId: "page", model: structuredClone(model), doc: { pages: [{ id: "page", name: "Page", width: 100, height: 100, filters: [], visuals: [visual()] }], filters: [], theme: { mode: "light", palette: "default" } }, past: [], future: [] }); }
 test("real null is distinct from missing result fields or values", () => {
-  for (const value of [null, 0, false, "", "record"] as Cell[]) {
+  for (const value of [null, 0, false, "record"] as Cell[]) {
     const result = resolveRowDrillthrough(visual(), model, fields, [value]);
     assert.equal(result.ok, true);
     if (result.ok) { assert.equal(result.filters[0]!.op, value === null ? "isNull" : "eq"); assert.deepEqual(result.filters[0]!.values, [value]); }
   }
   assert.equal(resolveRowDrillthrough(visual(), model, [], [7]).ok, false);
   assert.equal(resolveRowDrillthrough(visual(), model, fields, []).ok, false);
+});
+test("an actual empty row cell is a textual membership value, never an unfiltered numeric mapping", () => {
+  assert.equal(resolveRowDrillthrough(visual(), model, fields, [""]).ok, false);
+  const textModel = structuredClone(model);
+  textModel.tables[1]!.columns[0]!.dataType = "string";
+  const result = resolveRowDrillthrough(visual(), textModel, fields, [""]);
+  assert.ok(result.ok); assert.equal(result.filters[0]!.op, "in"); assert.deepEqual(result.filters[0]!.values, [""]);
 });
 test("removing bound field blocks navigation even with stale query results; undo restores it", () => {
   load(); removeItem("v", "rows", "key");

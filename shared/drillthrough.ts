@@ -18,16 +18,19 @@ export function resolveRowDrillthrough(
   for (const carry of visual.rowLink?.carry ?? []) {
     const item = Object.values(visual.wells).flat().find(i => i.id === carry.itemId);
     const index = fields.findIndex(f => f.itemId === carry.itemId);
-    const target = model.tables.find(t => t.id === carry.target.table);
-    if (!item || index < 0 || row[index] === undefined ||
-        !target?.columns.some(c => c.name === carry.target.column)) {
+    const target = model.tables.find(t => t.id === carry.target.table)?.columns.find(c => c.name === carry.target.column);
+    if (!item || index < 0 || row[index] === undefined || !target) {
       return { ok: false, error: "无法跳转：关联字段已移除或当前结果缺少跳转值。请在设计器中检查「行点击跳转」的字段映射。" };
     }
     const value = row[index]!;
+    // A real empty string is a data value, not the query builder's blank scalar placeholder.
+    if (value === "" && target.dataType !== "string") {
+      return { ok: false, error: "无法跳转：行值是空字符串，但目标不是文本字段。请检查「行点击跳转」的目标字段。" };
+    }
     filters.push({
       id: `nav_${carry.itemId}`,
       field: carry.target,
-      op: value === null ? "isNull" : "eq",
+      op: value === null ? "isNull" : value === "" ? "in" : "eq",
       values: [value],
     });
   }
