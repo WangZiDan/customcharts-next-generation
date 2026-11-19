@@ -1,0 +1,104 @@
+[
+  {
+    "candidate": "5745f51de3d60bc238f96a72f0a6eba6ded7eccb",
+    "startedAtUTC": "2026-11-19T05:02:34.649Z",
+    "node": "v24.22.3",
+    "playwright": "1.65.1",
+    "runnerHost": "Debian 13",
+    "systemBinary": "Chromium 156.0.8078.79 built on Debian GNU/Linux 13 (trixie)",
+    "expectedBinaries": [
+      {
+        "name": "chromium",
+        "revision": "1255",
+        "version": "159.0.8154.6"
+      },
+      {
+        "name": "chromium-headless-shell",
+        "revision": "1255",
+        "version": "159.0.8154.6"
+      }
+    ],
+    "eligibleRuntimeChecksExecuted": 1,
+    "uiCasesExecuted": 0,
+    "uiScreenshots": 0,
+    "actionsTriggered": false,
+    "additionalCommandLineArgs": [],
+    "ephemeralBrowserSettingsDirectories": true,
+    "http": {
+      "ready": 200,
+      "live": 200,
+      "liveValue": "alive",
+      "html": 200,
+      "builtAssets200": 9
+    },
+    "bundledFullExecutablePresent": false,
+    "explicitLaunchCommand": "Playwright chromium.launch({headless:true, executablePath:\"/usr/bin/chromium\",timeout:20000,env:owned-profile})",
+    "browserReadiness": "FAILED before full UI suite",
+    "failureCategories": [
+      "process_singleton_posix socket() failed: Operation not permitted (1)",
+      "Chromium socket broker: Operation not permitted",
+      "browser ended before Playwright connected"
+    ],
+    "diagnosticsLines": [
+      "FATAL:chrome/browser/process_singleton_posix.cc:297] Check failed: . socket() failed: Operation not permitted (1)"
+    ],
+    "explicitLaunchSeconds": 0.15,
+    "finishedAtUTC": "2026-11-19T05:02:35.591Z",
+    "fullUISuite": "NOT RUN after failed preflight. No pass/fail/skip statistics exist for the 192 discovered UI cases.",
+    "discoveryOnly": {
+      "command": "npm run test:ui -- --list --reporter=list",
+      "tests": 192,
+      "files": 32
+    },
+    "directHTTPServerTest": "npm run verify:runtime passed; proprietary or provisioned external services not used.",
+    "screenshots": "No new screenshots. No pixel/golden compare.",
+    "normalRouteInventory": "Single authorized Dot execution machine. The ordinary local executable is /usr/bin/chromium. Matching bundled full Chromium absent; the Playwright installation registry and searched standard headless/browser caches had no executable for chromium/headless shell 1255. No external browser, package install, tunnel, security policy change or Actions run requested."
+  },
+  {
+    "candidate": "5745f51de3d60bc238f96a72f0a6eba6ded7eccb",
+    "startedAtUTC": "2026-11-19T05:03:43.139Z",
+    "node": "v24.22.3",
+    "playwright": "1.65.1",
+    "runnerHost": "Debian 13",
+    "systemBinary": "Chromium 156.0.8078.79 built on Debian GNU/Linux 13 (trixie)",
+    "expectedBinaries": [
+      {
+        "name": "chromium",
+        "revision": "1255",
+        "version": "159.0.8154.6"
+      },
+      {
+        "name": "chromium-headless-shell",
+        "revision": "1255",
+        "version": "159.0.8154.6"
+      }
+    ],
+    "eligibleRuntimeChecksExecuted": 1,
+    "uiCasesExecuted": 0,
+    "uiScreenshots": 0,
+    "actionsTriggered": false,
+    "additionalCommandLineArgs": [],
+    "ephemeralBrowserSettingsDirectories": true,
+    "http": {
+      "ready": 200,
+      "live": 200,
+      "liveValue": "alive",
+      "html": 200,
+      "builtAssets200": 9
+    },
+    "bundledFullExecutablePresent": false,
+    "explicitLaunchCommand": "Playwright chromium.launch({headless:true, executablePath:\"/usr/bin/chromium\",timeout:20000,env:owned-profile})",
+    "browserReadiness": "FAILED before full UI suite",
+    "failureCategories": [
+      "process_singleton_posix socket() failed: Operation not permitted (1)",
+      "Chromium socket broker: Operation not permitted",
+      "browser ended before Playwright connected"
+    ],
+    "diagnosticsLines": [
+      "FATAL:chrome/browser/process_singleton_posix.cc:297] Check failed: . socket() failed: Operation not permitted (1)",
+      "FATAL:chrome/browser/process_singleton_posix.cc:297] Check failed: . socket() failed: Operation not permitted (1)"
+    ],
+    "explicitLaunchSeconds": 0.13,
+    "finishedAtUTC": "2026-11-19T05:03:44.196Z"
+  }
+]

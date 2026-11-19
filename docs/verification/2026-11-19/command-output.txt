@@ -1,0 +1,29 @@
+[native-ci]
+> npm run lint && npm run build && npm run test:ci && npm run verify:runtime
+> eslint . --max-warnings=0
+> npm run typecheck && npm run build -w web
+> npm run typecheck -w server && npm run typecheck -w web
+> vite build
+ℹ tests 472
+ℹ suites 36
+ℹ pass 472
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+PASS: native TypeScript backend, SQLite readiness, built HTML/assets, API 404. Not browser UI or external DB certification.
+
+[dependency-audit]
+> npm audit --audit-level=high
+found 0 vulnerabilities
+
+[changed-files-gitleaks]
+9:00PM INF no leaks found
+
+[headless-shell-install]
+Error: End of central directory record signature not found. Either not a zip file, or file is truncated.
+Failed to install browsers
+Error: Download failure, code=1
+
+[ui-test-discovery]
+Total: 192 tests in 32 files
