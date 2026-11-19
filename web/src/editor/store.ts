@@ -1,3 +1,4 @@
+import { isButtonAction } from "../../../shared/button-action.ts";
 // 编辑器的状态：当前报表（模型 + 页面）、选中项、撤销/重做。
 import { planCopiedButtons, remapCopiedButtons } from "./copied-button-references.ts";
 import { affectedSlicerBindings } from "./slicer-binding.ts";
@@ -1211,6 +1212,10 @@ export function duplicatePage(id: string): void {
   copy.visuals = src.visuals.map((v) => {
     const c = cloneVisual(v);
     idMap.set(v.id, c.id);
+    // A whole-page clone owns its self-navigation; intentional other targets stay authored.
+    if (c.type === "actionButton" && isButtonAction(c.buttonAction) &&
+        c.buttonAction.kind === "navigate" && c.buttonAction.pageId === src.id)
+      c.buttonAction.pageId = copy.id;
     if (c.rowLink?.pageId === src.id) c.rowLink.pageId = copy.id;
     for (const b of c.cardTemplate?.blocks ?? [])
       if (b.link?.pageId === src.id) b.link.pageId = copy.id;
