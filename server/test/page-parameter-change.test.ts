@@ -48,3 +48,21 @@ test('warning labels use only authorized local model labels, never unresolved st
  assert.equal(pageParameterLabel(model,{table:'t',column:'secret'}),'原受理字段（当前不可用）');
  load();useEditor.getState().set({view:'data'});assert.equal(preparePageParameterChange(after),null);
 });
+
+test('actual receiver change handler focuses its initiating control before opening review',async()=>{
+ const {readFileSync}=await import('node:fs');
+ const source=readFileSync(new URL('../../web/src/editor/FormatPane.tsx',import.meta.url),'utf8');
+ const select=source.slice(source.indexOf('<select aria-label="跨看板受理字段"'));
+ const body=select.match(/onChange=\{e=>\{([\s\S]*?)\}\}>/)?.[1];
+ assert.ok(body,'test executes the real receiver handler, not a duplicated implementation');
+ const handler=new Function('e','parameterChange',body);
+ for(const value of [JSON.stringify(after),'']){
+  const events:string[]=[];let active='previous-toolbar';
+  const currentTarget={value,focus(){active='receiver';events.push('focus');}};
+  handler({currentTarget,target:{value}},{request(next:FieldRef|undefined){
+   events.push('request');assert.equal(active,'receiver','Modal must capture the actual opener before child autofocus');
+   assert.deepEqual(next,value?after:undefined);
+  }});
+  assert.deepEqual(events,['focus','request']);
+ }
+});

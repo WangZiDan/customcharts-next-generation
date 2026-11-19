@@ -42,6 +42,18 @@ test((baseline?'baseline: ':'candidate: ')+'receiver field review preserves draf
  page.on('request',r=>{if(r.url()===url&&r.method()==='PUT')writes.push(r.postDataJSON());if(/\/(publish|prepare-parameter|parameter-context)$/.test(new URL(r.url()).pathname))dispatch.push(r.url());});
  await page.goto(app+'/edit/'+report+'?page=customer_detail');await openFormat(page);
  await expect(field(page)).toHaveValue(original);
+ if(!baseline){
+  // Genuine native keyboard selection: focus the select, then ArrowDown fires its
+  // ordinary change event. This is separate from Playwright's unfocused selectOption.
+  await field(page).focus();await expect(field(page)).toBeFocused();
+  await field(page).press('ArrowDown');await expect(dialog(page)).toBeVisible();
+  await expect(dialog(page).getByRole('button',{name:'取消',exact:true})).toBeFocused();
+  await page.keyboard.press('Escape');await expect(dialog(page)).toHaveCount(0);
+  await expect(field(page)).toBeFocused();await expect(field(page)).toHaveValue(original);expect(writes).toHaveLength(0);
+  // Also retain the reported programmatic/native-change-without-focus case.
+  await page.getByRole('group',{name:'分析工具面板'}).getByRole('button',{name:'样式',exact:true}).focus();
+  await expect(field(page)).not.toBeFocused();
+ }
  await field(page).selectOption(replacement);
  if(baseline){
   await expect(dialog(page)).toHaveCount(0);await expect(field(page)).toHaveValue(replacement);

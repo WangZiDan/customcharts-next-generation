@@ -399,7 +399,7 @@ function PageFormat() {
           </div>
           {parameterChange.dialog}
           <label className="prop-col">跨看板受理字段（单个键，可选）
-            <select aria-label="跨看板受理字段" value={page.acceptParameter ? JSON.stringify(page.acceptParameter) : ""} onChange={e=>{const value=e.target.value;parameterChange.request(value?JSON.parse(value):undefined);}}>
+            <select aria-label="跨看板受理字段" value={page.acceptParameter ? JSON.stringify(page.acceptParameter) : ""} onChange={e=>{const value=e.currentTarget.value;e.currentTarget.focus();parameterChange.request(value?JSON.parse(value):undefined);}}>
               <option value="">不受理参数</option>
               {parameterModel.tables.flatMap(t=>t.columns.filter(c=>!c.hidden&&["number","string"].includes(c.dataType)).map(c=><option key={t.id+"/"+c.name} value={JSON.stringify({table:t.id,column:c.name})}>{t.label||t.name} / {c.label||c.name}</option>))}
             </select><span>发布后仅同一数据源可传入，固定筛选和权限仍强制生效。</span>
