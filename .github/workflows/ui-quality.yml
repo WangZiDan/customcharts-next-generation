@@ -30,7 +30,7 @@ jobs:
       - name: Exercise built catalog interactions and confined static serving
         run: npm run test:storybook
       - name: Run owned synthetic SQLite UI checks
-        run: npm run test:ui
+        run: npm run test:ui -- --workers=2
       - name: Compare reviewed desktop and mobile image baselines
         id: visual_compare
         env:
