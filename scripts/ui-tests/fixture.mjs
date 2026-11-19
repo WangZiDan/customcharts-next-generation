@@ -6,13 +6,13 @@ import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { spawn } from 'node:child_process';
 import { createServer } from 'node:net';
-import { get } from 'node:http';
+import { fixtureStartup } from './fixture-health.ts';
 import { randomBytes } from 'node:crypto';
 const root = fileURLToPath(new URL('../../', import.meta.url));
 async function execute(args, env) {
   await new Promise((resolve, reject) => {
     const child = spawn(process.execPath, args, { cwd: root, env, stdio: 'ignore' });
-    child.on('error', reject); child.on('exit', code => code === 0 ? resolve() : reject(new Error(`Fixture command exited ${code}`)));
+    child.on('error', reject); child.on('exit', code => code === 0 ? resolve() : reject(Object.assign(new Error('Fixture seed command failed'), {code:'FIXTURE_SEED_EXIT', exitCode:code})));
   });
 }
 const credentialsByApp = new Map();
@@ -34,37 +34,47 @@ export const test = base.extend({
     }
   },
   app: async ({seedMode,editorPassword,fixtureDir: fixture}, provide) => {
-    if (!existsSync(resolve(root, 'web/dist/index.html'))) throw new Error('Run npm run build first');
+    const built = () => existsSync(resolve(root, 'web/dist/index.html'));
+    const health = fixtureStartup();
     const env = Object.fromEntries(Object.entries(process.env).filter(([key]) => !/^(CC_|CUSTOMCHARTS_TEST_)/.test(key)));
     let child, appUrl;
     try {
-      if (!['', '--report-parameter', '--page-filter', '--sankey', '--style-templates', '--first-setup'].includes(seedMode)) throw new Error('Unsupported owned UI fixture mode');
-      if (seedMode !== '--first-setup') await execute(['scripts/seed-manufacturing-review.ts', ...(seedMode ? [seedMode] : []), fixture], env);
-      if (editorPassword) await execute(['scripts/seed-ephemeral-editor.ts', fixture], {...env, CC_TEST_EDITOR_PASSWORD:editorPassword});
-      const port = await new Promise((resolve, reject) => {
-        const server = createServer(); server.on('error', reject); server.listen(0, '127.0.0.1', () => {
-          const port = server.address().port; server.close(() => resolve(port));
+      let phase = 'build';
+      try {
+        if (!built()) throw Object.assign(new Error('Missing built entry'), {code:'ENOENT'});
+        phase = 'seed';
+        if (!['', '--report-parameter', '--page-filter', '--sankey', '--style-templates', '--first-setup'].includes(seedMode)) throw new Error('Unsupported owned UI fixture mode');
+        if (seedMode !== '--first-setup') await execute(['scripts/seed-manufacturing-review.ts', ...(seedMode ? [seedMode] : []), fixture], env);
+        if (editorPassword) await execute(['scripts/seed-ephemeral-editor.ts', fixture], {...env, CC_TEST_EDITOR_PASSWORD:editorPassword});
+        phase = 'reserve-port';
+        const port = await new Promise((resolve, reject) => {
+          const server = createServer(); server.on('error', reject); server.listen(0, '127.0.0.1', () => {
+            const port = server.address().port; server.close(() => resolve(port));
+          });
         });
-      });
-      const url = `http://127.0.0.1:${port}`; appUrl=url;
-      if(seedMode!=='--first-setup'){
-        const credentials=JSON.parse(readFileSync(join(fixture,'fixture-credentials.json'),'utf8'));
-        if(editorPassword) credentials.manufacturing_admin=editorPassword;
-        credentialsByApp.set(url,credentials);
+        const url = `http://127.0.0.1:${port}`; appUrl=url;
+        phase = 'credentials';
+        if(seedMode!=='--first-setup'){
+          const credentials=JSON.parse(readFileSync(join(fixture,'fixture-credentials.json'),'utf8'));
+          if(editorPassword) credentials.manufacturing_admin=editorPassword;
+          credentialsByApp.set(url,credentials);
+        }
+        Object.assign(env, {CC_HOST:'127.0.0.1', CC_PORT:String(port), CC_DATA_DIR:join(fixture,'data'), CC_EXTERNAL_SQLITE_DIR:join(fixture,'external'), CC_LOG_LEVEL:'silent', CC_SESSION_COOKIE_NAME:'cc_session_uitest'});
+        if ('CC_TEST_EDITOR_PASSWORD' in env) throw new Error('Seed credential leaked into server environment');
+        phase = 'spawn';
+        child = spawn(process.execPath, ['server/src/index.ts'], {cwd:root, env, stdio:'ignore'});
+        health.observe(child);
+        phase = 'readiness';
+        await expect.poll(() => health.sample(port), {timeout:20000}).toBe(200);
+      } catch (error) {
+        throw health.failure(phase, built(), error);
+      } finally {
+        health.close();
       }
-      Object.assign(env, {CC_HOST:'127.0.0.1', CC_PORT:String(port), CC_DATA_DIR:join(fixture,'data'), CC_EXTERNAL_SQLITE_DIR:join(fixture,'external'), CC_LOG_LEVEL:'silent', CC_SESSION_COOKIE_NAME:'cc_session_uitest'});
-      if ('CC_TEST_EDITOR_PASSWORD' in env) throw new Error('Seed credential leaked into server environment');
-      child = spawn(process.execPath, ['server/src/index.ts'], {cwd:root, env, stdio:['ignore','ignore','pipe']});
-      let diagnostics=''; child.stderr.on('data', chunk=>{ diagnostics=(diagnostics+String(chunk)).slice(-6000); });
-      child.on('error', error=>{diagnostics=String(error);});
-      await expect.poll(async () => {
-        if (child.exitCode !== null || child.signalCode) throw new Error(`Owned synthetic backend exited ${child.exitCode}/${child.signalCode}: ${diagnostics}`);
-        return new Promise(resolve=>{ const request=get(url+'/api/health/ready', response=>{response.resume();resolve(response.statusCode);}); request.on('error',()=>resolve(0));request.setTimeout(1000,()=>{request.destroy();resolve(0);}); });
-      }, {timeout:20000}).toBe(200);
-      await provide(url);
+      await provide(appUrl);
     } finally {
       credentialsByApp.delete(appUrl);
-      if (child && child.exitCode === null) {
+      if (child?.pid && child.exitCode === null && !child.signalCode) {
         child.kill('SIGTERM');
         await new Promise(resolve => { const timer=setTimeout(() => {child.kill('SIGKILL');resolve();},5000); child.once('exit',()=>{clearTimeout(timer);resolve();}); });
       }
