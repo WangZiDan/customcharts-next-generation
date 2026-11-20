@@ -43,7 +43,7 @@ export const test = base.extend({
       try {
         if (!built()) throw Object.assign(new Error('Missing built entry'), {code:'ENOENT'});
         phase = 'seed';
-        if (!['', '--report-parameter', '--page-filter', '--sankey', '--style-templates', '--first-setup'].includes(seedMode)) throw new Error('Unsupported owned UI fixture mode');
+        if (!['', '--report-parameter', '--page-filter', '--sankey', '--style-templates', '--production-design', '--first-setup'].includes(seedMode)) throw new Error('Unsupported owned UI fixture mode');
         if (seedMode !== '--first-setup') await execute(['scripts/seed-manufacturing-review.ts', ...(seedMode ? [seedMode] : []), fixture], env);
         if (editorPassword) await execute(['scripts/seed-ephemeral-editor.ts', fixture], {...env, CC_TEST_EDITOR_PASSWORD:editorPassword});
         phase = 'reserve-port';

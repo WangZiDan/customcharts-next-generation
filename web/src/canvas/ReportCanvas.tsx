@@ -99,6 +99,7 @@ export interface CanvasContext {
 import { mobileLayout } from "./mobile-layout.ts";
 
 interface Props {
+  desktopReader?: boolean;
   readOnlyPreview?: boolean;
   exportContext?: string;
   compactReading?: boolean;
@@ -225,6 +226,7 @@ function visualName(model: ModelDoc, v: Visual): string {
 
 export function ReportCanvas({
   mode,
+  desktopReader = false,
   readOnlyPreview = false,
   reportId,
   page,
@@ -271,7 +273,7 @@ export function ReportCanvas({
     finally {refreshPending.current=false;if(refreshAlive.current)setRefreshBusy(false);}
   };
   const latestFresh=useRef(requestFresh);latestFresh.current=requestFresh;
-  const theme = useMemo(() => themeOf(themeDef), [themeDef]);
+  const theme = useMemo(() => themeOf(themeDef, desktopReader), [themeDef, desktopReader]);
   const wrap = useRef<HTMLDivElement>(null);
   const pageEl = useRef<HTMLDivElement>(null);
   const [avail, setAvail] = useState({ w: 0, h: 0 });
@@ -395,6 +397,7 @@ export function ReportCanvas({
     const cache = new Map<string, FilterDef[]>();
     const host: VisualHost = {
       mode,
+      desktopReader,
       readOnlyPreview,
       reportId,
       exportContext,
@@ -571,6 +574,7 @@ export function ReportCanvas({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [
     mode,
+    desktopReader,
     readOnlyPreview,
     reportId,
     page.id,

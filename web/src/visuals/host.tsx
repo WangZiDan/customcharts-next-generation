@@ -56,6 +56,7 @@ export interface ActiveFilter {
 }
 
 export interface VisualHost {
+  desktopReader?: boolean;
   readOnlyPreview?: boolean;
   exportContext?: string;
   navigationContext?: string;

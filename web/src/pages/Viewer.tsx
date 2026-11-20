@@ -25,6 +25,8 @@ import { replaceReaderFilter, withoutPageFilters } from "./reader-state.ts";
 
 type Zoom = "fit" | "page" | number;
 const ZOOM_STEPS = [0.25, 0.5, 0.75, 1, 1.25, 1.5, 2, 2.5, 3];
+const MOBILE_READER_QUERY = "(max-width: 600px)";
+const DESKTOP_READER_QUERY = "(min-width: 1024px)";
 
 export function Viewer({devicePreview = false}: {devicePreview?:boolean} = {}) {
   const { id } = useParams();
@@ -37,12 +39,21 @@ export function Viewer({devicePreview = false}: {devicePreview?:boolean} = {}) {
   const requestedPage = params.get("page");
   const [publishing, setPublishing] = useState(false);
   const [compactReading, setCompactReading] = useState(false);
-  const [smallScreen, setSmallScreen] = useState(() => window.matchMedia("(max-width: 600px)").matches);
+  const [{ smallScreen, desktopScreen }, setViewport] = useState(() => ({
+    smallScreen: window.matchMedia(MOBILE_READER_QUERY).matches,
+    desktopScreen: window.matchMedia(DESKTOP_READER_QUERY).matches,
+  }));
+  const desktopReader = !review && desktopScreen;
   useEffect(() => {
-    const media = window.matchMedia("(max-width: 600px)");
-    const update = () => setSmallScreen(media.matches);
-    media.addEventListener("change", update);
-    return () => media.removeEventListener("change", update);
+    const mobile = window.matchMedia(MOBILE_READER_QUERY);
+    const desktop = window.matchMedia(DESKTOP_READER_QUERY);
+    const update = () => setViewport({ smallScreen: mobile.matches, desktopScreen: desktop.matches });
+    mobile.addEventListener("change", update);
+    desktop.addEventListener("change", update);
+    return () => {
+      mobile.removeEventListener("change", update);
+      desktop.removeEventListener("change", update);
+    };
   }, []);
   const { user } = useAuth();
   const { index, recordRecent } = usePublications();
@@ -296,7 +307,7 @@ export function Viewer({devicePreview = false}: {devicePreview?:boolean} = {}) {
   };
 
   return (
-    <div className={`viewer viewer-workspace next-reader ${smallScreen && (!review || devicePreview) && compactReading && page && !mobilePageReason(page) ? "mobile-reader-active" : ""}`}>
+    <div className={`viewer viewer-workspace next-reader${desktopReader ? " desktop-reader" : ""} ${smallScreen && (!review || devicePreview) && compactReading && page && !mobilePageReason(page) ? "mobile-reader-active" : ""}`}>
       <div ref={stage} className={`viewer-stage ${full ? "is-fullscreen" : ""}`} data-overlay-root={full ? "" : undefined} role={full ? "dialog" : "region"} aria-modal={full || undefined} aria-label={`${reportName}看板`}>
         {stale && <div className="viewer-stale" role="status">
           <CircleAlert size={14} aria-hidden="true" />
@@ -387,7 +398,7 @@ export function Viewer({devicePreview = false}: {devicePreview?:boolean} = {}) {
         {page && !!pageContext[page.id]?.length && <div className="viewer-context"><span>正在查看上一页所选记录</span><Button size="sm" variant="ghost" onClick={() => setPageContext((p) => ({ ...p, [page.id]: [] }))}>清除跳转筛选</Button></div>}
         {needsParameter && <div className="viewer-context" role="status">跨看板单键上下文已验证；仅受理页生效，固定筛选与权限仍生效。临时上下文5分钟有效，刷新丢失时须从来源重新打开；当前模式不导出。</div>}
         {page ? <ReportCanvas
-          compactReading={smallScreen && compactReading && (!review || devicePreview)} filterBar zoom={zoom} onScale={setScale} key={page.id} mode={review ? "draft" : "published"}
+          desktopReader={desktopReader} compactReading={smallScreen && compactReading && (!review || devicePreview)} filterBar zoom={zoom} onScale={setScale} key={page.id} mode={review ? "draft" : "published"}
           readOnlyPreview={devicePreview} reportId={report.id} page={page} pageIds={report.doc.pages.map(p => p.id)} model={report.model} themeDef={report.doc.theme}
           navigationContext={needsParameter?incomingParameter?.token:undefined}
           parameterFilters={[...(pageContext[page.id]??[]),...(readerFilters[page.id]??[]),...buttonConditions.map(c=>c.filter)]}

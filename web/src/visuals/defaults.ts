@@ -17,8 +17,8 @@ const BASE = {
   shadow: false,
   padding: 12,
   legend: { show: true, position: 'top', fontSize: 12 },
-  catAxis: { show: true, title: false, titleText: '', fontSize: 11, rotate: 'auto', line: true },
-  valAxis: { show: true, title: false, titleText: '', fontSize: 11, min: null as number | null, max: null as number | null, grid: true, unit: 'auto', decimals: null as number | null, log: false },
+  catAxis: { show: true, title: false, titleText: '', fontSize: 11, labelColor: undefined as string | undefined, rotate: 'auto', line: true },
+  valAxis: { show: true, title: false, titleText: '', fontSize: 11, labelColor: undefined as string | undefined, min: null as number | null, max: null as number | null, grid: true, unit: 'auto', decimals: null as number | null, log: false },
   val2Axis: { enabled: true, show: true, min: null as number | null, max: null as number | null, unit: 'auto' },
   xAxis: { show: true, title: true, titleText: '', min: null as number | null, max: null as number | null, grid: false, unit: 'auto' },
   labels: { show: false, position: 'auto', fontSize: 11, color: undefined as string | undefined, unit: 'auto', decimals: null as number | null, content: 'percent' },
@@ -100,8 +100,18 @@ export function defaultFormat(type: VisualType): VisualFormat {
   return deepMerge(BASE, PER_TYPE[type]);
 }
 
-export function resolveFormat(visual: Pick<Visual, 'type' | 'format'>): VisualFormat {
-  return deepMerge(defaultFormat(visual.type), visual.format);
+const DESKTOP_READER_FORMAT = { card: { fontSize: 30 }, table: { fontSize: 13 } };
+const DESKTOP_READER_SLICER_FORMAT = { ...DESKTOP_READER_FORMAT, padding: 8 };
+
+export function resolveFormat(visual: Pick<Visual, 'type' | 'format'>, desktopLightReader = false): VisualFormat {
+  const defaults = defaultFormat(visual.type);
+  if (!desktopLightReader) return deepMerge(defaults, visual.format);
+
+  // Older visual specs stored the background color directly as a string.
+  const background = visual.format?.background;
+  const authored = typeof background === 'string' ? { ...visual.format, background: { color: background } } : visual.format;
+  const readerFormat = visual.type === 'slicer' ? DESKTOP_READER_SLICER_FORMAT : DESKTOP_READER_FORMAT;
+  return deepMerge(deepMerge(defaults, readerFormat), authored);
 }
 
 // ------------------------------------------------------------ 格式面板
@@ -295,6 +305,7 @@ export const FORMAT_SECTIONS: FSection[] = [
     types: CARTESIAN,
     fields: [
       { path: 'catAxis.fontSize', label: '标签字号', ctl: num({ min: 8, max: 24, suffix: 'px' }) },
+      { path: 'catAxis.labelColor', label: '标签颜色', ctl: { t: 'color' } },
       { path: 'catAxis.rotate', label: '标签方向', ctl: { t: 'select', options: [['auto', '自动'], ['0', '水平'], ['30', '倾斜 30°'], ['45', '倾斜 45°'], ['90', '竖排']] } },
       { path: 'catAxis.line', label: '轴线', ctl: { t: 'toggle' } },
       { path: 'catAxis.title', label: '显示轴标题', ctl: { t: 'toggle' } },
@@ -326,6 +337,7 @@ export const FORMAT_SECTIONS: FSection[] = [
       { path: 'valAxis.unit', label: '显示单位', ctl: { t: 'select', options: UNITS } },
       { path: 'valAxis.decimals', label: '小数位', ctl: auto({ min: 0, max: 6 }) },
       { path: 'valAxis.fontSize', label: '标签字号', ctl: num({ min: 8, max: 24, suffix: 'px' }) },
+      { path: 'valAxis.labelColor', label: '标签颜色', ctl: { t: 'color' } },
       { path: 'valAxis.grid', label: '网格线', ctl: { t: 'toggle' } },
       { path: 'valAxis.log', label: '对数刻度', ctl: { t: 'toggle' } },
       { path: 'valAxis.title', label: '显示轴标题', ctl: { t: 'toggle' } },

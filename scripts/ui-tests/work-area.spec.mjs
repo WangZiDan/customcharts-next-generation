@@ -121,6 +121,64 @@ test('measure the dashboard and designer at default fit', async ({ auditedPage: 
   await info.attach('work-area', { body: JSON.stringify(evidence), contentType: 'application/json' });
 });
 
+test('desktop publication uses the compact style while respecting the saved report', async ({ auditedPage: page, app }, info) => {
+  test.skip(page.viewportSize().width < 1024, 'Desktop published presentation');
+  await signIn(page, app);
+  const snapshot = await readDoc(page, app, '/published');
+  await page.goto(app + published);
+  await loadedReport(page);
+
+  const reader = page.locator('.desktop-reader');
+  await expect(reader).toBeVisible();
+  await expect(reader.locator('.reader-document')).toHaveCSS('background-color', 'rgb(243, 244, 244)');
+  // The older fixture authored its canvas color and used string-valued visual backgrounds.
+  await expect(page.locator('.canvas-page')).toHaveCSS('background-color', 'rgb(241, 245, 249)');
+  const card = page.locator('[data-visual="sales_orders"]');
+  await expect(card.locator('.vz')).toHaveCSS('background-color', 'rgb(255, 255, 255)');
+  await expect(card.locator('.card-value')).toHaveCSS('font-size', '30px');
+  const slicer = page.locator('[data-visual="sales_filter"] .slicer-items');
+  await expect(slicer.locator('.slicer-tile').first()).toBeVisible();
+  expect(await slicer.evaluate(el => el.scrollHeight <= el.clientHeight)).toBe(true);
+  const table = page.locator('[data-visual="sales_detail"]');
+  await expect(table.locator('thead th').first()).toHaveCSS('background-color', 'rgb(238, 240, 239)');
+  await expect(table.getByRole('button', { name: '导出 Excel', exact: true })).toBeVisible();
+
+  const chart = page.locator('[data-visual="sales_trend"]');
+  const help = chart.getByRole('button', { name: '图表说明', exact: true });
+  const drill = chart.getByRole('button', { name: '下钻', exact: true });
+  await help.click();
+  await expect(page.locator('.visual-explanation')).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(page.locator('.visual-explanation')).toBeHidden();
+  await drill.click();
+  await expect(drill).toHaveAttribute('aria-pressed', 'true');
+  await drill.click();
+  await expect(drill).toHaveAttribute('aria-pressed', 'false');
+
+  const toolbar = reader.locator('.viewer-toolbar');
+  const [title, pages, controls] = await Promise.all(['.viewer-header', '.viewer-page-switch', '.viewer-display-controls']
+    .map(selector => toolbar.locator(selector).boundingBox()));
+  expect(Math.abs(title.y - pages.y)).toBeLessThan(4);
+  expect(Math.abs(pages.y - controls.y)).toBeLessThan(4);
+  await page.mouse.move(1, 1);
+  await capture(page, info, 'published');
+
+  await page.getByLabel('界面外观（不改变看板主题）', { exact: true }).selectOption('dark');
+  await expect(reader.locator('.reader-document')).toHaveCSS('background-color', 'rgb(24, 27, 32)');
+  await expect(card.locator('.vz')).toHaveCSS('background-color', 'rgb(255, 255, 255)');
+  await page.screenshot({ path: info.outputPath('published-dark.png'), animations: 'disabled' });
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  await expect(reader).toHaveCount(0);
+  await page.setViewportSize({ width: 1366, height: 768 });
+  await expect(reader).toBeVisible();
+  await page.goto(app + published + '&review=1');
+  await loadedReport(page);
+  await expect(reader).toHaveCount(0);
+  await expect(card.locator('.card-value')).toHaveCSS('font-size', '36px');
+  expect(await readDoc(page, app, '/published')).toEqual(snapshot);
+});
+
 async function densityControl(page) {
   const menu = page.getByRole('button', { name: '打开主导航', exact: true });
   if (page.viewportSize().width === 375) await menu.press('Enter');

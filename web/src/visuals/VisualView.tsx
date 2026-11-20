@@ -497,9 +497,10 @@ export const VisualView = memo(function VisualView({
     () => (level >= 0 ? applyDrill(host.model, source, level) : source),
     [host.model, source, level],
   );
+  const desktopLightReader = host.desktopReader && theme.mode === "light";
   const fmt = useMemo(
-    () => resolveFormat(visual),
-    [visual.type, visual.format],
+    () => resolveFormat(visual, desktopLightReader),
+    [visual.type, visual.format, desktopLightReader],
   );
   const [search, setSearch] = useState("");
   const [retry, setRetry] = useState(0);
@@ -737,6 +738,55 @@ export const VisualView = memo(function VisualView({
   }
 
   const warnings = data?.warnings ?? [];
+  const drillPath = drill?.path.map((p) => p.label).join(" › ") ?? "";
+  const visualTools = (levels.length > 0 || canExcel) && hasFields(visual) && (
+    <div
+      className={cx("vz-tools", drill && "on")}
+      data-nodrag
+      style={{
+        background: host.desktopReader ? undefined : fmt.background.show ? (fmt.background.color ?? theme.surface) : theme.page,
+        color: theme.text2,
+      }}
+    >
+      {drill && drill.path.length > 0 && (
+        <>
+          <span className="vz-crumb ellipsis" title={drillPath}>{drillPath}</span>
+          <button
+            type="button"
+            title="返回上一级"
+            aria-label="返回上一级"
+            onClick={() => host.setDrill(visual.id, { path: drill.path.slice(0, -1) })}
+          >
+            <ArrowUp size={14} />
+          </button>
+        </>
+      )}
+      {levels.length > 0 && (
+        <button
+          type="button"
+          className={cx(drill && "active")}
+          style={drill ? { color: theme.accent } : undefined}
+          title={drill ? "关闭下钻（现在点数据点会进入下一级）" : "打开下钻：点数据点进入下一级"}
+          aria-label="下钻"
+          aria-pressed={!!drill}
+          onClick={() => host.setDrill(visual.id, drill ? null : { path: [] })}
+        >
+          <ChevronsDown size={14} />
+        </button>
+      )}
+      {canExcel && (
+        <button
+          type="button"
+          title="导出 Excel"
+          aria-label="导出 Excel"
+          disabled={exporting}
+          onClick={() => void exportExcel()}
+        >
+          <Download size={14} />
+        </button>
+      )}
+    </div>
+  );
   const waterfallState = visual.type === "waterfall" && data ? waterfallSteps(data.main.rows.map(row => row[data.main.fields.findIndex(field => field.role === "measure")]), data.main.truncated) : null;
   const radarIncomplete = visual.type === "radar" && data ? data.main.rows.filter(row => data.main.fields.some((field, index) => field.role === "measure" && (typeof row[index] !== "number" || !Number.isFinite(row[index])))).length : 0;
   return (
@@ -772,6 +822,7 @@ export const VisualView = memo(function VisualView({
               <CategoryFilter title={title || autoTitle(host.model, visual)} points={chart.categoryPoints}
                 busy={loading} readLegend={readLegend} selected={selected} onPoint={onPoint} onClear={onBlank} />
             )}
+          {host.desktopReader && visualTools}
           <VisualExplanation visual={visual} />
           {slicerActive && (
             <button
@@ -807,69 +858,7 @@ export const VisualView = memo(function VisualView({
       {visual.type === "radar" && data && <div role="status" style={{ flexShrink: 0, fontSize: 11, color: theme.text2, paddingTop: 3 }}>
         各轴独立范围，勿比较面积{radarIncomplete > 0 ? ` · ${radarIncomplete} 类指标缺失，未绘制（不补零）` : ""}{data.main.truncated ? " · 仅前12类（按类别顺序）" : ""}
       </div>}
-      {(levels.length > 0 || canExcel) && hasFields(visual) && (
-        <div
-          className={cx("vz-tools", drill && "on")}
-          data-nodrag
-          style={{
-            background: fmt.background.show
-              ? (fmt.background.color ?? theme.surface)
-              : theme.page,
-            color: theme.text2,
-          }}
-        >
-          {drill && drill.path.length > 0 && (
-            <>
-              <span
-                className="vz-crumb ellipsis"
-                title={drill.path.map((p) => p.label).join(" › ")}
-              >
-                {drill.path.map((p) => p.label).join(" › ")}
-              </span>
-              <button
-                type="button"
-                title="返回上一级"
-                aria-label="返回上一级"
-                onClick={() =>
-                  host.setDrill(visual.id, { path: drill.path.slice(0, -1) })
-                }
-              >
-                <ArrowUp size={14} />
-              </button>
-            </>
-          )}
-          {levels.length > 0 && (
-            <button
-              type="button"
-              className={cx(drill && "active")}
-              style={drill ? { color: theme.accent } : undefined}
-              title={
-                drill
-                  ? "关闭下钻（现在点数据点会进入下一级）"
-                  : "打开下钻：点数据点进入下一级"
-              }
-              aria-label="下钻"
-              aria-pressed={!!drill}
-              onClick={() =>
-                host.setDrill(visual.id, drill ? null : { path: [] })
-              }
-            >
-              <ChevronsDown size={14} />
-            </button>
-          )}
-          {canExcel && (
-            <button
-              type="button"
-              title="导出 Excel"
-              aria-label="导出 Excel"
-              disabled={exporting}
-              onClick={() => void exportExcel()}
-            >
-              <Download size={14} />
-            </button>
-          )}
-        </div>
-      )}
+      {!host.desktopReader && visualTools}
       {loading && (
         <div className="vz-loading" style={{ background: theme.accent }} />
       )}

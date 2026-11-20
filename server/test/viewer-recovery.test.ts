@@ -83,7 +83,7 @@ function harness(review = false, devicePreview = false, parameter = false, valid
     poll: () => poll(), retry: () => refs[0]!.current(), calls: () => calls,
   };
 }
-// Hook order: publishing, compactReading, smallScreen, report, error, refreshing, stale.
+// Hook order: publishing, compactReading, viewport, report, error, refreshing, stale.
 const REPORT = 3, ERROR = 4, REFRESHING = 5, STALE = 6;
 
 for (const review of [false, true]) {

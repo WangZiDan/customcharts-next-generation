@@ -9,10 +9,11 @@ import type { Page, ModelDoc, ReportDoc, Visual, VisualType, WellItem } from '..
 import { resolveButtonAction } from '../shared/button-action.ts';
 import { resolveRowDrillthrough } from '../shared/drillthrough.ts';
 import { seedManufacturingDb } from './seed-manufacturing-db.ts';
+import { productionDashboard, productionDashboardDoc, productionGapMeasure } from './production-dashboard.ts';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const [fixtureArg, ...extraArgs] = process.argv.slice(2);
-assert.ok(extraArgs.length === 0 || (extraArgs.length === 1 && fixtureArg?.startsWith('--')), 'Use --drillthrough, --heatmap, --trend, --buttons, --dialogs, --excel, --library-drag, --mobile-reader, --library-prefs, --visual-lock, --style-templates, --bubble, --pdf, --progress, --links, --report-links, --report-parameter, --groups, --page-filter, --waterfall, --ranking, --sankey, --boxplot, --reset-filters, --radar, --fresh-data, or one empty fixture directory; a flag may be followed by one empty output directory');
+assert.ok(extraArgs.length === 0 || (extraArgs.length === 1 && fixtureArg?.startsWith('--')), 'Use --drillthrough, --heatmap, --trend, --buttons, --dialogs, --excel, --library-drag, --mobile-reader, --library-prefs, --visual-lock, --style-templates, --production-design, --bubble, --pdf, --progress, --links, --report-links, --report-parameter, --groups, --page-filter, --waterfall, --ranking, --sankey, --boxplot, --reset-filters, --radar, --fresh-data, or one empty fixture directory; a flag may be followed by one empty output directory');
 const drillthrough = fixtureArg === '--drillthrough';
 const trend = fixtureArg === '--trend';
 const pageFilter = fixtureArg === '--page-filter';
@@ -39,16 +40,18 @@ const excel = fixtureArg === '--excel' || libraryDrag || mobileReader || library
 const dialogs = fixtureArg === '--dialogs';
 const buttons = reportParameter || pageFilter || groups || fixtureArg === '--buttons' || dialogs || excel;
 const heatmap = fixtureArg === '--heatmap';
-assert.ok(!fixtureArg?.startsWith('--') || drillthrough || heatmap || trend || bubble || radar || waterfall || ranking || sankey || boxplot || progress || buttons, 'Unknown synthetic review option');
+const productionDesign = fixtureArg === '--production-design';
+const reviewMode = drillthrough || heatmap || trend || bubble || radar || waterfall || ranking || sankey || boxplot || progress || buttons || productionDesign;
+assert.ok(!fixtureArg?.startsWith('--') || reviewMode, 'Unknown synthetic review option');
 const outputArg = extraArgs[0];
-const explicit = outputArg ? resolve(outputArg) : !drillthrough && !heatmap && !trend && !bubble && !radar && !waterfall && !ranking && !sankey && !boxplot && !progress && !buttons && fixtureArg ? resolve(fixtureArg) : null;
-const fixture = explicit ?? join(root, '.tmp', boxplot ? 'boxplot-review' : sankey ? 'sankey-review' : reportParameter ? 'report-parameter-review' : pageFilter ? 'page-filter-review' : groups ? 'groups-review' : ranking ? 'ranking-review' : waterfall ? 'waterfall-review' : freshData ? 'fresh-data-review' : radar ? 'radar-review' : resetFilters ? 'reset-filters-review' : reportLinks ? 'report-link-review' : links ? 'link-review' : progress ? 'progress-review' : pdf ? 'pdf-review' : bubble ? 'bubble-review' : styleTemplates ? 'style-templates-review' : visualLock ? 'visual-lock-review' : libraryPrefs ? 'library-prefs-review' : mobileReader ? 'mobile-reader-review' : libraryDrag ? 'library-drag-review' : excel ? 'excel-review' : dialogs ? 'dialog-review' : buttons ? 'button-review' : trend ? 'trend-review' : heatmap ? 'heatmap-review' : drillthrough ? 'drillthrough-review' : 'manufacturing-review');
+const explicit = outputArg ? resolve(outputArg) : !reviewMode && fixtureArg ? resolve(fixtureArg) : null;
+const fixture = explicit ?? join(root, '.tmp', productionDesign ? 'production-design-review' : boxplot ? 'boxplot-review' : sankey ? 'sankey-review' : reportParameter ? 'report-parameter-review' : pageFilter ? 'page-filter-review' : groups ? 'groups-review' : ranking ? 'ranking-review' : waterfall ? 'waterfall-review' : freshData ? 'fresh-data-review' : radar ? 'radar-review' : resetFilters ? 'reset-filters-review' : reportLinks ? 'report-link-review' : links ? 'link-review' : progress ? 'progress-review' : pdf ? 'pdf-review' : bubble ? 'bubble-review' : styleTemplates ? 'style-templates-review' : visualLock ? 'visual-lock-review' : libraryPrefs ? 'library-prefs-review' : mobileReader ? 'mobile-reader-review' : libraryDrag ? 'library-drag-review' : excel ? 'excel-review' : dialogs ? 'dialog-review' : buttons ? 'button-review' : trend ? 'trend-review' : heatmap ? 'heatmap-review' : drillthrough ? 'drillthrough-review' : 'manufacturing-review');
 if (explicit) {
   assert.ok(existsSync(explicit) && lstatSync(explicit).isDirectory() && !lstatSync(explicit).isSymbolicLink(), 'Explicit fixture must be an existing real directory');
   assert.equal(readdirSync(explicit).length, 0, 'Explicit fixture must be empty');
 }
 // This opt-in run never replaces an earlier fixture or the user's original files.
-if (!explicit && (drillthrough || heatmap || trend || bubble || radar || waterfall || ranking || sankey || boxplot || progress || buttons)) assert.ok(!existsSync(fixture), 'Opt-in fixture already exists; preserve it and use the printed start command.');
+if (!explicit && reviewMode) assert.ok(!existsSync(fixture), 'Opt-in fixture already exists; preserve it and use the printed start command.');
 const data = join(fixture, 'data'), external = join(fixture, 'external');
 const signature = 'CustomCharts synthetic manufacturing acceptance fixture v1\n';
 for (const path of [join(root,'.tmp'),fixture,data,external]) {
@@ -90,7 +93,7 @@ if (radar) {
 }
 
 const edition = root.endsWith('customcharts-next-generation') ? 'b' : 'a';
-const port = boxplot ? 8855 : sankey ? 8853 : reportParameter ? 8849 : pageFilter ? 8847 : groups ? 8841 : ranking ? 8844 : waterfall ? 8842 : freshData ? 8839 : radar ? 8837 : resetFilters ? 8835 : reportLinks ? 8832 : links ? 8821 : progress ? 8820 : pdf ? 8818 : bubble ? 8817 : styleTemplates ? 8815 : visualLock ? 8813 : libraryPrefs ? 8811 : mobileReader ? 8809 : libraryDrag ? 8807 : excel ? 8806 : dialogs ? 8805 : buttons ? 8804 : trend ? 8803 : heatmap ? 8802 : drillthrough ? 8801 : edition === 'b' ? 8800 : 8799;
+const port = productionDesign ? 8857 : boxplot ? 8855 : sankey ? 8853 : reportParameter ? 8849 : pageFilter ? 8847 : groups ? 8841 : ranking ? 8844 : waterfall ? 8842 : freshData ? 8839 : radar ? 8837 : resetFilters ? 8835 : reportLinks ? 8832 : links ? 8821 : progress ? 8820 : pdf ? 8818 : bubble ? 8817 : styleTemplates ? 8815 : visualLock ? 8813 : libraryPrefs ? 8811 : mobileReader ? 8809 : libraryDrag ? 8807 : excel ? 8806 : dialogs ? 8805 : buttons ? 8804 : trend ? 8803 : heatmap ? 8802 : drillthrough ? 8801 : edition === 'b' ? 8800 : 8799;
 process.env.CC_DATA_DIR=data; process.env.CC_EXTERNAL_SQLITE_DIR=external; process.env.CC_PORT=String(port); process.env.CC_HOST='127.0.0.1';
 const env = join(fixture,'.env');
 assert.ok(!existsSync(env)||!lstatSync(env).isSymbolicLink());
@@ -333,6 +336,21 @@ access.savePolicy({reportId,revision:access.policy(reportId)?.revision??0,enable
 {id:'grant_all',subject:'group',subjectId:'g_manufacturing_all',actions:['view','export'],pageIds:null,visualIds:null,hiddenBlockIds:[],deniedFields:[],filters:[]},
 {id:'grant_dept',subject:'group',subjectId:'g_manufacturing_dept',actions:['view'],pageIds:pageFilter ? ['sales','page_filter_review'] : groups ? ['sales','groups_review'] : radar ? ['sales','radar_review'] : resetFilters ? ['sales','button_source','button_target'] : progress ? ['sales','progress_review'] : bubble ? ['sales','bubble_review'] : buttons ? ['sales','button_source'] : ['sales'],visualIds:null,hiddenBlockIds:[],deniedFields:[],filters:[{id:'department_scope',field:{table:progress ? 'production_orders' : 'sales_orders',column:'department_id'},op:'in',values:[progress ? 4 : 1]}]},
 ]});
+if (productionDesign) {
+  const { id, menu } = productionDashboard;
+  const doc = productionDashboardDoc();
+  const productionModel = { ...model, measures: [...model.measures, productionGapMeasure] };
+  const name = menu.name;
+  store.saveReport({
+    id, name, datasourceId: ds.id, model: productionModel, doc, rev: 1, updatedAt: at,
+    createdBy: users[0]!.id, navigation: menu, published: { name, model: productionModel, doc, menu },
+    publishedRev: 1, publishedAt: at, visibility: 'users', viewerIds: [users[1]!.id], allowExport: false,
+  });
+  access.savePolicy({ reportId: id, revision: 0, enabled: true, grants: [{
+    id: 'production_design_view', subject: 'user', subjectId: users[1]!.id, actions: ['view'],
+    pageIds: null, visualIds: null, hiddenBlockIds: [], deniedFields: [], filters: [],
+  }] });
+}
 if (reportLinks) {
   const targetDoc: ReportDoc = { theme: doc.theme, filters: [], pages: [page('button_source', '独立目标页', [visual('destination_count', 'card', '独立看板全量订单（不接收来源筛选）', 24, 100, 800, 200, { values: [val('sales_orders','id','countDistinct','订单数')] })])] };
   store.saveReport({id:'r_synthetic_destination',name:'合成独立目标看板',datasourceId:ds.id,model,doc:targetDoc,rev:1,updatedAt:at,createdBy:users[0]!.id,published:{name:'合成独立目标看板',model,doc:targetDoc},publishedRev:1,publishedAt:at,visibility:'users',viewerIds:[users[1]!.id],allowExport:false});
@@ -474,6 +492,6 @@ const evidenceFile=join(fixture,'verification.json');assert.ok(!existsSync(evide
 console.log(JSON.stringify(evidence,null,2));
 console.log(`Private fixture credentials: ${credentialFile} (do not log or archive)`);
 console.log(`Start: node --env-file=${env} server/src/index.ts`);
-console.log(`Open: http://127.0.0.1:${port}/view/${reportId}?page=${boxplot ? 'boxplot_review' : sankey ? 'sankey_review' : reportParameter ? 'parameter_source' : pageFilter ? 'page_filter_review' : groups ? 'groups_review' : ranking ? 'ranking_review' : waterfall ? 'waterfall_review' : radar ? 'radar_review' : progress ? 'progress_review' : bubble ? 'bubble_review' : buttons ? 'button_source' : drillthrough ? 'jump_source' : 'sales'}`);
+console.log(`Open: http://127.0.0.1:${port}/view/${productionDesign ? productionDashboard.id : reportId}?page=${productionDesign ? productionDashboard.menu.startPageId : boxplot ? 'boxplot_review' : sankey ? 'sankey_review' : reportParameter ? 'parameter_source' : pageFilter ? 'page_filter_review' : groups ? 'groups_review' : ranking ? 'ranking_review' : waterfall ? 'waterfall_review' : radar ? 'radar_review' : progress ? 'progress_review' : bubble ? 'bubble_review' : buttons ? 'button_source' : drillthrough ? 'jump_source' : 'sales'}`);
 }finally{await app.close();}
 }finally{await closeAllDrivers();access.close();textile.close();store.close();}

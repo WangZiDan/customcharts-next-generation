@@ -49,7 +49,18 @@ export interface ChartTheme {
 
 const RAMP = ['#cde2fb', '#b7d3f6', '#9ec5f4', '#86b6ef', '#6da7ec', '#5598e7', '#3987e5', '#2a78d6', '#256abf', '#1c5cab', '#184f95', '#104281', '#0d366b'];
 
-export function themeOf(theme: ReportTheme | undefined): ChartTheme {
+const DESKTOP_READER_SURFACES = {
+  page: '#f3f4f4',
+  text: '#222a30',
+  text2: '#505b63',
+  muted: '#606b72',
+  grid: '#e5e8e7',
+  axis: '#aeb6b9',
+  border: '#dce0df',
+  wash: '#eef0ef',
+};
+
+export function themeOf(theme: ReportTheme | undefined, desktopReader = false): ChartTheme {
   const mode = theme?.mode === 'dark' ? 'dark' : 'light';
   const palette = PALETTES.find((p) => p.id === theme?.palette) ?? PALETTES[0]!;
   if (mode === 'dark' && palette.id === 'textile') {
@@ -91,6 +102,7 @@ export function themeOf(theme: ReportTheme | undefined): ChartTheme {
     wash: '#f6f5f2',
     accent: '#2a78d6',
     ramp: RAMP,
+    ...(desktopReader && theme?.palette !== 'textile' ? DESKTOP_READER_SURFACES : {}),
   };
 }
 

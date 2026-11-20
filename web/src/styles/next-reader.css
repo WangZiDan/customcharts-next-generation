@@ -165,3 +165,51 @@
 @media (min-width: 1101px) and (pointer: fine) {
   .density-compact .next-reader .reader-navigation { width: 220px; }
 }
+
+.next-reader.desktop-reader {
+  --reader-blue: #2859bd;
+  --reader-blue-soft: #ecf2fb;
+  --reader-line: #dce0df;
+  --reader-ink: #222a30;
+  --reader-muted: #505b63;
+  --reader-bg: #f3f4f4;
+}
+[data-workspace-theme="dark"] .next-reader.desktop-reader {
+  --reader-blue: #a8c7ff;
+  --reader-blue-soft: #263754;
+  --reader-line: #3c424a;
+  --reader-ink: #e9edf1;
+  --reader-muted: #adb6bf;
+  --reader-panel: #22262c;
+  --reader-bg: #181b20;
+}
+.desktop-reader .viewer-stage { background: var(--reader-bg); }
+.next-reader.desktop-reader .viewer-toolbar { min-height: 48px; gap: 6px 12px; padding: 6px 14px; }
+.density-compact .next-reader.desktop-reader .viewer-toolbar { min-height: 42px; padding-block: 3px; }
+.next-reader.desktop-reader .viewer-toolbar > .viewer-header { flex: 0 1 auto; min-width: 0; }
+.next-reader.desktop-reader .viewer-title-row { gap: 6px; }
+.next-reader.desktop-reader .viewer-title-row h1 { max-width: 260px; color: var(--reader-ink); font-size: 15px; }
+.next-reader.desktop-reader .viewer-meta { color: var(--reader-muted); font-size: 11px; }
+.next-reader.desktop-reader .viewer-status { background: transparent; color: var(--reader-muted); padding: 0; }
+.desktop-reader .viewer-page-switch { gap: 8px; }
+.desktop-reader .viewer-page-select select { width: clamp(116px, 12vw, 176px); color: var(--reader-ink); border-color: var(--reader-line); }
+.desktop-reader .viewer-current-page { color: var(--reader-ink); }
+.desktop-reader :is(.viewer-page-count, .viewer-page-select svg, .viewer-window-full) { color: var(--reader-muted); }
+.desktop-reader :is(.reader-navigation-toggle, .viewer-actions .icon-btn, .viewer-mode, .viewer-fullscreen) {
+  min-height: 32px; padding-inline: 8px; border: 1px solid var(--reader-line); border-radius: 6px;
+  background: var(--reader-panel); color: var(--reader-ink); font-size: 12px;
+}
+.desktop-reader .viewer-actions .icon-btn { padding-inline: 0; }
+.desktop-reader .viewer-zoom-controls { border-color: var(--reader-line); background: var(--reader-panel); color: var(--reader-ink); }
+.desktop-reader .viewer-tool-divider { display: none; }
+.desktop-reader :is(.reader-navigation-toggle, .viewer-actions .icon-btn, .viewer-mode, .viewer-fullscreen, .viewer-page-select select):hover { background: var(--reader-bg); }
+.desktop-reader :is(.reader-navigation-toggle[aria-expanded="true"], .viewer-mode[aria-pressed="true"], .viewer-fullscreen.active) {
+  border-color: transparent; background: var(--reader-blue-soft); color: var(--reader-blue);
+}
+.next-reader.desktop-reader .viewer-stage .canvas-wrap.readonly .canvas-page { box-shadow: 0 0 0 1px var(--reader-line); }
+.desktop-reader .reader-document > .filter-bar { padding: 6px 14px; border-color: var(--reader-line); }
+.desktop-reader .filter-bar-heading > span { display: inline; }
+.desktop-reader .filter-chip { background: var(--reader-bg); border-color: var(--reader-line); }
+.desktop-reader .reader-pages button { padding-block: 8px; }
+.desktop-reader .vz-title > .vz-tools { position: static; max-width: 55%; min-width: 0; padding: 0; opacity: 1; }
+.desktop-reader .vz-title > .vz-tools button { padding: 2px; }
