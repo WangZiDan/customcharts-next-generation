@@ -3,6 +3,8 @@ import type { Visual } from '../../../shared/types.ts';
 import { Button, Dropdown } from '../ui.tsx';
 import { usedFields } from './describe.ts';
 import { autoTitle, useHost } from './host.tsx';
+import { brokenMeasuresOf } from '../../../shared/measure-health.ts';
+import { hasRemovableMissingFields } from '../editor/actions.ts';
 
 export function VisualExplanation({ visual }: { visual: Visual }) {
   const host = useHost();
@@ -27,11 +29,26 @@ export function ActiveFilters({ visual }: { visual: Visual }) {
   return filters.length ? <div className="empty-filters"><span>正在起作用的筛选：</span>{filters.map((f) => <div key={f.key} title={f.from}><span>{f.from}：{f.text}</span>{f.clear ? <button type="button" aria-label={`去掉「${f.text}」`} onClick={f.clear}><X size={12} /></button> : <small>作者设置</small>}</div>)}</div> : null;
 }
 
+/** A field missing inside a measure cannot be fixed by removing chart fields; point to the measure instead. */
+function MissingFieldGuide({ visual }: { visual: Visual }) {
+  const host = useHost();
+  const broken = brokenMeasuresOf(host.model, visual);
+  const removable = hasRemovableMissingFields(visual, host.model);
+  return <>
+    {broken.map(({ measure, fields }) => <div key={measure.id} className="query-guide-item">
+      <p title={`失效字段：${fields.map(f => f.column).join('、')}`}>{host.editMeasure ? '在指标中换成模型里的有效字段后即可恢复。' : '请联系报表作者修正该指标。'}</p>
+      {host.editMeasure && <Button size="sm" onClick={() => host.editMeasure!(measure.id)}>编辑指标「{measure.name}」</Button>}
+    </div>)}
+    {(removable || !broken.length) && <p>原字段已被移除，需要重新选择字段。</p>}
+    {removable && host.fixMissing && <Button size="sm" onClick={() => host.fixMissing!(visual)}>移除失效字段</Button>}
+  </>;
+}
+
 export function QueryGuide({ visual, error, code, retry }: { visual: Visual; error: string; code?: string; retry: () => void }) {
   const host = useHost();
   return <div className="query-guide" data-nodrag><span>{error}</span>
     {code === 'no_relation' && <><p>这些字段所在的表还没有连线，请在模型视图建立关联。</p>{host.goto && <Button size="sm" onClick={() => host.goto!('model')}>去模型视图连线</Button>}</>}
-    {code === 'missing_field' && <><p>原字段已被移除，需要重新选择字段。</p>{host.fixMissing && <Button size="sm" onClick={() => host.fixMissing!(visual)}>移除失效字段</Button>}</>}
+    {code === 'missing_field' && <MissingFieldGuide visual={visual} />}
     {code === 'timeout' && <p>请缩小日期范围、增加筛选或减少分组字段后重试。</p>}
     {code === 'connect' && <><p>{host.editable ? '请检查数据库服务与连接设置。' : '请稍后重试，或联系报表作者检查数据源。'}</p>{host.goto && <Button size="sm" onClick={() => host.goto!('datasources')}>去数据源测试连接</Button>}</>}
     <Button size="sm" onClick={retry}>重试</Button>

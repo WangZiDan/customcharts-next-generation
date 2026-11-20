@@ -4,6 +4,7 @@ import { Fragment, useEffect, useMemo, useState } from 'react';
 import { Calculator, Calendar, ChevronDown, ChevronRight, Ellipsis, EyeOff, Hash, Pencil, Plus, Search, Sigma, Table2, ToggleLeft, Trash2, Type, View } from 'lucide-react';
 import type { Agg, DataType, MeasureDef, MeasureExpr, ModelColumn, ModelTable, NumberFormat } from '../../../shared/types.ts';
 import { AGG_LABELS, aggsFor } from '../../../shared/visuals.ts';
+import { missingMeasureFields } from '../../../shared/measure-health.ts';
 import { api } from '../api.ts';
 import { useAuth } from '../auth.tsx';
 import { FieldDictionary } from './FieldDictionary.tsx';
@@ -132,24 +133,27 @@ function OperandEditor({ value, onChange, tables, allowNumber }: { value: Operan
           <Select
             value={value.table}
             onChange={(t) => {
-              const next = tables.find((x) => x.id === t)!;
+              const next = tables.find((x) => x.id === t);
+              if (!next) return;
               const first = next.columns.find((c) => c.dataType === 'number' && !/(^id$|_id$|Id$)/.test(c.name)) ?? next.columns[0]!;
               onChange({ kind: 'agg', table: t, column: first.name, agg: aggsFor(first.dataType)[0]! });
             }}
-            options={tables.map((t) => ({ value: t.id, label: t.label || t.name }))}
+            options={[...(table ? [] : [{ value: value.table, label: '（已失效）请选择表' }]), ...tables.map((t) => ({ value: t.id, label: t.label || t.name }))]}
           />
           <Select
             value={value.column}
             onChange={(c) => {
-              const next = table!.columns.find((x) => x.name === c)!;
+              const next = table?.columns.find((x) => x.name === c);
+              if (!next) return;
               const aggs = aggsFor(next.dataType);
               onChange({ ...value, column: c, agg: aggs.includes(value.agg) ? value.agg : aggs[0]! });
             }}
-            options={(table?.columns ?? []).map((c) => ({ value: c.name, label: c.label || c.name }))}
+            options={[...(col ? [] : [{ value: value.column, label: '（已失效）请选择字段' }]), ...(table?.columns ?? []).map((c) => ({ value: c.name, label: c.label || c.name }))]}
           />
           <Select value={value.agg} onChange={(a) => onChange({ ...value, agg: a })} options={aggsFor(col?.dataType ?? 'string').map((a) => ({ value: a, label: AGG_LABELS[a] }))} />
         </div>
       )}
+      {value.kind === 'agg' && !col && <div className="banner error" role="alert">原字段「{value.column}」已不在模型里，请重新选择表和字段。</div>}
     </div>
   );
 }
@@ -168,9 +172,13 @@ export function MeasureDialog({ tableId, measure, onClose }: { tableId: string; 
   const [a, setA] = useState<Operand>(fromExpr(e?.t === 'op' ? e.a : e, fallback));
   const [b, setB] = useState<Operand>(fromExpr(e?.t === 'op' ? e.b : undefined, fallback));
   const [format, setFormat] = useState<NumberFormat | undefined>(measure?.format);
+  const draft: MeasureExpr = op === 'single' ? toExpr(a) : { t: 'op', op, a: toExpr(a), b: toExpr(b) };
+  // Never save a measure that still reads a field the model no longer has.
+  const lost = missingMeasureFields({ ...model, tables }, { id: '', name: '', table: home.id, expr: draft });
 
   const save = () => {
-    const expr: MeasureExpr = op === 'single' ? toExpr(a) : { t: 'op', op, a: toExpr(a), b: toExpr(b) };
+    if (lost.length) return;
+    const expr = draft;
     change((d) => {
       const existing = d.model.measures.find((m) => m.id === measure?.id);
       if (existing) Object.assign(existing, { name: name.trim(), expr, format });
@@ -187,7 +195,7 @@ export function MeasureDialog({ tableId, measure, onClose }: { tableId: string; 
       footer={
         <>
           <Button onClick={onClose}>取消</Button>
-          <Button variant="primary" onClick={save} disabled={!name.trim()}>
+          <Button variant="primary" onClick={save} disabled={!name.trim() || lost.length > 0} title={lost.length ? '请先替换已失效的字段' : undefined}>
             保存
           </Button>
         </>

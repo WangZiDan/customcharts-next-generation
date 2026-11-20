@@ -34,6 +34,7 @@ import '../styles/model-navigation.css';
 import { relationshipNavigation } from './model-relationship-navigation.ts';
 import { FieldDictionary } from './FieldDictionary.tsx';
 import { addTables, isMeasureLike, removeTable, tableUsage, uid, useEditor } from './store.ts';
+import { measuresUsingTable } from '../../../shared/measure-health.ts';
 
 const NODE_W = 248;
 const COLLAPSED = 12;
@@ -208,10 +209,13 @@ function TablePanel({ table, onClose }: { table: ModelTable; onClose: () => void
       if (t) fn(t);
     }, key);
   const remove = async () => {
-    const used = tableUsage(useEditor.getState(), table.id);
+    const state = useEditor.getState();
+    const used = tableUsage(state, table.id);
+    const names = measuresUsingTable(state.model, table.id).map((m) => `「${m.name}」`);
+    const measureText = names.length ? `以下 ${names.length} 个度量值引用了这张表，会被一起删除：${names.slice(0, 5).join("、")}${names.length > 5 ? " 等" : ""}。` : "";
     const ok = await confirmDialog({
       title: `从模型里移除「${table.label || table.name}」？`,
-      body: used ? `报表里有 ${used} 处用到了这张表的字段，移除后这些字段会一起从视觉对象和筛选里去掉。数据库里的表不受影响。` : '只是从这个报表的模型里移除，数据库里的表不受影响。',
+      body: (used ? `报表里有 ${used} 处用到了这张表的字段，移除后这些字段会一起从视觉对象和筛选里去掉。` : '只是从这个报表的模型里移除。') + measureText + '数据库里的表不受影响，可撤销。',
       okText: '移除',
       danger: true,
     });

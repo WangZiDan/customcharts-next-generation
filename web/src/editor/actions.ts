@@ -31,3 +31,10 @@ export function withoutMissingFields(visual: Visual, model: ModelDoc): Visual {
   if (out.topN && !ids.has(out.topN.itemId)) delete out.topN;
   return out;
 }
+
+/** Whether「移除失效字段」would actually change this visual (a broken field inside a measure does not count). */
+export function hasRemovableMissingFields(visual: Visual, model: ModelDoc): boolean {
+  const fixed = withoutMissingFields(visual, model);
+  const parts = (v: Visual) => JSON.stringify([v.wells, v.filters, v.sort ?? null, v.topN ?? null]);
+  return parts(fixed) !== parts(visual);
+}

@@ -108,6 +108,8 @@ export interface VisualHost {
   goto?(target: "model" | "datasources"): void;
   /** 编辑器里：把视觉对象上已经不在模型里的字段去掉 */
   fixMissing?(visual: Visual): void;
+  /** 编辑器里：打开度量值编辑框，替换指标内部已失效的字段 */
+  editMeasure?(measureId: string): void;
   refreshToken: number;
 }
 

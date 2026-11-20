@@ -37,6 +37,7 @@ import {
 import { QueryError, validateMeasureExpr } from "./sql.ts";
 import { statusMetricFields } from "../../../shared/status-card.ts";
 import { itemFields } from "../../../shared/access.ts";
+import { missingMeasureFields } from "../../../shared/measure-health.ts";
 
 interface RDim {
   key: string;
@@ -96,6 +97,12 @@ function resolve(
           ctx.warnings.add("有度量值已被删除，已忽略");
           continue;
         }
+        const lost = missingMeasureFields(ctx.model, def);
+        if (lost.length)
+          throw new QueryError(
+            `指标「${def.name}」引用的字段${lost.map((f) => `「${f.column}」`).join("、")}已不在模型里`,
+            "missing_field",
+          );
         measures.push({
           key: `m:${item.id}`,
           item,

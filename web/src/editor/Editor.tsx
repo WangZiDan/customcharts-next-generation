@@ -85,7 +85,7 @@ import {
 } from "../ui.tsx";
 import { setPath } from "../visuals/format.ts";
 import { clearDataCache } from "../visuals/host.tsx";
-import { FieldsPane } from "./FieldsPane.tsx";
+import { FieldsPane, MeasureDialog } from "./FieldsPane.tsx";
 import { CanvasMenu } from "./CanvasMenu.tsx";
 import { paintedFormat, withoutMissingFields } from "./actions.ts";
 import { FiltersPane } from "./FiltersPane.tsx";
@@ -629,6 +629,8 @@ function ReportView({deleteSelection}: {deleteSelection: () => void}) {
   const set = useEditor((s) => s.set);
   const [dock, setDock] = useState<"data" | "build" | "format" | null>(() => typeof window !== "undefined" && window.innerWidth <= 620 ? null : "data");
   const [outline, setOutline] = useState(() => typeof window === "undefined" || window.innerWidth > 1180);
+  const [measureEditId, setMeasureEditId] = useState<string | null>(null);
+  const measureEdit = model.measures.find((m) => m.id === measureEditId);
   const [leftTab, setLeftTab] = useState<"library" | "outline">("library");
   const inspectorTab = useEditor(s => s.rightTab);
   useEffect(() => { setDock(mode => mode === "build" || mode === "format" ? inspectorTab : mode); }, [inspectorTab]);
@@ -838,6 +840,7 @@ function ReportView({deleteSelection}: {deleteSelection: () => void}) {
         d.topN = fixed.topN;
       });
     },
+    editMeasure: (id) => setMeasureEditId(id),
   };
   // 传给画布的对象保持同一个引用，内部总是调用最新的实现
   const stableEdit = useRef<CanvasEdit | null>(null);
@@ -866,6 +869,7 @@ function ReportView({deleteSelection}: {deleteSelection: () => void}) {
       onContextMenu: (e) => edit.current.onContextMenu(e),
       goto: (t) => edit.current.goto(t),
       fixMissing: (v) => edit.current.fixMissing(v),
+      editMeasure: (id) => edit.current.editMeasure(id),
     };
   }
   const canvasEdit: CanvasEdit = {
@@ -1086,6 +1090,7 @@ function ReportView({deleteSelection}: {deleteSelection: () => void}) {
         <div className="studio-inspector-body" hidden={dock !== "data"}><FieldsPane /></div>
         <div className="studio-inspector-body" hidden={dock === "data"}><VizPane /></div>
       </aside>
+      {measureEdit && <MeasureDialog tableId={measureEdit.table} measure={measureEdit} onClose={() => setMeasureEditId(null)} />}
     </div>
   );
 }

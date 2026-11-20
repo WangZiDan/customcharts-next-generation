@@ -35,6 +35,7 @@ import { expandGroups, groupOf, hasGroups, remapGroups, validGroupMove } from ".
 import { layoutFlow } from "../canvas/flowLayout.ts";
 import type { SeriesInfo } from "../visuals/chartOption.ts";
 import { applyStyleTemplate, type StyleTemplate } from "./style-templates.ts";
+import { measuresUsingTable } from "../../../shared/measure-health.ts";
 
 export interface Snapshot {
   model: ModelDoc;
@@ -1326,15 +1327,7 @@ export function removeTable(tableId: string): void {
     d.model.relationships = d.model.relationships.filter(
       (r) => r.fromTable !== tableId && r.toTable !== tableId,
     );
-    const dead = new Set(
-      d.model.measures
-        .filter(
-          (m) =>
-            m.table === tableId ||
-            JSON.stringify(m.expr).includes(`"table":"${tableId}"`),
-        )
-        .map((m) => m.id),
-    );
+    const dead = new Set(measuresUsingTable(d.model, tableId).map((m) => m.id));
     d.model.measures = d.model.measures.filter((m) => !dead.has(m.id));
     const gone = (i: WellItem) =>
       i.field?.table === tableId || (!!i.measureId && dead.has(i.measureId));

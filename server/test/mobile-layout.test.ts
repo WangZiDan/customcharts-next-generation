@@ -26,6 +26,15 @@ test('freeform, connected, overlapping, empty and invalid layouts fail closed to
   assert.equal(mobileLayout({...page,visuals:[visual('flow','flowCard',0,0)]},350),null);
 });
 
+test('boxplot pages reflow to single column with room for the chart and its group selection row', () => {
+  const boxPage: Page = { ...page, visuals:[visual('box','boxplot',24,100), visual('count','card',700,100)] };
+  assert.equal(mobilePageReason(boxPage), null);
+  const layout = mobileLayout(boxPage,343)!;
+  assert.deepEqual(layout.ordered.map(v=>v.id),['box','count']);
+  assert.deepEqual(layout.frames.get('box'),{x:12,y:12,w:319,h:380});
+  assert.deepEqual(layout.frames.get('count'),{x:12,y:404,w:319,h:144});
+});
+
 test('plain text heading is safe and has bounded scrollable reading space', () => {
   const heading = visual('heading','text',0,0);
   const layout = mobileLayout({...page, visuals:[heading,...page.visuals]},343)!;

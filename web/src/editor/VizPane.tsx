@@ -40,7 +40,8 @@ import {
 import { CARTESIAN } from "../visuals/defaults.ts";
 import { autoTitle, itemLabel } from "../visuals/host.tsx";
 import { VisualIcon } from "../visuals/icons.tsx";
-import { NumFormatEditor } from "./FieldsPane.tsx";
+import { MeasureDialog, NumFormatEditor } from "./FieldsPane.tsx";
+import { missingMeasureFields } from "../../../shared/measure-health.ts";
 import { FormatPane } from "./FormatPane.tsx";
 import { DirectRelationshipSelect } from "./DirectRelationshipSelect.tsx";
 import {
@@ -81,6 +82,10 @@ function ItemChip({
     item.kind === "column"
       ? !hit
       : !model.measures.some((m) => m.id === item.measureId);
+  const [editingMeasure, setEditingMeasure] = useState(false);
+  const measureDef = item.kind === "measure" ? model.measures.find((m) => m.id === item.measureId) : undefined;
+  const lostFields = measureDef ? missingMeasureFields(model, measureDef) : [];
+  const broken = lostFields.length > 0;
   const patch = (fn: (i: WellItem) => void) =>
     updateVisual(visual.id, (v) => {
       const target = v.wells[well.key]?.find((x) => x.id === item.id);
@@ -95,8 +100,9 @@ function ItemChip({
       : hit?.column.format;
 
   return (
+    <>
     <div
-      className={cx("chip", missing && "missing")}
+      className={cx("chip", (missing || broken) && "missing")}
       draggable
       onDragStart={(e) => {
         setDrag({
@@ -119,14 +125,14 @@ function ItemChip({
             className="chip-main"
             onClick={onClick}
             title={label}
-            aria-label={missing && item.kind === "measure" ? `${label}，指标绑定失效，选择替换` : undefined}
+            aria-label={missing && item.kind === "measure" ? `${label}，指标绑定失效，选择替换` : broken ? `${label}，指标引用的字段已失效` : undefined}
           >
             <span className="ellipsis">{label}</span>
             <ChevronDown size={12} />
           </button>
         )}
       >
-        {() => (
+        {(closeMenu) => (
           <div className="menu chip-menu">
             {missing && item.kind === "measure" && <div className="menu-pad">
               <p role="status">原指标已被移除，当前绑定不参与查询。</p>
@@ -140,6 +146,11 @@ function ItemChip({
                   replaceMissingMeasure(v,useEditor.getState().model,well.key,item.id,replacement);
                 })}>应用指标替换</Button>
               </> : <p>当前没有可替换的指标。请先在模型中配置有效指标，或移除此绑定。</p>}
+              <MenuDivider />
+            </div>}
+            {broken && <div className="menu-pad">
+              <p role="status">指标「{measureDef!.name}」引用的字段{lostFields.map((f) => `「${f.column}」`).join("、")}已不在模型里，此图无法取数。</p>
+              <Button size="sm" onClick={() => { closeMenu(); setEditingMeasure(true); }}>编辑度量值</Button>
               <MenuDivider />
             </div>}
 
@@ -216,6 +227,8 @@ function ItemChip({
         <X size={12} />
       </button>
     </div>
+    {editingMeasure && measureDef && <MeasureDialog tableId={measureDef.table} measure={measureDef} onClose={() => setEditingMeasure(false)} />}
+    </>
   );
 }
 

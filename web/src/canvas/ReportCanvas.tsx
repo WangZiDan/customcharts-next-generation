@@ -83,6 +83,7 @@ export interface CanvasEdit {
   /** 编辑器里的「去解决」 */
   goto(target: "model" | "datasources"): void;
   fixMissing(visual: Visual): void;
+  editMeasure(measureId: string): void;
 }
 
 export interface CanvasContext {
@@ -516,6 +517,7 @@ export function ReportCanvas({
       },
       goto: edit ? (t) => latestEdit.current?.goto(t) : undefined,
       fixMissing: edit ? (v) => latestEdit.current?.fixMissing(v) : undefined,
+      editMeasure: edit ? (id) => latestEdit.current?.editMeasure(id) : undefined,
     };
     /** 别的视觉对象带来的筛选：切片器和点选 */
     function interactive(exceptId: string | null): ActiveFilter[] {
